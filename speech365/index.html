@@ -2457,7 +2457,7 @@ function doSaveDraft(){
 /* ============================================================
    PROMPTER
    ============================================================ */
-var PF = { playing:false, elapsed:0, lastTs:0, raf:0, warnFired:false, done:false, baseSpeed:0, audio:null };
+var PF = { playing:false, elapsed:0, lastTs:0, raf:0, warnFired:false, done:false, baseSpeed:0, scrollPos:0, audio:null };
 
 function estimateActive(){ return estimate(S.active ? S.active.text : ''); }
 function nearestTarget(sec){
@@ -2487,7 +2487,7 @@ function pfPause(){
   pfUpdateHud();
 }
 function pfResetRuntime(){
-  PF.playing = false; PF.elapsed = 0; PF.warnFired = false; PF.done = false; PF.baseSpeed = 0; PF.lastTs = 0;
+  PF.playing = false; PF.elapsed = 0; PF.warnFired = false; PF.done = false; PF.baseSpeed = 0; PF.scrollPos = 0; PF.lastTs = 0;
   pfCancelRaf();
   var e = pfEls();
   if(e.view){ try{ e.view.scrollTop = 0; }catch(err){} }
@@ -2558,7 +2558,11 @@ function pfLoop(ts){
   var E = pfEls();
   var target = S.pf.target || 60;
   if(E.view && PF.baseSpeed > 0){
-    try{ E.view.scrollTop += PF.baseSpeed * (S.pf.speed || 1) * dt; }catch(e){}
+    try{
+      if(typeof PF.scrollPos !== 'number') PF.scrollPos = E.view.scrollTop;
+      PF.scrollPos += PF.baseSpeed * (S.pf.speed || 1) * dt;
+      E.view.scrollTop = PF.scrollPos;
+    }catch(e){}
   }
   if(PF.elapsed >= target){
     PF.elapsed = target;
@@ -2587,6 +2591,7 @@ function pfStart(){
   PF.playing = true;
   PF.lastTs = performance.now();
   pfLayout();
+  PF.scrollPos = E.view.scrollTop;
   var est = estimateActive();
   var scrollable = Math.max(0, E.view.scrollHeight - E.view.clientHeight);
   PF.baseSpeed = est.sec > 0 ? scrollable / est.sec : 0;
