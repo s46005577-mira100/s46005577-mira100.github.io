@@ -979,7 +979,7 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
       <div class="stage-grid" id="stageGrid" role="group" aria-label="365 Series"></div>
       <div class="stage-preview" id="stagePreview" aria-live="polite"></div>
       <div class="stage-foot">
-        <span data-i18n="stageFoot">아이콘에 올리거나 눌러 미리보기 · 자세히 보기에서 스크린샷까지</span>
+        <span data-i18n="stageFoot">아이콘을 눌러 미리보기 · 자세히 보기에서 스크린샷까지</span>
         <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
     </div>
@@ -1351,7 +1351,7 @@ const I18N = {
     heroTryLabel: '설치 없이 웹에서 바로 체험', heroTryAria: '웹에서 바로 체험',
     m1: '전용 앱', m2: '기기 내 저장', m3: '광고·추적',
     stageLabel: '365 시리즈 앱 미리보기',
-    stageFoot: '아이콘에 올리거나 눌러 미리보기 · 자세히 보기에서 스크린샷까지',
+    stageFoot: '아이콘을 눌러 미리보기 · 자세히 보기에서 스크린샷까지',
     selectApp: (n) => `${n} 미리보기 선택`,
     spDetail: '자세히 보기', spTry: '바로 체험',
     appsKicker: 'THE COLLECTION',
@@ -1429,7 +1429,7 @@ const I18N = {
     heroTryLabel: 'Try them in your browser — no install', heroTryAria: 'Try in your browser',
     m1: 'Dedicated apps', m2: 'Stored on device', m3: 'Ads & tracking',
     stageLabel: 'Preview a 365 Series app',
-    stageFoot: 'Hover or tap an icon to preview · open details for screenshots',
+    stageFoot: 'Click an icon to preview · Screenshots inside View details',
     selectApp: (n) => `Preview ${n}`,
     spDetail: 'View details', spTry: 'Try it now',
     appsKicker: 'THE COLLECTION',
@@ -1571,10 +1571,8 @@ function renderStage() {
       <span class="stage-name">${esc(name)}</span>
     </button>`;
   }).join('');
-  stageGrid.querySelectorAll('.stage-app').forEach((btn) => {
-    btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') selectStage(btn.dataset.app); });
-    btn.addEventListener('focus', () => selectStage(btn.dataset.app));
-  });
+  /* Selection changes only on click / keyboard Enter·Space (native button click).
+     Hover is visual only — never swaps the active app or preview panel. */
   renderStagePreview(false);
 }
 
