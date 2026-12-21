@@ -1323,6 +1323,109 @@
     .rest-guide { padding: 110px 30px 130px; }
   }
 </style>
+<style id="hd-sharp">
+/* 2026-12-21 PC 모니터 고선명·고대비 보정 */
+:root, :root[data-theme="light"] {
+  --bg: #FAF8F2;
+  --surface: #FFFFFF;
+  --surface-soft: #F1EDE2;
+  --text: #16241C;
+  --text-sub: #3D4B42;
+  --text-faint: #4F5C52;
+  --accent: #1F6E4F;
+  --accent-strong: #17563D;
+  --accent-soft: #DDEFE5;
+  --border: rgba(22, 36, 28, 0.20);
+  --shadow: none;
+  --brand: #17563D;
+  --brand-point: #9A5A17;
+  --tab-bg: #EDE9DC;
+  --heat0: #F1EDE2;
+  --heat-text0: #4F5C52;
+  --danger: #B83246;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="night"]) {
+    --bg: #091310;
+    --surface: #101E17;
+    --surface-soft: #182A21;
+    --text: #F2FAF5;
+    --text-sub: #C2D6C9;
+    --text-faint: #9FB5A8;
+    --accent: #4BE0A0;
+    --accent-strong: #7CE8BC;
+    --accent-soft: rgba(75, 224, 160, 0.15);
+    --border: rgba(242, 250, 245, 0.19);
+    --shadow: none;
+    --brand: #8FE7BE;
+    --brand-point: #F4C27D;
+    --tab-bg: #0C1813;
+    --heat0: #182A21;
+    --heat-text0: #9FB5A8;
+    --danger: #FB7185;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #091310;
+  --surface: #101E17;
+  --surface-soft: #182A21;
+  --text: #F2FAF5;
+  --text-sub: #C2D6C9;
+  --text-faint: #9FB5A8;
+  --accent: #4BE0A0;
+  --accent-strong: #7CE8BC;
+  --accent-soft: rgba(75, 224, 160, 0.15);
+  --border: rgba(242, 250, 245, 0.19);
+  --shadow: none;
+  --brand: #8FE7BE;
+  --brand-point: #F4C27D;
+  --tab-bg: #0C1813;
+  --heat0: #182A21;
+  --heat-text0: #9FB5A8;
+  --danger: #FB7185;
+}
+:root[data-theme="night"] {
+  --bg: #17110A;
+  --surface: #221A10;
+  --surface-soft: #2C2214;
+  --text: #F3E7D0;
+  --text-sub: #CDBBA0;
+  --text-faint: #A8977C;
+  --accent: #E0B25E;
+  --accent-strong: #F0C778;
+  --border: rgba(243, 231, 208, 0.20);
+  --shadow: none;
+  --brand: #EED7A6;
+  --brand-point: #F5B45A;
+  --tab-bg: #1B140B;
+  --heat0: #2C2214;
+  --heat-text0: #A8977C;
+  --danger: #FB8A8A;
+}
+@media (min-width: 1024px) {
+  body { font-size: 17px; font-weight: 460; line-height: 1.55; }
+  .app { max-width: 1120px; }
+  .title-text h1 { font-size: 34px; }
+  .title-text p { font-size: 15.5px; font-weight: 600; }
+  .tab { font-size: 15.5px; }
+  .section-title { font-size: 21px; }
+  .card-title { font-size: 19.5px; }
+  .card-desc { font-size: 15.5px; line-height: 1.6; font-weight: 500; }
+  .course-name { font-size: 18.5px; }
+  .course-time { font-size: 13px; }
+  .course-desc { font-size: 14.5px; line-height: 1.5; font-weight: 500; }
+  .setting-label { font-size: 13.5px; }
+  .chip-btn { font-size: 14.5px; }
+  .legend-item { font-size: 12.5px; }
+  .stat-label, .streak-msg, .goal-msg, .backup-msg, .cta-time, .secondary-btn span { font-size: 14px; font-weight: 600; }
+  .stat-tile-label, .heat-legend, .rule-txt, .guide-foot, .disclaimer-text { font-size: 13px; }
+  .heat-cell { font-size: 13px; }
+  .guide-list span, .guide-list li { font-size: 15px; }
+  .hud-chip, .focus-hint { font-size: 14px; }
+  .card, .course-card, .custom-panel, .stat-tile, .icon-btn, .secondary-btn { box-shadow: none; }
+  .card, .custom-panel, .stat-tile { border-color: var(--border); }
+}
+</style>
 </head>
 <body>
 <div class="app" id="appRoot">

@@ -17,8 +17,8 @@
    dark mode is the same theater with house lights down.
    ============================================================ */
 :root{
-  --bg:#F8F6F1; --surface:#FFFDF8; --surface-2:#F1ECE2; --surface-3:#E5DDCC;
-  --ink:#16203A; --muted:#545F78; --faint:#727C93; --line:#E4DCCB; --line-strong:#D2C5AD;
+  --bg:#FAF8F2; --surface:#FFFFFF; --surface-2:#F3EFE6; --surface-3:#E6DDCC;
+  --ink:#111B32; --muted:#3F4B65; --faint:#4E5A72; --line:#D5C9B2; --line-strong:#AE9D7F;
   --navy:#16294A; --navy-2:#213B66; --navy-3:#0E1C35;
   --on-navy:#F8F3E7; --on-navy-muted:rgba(248,243,231,.74); --on-navy-faint:rgba(248,243,231,.52);
   --gold:#B78338; --gold-hi:#D4A359; --gold-deep:#875A1F; --gold-soft:#F4E8D3; --gold-ink:#241606;
@@ -34,8 +34,8 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0A1222; --surface:#111D33; --surface-2:#18263F; --surface-3:#233558;
-    --ink:#F1EDE3; --muted:#AEB8CB; --faint:#7E8BA3; --line:#223250; --line-strong:#33476D;
+    --bg:#080F1D; --surface:#0F1A2E; --surface-2:#16243B; --surface-3:#20304D;
+    --ink:#F5F2EA; --muted:#BDC7D9; --faint:#98A5BC; --line:#2C3E60; --line-strong:#42597F;
     --navy:#1A3157; --navy-2:#27487A; --navy-3:#0B1830;
     --on-navy:#F8F3E7; --on-navy-muted:rgba(248,243,231,.76); --on-navy-faint:rgba(248,243,231,.5);
     --gold:#D4A359; --gold-hi:#E8C182; --gold-deep:#E9C787; --gold-soft:rgba(212,163,89,.14); --gold-ink:#1E1204;
@@ -49,8 +49,8 @@
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0A1222; --surface:#111D33; --surface-2:#18263F; --surface-3:#233558;
-  --ink:#F1EDE3; --muted:#AEB8CB; --faint:#7E8BA3; --line:#223250; --line-strong:#33476D;
+  --bg:#080F1D; --surface:#0F1A2E; --surface-2:#16243B; --surface-3:#20304D;
+  --ink:#F5F2EA; --muted:#BDC7D9; --faint:#98A5BC; --line:#2C3E60; --line-strong:#42597F;
   --navy:#1A3157; --navy-2:#27487A; --navy-3:#0B1830;
   --on-navy:#F8F3E7; --on-navy-muted:rgba(248,243,231,.76); --on-navy-faint:rgba(248,243,231,.5);
   --gold:#D4A359; --gold-hi:#E8C182; --gold-deep:#E9C787; --gold-soft:rgba(212,163,89,.14); --gold-ink:#1E1204;
@@ -452,6 +452,46 @@ input[type=range].slider::-moz-range-thumb{width:18px;height:18px;border-radius:
   .home-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px;align-items:start;}
   .home-grid .sec-h{margin-top:0;}
 }
+
+/* ---------- PC wide monitor sharpness & contrast (1024px+) ---------- */
+@media (min-width: 1024px) {
+  :root { --shadow: 0 1px 2px rgba(17,27,50,.05), 0 6px 16px -12px rgba(17,27,50,.18); }
+  body { font-size: 17px; font-weight: 460; line-height: 1.58; letter-spacing: -.002em; }
+  .app { max-width: 1060px; }
+  .view { max-width: 1000px; }
+  .brand-date { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .tab { font-size: 15px; color: var(--muted); }
+  .vh-sub { font-size: 16px; font-weight: 500; color: var(--muted); }
+  .sec-t { font-size: 20.5px; }
+  .link-btn { font-size: 15px; }
+  .hero-label, .hero-meta { font-size: 15px; }
+  .hero-text { font-size: 19px; line-height: 1.82; }
+  .fld-label { font-size: 15px; }
+  .fld-hint { font-size: 13.5px; font-weight: 500; color: var(--muted); }
+  .seg-btn { font-size: 15px; }
+  .seg-btn small { font-size: 12.5px; color: var(--muted); }
+  .opt { font-size: 15.5px; }
+  .chip { font-size: 15px; color: var(--ink); }
+  .bHint, .pf-pace, .breath-pattern, .tcard-meta { font-size: 14px; color: var(--muted); }
+  .panel-title { font-size: 19.5px; }
+  .editor-empty p, .empty-box p, .search-empty, .wcard-p, .sheet-p, .modal-msg { font-size: 15.5px; font-weight: 500; }
+  .editor-meta, .lib-meta, .lib-count, .pace-tag, .tcard-cat { font-size: 14px; }
+  .part textarea { font-size: 17.5px; }
+  .tcard-title { font-size: 20px; }
+  .tcard-snip, .lib-snip, .recent-snip { font-size: 15.5px; font-weight: 500; }
+  .tcard-toggle { font-size: 14.5px; }
+  .lib-title { font-size: 19px; }
+  .pr-d { font-size: 15.5px; font-weight: 500; }
+  .drill .dt, .check-item { font-size: 16px; }
+  .breath-info { font-size: 15px; }
+  .wp-msg, .wp-top { font-size: 15px; }
+  .panel, .card, .tcard, .lib-item, .wcard, .empty-box, .pf-row, .principle { box-shadow: none; border: 1px solid var(--line); }
+  .search-fld { box-shadow: none; border: 1px solid var(--line-strong); }
+  .tabs { border: 1px solid var(--line); }
+  .modal, .sheet { border: 1px solid var(--line); }
+  .stage { border: 1px solid var(--stage-2); }
+}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
 }

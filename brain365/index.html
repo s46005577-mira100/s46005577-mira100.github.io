@@ -704,6 +704,58 @@
     *{animation-duration:.001ms !important;transition-duration:.001ms !important;}
   }
 </style>
+<style id="hd-sharp">
+/* 2026-12-21 PC 모니터 고선명·고대비 보정 */
+:root {
+  --bg: #FAF8F3;
+  --surface: #FFFFFF;
+  --surface-2: #F1ECE2;
+  --surface-3: #E4DCCD;
+  --ink: #101A2C;
+  --muted: #3F4A5E;
+  --faint: #4E596C;
+  --line: #D5CBB8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #090E1B;
+    --surface: #101827;
+    --surface-2: #18233A;
+    --surface-3: #24334C;
+    --ink: #F3F6FB;
+    --muted: #BFC9D9;
+    --faint: #9BA8BC;
+    --line: #33435E;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #090E1B;
+  --surface: #101827;
+  --surface-2: #18233A;
+  --surface-3: #24334C;
+  --ink: #F3F6FB;
+  --muted: #BFC9D9;
+  --faint: #9BA8BC;
+  --line: #33435E;
+}
+@media (min-width: 1024px) {
+  :root, :root[data-theme="dark"] { --card-shadow: none; }
+  body { font-size: 17px; font-weight: 460; line-height: 1.5; }
+  .wrap { max-width: 960px; }
+  .today-date { font-size: 14px; }
+  .tab { font-size: 15.5px; }
+  .gc-desc { font-size: 16px; font-weight: 500; }
+  .gc-status { font-size: 15px; }
+  .mode-pill, .fld-hint, .cal-legend, .radar-basis, .rank-basis { font-size: 13.5px; }
+  .h-label, .st-label, .fld-label, .duel-msg, .duel-err, .duel-empty, .ov-sub, .dr-res, .dr-clear, .sc-label { font-size: 14.5px; }
+  .st-sub, .rg-name, .radar-score, .dr-date, .bar-day, .cal-cell { font-size: 13px; }
+  .bar-val, .sc-max { font-size: 12.5px; }
+  .sc-fire, .sc-sub, .best-row .br-sub, .backup-msg, .gg-range, .radar-label, .radar-caption, .review-sub, .duel-btns .btn { font-size: 14.5px; }
+  .radar-score, .review-btn, .review-later, .chart-empty { font-size: 14px; }
+  .gcard, .board-card, .problem-card, .result-card, .intro-card, .score-card { box-shadow: none; border-color: var(--line); }
+  .score-card { border: 1px solid var(--score-line); }
+}
+</style>
 </head>
 <body>
 <canvas id="confetti" aria-hidden="true"></canvas>

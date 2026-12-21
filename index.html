@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>365 시리즈 — 매일의 365, 여섯 가지 방식 | Mira100</title>
 <meta name="description" content="작심365, 아이케어365, 두뇌365, 포춘365, 스피치365, 직장365. 습관·눈 건강·두뇌·운세·스피치·직장 예절을 위한 여섯 앱. 작심·아이케어·두뇌·포춘·스피치365는 지금 웹에서 바로 체험할 수 있습니다.">
-<meta name="theme-color" content="#F6F3EC">
+<meta name="theme-color" content="#FAF9F6">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://mira365.kr/">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -73,18 +73,18 @@
   --r-md: 24px;
   --r-sm: 18px;
 
-  --bg: #F6F3EC;
-  --bg-glass: rgba(246, 243, 236, .86);
-  --band: #EFEBE1;
-  --surface: #FFFDF9;
-  --surface-2: #F1ECE2;
-  --ink: #171B21;
-  --ink-2: #313842;
-  --muted: #5E6673;
-  --line: rgba(23, 27, 33, .10);
-  --line-strong: rgba(23, 27, 33, .22);
-  --gold: #9C7838;
-  --gold-2: #C2A05E;
+  --bg: #FAF9F6;
+  --bg-glass: rgba(250, 249, 246, .97);
+  --band: #F1F0EC;
+  --surface: #FFFFFF;
+  --surface-2: #F2F1ED;
+  --ink: #0D1117;
+  --ink-2: #1E242B;
+  --muted: #3F4754;
+  --line: rgba(13, 17, 23, .17);
+  --line-strong: rgba(13, 17, 23, .38);
+  --gold: #7A5A1F;
+  --gold-2: #9A7A3A;
   --c3: #D42A50;
   --c6: #2B5BD7;
   --c5: #D9A514;
@@ -93,18 +93,18 @@
   --overlay: rgba(12, 14, 18, .55);
 }
 html[data-theme="dark"] {
-  --bg: #0E1116;
-  --bg-glass: rgba(14, 17, 22, .82);
-  --band: #12171F;
-  --surface: #161B23;
-  --surface-2: #1C232D;
-  --ink: #F2EFE7;
-  --ink-2: #D4D7DB;
-  --muted: #9AA3B2;
-  --line: rgba(255, 255, 255, .10);
-  --line-strong: rgba(255, 255, 255, .22);
-  --gold: #D2AC6B;
-  --gold-2: #B8935A;
+  --bg: #0A0D12;
+  --bg-glass: rgba(10, 13, 18, .97);
+  --band: #0F1319;
+  --surface: #121720;
+  --surface-2: #1A212B;
+  --ink: #F8F9FA;
+  --ink-2: #DDE4EC;
+  --muted: #B8C2D0;
+  --line: rgba(255, 255, 255, .17);
+  --line-strong: rgba(255, 255, 255, .36);
+  --gold: #DFBC7B;
+  --gold-2: #C6A468;
   --c3: #FB5B76;
   --c6: #7AA0FF;
   --c5: #F2C94C;
@@ -119,8 +119,9 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 16.5px;
-  line-height: 1.65;
+  font-size: 17px;
+  line-height: 1.68;
+  font-weight: 450;
   color: var(--ink);
   background:
     radial-gradient(1100px 560px at 88% -8%, rgba(212, 42, 80, .05), transparent 62%),
@@ -167,8 +168,8 @@ section[id], main[id] { scroll-margin-top: 80px; }
 .site-header {
   position: sticky; top: 0; z-index: 40;
   background: var(--bg-glass);
-  -webkit-backdrop-filter: saturate(140%) blur(16px);
-  backdrop-filter: saturate(140%) blur(16px);
+  -webkit-backdrop-filter: saturate(120%) blur(4px);
+  backdrop-filter: saturate(120%) blur(4px);
   border-bottom: 1px solid var(--line);
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 70px; }
@@ -660,8 +661,7 @@ html[data-theme="dark"] .hero-stage::before {
   position: relative; z-index: 1; min-width: 0;
   display: flex; flex-direction: column; gap: 9px;
   padding: 14px; border-radius: 22px;
-  background: rgba(246, 243, 236, .06); border: 1px solid rgba(246, 243, 236, .14);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  background: rgba(246, 243, 236, .09); border: 1px solid rgba(246, 243, 236, .22);
 }
 .copy-row {
   display: flex; align-items: center; gap: 9px; min-width: 0;
@@ -714,7 +714,7 @@ dialog.app-dialog {
 }
 dialog.app-dialog[open] { display: block; animation: dialog-in .32s var(--ease); }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
-dialog.app-dialog::backdrop { background: var(--overlay); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+dialog.app-dialog::backdrop { background: var(--overlay); }
 
 .dialog-close {
   position: absolute; top: 14px; right: 14px; z-index: 5;
@@ -793,6 +793,48 @@ dialog.app-dialog::backdrop { background: var(--overlay); -webkit-backdrop-filte
 .toast span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 html[data-theme="dark"] .toast { background: #F2EFE7; color: #171B21; }
 html[data-theme="dark"] .toast svg { color: #1F9D6B; }
+
+/* ============ PC 1024px+ sharp readability ============ */
+@media (min-width: 1024px) {
+  body { font-size: 17.5px; font-weight: 460; line-height: 1.72; letter-spacing: -0.002em; }
+  .site-nav a { font-size: 15.5px; font-weight: 600; }
+  .brand-text small { font-size: 11.5px; font-weight: 500; }
+  .hero .eyebrow, .kicker, .card-num, .d-eyebrow, .d-block-title, .footer-label, .roadmap-stage { font-weight: 700; }
+  .hero .lede { font-size: 1.2rem; line-height: 1.78; font-weight: 500; }
+  .hero-try-label { font-size: 13px; }
+  .hero-try-link { font-size: 14px; font-weight: 700; }
+  .metric-label { font-size: 13.5px; font-weight: 600; }
+  .stage-name { font-size: 14.5px; font-weight: 600; }
+  .sp-name { font-size: 1.42rem; }
+  .sp-tag { font-size: 15px; line-height: 1.6; font-weight: 500; }
+  .sp-btn { font-size: 14px; }
+  .stage-foot { font-size: 13px; }
+  .section-head p { font-size: 16.5px; line-height: 1.76; font-weight: 500; }
+  .card-tagline { font-size: 15.5px; }
+  .card-summary { font-size: 15.5px; line-height: 1.7; font-weight: 500; }
+  .status { font-size: 12.5px; }
+  .card-more { font-size: 14px; }
+  .routine-tab { font-size: 15px; }
+  .routine-desc { font-size: 16.5px; line-height: 1.75; font-weight: 500; }
+  .combo-head strong { font-size: 1.32rem; }
+  .combo-reason { font-size: 15px; line-height: 1.6; font-weight: 500; }
+  .combo-go { font-size: 13.5px; }
+  .story-body p { font-size: 17.5px; line-height: 1.92; }
+  .pull-quote .note { font-size: 15px; }
+  .principle p { font-size: 15.5px; line-height: 1.74; font-weight: 500; }
+  .roadmap-head p, .roadmap-desc { font-size: 15px; }
+  .roadmap-item strong { font-size: 16px; }
+  .roadmap-go { font-size: 12.5px; }
+  .faq-a p { font-size: 16.5px; line-height: 1.82; font-weight: 500; }
+  .footer-brand p, #privacyLinks a { font-size: 14.5px; }
+  .footer-bottom { font-size: 13.5px; }
+  .d-tagline { font-size: 15.5px; }
+  .d-summary { font-size: 16.5px; line-height: 1.76; font-weight: 500; }
+  .d-features li { font-size: 15.5px; line-height: 1.62; }
+  .d-shot { width: 210px; }
+  .contact-copy p { font-size: 16px; }
+  .copy-value { font-size: 13.5px; }
+}
 
 /* ============ Responsive ============ */
 @media (max-width: 900px) {
@@ -1709,7 +1751,7 @@ function modalHTML(a) {
   const statusTxt = t(statusKey(a.status));
   const shots = Array.from({ length: a.shots }, (_, i) => {
     const n = i + 1;
-    return `<figure class="d-shot"><img src="assets/apps/${a.id}/shots/shot${n}.webp" alt="${esc(t('shotAlt')(c.name, n))}" width="540" height="960" loading="lazy" decoding="async"></figure>`;
+    return `<figure class="d-shot"><img src="assets/apps/${a.id}/shots/shot${n}.webp" alt="${esc(t('shotAlt')(c.name, n))}" width="1080" height="1920" loading="lazy" decoding="async"></figure>`;
   }).join('');
 
   let actions = '';
@@ -1911,7 +1953,7 @@ themeBtn.addEventListener('click', () => {
   root.setAttribute('data-theme', next);
   store.set('s365-theme', next);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', next === 'dark' ? '#0E1116' : '#F6F3EC');
+  if (meta) meta.setAttribute('content', next === 'dark' ? '#0A0D12' : '#FAF9F6');
   updateThemeLabel();
 });
 
