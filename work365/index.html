@@ -1215,6 +1215,14 @@ const TIPS = [
   { cat: bi('화법', 'Phrasing'), t: bi("반대 의견은 '○○도 좋은데, ○○는 어떨까요'", "Disagree with 'X is good, and what about Y?'"), b: bi('상대의 의도를 먼저 인정하고 대안을 제안하면 관계를 지키며 바꿀 수 있습니다.', 'Acknowledge the intent first, then propose the alternative. You keep the relationship and still move the idea.') }
 ];
 
+/* ---------- Home tips: 밝고 실용적인 팁만 순환 (경조사·거절·사과·지적 등 무거운 주제는 매뉴얼에 그대로 보관) ---------- */
+const HOME_TIPS = TIPS.filter(function(x){
+  const cat = x.cat && x.cat.ko;
+  if (cat === '경조사' || cat === '거절' || cat === '사과') return false;
+  if (x.t && x.t.ko && x.t.ko.indexOf('지적') === 0) return false;
+  return true;
+});
+
 /* ---------- Quiz (20) ---------- */
 const QUIZ = [
   { q: bi('기사(운전자)가 운전하는 승용차에서 손윗사람이 앉을 최상석은?', 'In a car driven by a chauffeur, which seat is the top seat?'),
@@ -2234,7 +2242,7 @@ function setLang(lang){
 /* ============================================================
    AUDIO — commute listening with Web Speech API
    ============================================================ */
-function todayTip(){ const n = dayNumber(); return TIPS[((n % TIPS.length) + TIPS.length) % TIPS.length]; }
+function todayTip(){ const n = dayNumber(); const pool = HOME_TIPS.length ? HOME_TIPS : TIPS; return pool[((n % pool.length) + pool.length) % pool.length]; }
 
 function buildAudioItem(id){
   if (id === 'tip') { const tip = todayTip(); return { id: 'tip', title: L(tip.t), text: L(tip.t) + '. ' + L(tip.b) }; }
