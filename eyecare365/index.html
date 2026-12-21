@@ -1,0 +1,3412 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-theme="auto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F6F1E6">
+<title>아이케어365</title>
+<style>
+  /* ---------- Theme tokens ---------- */
+  :root {
+    /* light: warm ivory & forest green */
+    --bg: #F6F1E6;
+    --surface: #FFFDF7;
+    --surface-soft: #EFE8D8;
+    --text: #1F2A22;
+    --text-sub: #5E6B60;
+    --text-faint: #9AA396;
+    --accent: #2E7D5B;
+    --accent-strong: #1F5C44;
+    --accent-soft: #E1F0E7;
+    --on-accent: #FFFFFF;
+    --border: rgba(31, 42, 34, 0.12);
+    --shadow: 0 6px 20px rgba(60, 50, 30, 0.08);
+    --brand: #1F5C44;
+    --brand-point: #C97A2B;
+    --tab-bg: #EDE6D5;
+    --heat0: #EFE8D8;
+    --heat1: #CDE6D7;
+    --heat2: #86C6A5;
+    --heat3: #2E7D5B;
+    --heat-text0: #9AA396;
+    --heat-text1: #1F2A22;
+    --heat-text2: #0E2A1D;
+    --heat-text3: #FFFFFF;
+    --stage-bg: #12271E;
+    --stage-guide: rgba(167, 215, 190, 0.12);
+    --stage-guide-strong: rgba(94, 234, 212, 0.30);
+    --stage-center: rgba(167, 215, 190, 0.32);
+    --stage-ink: #EDF8F1;
+    --stage-chip-bg: rgba(255, 255, 255, 0.10);
+    --stage-chip-border: rgba(255, 255, 255, 0.16);
+    --stage-progress: linear-gradient(90deg, #5eead4, #fbbf24);
+    --stage-logo-border: #2C4C3D;
+    --danger: #D9535F;
+    --danger-soft: rgba(217, 83, 95, 0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not([data-theme="night"]) {
+      /* dark: deep emerald */
+      --bg: #0B1511;
+      --surface: #12211A;
+      --surface-soft: #1A2D24;
+      --text: #EAF4EE;
+      --text-sub: #9DB5A7;
+      --text-faint: #6B8074;
+      --accent: #3DD68C;
+      --accent-strong: #5CE0A0;
+      --accent-soft: rgba(61, 214, 140, 0.14);
+      --on-accent: #062115;
+      --border: rgba(234, 244, 238, 0.12);
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+      --brand: #7FDDB2;
+      --brand-point: #F0B866;
+      --tab-bg: #0F1C16;
+      --heat0: #1A2D24;
+      --heat1: rgba(61, 214, 140, 0.22);
+      --heat2: rgba(61, 214, 140, 0.45);
+      --heat3: #3DD68C;
+      --heat-text0: #6B8074;
+      --heat-text1: #CBEFDD;
+      --heat-text2: #EAF4EE;
+      --heat-text3: #062115;
+      --stage-bg: #05100B;
+      --stage-guide: rgba(130, 220, 175, 0.14);
+      --stage-guide-strong: rgba(94, 234, 212, 0.32);
+      --stage-center: rgba(130, 220, 175, 0.35);
+      --stage-ink: #EAF7F0;
+      --stage-chip-bg: rgba(255, 255, 255, 0.09);
+      --stage-chip-border: rgba(255, 255, 255, 0.16);
+      --stage-progress: linear-gradient(90deg, #5eead4, #fbbf24);
+      --stage-logo-border: #24453A;
+      --danger: #FB7185;
+      --danger-soft: rgba(251, 113, 133, 0.14);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B1511;
+    --surface: #12211A;
+    --surface-soft: #1A2D24;
+    --text: #EAF4EE;
+    --text-sub: #9DB5A7;
+    --text-faint: #6B8074;
+    --accent: #3DD68C;
+    --accent-strong: #5CE0A0;
+    --accent-soft: rgba(61, 214, 140, 0.14);
+    --on-accent: #062115;
+    --border: rgba(234, 244, 238, 0.12);
+    --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    --brand: #7FDDB2;
+    --brand-point: #F0B866;
+    --tab-bg: #0F1C16;
+    --heat0: #1A2D24;
+    --heat1: rgba(61, 214, 140, 0.22);
+    --heat2: rgba(61, 214, 140, 0.45);
+    --heat3: #3DD68C;
+    --heat-text0: #6B8074;
+    --heat-text1: #CBEFDD;
+    --heat-text2: #EAF4EE;
+    --heat-text3: #062115;
+    --stage-bg: #05100B;
+    --stage-guide: rgba(130, 220, 175, 0.14);
+    --stage-guide-strong: rgba(94, 234, 212, 0.32);
+    --stage-center: rgba(130, 220, 175, 0.35);
+    --stage-ink: #EAF7F0;
+    --stage-chip-bg: rgba(255, 255, 255, 0.09);
+    --stage-chip-border: rgba(255, 255, 255, 0.16);
+    --stage-progress: linear-gradient(90deg, #5eead4, #fbbf24);
+    --stage-logo-border: #24453A;
+    --danger: #FB7185;
+    --danger-soft: rgba(251, 113, 133, 0.14);
+  }
+  :root[data-theme="light"] {
+    --bg: #F6F1E6;
+    --surface: #FFFDF7;
+    --surface-soft: #EFE8D8;
+    --text: #1F2A22;
+    --text-sub: #5E6B60;
+    --text-faint: #9AA396;
+    --accent: #2E7D5B;
+    --accent-strong: #1F5C44;
+    --accent-soft: #E1F0E7;
+    --on-accent: #FFFFFF;
+    --border: rgba(31, 42, 34, 0.12);
+    --shadow: 0 6px 20px rgba(60, 50, 30, 0.08);
+    --brand: #1F5C44;
+    --brand-point: #C97A2B;
+    --tab-bg: #EDE6D5;
+    --heat0: #EFE8D8;
+    --heat1: #CDE6D7;
+    --heat2: #86C6A5;
+    --heat3: #2E7D5B;
+    --heat-text0: #9AA396;
+    --heat-text1: #1F2A22;
+    --heat-text2: #0E2A1D;
+    --heat-text3: #FFFFFF;
+    --stage-bg: #12271E;
+    --stage-guide: rgba(167, 215, 190, 0.12);
+    --stage-guide-strong: rgba(94, 234, 212, 0.30);
+    --stage-center: rgba(167, 215, 190, 0.32);
+    --stage-ink: #EDF8F1;
+    --stage-chip-bg: rgba(255, 255, 255, 0.10);
+    --stage-chip-border: rgba(255, 255, 255, 0.16);
+    --stage-progress: linear-gradient(90deg, #5eead4, #fbbf24);
+    --stage-logo-border: #2C4C3D;
+    --danger: #D9535F;
+    --danger-soft: rgba(217, 83, 95, 0.12);
+  }
+  :root[data-theme="night"] {
+    /* warm night: sepia, low glare */
+    --bg: #17110A;
+    --surface: #221A10;
+    --surface-soft: #2C2214;
+    --text: #EFE1C7;
+    --text-sub: #BCA98B;
+    --text-faint: #8A7A62;
+    --accent: #D9A84E;
+    --accent-strong: #E9BC6C;
+    --accent-soft: rgba(217, 168, 78, 0.16);
+    --on-accent: #1F1404;
+    --border: rgba(239, 225, 199, 0.13);
+    --shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+    --brand: #E6CB97;
+    --brand-point: #F0A43C;
+    --tab-bg: #1B140B;
+    --heat0: #2C2214;
+    --heat1: rgba(217, 168, 78, 0.22);
+    --heat2: rgba(217, 168, 78, 0.45);
+    --heat3: #D9A84E;
+    --heat-text0: #8A7A62;
+    --heat-text1: #F0DDB8;
+    --heat-text2: #FFF1D6;
+    --heat-text3: #1F1404;
+    --stage-bg: #130E07;
+    --stage-guide: rgba(217, 168, 78, 0.15);
+    --stage-guide-strong: rgba(240, 180, 80, 0.33);
+    --stage-center: rgba(217, 168, 78, 0.38);
+    --stage-ink: #F2E4C9;
+    --stage-chip-bg: rgba(255, 236, 204, 0.08);
+    --stage-chip-border: rgba(255, 236, 204, 0.16);
+    --stage-progress: linear-gradient(90deg, #C9974A, #F0C071);
+    --stage-logo-border: #3A2C1A;
+    --danger: #E68A6B;
+    --danger-soft: rgba(230, 138, 107, 0.14);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hidden { display: none !important; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+    overflow-x: clip;
+    min-height: 100dvh;
+    -webkit-text-size-adjust: 100%;
+  }
+  body.focus-open { overflow: hidden; }
+
+  button { font-family: inherit; }
+
+  .app {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 12px 12px calc(26px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  /* ---------- Header ---------- */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 2px 0;
+    min-width: 0;
+  }
+  .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .logo-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: var(--stage-bg);
+    border: 1px solid var(--stage-logo-border);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .logo-eye {
+    width: 24px;
+    height: 15px;
+    border: 2px solid #5eead4;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+  }
+  .logo-pupil {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fbbf24;
+  }
+  .title-text { min-width: 0; }
+  .title-text h1 {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: clamp(23px, 6.4vw, 30px);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--brand);
+    white-space: nowrap;
+  }
+  .brand-365 {
+    color: var(--brand-point);
+    margin-left: 1px;
+    letter-spacing: 0.01em;
+  }
+  .title-text p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-sub);
+    line-height: 1.3;
+  }
+  .icon-btn {
+    -webkit-appearance: none;
+    appearance: none;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 19px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.12s ease;
+  }
+  .icon-btn:active { transform: scale(0.95); }
+
+  /* ---------- Tabs ---------- */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    background: var(--tab-bg);
+    border-radius: 16px;
+    padding: 4px;
+    min-width: 0;
+  }
+  .tab {
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: clamp(13px, 3.8vw, 15px);
+    font-weight: 700;
+    min-height: 44px;
+    padding: 0 4px;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 0;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+  }
+  .tab:active { transform: scale(0.97); }
+  .tab.active {
+    background: var(--surface);
+    color: var(--accent-strong);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  }
+
+  /* ---------- Views ---------- */
+  .views { min-width: 0; }
+  .view {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  .work-main, .work-side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  kbd {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1px 6px;
+    color: var(--text);
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 2px 0;
+  }
+  .section-title {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 19px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---------- Cards ---------- */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .card-title {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .card-desc {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text-sub);
+  }
+
+  /* ---------- Course grid ---------- */
+  .course-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    min-width: 0;
+  }
+  @media (min-width: 560px) {
+    .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .course-card {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    min-width: 0;
+    min-height: 64px;
+    text-align: left;
+    font-family: inherit;
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: var(--shadow);
+    transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .course-card:active { transform: scale(0.985); }
+  .course-card.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 4px 16px rgba(46, 125, 91, 0.14);
+  }
+  .course-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    width: 100%;
+  }
+  .course-name {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    min-width: 0;
+  }
+  .course-time {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--text-sub);
+    white-space: nowrap;
+  }
+  .course-card.active .course-time {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .course-desc {
+    font-size: 13px;
+    color: var(--text-sub);
+    line-height: 1.4;
+  }
+  .course-card.active .course-desc { color: var(--text); opacity: 0.78; }
+
+  /* ---------- Chips & settings ---------- */
+  .custom-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  .setting-block + .setting-block { margin-top: 14px; }
+  .setting-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+    margin-bottom: 7px;
+  }
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+  }
+  .chip-btn {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 11px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .chip-btn:active { transform: scale(0.97); }
+  .chip-btn.active {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent);
+  }
+  .speed-legend {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .legend-item {
+    background: var(--surface-soft);
+    border-radius: 10px;
+    padding: 7px 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: var(--text-sub);
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .speed-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #5eead4;
+    flex-shrink: 0;
+    display: inline-block;
+  }
+  .speed-dot.mid { background: #fbbf24; }
+  .speed-dot.fast { background: #fb7185; }
+
+  .tgt-ico {
+    width: 15px;
+    height: 15px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .tgt-globe {
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #93c5fd, #2563eb 55%, #1e3a8a 100%);
+    box-shadow: inset -2px -3px 0 rgba(34, 197, 94, 0.85);
+  }
+  .tgt-neon {
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff, #5eead4 55%, #0d9488 100%);
+    box-shadow: 0 0 6px rgba(94, 234, 212, 0.9);
+  }
+  .tgt-leaf {
+    border-radius: 0 9px 0 9px;
+    background: linear-gradient(135deg, #86efac, #16a34a);
+  }
+
+  /* ---------- CTA ---------- */
+  .cta-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .primary-btn {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    min-height: 56px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 18px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+  .primary-btn:active { transform: scale(0.98); }
+  .cta-time {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    opacity: 0.85;
+    white-space: nowrap;
+  }
+  .secondary-btn {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 14px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow);
+    transition: transform 0.12s ease;
+  }
+  .secondary-btn:active { transform: scale(0.98); }
+  .secondary-btn span {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-sub);
+  }
+
+  /* ---------- Stats ---------- */
+  .streak-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-sub);
+  }
+  .streak-value {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin-top: 2px;
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .streak-flame { font-size: 28px; line-height: 1; }
+  .streak-flame.dim { filter: grayscale(1); opacity: 0.35; }
+  .unit {
+    font-family: "Pretendard", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-sub);
+    margin-left: 3px;
+  }
+  .streak-msg {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+  .goal-text {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent-strong);
+    white-space: nowrap;
+  }
+  .goal-bar {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    overflow: hidden;
+  }
+  .goal-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width 0.35s ease;
+  }
+  .goal-msg {
+    margin: 8px 0 10px;
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+  .stats-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    min-width: 0;
+  }
+  .stat-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 4px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .stat-tile-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-sub);
+    white-space: nowrap;
+  }
+  .stat-tile-val {
+    margin-top: 3px;
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent-strong);
+    line-height: 1.2;
+  }
+  .heat-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    color: var(--text-sub);
+    white-space: nowrap;
+  }
+  .hl {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .hl.lv0 { background: var(--heat0); }
+  .hl.lv1 { background: var(--heat1); }
+  .hl.lv2 { background: var(--heat2); }
+  .hl.lv3 { background: var(--heat3); }
+  .heatmap {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 12px;
+    max-width: 560px;
+    min-width: 0;
+  }
+  @media (min-width: 560px) {
+    .heatmap { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  }
+  .heat-cell {
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--heat0);
+    color: var(--heat-text0);
+    min-width: 0;
+  }
+  .heat-cell.lv1 { background: var(--heat1); color: var(--heat-text1); }
+  .heat-cell.lv2 { background: var(--heat2); color: var(--heat-text2); }
+  .heat-cell.lv3 { background: var(--heat3); color: var(--heat-text3); }
+  .heat-cell.today { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .backup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn-outline {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1 1 120px;
+    min-height: 46px;
+    padding: 0 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    transition: transform 0.12s ease;
+  }
+  .btn-outline:active { transform: scale(0.97); }
+  .btn-outline.small, .btn-primary.small {
+    flex: 0 0 auto;
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: 13.5px;
+  }
+  .btn-primary {
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    border-radius: 14px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 46px;
+    padding: 0 16px;
+    font-size: 14px;
+    transition: transform 0.12s ease;
+  }
+  .btn-primary:active { transform: scale(0.97); }
+  .backup-confirm {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .backup-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .backup-msg {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--text-sub);
+    min-height: 1.2em;
+    line-height: 1.45;
+  }
+
+  /* ---------- Guide ---------- */
+  .guide-list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .guide-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 11px 13px;
+    border-radius: 14px;
+    background: var(--surface-soft);
+  }
+  .guide-list strong {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .guide-list span {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-sub);
+  }
+  .rule-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px 0 4px;
+  }
+  .rule-item {
+    background: var(--accent-soft);
+    border-radius: 14px;
+    padding: 12px 4px;
+    text-align: center;
+    min-width: 0;
+  }
+  .rule-num {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--accent-strong);
+    line-height: 1.1;
+  }
+  .rule-txt {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--text);
+  }
+  .disclaimer-card {
+    background: var(--surface-soft);
+    box-shadow: none;
+  }
+  .disclaimer-text {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .guide-mail-wrap { display: flex; justify-content: center; padding: 2px 0 4px; }
+  .guide-mail-btn {
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: var(--shadow);
+  }
+  .guide-mail-btn:active { transform: scale(0.97); }
+  #view-guide .guide-mail-wrap { grid-column: 1 / -1; }
+  .guide-foot {
+    margin: 2px 0 0;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+  /* 사용안내 탭: 시력이 약한 분도 편하게 읽도록 큰 글씨와 넉넉한 줄간격 */
+  #view-guide .card { padding: 18px 16px; }
+  #view-guide .card-title { font-size: 20px; line-height: 1.35; }
+  #view-guide .card-desc { margin-top: 10px; font-size: 16px; line-height: 1.7; }
+  #view-guide .guide-list { gap: 10px; margin-top: 12px; }
+  #view-guide .guide-list li { padding: 14px; gap: 4px; }
+  #view-guide .guide-list li > strong { font-size: 17px; line-height: 1.4; }
+  #view-guide .guide-list span { font-size: 16px; line-height: 1.7; }
+  #view-guide .guide-list span strong { font-size: inherit; }
+  #view-guide .rule-grid { gap: 8px; margin: 14px 0 6px; }
+  #view-guide .rule-item { padding: 14px 4px; }
+  #view-guide .rule-num { font-size: 30px; }
+  #view-guide .rule-txt { margin-top: 5px; font-size: 14.5px; line-height: 1.5; }
+  #view-guide .disclaimer-text { margin-top: 10px; font-size: 16px; line-height: 1.72; }
+  #view-guide .guide-foot { margin-top: 4px; font-size: 13.5px; line-height: 1.55; color: var(--text-sub); }
+  #view-guide kbd { font-size: 13.5px; padding: 1px 7px; }
+
+  /* ---------- Focus view ---------- */
+  .focus-view {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--stage-bg);
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .focus-view canvas#eyeCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .focus-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 6;
+    padding: calc(12px + env(safe-area-inset-top)) 14px 0;
+    pointer-events: none;
+  }
+  .focus-hud-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+  .focus-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+  }
+  .hud-chip {
+    background: var(--stage-chip-bg);
+    border: 1px solid var(--stage-chip-border);
+    color: var(--stage-ink);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+  .hud-timer {
+    flex-shrink: 0;
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--stage-ink);
+    background: rgba(0, 0, 0, 0.3);
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--stage-chip-border);
+    white-space: nowrap;
+  }
+  .progress-track {
+    margin-top: 10px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--stage-progress);
+    transition: width 0.25s linear;
+  }
+  .focus-bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px calc(16px + env(safe-area-inset-bottom));
+    pointer-events: none;
+  }
+  .focus-btn-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 100%;
+  }
+  .focus-hint {
+    display: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--stage-ink);
+    opacity: 0.6;
+    letter-spacing: 0.01em;
+    text-align: center;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .focus-hint { display: block; }
+  }
+  @media (min-width: 760px) {
+    .focus-hint { display: block; }
+  }
+  @media (pointer: coarse) {
+    .focus-hint { display: block; }
+  }
+  .saver-bar .focus-hint { display: block; }
+  .focus-btn {
+    -webkit-appearance: none;
+    appearance: none;
+    pointer-events: auto;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: rgba(8, 14, 12, 0.42);
+    border: 1px solid var(--stage-chip-border);
+    color: var(--stage-ink);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.12s ease;
+  }
+  .focus-btn:active { transform: scale(0.96); }
+  .focus-btn.danger {
+    border-color: rgba(251, 113, 133, 0.5);
+    color: #ffe0e5;
+  }
+  .pause-note {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    color: var(--stage-ink);
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+  }
+  .rest-guide {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+    padding: 86px 22px 104px;
+    pointer-events: none;
+    color: var(--stage-ink);
+  }
+  .rest-step-title {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: clamp(22px, 5.6vmin, 42px);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+  }
+  .rest-step-sub {
+    font-size: clamp(14px, 2vmin, 19px);
+    font-weight: 600;
+    opacity: 0.82;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  }
+  .rest-count {
+    margin-top: 10px;
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: clamp(44px, 11vmin, 96px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    opacity: 0.95;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+  }
+  .focus-result {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    padding: 24px 18px calc(24px + env(safe-area-inset-bottom));
+    background: rgba(5, 10, 8, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .result-card {
+    width: min(100%, 380px);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 24px;
+    padding: 26px 20px 20px;
+    text-align: center;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--border);
+  }
+  .result-emoji { font-size: 42px; line-height: 1.1; }
+  .result-title {
+    margin: 8px 0 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .result-desc {
+    margin: 10px 0 18px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--text-sub);
+    white-space: pre-line;
+  }
+  .result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .result-actions .btn-outline { flex: 0 0 auto; width: 100%; }
+  /* ---------- Store review prompt (compact, after 3+ completed sessions) ---------- */
+  .review-card {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .review-card { text-align: center; }
+  .review-emoji { font-size: 24px; line-height: 1; }
+  .review-sub {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-sub);
+  }
+  .review-actions { justify-content: center; }
+  .review-q {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--text);
+  }
+  .review-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .review-btn {
+    flex: 1 1 118px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 8px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+  .review-btn:active { transform: scale(0.97); }
+  .review-btn.primary {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: transparent;
+  }
+  .review-later {
+    -webkit-appearance: none;
+    appearance: none;
+    align-self: center;
+    min-height: 40px;
+    padding: 4px 12px;
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 340px) {
+    .title-text p { font-size: 12px; }
+    .chip-btn { padding: 0 9px; font-size: 13px; }
+  }
+
+  /* ---------- Desktop / wide monitors ---------- */
+  @media (min-width: 960px) {
+    .app {
+      max-width: 1040px;
+      padding: 18px 20px calc(34px + env(safe-area-inset-bottom));
+      gap: 14px;
+    }
+    .tabs { width: 420px; }
+    .title-text h1 { font-size: 32px; }
+    .title-text p { font-size: 14px; }
+    #view-work {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 16px;
+    }
+    .work-side { position: sticky; top: 14px; }
+    #view-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+    #view-stats .stats-grid-3 { grid-column: 1 / -1; }
+    .heatmap { max-width: none; }
+    #view-guide {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+    #view-guide .disclaimer-card,
+    #view-guide .guide-foot { grid-column: 1 / -1; }
+    .focus-top { padding: 20px 26px 0; }
+    .hud-chip { font-size: 14px; padding: 7px 14px; }
+    .hud-timer { font-size: 18px; padding: 7px 14px; }
+    .progress-track { height: 5px; margin-top: 12px; }
+    .focus-btn { min-height: 48px; padding: 0 26px; font-size: 15px; }
+    .focus-hint { font-size: 13px; }
+    .rest-guide { padding: 110px 30px 130px; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="appRoot">
+  <header class="header">
+    <div class="title-wrap">
+      <div class="logo-badge" aria-hidden="true">
+        <div class="logo-eye"><div class="logo-pupil"></div></div>
+      </div>
+      <div class="title-text">
+        <h1>아이케어<span class="brand-365">365</span></h1>
+        <p>매일 3분, 눈 피로 회복 루틴</p>
+      </div>
+    </div>
+    <button type="button" class="icon-btn" id="soundBtn" aria-label="소리 켜짐. 눌러서 끄기" title="소리 켜짐">🔊</button>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="아이케어365 메뉴">
+    <button type="button" class="tab active" role="tab" id="tab-work" data-tab="work" aria-selected="true" aria-controls="view-work">운동하기</button>
+    <button type="button" class="tab" role="tab" id="tab-stats" data-tab="stats" aria-selected="false" aria-controls="view-stats">기록 · 통계</button>
+    <button type="button" class="tab" role="tab" id="tab-guide" data-tab="guide" aria-selected="false" aria-controls="view-guide">사용안내</button>
+  </nav>
+
+  <main class="views">
+    <!-- ================= 운동하기 ================= -->
+    <section class="view" id="view-work" role="tabpanel" aria-labelledby="tab-work">
+      <div class="work-main">
+      <div class="section-head">
+        <h2 class="section-title">오늘의 코스</h2>
+      </div>
+
+      <div class="course-grid" id="courseGrid" role="radiogroup" aria-label="운동 코스 선택">
+        <button type="button" class="course-card" data-course="vdt" role="radio" aria-checked="false">
+          <span class="course-top">
+            <span class="course-name">VDT 눈 피로 회복</span>
+            <span class="course-time">3분</span>
+          </span>
+          <span class="course-desc">저·중속 이완 · 원근 초점 · 눈 휴식 20초</span>
+        </button>
+        <button type="button" class="course-card" data-course="focus" role="radio" aria-checked="false">
+          <span class="course-top">
+            <span class="course-name">시신경 집중 트레이닝</span>
+            <span class="course-time">3분</span>
+          </span>
+          <span class="course-desc">8자 · 대각선 · 순간 도약 집중</span>
+        </button>
+        <button type="button" class="course-card" data-course="morning" role="radio" aria-checked="false">
+          <span class="course-top">
+            <span class="course-name">아침 1분 퀵 스트레칭</span>
+            <span class="course-time">1분</span>
+          </span>
+          <span class="course-desc">상쾌한 좌우 · 상하 · 회전</span>
+        </button>
+        <button type="button" class="course-card" data-course="bed" role="radio" aria-checked="false">
+          <span class="course-top">
+            <span class="course-name">취침 전 릴랙스</span>
+            <span class="course-time">2분</span>
+          </span>
+          <span class="course-desc">느린 추적 · 원근 이완 · 눈 감기 20초</span>
+        </button>
+        <button type="button" class="course-card" data-course="custom" role="radio" aria-checked="false">
+          <span class="course-top">
+            <span class="course-name">자유 설정</span>
+            <span class="course-time">직접 설정</span>
+          </span>
+          <span class="course-desc">패턴 · 속도 · 시간 · 표적 크기</span>
+        </button>
+      </div>
+
+      <section class="custom-panel hidden" id="customPanel" aria-label="자유 설정">
+        <div class="setting-block">
+          <div class="setting-label">움직임 패턴</div>
+          <div class="chip-group" id="patternGroup" role="group" aria-label="움직임 패턴">
+            <button type="button" class="chip-btn" data-pattern="mix">자동 믹스</button>
+            <button type="button" class="chip-btn" data-pattern="horizontal">좌우</button>
+            <button type="button" class="chip-btn" data-pattern="vertical">상하</button>
+            <button type="button" class="chip-btn" data-pattern="diagonal">대각선</button>
+            <button type="button" class="chip-btn" data-pattern="circle">회전</button>
+            <button type="button" class="chip-btn" data-pattern="figure8">8자</button>
+            <button type="button" class="chip-btn" data-pattern="saccade">순간 도약</button>
+            <button type="button" class="chip-btn" data-pattern="nearfar">원근 초점</button>
+          </div>
+        </div>
+        <div class="setting-block">
+          <div class="setting-label">속도</div>
+          <div class="chip-group" id="speedGroup" role="group" aria-label="속도">
+            <button type="button" class="chip-btn" data-speed="mix">섞기</button>
+            <button type="button" class="chip-btn" data-speed="slow">저속</button>
+            <button type="button" class="chip-btn" data-speed="mid">중속</button>
+            <button type="button" class="chip-btn" data-speed="fast">고속</button>
+          </div>
+          <div class="speed-legend">
+            <div class="legend-item"><span class="speed-dot"></span>저속 · 이완</div>
+            <div class="legend-item"><span class="speed-dot mid"></span>중속 · 추적</div>
+            <div class="legend-item"><span class="speed-dot fast"></span>고속 · 순발</div>
+          </div>
+        </div>
+        <div class="setting-block">
+          <div class="setting-label">시간</div>
+          <div class="chip-group" id="durationGroup" role="group" aria-label="운동 시간">
+            <button type="button" class="chip-btn" data-sec="60">1분</button>
+            <button type="button" class="chip-btn" data-sec="180">3분</button>
+            <button type="button" class="chip-btn" data-sec="300">5분</button>
+          </div>
+        </div>
+        <div class="setting-block">
+          <div class="setting-label">표적 크기</div>
+          <div class="chip-group" id="sizeGroup" role="group" aria-label="표적 크기">
+            <button type="button" class="chip-btn" data-size="14">작게</button>
+            <button type="button" class="chip-btn" data-size="20">보통</button>
+            <button type="button" class="chip-btn" data-size="28">크게</button>
+          </div>
+        </div>
+      </section>
+
+      </div><!-- /work-main -->
+
+      <div class="work-side">
+      <div class="cta-area">
+        <button type="button" class="primary-btn" id="startBtn">운동 시작 <span class="cta-time" id="startBtnTime">3분</span></button>
+        <button type="button" class="secondary-btn" id="restBtn"><strong>20초 눈 휴식</strong><span>눈 깜박임 · 손바닥 온열</span></button>
+        <button type="button" class="secondary-btn" id="saverBtn"><strong>🌙 화면 보호기</strong><span>무제한 · 조용히 은은하게</span></button>
+      </div>
+
+      <section class="card settings-card" aria-label="표적과 테마">
+        <div class="setting-block">
+          <div class="setting-label">표적 모양</div>
+          <div class="chip-group" id="targetGroup" role="group" aria-label="표적 모양">
+            <button type="button" class="chip-btn" data-target="globe"><span class="tgt-ico tgt-globe" aria-hidden="true"></span>지구본</button>
+            <button type="button" class="chip-btn" data-target="neon"><span class="tgt-ico tgt-neon" aria-hidden="true"></span>빛방울</button>
+            <button type="button" class="chip-btn" data-target="leaf"><span class="tgt-ico tgt-leaf" aria-hidden="true"></span>나뭇잎</button>
+          </div>
+        </div>
+        <div class="setting-block">
+          <div class="setting-label">화면 테마</div>
+          <div class="chip-group" id="themeGroup" role="group" aria-label="화면 테마">
+            <button type="button" class="chip-btn" data-theme="auto">자동</button>
+            <button type="button" class="chip-btn" data-theme="light">라이트</button>
+            <button type="button" class="chip-btn" data-theme="dark">다크</button>
+            <button type="button" class="chip-btn" data-theme="night">웜 야간</button>
+          </div>
+        </div>
+      </section>
+      </div><!-- /work-side -->
+    </section>
+
+    <!-- ================= 기록·통계 ================= -->
+    <section class="view hidden" id="view-stats" role="tabpanel" aria-labelledby="tab-stats">
+      <div class="card streak-card">
+        <div>
+          <div class="stat-label">연속 운동일</div>
+          <div class="streak-value">
+            <span class="streak-flame dim" id="streakFlame" aria-hidden="true">🔥</span>
+            <span id="streakNum">0</span><span class="unit">일</span>
+          </div>
+          <div class="streak-msg" id="streakMsg">오늘 첫 운동을 시작해 보세요</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">주간 목표</h2>
+          <div class="goal-text"><span id="weekDone">0</span> / <span id="weekGoal">5</span>회</div>
+        </div>
+        <div class="goal-bar"><div class="goal-fill" id="goalFill"></div></div>
+        <div class="goal-msg" id="goalMsg">목표까지 5회 남았어요</div>
+        <div class="chip-group" id="goalGroup" role="group" aria-label="주간 목표 선택">
+          <button type="button" class="chip-btn" data-goal="3">주 3회</button>
+          <button type="button" class="chip-btn" data-goal="5">주 5회</button>
+          <button type="button" class="chip-btn" data-goal="7">주 7회</button>
+        </div>
+      </div>
+
+      <div class="stats-grid-3">
+        <div class="stat-tile">
+          <div class="stat-tile-label">오늘 완료</div>
+          <div class="stat-tile-val"><span id="statToday">0</span><span class="unit">회</span></div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile-label">누적 횟수</div>
+          <div class="stat-tile-val"><span id="statTotal">0</span><span class="unit">회</span></div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile-label">누적 시간</div>
+          <div class="stat-tile-val"><span id="statMinutes">0</span><span class="unit">분</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">최근 30일</h2>
+          <div class="heat-legend" aria-hidden="true">
+            <span>적음</span>
+            <i class="hl lv0"></i><i class="hl lv1"></i><i class="hl lv2"></i><i class="hl lv3"></i>
+            <span>많음</span>
+          </div>
+        </div>
+        <div class="heatmap" id="heatmap" aria-label="최근 30일 운동 달력"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">기록 백업 · 복원</h2>
+        <p class="card-desc">기기를 바꾸거나 앱을 다시 설치할 때 백업 파일로 기록과 설정을 옮길 수 있어요.</p>
+        <div class="backup-actions">
+          <button type="button" class="btn-outline" id="exportBackupBtn">백업 파일 저장</button>
+          <button type="button" class="btn-outline" id="importBackupBtn">백업 불러오기</button>
+          <input type="file" id="importBackupInput" accept=".json,application/json" hidden>
+        </div>
+        <div class="backup-confirm hidden" id="backupConfirmBox">
+          <div id="backupConfirmText"></div>
+          <div class="backup-confirm-actions">
+            <button type="button" class="btn-outline small" id="cancelRestoreBtn">취소</button>
+            <button type="button" class="btn-primary small" id="confirmRestoreBtn">복원하기</button>
+          </div>
+        </div>
+        <div class="backup-msg" id="backupStatusMsg" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================= 사용안내 ================= -->
+    <section class="view hidden" id="view-guide" role="tabpanel" aria-labelledby="tab-guide">
+      <div class="card">
+        <h2 class="card-title">바른 자세</h2>
+        <ul class="guide-list">
+          <li>
+            <strong>화면 거리 30~60cm</strong>
+            <span>휴대폰은 30~40cm, PC 모니터는 팔 길이(약 50~60cm) 정도가 편안해요. 화면은 눈높이보다 살짝 아래에 두세요.</span>
+          </li>
+          <li>
+            <strong>고개는 고정, 눈동자만</strong>
+            <span>목을 움직이지 말고 눈으로만 표적을 따라가세요.</span>
+          </li>
+          <li>
+            <strong>무리하지 않기</strong>
+            <span>어지럽거나 통증이 느껴지면 바로 멈추고 쉬어 주세요. 렌즈가 불편하면 벗고 하세요.</span>
+          </li>
+          <li>
+            <strong>자주 깜빡이기</strong>
+            <span>운동 중 눈이 뻑뻑하면 자연스럽게 자주 깜빡여 주세요.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">20-20-20 눈 휴식 법칙</h2>
+        <div class="rule-grid">
+          <div class="rule-item">
+            <div class="rule-num">20</div>
+            <div class="rule-txt">분마다</div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-num">20</div>
+            <div class="rule-txt">피트(약 6m) 먼 곳을</div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-num">20</div>
+            <div class="rule-txt">초 동안 바라보기</div>
+          </div>
+        </div>
+        <p class="card-desc">화면 가까이를 오래 보면 눈의 초점 근육이 긴장해요. 20분마다 20초만 먼 곳을 바라봐도 눈이 한결 편안해집니다.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">PC 모니터 · 화면 보호기</h2>
+        <ul class="guide-list">
+          <li>
+            <strong>🌙 화면 보호기처럼</strong>
+            <span>운동하기 탭에서 <strong>화면 보호기</strong>를 시작하면 시간 제한 없이 표적이 은은하게 계속 움직여요. 모니터를 비울 때 화면 보호기 대신 켜 두기 좋아요.</span>
+          </li>
+          <li>
+            <strong>전체화면</strong>
+            <span>집중 화면 아래의 <strong>전체화면</strong> 버튼을 누르면 브라우저 밖까지 화면을 꽉 채워요. 화면 보호기에서는 화면을 클릭하거나 Esc를 누르면 바로 종료돼요.</span>
+          </li>
+          <li>
+            <strong>키보드 단축키</strong>
+            <span>운동 중 <kbd>Space</kbd> 일시정지·계속하기, <kbd>Esc</kbd> 운동 종료. 화면 보호기에서는 <kbd>Esc</kbd>나 클릭으로 종료해요.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">어두운 곳에서도 편하게</h2>
+        <p class="card-desc">잠들기 전이나 어두운 방에서는 <strong>웜 야간</strong> 테마를 사용해 보세요. 세피아 톤으로 화면 밝기를 낮춰 눈부심을 줄여 줍니다.</p>
+      </div>
+
+      <div class="card disclaimer-card">
+        <h2 class="card-title">의료 면책 안내</h2>
+        <p class="disclaimer-text">본 앱은 의료 기기가 아니며 일상 속 눈 피로 완화와 웰니스 휴식을 돕는 운동 안내 앱입니다. 시력 회복이나 질환 치료를 보장하지 않습니다. 눈 질환이 있거나 증상이 계속되면 안과 전문의와 상담하세요.</p>
+      </div>
+
+      <div class="guide-mail-wrap">
+        <a class="guide-mail-btn" id="guideMailBtn" href="mailto:s46005577@gmail.com?subject=%5B%EC%95%84%EC%9D%B4%EC%BC%80%EC%96%B4365%5D%20%EA%B0%9C%EC%84%A0%20%EC%9D%98%EA%B2%AC">💌 개발자에게 의견 보내기</a>
+      </div>
+      <p class="guide-foot">아이케어365 · 기록은 이 기기에만 저장됩니다</p>
+    </section>
+  </main>
+</div>
+
+<!-- ================= 집중 화면 ================= -->
+<div class="focus-view hidden" id="focusView" role="dialog" aria-modal="true" aria-label="운동 집중 화면">
+  <canvas id="eyeCanvas"></canvas>
+
+  <div class="focus-top" id="focusTop">
+    <div class="focus-hud-row">
+      <div class="focus-badges">
+        <span class="hud-chip hidden" id="hudSaver">🌙 화면 보호기</span>
+        <span class="hud-chip" id="hudMotion">대기 중</span>
+        <span class="hud-chip" id="hudSpeed"><span class="speed-dot" id="speedDot"></span><span id="speedText">저속 모드</span></span>
+      </div>
+      <span class="hud-timer" id="timerDisplay">03:00</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="rest-guide hidden" id="restGuide">
+    <div class="rest-step-title" id="restStepTitle">눈을 꼭 감아요</div>
+    <div class="rest-step-sub" id="restStepSub">눈꺼풀에 힘을 살짝 주세요</div>
+    <div class="rest-count" id="restCount">20</div>
+  </div>
+
+  <div class="pause-note hidden" id="pauseNote">일시정지했어요</div>
+
+  <div class="focus-bottom" id="focusBottom">
+    <div class="focus-hint" id="focusHint">Space 일시정지 · Esc 종료</div>
+    <div class="focus-btn-row">
+      <button type="button" class="focus-btn" id="pauseBtn">일시정지</button>
+      <button type="button" class="focus-btn danger" id="stopBtn">종료</button>
+      <button type="button" class="focus-btn hidden" id="focusFsBtn">전체화면</button>
+    </div>
+  </div>
+
+  <div class="focus-bottom saver-bar hidden" id="saverBar">
+    <div class="focus-hint saver-hint">화면을 클릭하거나 Esc를 누르면 종료돼요</div>
+    <div class="focus-btn-row">
+      <button type="button" class="focus-btn" id="saverSoundBtn">🔇 소리 꺼짐</button>
+      <button type="button" class="focus-btn hidden" id="saverFsBtn">전체화면</button>
+    </div>
+  </div>
+
+  <div class="focus-result hidden" id="focusResult">
+    <div class="result-card">
+      <div class="result-emoji" id="resultEmoji" aria-hidden="true">🎉</div>
+      <h2 class="result-title" id="fsTitle">수고하셨어요!</h2>
+      <p class="result-desc" id="fsDesc"></p>
+      <div class="result-actions">
+        <button type="button" class="primary-btn" id="fsCloseBtn">확인</button>
+        <button type="button" class="btn-outline" id="fsAgainBtn">한 번 더</button>
+      </div>
+      <div class="review-card hidden" id="reviewCard">
+        <div class="review-emoji" aria-hidden="true">⭐</div>
+        <p class="review-q">아이케어365가 눈 휴식에 도움이 되셨나요?</p>
+        <p class="review-sub">작은 별점 하나가 더 좋은 앱을 만드는 큰 힘이 돼요.</p>
+        <div class="review-actions">
+          <a class="review-btn primary" id="reviewRateBtn" href="https://play.google.com/store/apps/details?id=com.mira100.eyecare365" target="_blank" rel="noopener">⭐ 별점 남기기</a>
+          <a class="review-btn" id="reviewMailBtn" href="mailto:s46005577@gmail.com?subject=%5B%EC%95%84%EC%9D%B4%EC%BC%80%EC%96%B4365%5D%20%EA%B0%9C%EC%84%A0%20%EC%9D%98%EA%B2%AC">💬 개선 의견 보내기</a>
+        </div>
+        <button type="button" class="review-later" id="reviewLaterBtn">나중에</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+
+  /* ---------------- Storage helpers ---------------- */
+  function getLS(key, def) {
+    try {
+      const v = localStorage.getItem(key);
+      return v === null ? def : v;
+    } catch (_) { return def; }
+  }
+  function setLS(key, val) {
+    try { localStorage.setItem(key, String(val)); } catch (_) {}
+  }
+  function getInt(key, def) {
+    const v = parseInt(getLS(key, ""), 10);
+    return Number.isFinite(v) ? v : def;
+  }
+
+  /* ---------------- Dates ---------------- */
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function dateKeyOf(d) {
+    return `eye_today_${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  }
+  function fileDateOf(d) {
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  }
+  function todayDate() {
+    const n = new Date();
+    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+  function addDays(d, n) {
+    const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    x.setDate(x.getDate() + n);
+    return x;
+  }
+  function formatTime(sec) {
+    const s = Math.max(0, Math.ceil(sec));
+    return `${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`;
+  }
+
+  /* ---------------- Constants ---------------- */
+  const SPEED_CONFIG = {
+    slow: { label: "저속", rate: 0.24, color: "#5eead4", dotClass: "" },
+    mid: { label: "중속", rate: 0.52, color: "#fbbf24", dotClass: "mid" },
+    fast: { label: "고속", rate: 0.96, color: "#fb7185", dotClass: "fast" }
+  };
+  const SPEED_MIX_ORDER = ["slow", "mid", "fast", "slow", "fast", "mid"];
+  const SACCADE_DWELL = { slow: 1.6, mid: 1.05, fast: 0.72 };
+  const NEARFAR_RATE = { slow: 1 / 4.4, mid: 1 / 3.2, fast: 1 / 2.2 };
+
+  const PATTERN_LABELS = {
+    horizontal: "좌우 이동",
+    vertical: "상하 이동",
+    diag1: "대각선 이동",
+    diag2: "대각선 이동",
+    circleCW: "시계 회전",
+    circleCCW: "반시계 회전",
+    figure8: "8자 무한대",
+    saccade: "순간 도약",
+    nearfar: "원근 초점",
+    rest: "눈 휴식"
+  };
+  const MIX_SEQUENCE = ["horizontal", "vertical", "diag1", "diag2", "circleCW", "circleCCW", "figure8"];
+
+  const CUSTOM_PATTERNS = ["mix", "horizontal", "vertical", "diagonal", "circle", "figure8", "saccade", "nearfar"];
+  const CUSTOM_SPEEDS = ["mix", "slow", "mid", "fast"];
+  const DURATIONS = [60, 180, 300];
+  const SIZES = [14, 20, 28];
+  const THEMES = ["auto", "light", "dark", "night"];
+  const TARGETS = ["globe", "neon", "leaf"];
+  const GOALS = [3, 5, 7];
+
+  const COURSES = {
+    vdt: {
+      name: "VDT 눈 피로 회복",
+      timeLabel: "3분",
+      desc: "저·중속 이완 · 원근 초점 · 눈 휴식 20초",
+      total: 180,
+      segments: [
+        { dur: 24, type: "pattern", pattern: "horizontal", speed: "slow" },
+        { dur: 24, type: "pattern", pattern: "vertical", speed: "slow" },
+        { dur: 24, type: "pattern", pattern: "figure8", speed: "mid" },
+        { dur: 30, type: "nearfar", speed: "slow" },
+        { dur: 30, type: "nearfar", speed: "mid" },
+        { dur: 14, type: "pattern", pattern: "circleCW", speed: "slow" },
+        { dur: 14, type: "pattern", pattern: "circleCCW", speed: "mid" },
+        { dur: 20, type: "rest", restKind: "blinkPalm" }
+      ]
+    },
+    focus: {
+      name: "시신경 집중 트레이닝",
+      timeLabel: "3분",
+      desc: "8자 · 대각선 · 순간 도약 집중",
+      total: 180,
+      segments: [
+        { dur: 20, type: "pattern", pattern: "figure8", speed: "slow" },
+        { dur: 20, type: "pattern", pattern: "figure8", speed: "mid" },
+        { dur: 15, type: "pattern", pattern: "diag1", speed: "mid" },
+        { dur: 15, type: "pattern", pattern: "diag2", speed: "mid" },
+        { dur: 25, type: "saccade", speed: "mid" },
+        { dur: 20, type: "pattern", pattern: "figure8", speed: "fast" },
+        { dur: 15, type: "pattern", pattern: "diag1", speed: "fast" },
+        { dur: 15, type: "pattern", pattern: "diag2", speed: "fast" },
+        { dur: 15, type: "saccade", speed: "fast" },
+        { dur: 20, type: "pattern", pattern: "figure8", speed: "slow" }
+      ]
+    },
+    morning: {
+      name: "아침 1분 퀵 스트레칭",
+      timeLabel: "1분",
+      desc: "상쾌한 좌우 · 상하 · 회전",
+      total: 60,
+      segments: [
+        { dur: 10, type: "pattern", pattern: "horizontal", speed: "mid" },
+        { dur: 10, type: "pattern", pattern: "vertical", speed: "mid" },
+        { dur: 12, type: "pattern", pattern: "circleCW", speed: "mid" },
+        { dur: 12, type: "pattern", pattern: "circleCCW", speed: "mid" },
+        { dur: 8, type: "pattern", pattern: "horizontal", speed: "fast" },
+        { dur: 8, type: "pattern", pattern: "vertical", speed: "fast" }
+      ]
+    },
+    bed: {
+      name: "취침 전 릴랙스",
+      timeLabel: "2분",
+      desc: "느린 추적 · 원근 이완 · 눈 감기 20초",
+      total: 120,
+      segments: [
+        { dur: 20, type: "pattern", pattern: "horizontal", speed: "slow" },
+        { dur: 20, type: "pattern", pattern: "vertical", speed: "slow" },
+        { dur: 20, type: "pattern", pattern: "figure8", speed: "slow" },
+        { dur: 40, type: "nearfar", speed: "slow" },
+        { dur: 20, type: "rest", restKind: "eyesClosed" }
+      ]
+    }
+  };
+  const COURSE_IDS = ["vdt", "focus", "morning", "bed", "custom"];
+
+  const REST_KINDS = {
+    blinkPalm: {
+      seconds: 20,
+      steps: [
+        { at: 0, title: "눈을 꼭 감아요", sub: "눈꺼풀에 힘을 살짝 주세요", note: 523.25 },
+        { at: 4, title: "눈을 크게 떠요", sub: "시원하게 활짝 떠 보세요", note: 587.33 },
+        { at: 8, title: "손바닥을 비벼요", sub: "따뜻해질 때까지 비벼 주세요", note: 659.25 },
+        { at: 12, title: "손바닥을 눈 위에 얹어요", sub: "눈을 감고 따뜻함을 느껴요", note: 783.99 }
+      ]
+    },
+    eyesClosed: {
+      seconds: 20,
+      steps: [
+        { at: 0, title: "눈을 감아요", sub: "어깨와 턱의 힘을 빼 주세요", note: 523.25 },
+        { at: 5, title: "어둠 속에서 편히 쉬어요", sub: "숨을 길고 천천히 내쉬세요", note: 659.25 }
+      ]
+    }
+  };
+
+  const SAVER_SEQ = [
+    { type: "pattern", pattern: "horizontal", speed: "slow", dur: 16 },
+    { type: "pattern", pattern: "circleCW", speed: "slow", dur: 16 },
+    { type: "pattern", pattern: "figure8", speed: "slow", dur: 18 },
+    { type: "nearfar", speed: "slow", dur: 16 },
+    { type: "pattern", pattern: "vertical", speed: "slow", dur: 14 },
+    { type: "pattern", pattern: "diag1", speed: "slow", dur: 14 },
+    { type: "pattern", pattern: "circleCCW", speed: "slow", dur: 16 },
+    { type: "pattern", pattern: "figure8", speed: "mid", dur: 14 }
+  ];
+  const SAVER_TOTAL = SAVER_SEQ.reduce((s, x) => s + x.dur, 0);
+
+  /* ---------------- Prefs ---------------- */
+  let selectedCourse = "vdt";
+  let selectedPattern = "mix";
+  let selectedSpeed = "mix";
+  let selectedDuration = 180;
+  let targetRadius = 20;
+  let soundOn = true;
+  let selectedTheme = "auto";
+  let selectedTarget = "globe";
+  let weeklyGoal = 5;
+
+  function loadPrefs() {
+    selectedCourse = getLS("eye_pref_course", "vdt");
+    if (!COURSE_IDS.includes(selectedCourse)) selectedCourse = "vdt";
+    selectedPattern = getLS("eye_pref_pattern", "mix");
+    if (!CUSTOM_PATTERNS.includes(selectedPattern)) selectedPattern = "mix";
+    selectedSpeed = getLS("eye_pref_speed", "mix");
+    if (!CUSTOM_SPEEDS.includes(selectedSpeed)) selectedSpeed = "mix";
+    selectedDuration = getInt("eye_pref_duration", 180);
+    if (!DURATIONS.includes(selectedDuration)) selectedDuration = 180;
+    targetRadius = getInt("eye_pref_size", 20);
+    if (!SIZES.includes(targetRadius)) targetRadius = 20;
+    soundOn = getLS("eye_sound", "on") !== "off";
+    selectedTheme = getLS("eye_pref_theme", "auto");
+    if (!THEMES.includes(selectedTheme)) selectedTheme = "auto";
+    selectedTarget = getLS("eye_pref_target", "globe");
+    if (!TARGETS.includes(selectedTarget)) selectedTarget = "globe";
+    weeklyGoal = getInt("eye_weekly_goal", 5);
+    if (!GOALS.includes(weeklyGoal)) weeklyGoal = 5;
+  }
+
+  /* ---------------- DOM refs ---------------- */
+  const canvas = $("eyeCanvas");
+  const ctx = canvas.getContext("2d");
+
+  const soundBtn = $("soundBtn");
+  const courseGrid = $("courseGrid");
+  const customPanel = $("customPanel");
+  const startBtn = $("startBtn");
+  const startBtnTime = $("startBtnTime");
+  const restBtn = $("restBtn");
+  const saverBtn = $("saverBtn");
+  const patternGroup = $("patternGroup");
+  const speedGroup = $("speedGroup");
+  const durationGroup = $("durationGroup");
+  const sizeGroup = $("sizeGroup");
+  const targetGroup = $("targetGroup");
+  const themeGroup = $("themeGroup");
+  const goalGroup = $("goalGroup");
+
+  const streakNum = $("streakNum");
+  const streakFlame = $("streakFlame");
+  const streakMsg = $("streakMsg");
+  const weekDone = $("weekDone");
+  const weekGoalEl = $("weekGoal");
+  const goalFill = $("goalFill");
+  const goalMsg = $("goalMsg");
+  const statToday = $("statToday");
+  const statTotal = $("statTotal");
+  const statMinutes = $("statMinutes");
+  const heatmap = $("heatmap");
+
+  const exportBackupBtn = $("exportBackupBtn");
+  const importBackupBtn = $("importBackupBtn");
+  const importBackupInput = $("importBackupInput");
+  const backupConfirmBox = $("backupConfirmBox");
+  const backupConfirmText = $("backupConfirmText");
+  const cancelRestoreBtn = $("cancelRestoreBtn");
+  const confirmRestoreBtn = $("confirmRestoreBtn");
+  const backupStatusMsg = $("backupStatusMsg");
+
+  const focusView = $("focusView");
+  const focusTop = $("focusTop");
+  const focusBottom = $("focusBottom");
+  const restGuide = $("restGuide");
+  const restStepTitle = $("restStepTitle");
+  const restStepSub = $("restStepSub");
+  const restCount = $("restCount");
+  const pauseNote = $("pauseNote");
+  const pauseBtn = $("pauseBtn");
+  const stopBtn = $("stopBtn");
+  const focusFsBtn = $("focusFsBtn");
+  const saverBar = $("saverBar");
+  const saverSoundBtn = $("saverSoundBtn");
+  const saverFsBtn = $("saverFsBtn");
+  const hudMotion = $("hudMotion");
+  const hudSaver = $("hudSaver");
+  const hudSpeed = $("hudSpeed");
+  const speedDot = $("speedDot");
+  const speedText = $("speedText");
+  const timerDisplay = $("timerDisplay");
+  const progressFill = $("progressFill");
+  const focusResult = $("focusResult");
+  const resultEmoji = $("resultEmoji");
+  const fsTitle = $("fsTitle");
+  const fsDesc = $("fsDesc");
+  const fsCloseBtn = $("fsCloseBtn");
+  const fsAgainBtn = $("fsAgainBtn");
+  const reviewCard = $("reviewCard");
+  const reviewRateBtn = $("reviewRateBtn");
+  const reviewMailBtn = $("reviewMailBtn");
+  const reviewLaterBtn = $("reviewLaterBtn");
+
+  // 터치 기기에서는 키보드 안내 대신 뒤로 가기 안내를 보여 줍니다.
+  const focusHintEl = $("focusHint");
+  const coarsePointer = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  if (focusHintEl) focusHintEl.textContent = coarsePointer ? "뒤로 가기 = 종료" : "Space 일시정지 · Esc 종료";
+
+  /* ---------------- Review prompt (Play Store) ---------------- */
+  const REVIEW_KEY = "eyecare_review_prompted";
+  const REVIEW_SNOOZE_MS = 30 * 24 * 60 * 60 * 1000;
+  const STORE_URL = "https://play.google.com/store/apps/details?id=com.mira100.eyecare365";
+
+  function reviewPromptEligible() {
+    if (getInt("eye_total_sessions", 0) < 3) return false;
+    const v = getLS(REVIEW_KEY, "");
+    if (!v) return true;
+    if (v === "done") return false;
+    const t = Number(v);
+    if (!Number.isFinite(t)) return false;
+    return Date.now() - t >= REVIEW_SNOOZE_MS;
+  }
+  function hideReviewCard() {
+    reviewCard.classList.add("hidden");
+  }
+  function maybeShowReviewCard() {
+    if (!reviewPromptEligible()) { hideReviewCard(); return; }
+    setLS(REVIEW_KEY, String(Date.now()));
+    reviewCard.classList.remove("hidden");
+  }
+  /* ---------------- Keep screen on while exercising ---------------- */
+  let keepScreenRequested = false;
+  let screenWakeLock = null;
+  function setKeepScreenOn(on) {
+    on = !!on;
+    if (keepScreenRequested === on) return;
+    keepScreenRequested = on;
+    try {
+      if (window.__eyecareSetKeepScreenOn && window.__eyecareSetKeepScreenOn(on)) return;
+    } catch (_) {}
+    try {
+      if (on) {
+        if (!screenWakeLock && navigator.wakeLock && navigator.wakeLock.request) {
+          navigator.wakeLock.request("screen").then((lock) => {
+            screenWakeLock = lock;
+            try { lock.addEventListener("release", () => { if (screenWakeLock === lock) screenWakeLock = null; }); } catch (_) {}
+            if (!keepScreenRequested) { try { lock.release(); } catch (_) {} screenWakeLock = null; }
+          }).catch(() => {});
+        }
+      } else if (screenWakeLock) {
+        const lock = screenWakeLock;
+        screenWakeLock = null;
+        try { lock.release(); } catch (_) {}
+      }
+    } catch (_) {}
+  }
+
+  function handleExternalLink(ev, url) {
+    // 스토어(Android WebView) 앱에서는 네이티브 브리지로 기본 브라우저에 넘깁니다.
+    // 일반 웹·미니앱에서는 링크의 기본 동작을 그대로 둡니다.
+    const bridge = window.EyecareBridge;
+    if (bridge && typeof bridge.openExternal === "function") {
+      try {
+        ev.preventDefault();
+        bridge.openExternal(url);
+        return true;
+      } catch (_) {}
+    }
+    return false;
+  }
+
+  /* ---------------- Theme ---------------- */
+  let stagePalette = {
+    guide: "rgba(167, 215, 190, 0.12)",
+    guideStrong: "rgba(94, 234, 212, 0.30)",
+    center: "rgba(167, 215, 190, 0.32)",
+    ink: "#EDF8F1"
+  };
+
+  function readPalette() {
+    try {
+      const cs = getComputedStyle(document.documentElement);
+      stagePalette = {
+        guide: cs.getPropertyValue("--stage-guide").trim() || stagePalette.guide,
+        guideStrong: cs.getPropertyValue("--stage-guide-strong").trim() || stagePalette.guideStrong,
+        center: cs.getPropertyValue("--stage-center").trim() || stagePalette.center,
+        ink: cs.getPropertyValue("--stage-ink").trim() || stagePalette.ink
+      };
+    } catch (_) {}
+  }
+
+  function resolvedTheme() {
+    if (selectedTheme === "auto") {
+      const dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      return dark ? "dark" : "light";
+    }
+    return selectedTheme;
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", selectedTheme);
+    readPalette();
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const tc = { light: "#F6F1E6", dark: "#0B1511", night: "#17110A", auto: "#F6F1E6" };
+    if (meta) meta.setAttribute("content", tc[resolvedTheme()] || "#F6F1E6");
+    document.querySelectorAll("#themeGroup .chip-btn").forEach((b) => {
+      const on = b.dataset.theme === selectedTheme;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  /* ---------------- UI sync ---------------- */
+  function syncCourseUI() {
+    document.querySelectorAll("#courseGrid .course-card").forEach((c) => {
+      const on = c.dataset.course === selectedCourse;
+      c.classList.toggle("active", on);
+      c.setAttribute("aria-checked", on ? "true" : "false");
+    });
+    customPanel.classList.toggle("hidden", selectedCourse !== "custom");
+    const label = selectedCourse === "custom"
+      ? `${Math.round(selectedDuration / 60)}분`
+      : COURSES[selectedCourse].timeLabel;
+    startBtnTime.textContent = label;
+  }
+
+  function syncGroup(group, attr, value) {
+    group.querySelectorAll(".chip-btn").forEach((b) => {
+      const on = b.dataset[attr] === String(value);
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function syncAllUI() {
+    syncCourseUI();
+    syncGroup(patternGroup, "pattern", selectedPattern);
+    syncGroup(speedGroup, "speed", selectedSpeed);
+    syncGroup(durationGroup, "sec", selectedDuration);
+    syncGroup(sizeGroup, "size", targetRadius);
+    syncGroup(targetGroup, "target", selectedTarget);
+    syncGroup(goalGroup, "goal", weeklyGoal);
+    syncGroup(themeGroup, "theme", selectedTheme);
+    soundBtn.textContent = soundOn ? "🔊" : "🔇";
+    soundBtn.setAttribute("aria-label", soundOn ? "소리 켜짐. 눌러서 끄기" : "소리 꺼짐. 눌러서 켜기");
+    soundBtn.title = soundOn ? "소리 켜짐" : "소리 꺼짐";
+  }
+
+  /* ---------------- Sound ---------------- */
+  let saverSoundOn = false;
+  function isSoundEnabled() {
+    return (session && session.saver) ? saverSoundOn : soundOn;
+  }
+
+  function getAudioCtx() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    try {
+      const ac = getAudioCtx._ctx || (getAudioCtx._ctx = new AudioCtx());
+      if (ac.state === "suspended") ac.resume();
+      return ac;
+    } catch (_) { return null; }
+  }
+
+  function playTone(freq, dur) {
+    if (!isSoundEnabled()) return;
+    try {
+      const ac = getAudioCtx();
+      if (!ac) return;
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq || 520;
+      const d = dur || 0.08;
+      gain.gain.setValueAtTime(0.0001, ac.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.045, ac.currentTime + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + d);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start();
+      osc.stop(ac.currentTime + d + 0.02);
+    } catch (_) {}
+  }
+
+  function playChime(notes, gap) {
+    if (!isSoundEnabled()) return;
+    try {
+      const ac = getAudioCtx();
+      if (!ac) return;
+      const step = gap || 0.1;
+      notes.forEach((f, i) => {
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = "sine";
+        osc.frequency.value = f;
+        const t0 = ac.currentTime + i * step;
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(0.04, t0 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.7);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.75);
+      });
+    } catch (_) {}
+  }
+
+  /* ---------------- Stats ---------------- */
+  function computeStreak() {
+    const today = todayDate();
+    let cursor = today;
+    if (getInt(dateKeyOf(today), 0) === 0) cursor = addDays(today, -1);
+    let streak = 0;
+    while (streak < 366 && getInt(dateKeyOf(cursor), 0) > 0) {
+      streak++;
+      cursor = addDays(cursor, -1);
+    }
+    return streak;
+  }
+
+  function weekStartOf(d) {
+    const diff = (d.getDay() + 6) % 7; // Monday start
+    return addDays(d, -diff);
+  }
+
+  function weeklyDone() {
+    const start = weekStartOf(todayDate());
+    let sum = 0;
+    for (let i = 0; i < 7; i++) sum += getInt(dateKeyOf(addDays(start, i)), 0);
+    return sum;
+  }
+
+  function renderStats() {
+    const today = todayDate();
+    const tCount = getInt(dateKeyOf(today), 0);
+    const totalCount = getInt("eye_total_sessions", 0);
+    const totalSec = getInt("eye_total_seconds", 0);
+
+    const streak = computeStreak();
+    streakNum.textContent = String(streak);
+    streakFlame.classList.toggle("dim", streak === 0);
+    if (streak === 0) {
+      streakMsg.textContent = "오늘 첫 운동을 시작해 보세요";
+    } else if (tCount > 0) {
+      streakMsg.textContent = streak >= 7 ? "일주일 넘게 이어가고 있어요" : "오늘도 이어가고 있어요";
+    } else {
+      streakMsg.textContent = "오늘 운동하면 연속 기록이 이어져요";
+    }
+
+    const done = weeklyDone();
+    weekDone.textContent = String(done);
+    weekGoalEl.textContent = String(weeklyGoal);
+    goalFill.style.width = Math.min(100, Math.round((done / weeklyGoal) * 100)) + "%";
+    goalMsg.textContent = done >= weeklyGoal ? "이번 주 목표 달성! 아주 좋아요" : `목표까지 ${weeklyGoal - done}회 남았어요`;
+    goalGroup.querySelectorAll(".chip-btn").forEach((b) => {
+      const on = parseInt(b.dataset.goal, 10) === weeklyGoal;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+
+    statToday.textContent = String(tCount);
+    statTotal.textContent = String(totalCount);
+    statMinutes.textContent = String(Math.round(totalSec / 60));
+
+    const frag = document.createDocumentFragment();
+    for (let i = 29; i >= 0; i--) {
+      const d = addDays(today, -i);
+      const c = getInt(dateKeyOf(d), 0);
+      const lv = c <= 0 ? 0 : c === 1 ? 1 : c === 2 ? 2 : 3;
+      const cell = document.createElement("div");
+      cell.className = `heat-cell lv${lv}` + (i === 0 ? " today" : "");
+      cell.textContent = String(d.getDate());
+      const label = `${d.getMonth() + 1}월 ${d.getDate()}일 · ${c}회`;
+      cell.title = label;
+      cell.setAttribute("aria-label", label);
+      frag.appendChild(cell);
+    }
+    heatmap.innerHTML = "";
+    heatmap.appendChild(frag);
+  }
+
+  function recordCompletion(seconds) {
+    const k = dateKeyOf(todayDate());
+    setLS(k, String(getInt(k, 0) + 1));
+    setLS("eye_total_sessions", String(getInt("eye_total_sessions", 0) + 1));
+    setLS("eye_total_seconds", String(getInt("eye_total_seconds", 0) + seconds));
+    renderStats();
+  }
+
+  /* ---------------- Tabs ---------------- */
+  let currentTab = "work";
+  try {
+    const st = sessionStorage.getItem("eye_tab");
+    if (st === "work" || st === "stats" || st === "guide") currentTab = st;
+  } catch (_) {}
+
+  function switchTab(tab) {
+    currentTab = tab;
+    document.querySelectorAll(".tab").forEach((t) => {
+      const on = t.dataset.tab === tab;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    ["work", "stats", "guide"].forEach((t) => {
+      $("view-" + t).classList.toggle("hidden", t !== tab);
+    });
+    try { sessionStorage.setItem("eye_tab", tab); } catch (_) {}
+    if (tab === "stats") renderStats();
+    try { window.scrollTo(0, 0); } catch (_) {}
+  }
+
+  /* ---------------- Canvas & drawing ---------------- */
+  let viewW = 0;
+  let viewH = 0;
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(1, Math.floor(rect.width));
+    const h = Math.max(1, Math.floor(rect.height));
+    viewW = w;
+    viewH = h;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function hexA(hex, a) {
+    if (!hex || hex.charAt(0) !== "#" || hex.length < 7) return hex;
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return `rgba(${r},${g},${b},${a})`;
+  }
+
+  function targetScale(w, h) {
+    return Math.max(1, Math.min(3.2, Math.min(w, h) / 420));
+  }
+
+  function playArea(w, h, r) {
+    const padX = Math.max(r + 18, Math.min(w, h) * 0.10);
+    const topInset = window.innerHeight <= 520 ? 72 : 88;
+    const bottomInset = window.innerHeight <= 520 ? 64 : 90;
+    const cx = w / 2;
+    const cy = (topInset + (h - bottomInset)) / 2;
+    const rx = Math.max(24, w / 2 - padX);
+    const ry = Math.max(24, (h - topInset - bottomInset) / 2 - r * 0.6);
+    return { cx, cy, rx, ry, rCircle: Math.min(rx, ry) };
+  }
+
+  function computeTargetPos(pattern, ph, w, h, r) {
+    const area = playArea(w, h, r);
+    const cx = area.cx, cy = area.cy, rx = area.rx, ry = area.ry;
+    const rC = Math.min(rx, ry);
+    const a = ph * Math.PI * 2;
+    switch (pattern) {
+      case "horizontal":
+        return { x: cx + Math.sin(a) * rx, y: cy };
+      case "vertical":
+        return { x: cx, y: cy + Math.sin(a) * ry };
+      case "diag1": {
+        const s = Math.sin(a);
+        return { x: cx + s * rx, y: cy + s * ry };
+      }
+      case "diag2": {
+        const s = Math.sin(a);
+        return { x: cx - s * rx, y: cy + s * ry };
+      }
+      case "circleCW":
+        return { x: cx + Math.cos(a) * rC, y: cy + Math.sin(a) * rC };
+      case "circleCCW":
+        return { x: cx + Math.cos(-a) * rC, y: cy + Math.sin(-a) * rC };
+      case "figure8":
+        return { x: cx + Math.sin(a) * rx, y: cy + Math.sin(a * 2) * (ry * 0.72) };
+      default:
+        return { x: cx, y: cy };
+    }
+  }
+
+  function drawGuides(w, h, pat, r) {
+    const area = playArea(w, h, r);
+    const cx = area.cx, cy = area.cy, rx = area.rx, ry = area.ry;
+    const rC = Math.min(rx, ry);
+
+    ctx.save();
+    ctx.strokeStyle = stagePalette.guide;
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([5, 6]);
+
+    ctx.beginPath();
+    ctx.moveTo(cx - rx, cy); ctx.lineTo(cx + rx, cy);
+    ctx.moveTo(cx, cy - ry); ctx.lineTo(cx, cy + ry);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(cx - rx, cy - ry); ctx.lineTo(cx + rx, cy + ry);
+    ctx.moveTo(cx + rx, cy - ry); ctx.lineTo(cx - rx, cy + ry);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, rC, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+    ctx.fillStyle = stagePalette.center;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (pat) {
+      ctx.strokeStyle = stagePalette.guideStrong;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      if (pat === "horizontal") {
+        ctx.moveTo(cx - rx, cy); ctx.lineTo(cx + rx, cy);
+      } else if (pat === "vertical") {
+        ctx.moveTo(cx, cy - ry); ctx.lineTo(cx, cy + ry);
+      } else if (pat === "diag1") {
+        ctx.moveTo(cx - rx, cy - ry); ctx.lineTo(cx + rx, cy + ry);
+      } else if (pat === "diag2") {
+        ctx.moveTo(cx + rx, cy - ry); ctx.lineTo(cx - rx, cy + ry);
+      } else if (pat === "circleCW" || pat === "circleCCW") {
+        ctx.arc(cx, cy, rC, 0, Math.PI * 2);
+      } else if (pat === "figure8") {
+        for (let i = 0; i <= 72; i++) {
+          const a = (i / 72) * Math.PI * 2;
+          const x = cx + Math.sin(a) * rx;
+          const y = cy + Math.sin(a * 2) * (ry * 0.72);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function saccadePoints(w, h, r) {
+    const area = playArea(w, h, r);
+    const pts = [];
+    for (let i = 0; i < 8; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / 4;
+      pts.push({
+        x: area.cx + Math.cos(a) * area.rx,
+        y: area.cy + Math.sin(a) * area.ry
+      });
+    }
+    return pts;
+  }
+
+  function drawSaccadeGuides(w, h, r) {
+    const pts = saccadePoints(w, h, r);
+    ctx.save();
+    ctx.strokeStyle = stagePalette.guide;
+    ctx.lineWidth = 1.6;
+    pts.forEach((p) => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, Math.max(4, r * 0.24), 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    ctx.fillStyle = stagePalette.center;
+    ctx.beginPath();
+    ctx.arc(w / 2, h / 2, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawNearFarGuides(w, h, nearR, farR, k) {
+    const cx = w / 2;
+    const cy = h / 2;
+    const outer = nearR * 1.28 + 4;
+    const inner = Math.max(farR * 1.28 + 4, 12);
+    const ink = stagePalette.ink;
+
+    ctx.save();
+    ctx.setLineDash([6, 7]);
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = stagePalette.guide;
+    ctx.beginPath();
+    ctx.arc(cx, cy, outer, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = stagePalette.guideStrong;
+    ctx.beginPath();
+    ctx.arc(cx, cy, inner, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    const fs = Math.max(12, Math.min(24, Math.round(Math.min(w, h) * 0.022)));
+    ctx.font = `600 ${fs}px "Pretendard", system-ui, sans-serif`;
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = ink;
+    ctx.textAlign = "left";
+    const labelX = cx + outer + 10;
+    ctx.globalAlpha = k > 0.5 ? 0.95 : 0.42;
+    ctx.fillText("가까이", labelX, cy - fs * 0.85);
+    ctx.globalAlpha = k <= 0.5 ? 0.95 : 0.42;
+    ctx.fillText("멀리", labelX, cy + fs * 0.85);
+
+    ctx.textAlign = "center";
+    ctx.globalAlpha = 0.82;
+    const hintFs = Math.max(13, Math.min(26, Math.round(Math.min(w, h) * 0.024)));
+    ctx.font = `700 ${hintFs}px "Pretendard", system-ui, sans-serif`;
+    const hintY = h - Math.max(98, Math.min(134, Math.round(h * 0.12)));
+    ctx.fillText("가까이 → 멀리", cx, hintY);
+    ctx.restore();
+  }
+
+  function drawSpeedRing(x, y, ringR, color, lineW) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineW;
+    ctx.beginPath();
+    ctx.arc(x, y, ringR, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawGlobe(x, y, r, color) {
+    drawSpeedRing(x, y, r + Math.max(3, r * 0.14), color, Math.max(2, r * 0.11));
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.clip();
+
+    const ocean = ctx.createRadialGradient(
+      x - r * 0.32, y - r * 0.32, r * 0.12,
+      x, y, r * 1.15
+    );
+    ocean.addColorStop(0, "#60a5fa");
+    ocean.addColorStop(0.55, "#2563eb");
+    ocean.addColorStop(1, "#1e3a8a");
+    ctx.fillStyle = ocean;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+
+    const rot = (phase * 0.6) % 1;
+    const shiftX = (rot - 0.5) * r * 0.8;
+    ctx.fillStyle = "#34d399";
+    ctx.beginPath();
+    ctx.ellipse(x - r * 0.25 + shiftX, y - r * 0.22, r * 0.34, r * 0.24, -0.35, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#22c55e";
+    ctx.beginPath();
+    ctx.ellipse(x + r * 0.32 + shiftX * 0.7, y + r * 0.15, r * 0.28, r * 0.36, 0.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#4ade80";
+    ctx.beginPath();
+    ctx.ellipse(x - r * 0.42 + shiftX * 0.5, y + r * 0.38, r * 0.22, r * 0.18, 0.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+    ctx.beginPath();
+    ctx.ellipse(x, y - r * 0.86, r * 0.45, r * 0.14, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+    ctx.beginPath();
+    ctx.ellipse(x - r * 0.18, y - r * 0.02, r * 0.38, r * 0.1, -0.15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(x + r * 0.22, y + r * 0.42, r * 0.3, r * 0.08, 0.1, 0, Math.PI * 2);
+    ctx.fill();
+
+    const shine = ctx.createRadialGradient(
+      x - r * 0.35, y - r * 0.35, r * 0.05,
+      x, y, r
+    );
+    shine.addColorStop(0, "rgba(255, 255, 255, 0.35)");
+    shine.addColorStop(0.55, "rgba(255, 255, 255, 0)");
+    shine.addColorStop(1, "rgba(5, 12, 35, 0.38)");
+    ctx.fillStyle = shine;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    ctx.restore();
+  }
+
+  function drawNeon(x, y, r, color) {
+    drawSpeedRing(x, y, r * 1.3 + 3, color, Math.max(1.8, r * 0.1));
+    ctx.save();
+    // droplet body
+    ctx.beginPath();
+    ctx.moveTo(x, y - r * 1.12);
+    ctx.bezierCurveTo(x + r * 0.95, y - r * 0.12, x + r * 1.0, y + r * 0.72, x, y + r * 1.02);
+    ctx.bezierCurveTo(x - r * 1.0, y + r * 0.72, x - r * 0.95, y - r * 0.12, x, y - r * 1.12);
+    ctx.closePath();
+
+    const body = ctx.createRadialGradient(x - r * 0.3, y - r * 0.2, r * 0.08, x, y, r * 1.3);
+    body.addColorStop(0, "#ffffff");
+    body.addColorStop(0.32, color);
+    body.addColorStop(1, hexA(color, 0.55));
+    ctx.fillStyle = body;
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.6)";
+    ctx.lineWidth = Math.max(1, r * 0.07);
+    ctx.stroke();
+
+    // highlight
+    ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
+    ctx.beginPath();
+    ctx.ellipse(x - r * 0.28, y - r * 0.18, r * 0.2, r * 0.11, -0.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawLeaf(x, y, r, color) {
+    drawSpeedRing(x, y, r * 1.32 + 3, color, Math.max(1.8, r * 0.1));
+    ctx.save();
+    ctx.translate(x, y);
+    const sway = Math.sin(phase * Math.PI * 2 * 0.16) * 0.4;
+    ctx.rotate(-0.55 + sway);
+
+    // stem
+    ctx.strokeStyle = "#166534";
+    ctx.lineWidth = Math.max(1.5, r * 0.1);
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(0, r * 0.92);
+    ctx.lineTo(0, r * 1.22);
+    ctx.stroke();
+
+    // leaf blade
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 1.12);
+    ctx.bezierCurveTo(r * 0.95, -r * 0.55, r * 0.95, r * 0.55, 0, r * 1.08);
+    ctx.bezierCurveTo(-r * 0.95, r * 0.55, -r * 0.95, -r * 0.55, 0, -r * 1.12);
+    ctx.closePath();
+    const g = ctx.createLinearGradient(-r, -r, r, r);
+    g.addColorStop(0, "#86efac");
+    g.addColorStop(0.5, "#22c55e");
+    g.addColorStop(1, "#15803d");
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.strokeStyle = "rgba(240, 253, 244, 0.55)";
+    ctx.lineWidth = Math.max(0.8, r * 0.05);
+    ctx.stroke();
+
+    // veins
+    ctx.strokeStyle = "rgba(240, 253, 244, 0.75)";
+    ctx.lineWidth = Math.max(1, r * 0.065);
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 0.95);
+    ctx.lineTo(0, r * 0.98);
+    ctx.stroke();
+    for (let i = 0; i < 3; i++) {
+      const yy = -r * 0.42 + i * r * 0.36;
+      ctx.beginPath();
+      ctx.moveTo(0, yy);
+      ctx.quadraticCurveTo(r * 0.28, yy - r * 0.12, r * 0.54, yy - r * 0.28);
+      ctx.moveTo(0, yy);
+      ctx.quadraticCurveTo(-r * 0.28, yy - r * 0.12, -r * 0.54, yy - r * 0.28);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawTargetAt(x, y, r, color) {
+    ctx.save();
+    const grad = ctx.createRadialGradient(x, y, r * 0.4, x, y, r * 2.0);
+    grad.addColorStop(0, hexA(color, 0.55));
+    grad.addColorStop(1, hexA(color, 0));
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 2.0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    if (selectedTarget === "neon") drawNeon(x, y, r, color);
+    else if (selectedTarget === "leaf") drawLeaf(x, y, r, color);
+    else drawGlobe(x, y, r, color);
+  }
+
+  function drawTrail(color) {
+    for (let i = 0; i < trail.length; i++) {
+      const t = trail[i];
+      const alpha = ((i + 1) / trail.length) * 0.2;
+      const rad = t.r * (0.45 + 0.4 * ((i + 1) / trail.length));
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(t.x, t.y, rad, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function drawRest(state, w, h) {
+    const kind = state.restKind === "eyesClosed" ? "#7fb6d9" : "#f0b46a";
+    const local = elapsedSec - state.segStart;
+    const breath = 0.5 + 0.5 * Math.sin((local / 5) * Math.PI * 2 - Math.PI / 2); // 0 → 1
+    const cx = w / 2;
+    const cy = h / 2;
+    const maxR = Math.min(w, h) * 0.28;
+
+    ctx.save();
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxR * 1.9);
+    g.addColorStop(0, hexA(kind, 0.24));
+    g.addColorStop(0.55, hexA(kind, 0.09));
+    g.addColorStop(1, hexA(kind, 0));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+
+    const r1 = maxR * (0.62 + 0.26 * breath);
+    ctx.strokeStyle = hexA(kind, 0.55);
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r1, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = hexA(kind, 0.22);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r1 * 1.28, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = hexA(kind, 0.12);
+    ctx.beginPath();
+    ctx.arc(cx, cy, r1 * 0.82, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  /* ---------------- Session state ---------------- */
+  let running = false;
+  let paused = false;
+  let rafId = null;
+  let lastTs = 0;
+  let elapsedSec = 0;
+  let phase = 0;
+  let nfPhase = 0;
+  let lastNFKey = "";
+  let currentRate = SPEED_CONFIG.slow.rate;
+  let lastKey = "";
+  let trail = [];
+  let saccade = { key: "", timer: 0, cur: -1, pop: 1 };
+  let restStepIdx = -1;
+  let restKey = "";
+  let session = null;
+  let lastStartSpec = null;
+
+  /* ---------------- Schedule helpers ---------------- */
+  function getActivePattern(sec) {
+    if (selectedPattern === "mix") {
+      return MIX_SEQUENCE[Math.floor(sec / 12) % MIX_SEQUENCE.length];
+    }
+    if (selectedPattern === "diagonal") {
+      return Math.floor(sec / 10) % 2 === 0 ? "diag1" : "diag2";
+    }
+    if (selectedPattern === "circle") {
+      return Math.floor(sec / 12) % 2 === 0 ? "circleCW" : "circleCCW";
+    }
+    if (selectedPattern === "saccade" || selectedPattern === "nearfar" || selectedPattern === "figure8" || selectedPattern === "horizontal" || selectedPattern === "vertical") {
+      return selectedPattern;
+    }
+    return MIX_SEQUENCE[Math.floor(sec / 12) % MIX_SEQUENCE.length];
+  }
+
+  function getActiveSpeedKey(sec) {
+    if (selectedSpeed !== "mix") return selectedSpeed;
+    return SPEED_MIX_ORDER[Math.floor(sec / 4) % SPEED_MIX_ORDER.length];
+  }
+
+  function buildSession(spec) {
+    if (spec.kind === "saver") {
+      return {
+        id: "saver",
+        name: "화면 보호기",
+        total: Infinity,
+        seconds: 0,
+        isCourse: true,
+        saver: true,
+        hasRest: false,
+        segments: []
+      };
+    }
+    if (spec.kind === "rest") {
+      return {
+        id: "rest",
+        name: "20초 눈 휴식",
+        total: 20,
+        seconds: 20,
+        isCourse: true,
+        hasRest: true,
+        segments: [{ dur: 20, type: "rest", restKind: "blinkPalm" }]
+      };
+    }
+    if (spec.course === "custom") {
+      return {
+        id: "custom",
+        name: "자유 설정 운동",
+        total: selectedDuration,
+        seconds: selectedDuration,
+        isCourse: false,
+        hasRest: false,
+        segments: []
+      };
+    }
+    const c = COURSES[spec.course];
+    return {
+      id: spec.course,
+      name: c.name,
+      total: c.total,
+      seconds: c.total,
+      isCourse: true,
+      hasRest: c.segments.some((s) => s.type === "rest"),
+      segments: c.segments.slice()
+    };
+  }
+
+  function getSaverState(t) {
+    const cycle = Math.floor(t / SAVER_TOTAL);
+    const local = t - cycle * SAVER_TOTAL;
+    let acc = 0;
+    let seg = SAVER_SEQ[SAVER_SEQ.length - 1];
+    let idx = SAVER_SEQ.length - 1;
+    for (let i = 0; i < SAVER_SEQ.length; i++) {
+      if (local < acc + SAVER_SEQ[i].dur) {
+        seg = SAVER_SEQ[i];
+        idx = i;
+        break;
+      }
+      acc += SAVER_SEQ[i].dur;
+    }
+    if (seg.type === "nearfar") {
+      return {
+        type: "nearfar", speed: seg.speed, label: PATTERN_LABELS.nearfar,
+        key: `saver:${cycle}:${idx}:nf`
+      };
+    }
+    return {
+      type: "pattern", pattern: seg.pattern, speed: seg.speed,
+      label: PATTERN_LABELS[seg.pattern] || seg.pattern,
+      key: `saver:${cycle}:${idx}:pat`
+    };
+  }
+
+  function getFrameState(t) {
+    if (session.saver) return getSaverState(t);
+    if (session.isCourse) {
+      let acc = 0;
+      for (let i = 0; i < session.segments.length; i++) {
+        const seg = session.segments[i];
+        if (t < acc + seg.dur || i === session.segments.length - 1) {
+          const segStart = acc;
+          const segEnd = acc + seg.dur;
+          if (seg.type === "rest") {
+            return {
+              type: "rest", restKind: seg.restKind, speed: null, label: PATTERN_LABELS.rest,
+              key: `rest:${seg.restKind}:${i}`, segStart: segStart, segEnd: segEnd, idx: i
+            };
+          }
+          if (seg.type === "saccade") {
+            return { type: "saccade", speed: seg.speed, label: PATTERN_LABELS.saccade, key: `sec:${seg.speed}:${i}`, idx: i };
+          }
+          if (seg.type === "nearfar") {
+            return { type: "nearfar", speed: seg.speed, label: PATTERN_LABELS.nearfar, key: `nf:${seg.speed}:${i}`, idx: i };
+          }
+          return {
+            type: "pattern", pattern: seg.pattern, speed: seg.speed,
+            label: PATTERN_LABELS[seg.pattern] || seg.pattern,
+            key: `pat:${seg.pattern}:${seg.speed}:${i}`, idx: i
+          };
+        }
+        acc += seg.dur;
+      }
+    }
+    const pat = getActivePattern(t);
+    const spd = getActiveSpeedKey(t);
+    if (pat === "saccade") {
+      return { type: "saccade", speed: spd, label: PATTERN_LABELS.saccade, key: `csec:${spd}:${Math.floor(t / (SACCADE_DWELL[spd] * 4))}` };
+    }
+    if (pat === "nearfar") {
+      return { type: "nearfar", speed: spd, label: PATTERN_LABELS.nearfar, key: `cnf:${spd}` };
+    }
+    return {
+      type: "pattern", pattern: pat, speed: spd,
+      label: PATTERN_LABELS[pat] || pat,
+      key: `cpat:${pat}:${spd}`
+    };
+  }
+
+  /* ---------------- Frame drawing ---------------- */
+  function drawFrame(state, dt) {
+    const w = viewW;
+    const h = viewH;
+    ctx.clearRect(0, 0, w, h);
+
+    if (state.type === "rest") {
+      drawRest(state, w, h);
+      return;
+    }
+
+    const scale = targetScale(w, h);
+    const baseR = Math.max(8, targetRadius * scale);
+    const spd = SPEED_CONFIG[state.speed];
+    const color = spd.color;
+
+    if (state.type === "saccade") {
+      if (saccade.key !== state.key) {
+        saccade = { key: state.key, timer: 0, cur: -1, pop: 1 };
+      }
+      saccade.timer -= dt;
+      if (saccade.timer <= 0) {
+        const dwell = SACCADE_DWELL[state.speed];
+        saccade.timer += dwell;
+        if (saccade.timer <= 0) saccade.timer = dwell;
+        let next = Math.floor(Math.random() * 8);
+        if (next === saccade.cur) next = (next + 1 + Math.floor(Math.random() * 7)) % 8;
+        saccade.cur = next;
+        saccade.pop = 0;
+        playTone(state.speed === "fast" ? 620 : state.speed === "mid" ? 540 : 460, 0.06);
+      }
+      saccade.pop = Math.min(1, saccade.pop + dt / 0.16);
+      const ease = 1 - Math.pow(1 - saccade.pop, 3);
+      const r = baseR * (1.22 - 0.22 * ease);
+      drawSaccadeGuides(w, h, baseR);
+      const pt = saccadePoints(w, h, baseR)[saccade.cur];
+      drawTargetAt(pt.x, pt.y, r, color);
+      return;
+    }
+
+    if (state.type === "nearfar") {
+      if (lastNFKey !== state.key) {
+        nfPhase = 0;
+        lastNFKey = state.key;
+      }
+      nfPhase += NEARFAR_RATE[state.speed] * dt;
+      const farR = Math.max(8, baseR * 0.55);
+      const nearR = baseR * 1.55;
+      const k = 0.5 + 0.5 * Math.cos(nfPhase * Math.PI * 2); // 1 near → 0 far → 1 near
+      const r = farR + (nearR - farR) * k;
+      drawNearFarGuides(w, h, nearR, farR, k);
+      drawTargetAt(w / 2, h / 2, r, color);
+      return;
+    }
+
+    // continuous pattern
+    drawGuides(w, h, state.pattern, baseR);
+    const targetRate = spd.rate;
+    currentRate += (targetRate - currentRate) * Math.min(1, dt * 3.5);
+    phase += currentRate * dt;
+    const pos = computeTargetPos(state.pattern, phase, w, h, baseR);
+    trail.push({ x: pos.x, y: pos.y, r: baseR });
+    if (trail.length > 8) trail.shift();
+    drawTrail(color);
+    drawTargetAt(pos.x, pos.y, baseR, color);
+  }
+
+  /* ---------------- HUD ---------------- */
+  function updateHUD(state) {
+    if (session.saver) {
+      timerDisplay.textContent = formatTime(elapsedSec);
+      progressFill.style.width = "100%";
+    } else {
+      timerDisplay.textContent = formatTime(Math.max(0, session.total - elapsedSec));
+      const pct = Math.min(100, (elapsedSec / session.total) * 100);
+      progressFill.style.width = pct.toFixed(1) + "%";
+    }
+
+    if (state.type === "rest") {
+      restGuide.classList.remove("hidden");
+      const kind = REST_KINDS[state.restKind];
+      const local = elapsedSec - state.segStart;
+      let idx = 0;
+      for (let i = 0; i < kind.steps.length; i++) {
+        if (local >= kind.steps[i].at) idx = i;
+      }
+      const step = kind.steps[idx];
+      restStepTitle.textContent = step.title;
+      restStepSub.textContent = step.sub;
+      restCount.textContent = String(Math.max(0, Math.ceil(state.segEnd - elapsedSec)));
+      if (restKey !== state.key || restStepIdx !== idx) {
+        const firstForSeg = restKey !== state.key;
+        restKey = state.key;
+        restStepIdx = idx;
+        if (!firstForSeg || idx === 0) playChime([step.note], 0.05);
+      }
+      hudMotion.textContent = PATTERN_LABELS.rest;
+      speedDot.style.display = "none";
+      speedText.textContent = "휴식 모드";
+      return;
+    }
+
+    restGuide.classList.add("hidden");
+    restStepIdx = -1;
+    hudMotion.textContent = state.label;
+    const spd = SPEED_CONFIG[state.speed];
+    speedDot.style.display = "";
+    speedDot.className = "speed-dot" + (spd.dotClass ? " " + spd.dotClass : "");
+    speedText.textContent = spd.label + " 모드";
+  }
+
+  /* ---------------- Session flow ---------------- */
+  function loop(ts) {
+    if (!running || paused) return;
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+    lastTs = ts;
+    elapsedSec += dt;
+    if (!session.saver && elapsedSec >= session.total) {
+      elapsedSec = session.total;
+      finishSession(true);
+      return;
+    }
+    const state = getFrameState(elapsedSec);
+    if (state.key !== lastKey) {
+      if (lastKey !== "" && state.type !== "rest") {
+        playTone(state.speed === "fast" ? 640 : state.speed === "mid" ? 520 : 420, 0.06);
+      }
+      trail = [];
+      lastKey = state.key;
+    }
+    drawFrame(state, dt);
+    updateHUD(state);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function startSession(spec) {
+    lastStartSpec = spec;
+    session = buildSession(spec);
+    elapsedSec = 0;
+    phase = 0;
+    nfPhase = 0;
+    lastNFKey = "";
+    trail = [];
+    lastKey = "";
+    restStepIdx = -1;
+    restKey = "";
+    saccade = { key: "", timer: 0, cur: -1, pop: 1 };
+    currentRate = SPEED_CONFIG.slow.rate;
+    running = true;
+    paused = false;
+    lastTs = 0;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+
+    pauseBtn.textContent = "일시정지";
+    pauseNote.classList.add("hidden");
+    restGuide.classList.add("hidden");
+    focusResult.classList.add("hidden");
+    hideReviewCard();
+    const isSaver = !!session.saver;
+    focusBottom.classList.toggle("hidden", isSaver);
+    saverBar.classList.toggle("hidden", !isSaver);
+    hudSaver.classList.toggle("hidden", !isSaver);
+    hudSpeed.classList.toggle("hidden", isSaver);
+    if (isSaver) {
+      saverSoundOn = false;
+      updateSaverSoundBtn();
+    }
+    focusTop.classList.remove("hidden");
+    focusView.classList.remove("hidden");
+    document.body.classList.add("focus-open");
+    setKeepScreenOn(true);
+
+    resizeCanvas();
+    const firstState = getFrameState(0);
+    lastKey = firstState.key;
+    updateHUD(firstState);
+    if (!isSaver) playTone(520, 0.1);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function finishSession(completed) {
+    running = false;
+    paused = false;
+    setKeepScreenOn(false);
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+    restGuide.classList.add("hidden");
+    pauseNote.classList.add("hidden");
+    focusBottom.classList.add("hidden");
+    focusTop.classList.add("hidden");
+    saverBar.classList.add("hidden");
+
+    let todayCount = 0;
+    let streak = 0;
+    if (completed) {
+      recordCompletion(session.seconds);
+      todayCount = getInt(dateKeyOf(todayDate()), 0);
+      streak = computeStreak();
+      if (session.hasRest) playChime([523.25, 659.25, 783.99, 1046.5], 0.12);
+      else {
+        playTone(660, 0.12);
+        setTimeout(() => playTone(880, 0.18), 130);
+      }
+    }
+
+    if (completed) {
+      resultEmoji.textContent = session.hasRest ? "🌿" : "🎉";
+      fsTitle.textContent = "수고하셨어요!";
+      const lines = [];
+      if (session.id === "rest") lines.push(`20초 눈 휴식 완료 · 오늘 ${todayCount}회`);
+      else lines.push(`${session.name} 완료 · 오늘 ${todayCount}회`);
+      if (streak > 0) lines.push(`연속 ${streak}일 이어가는 중`);
+      lines.push(session.hasRest ? "눈이 한결 편안해졌길 바라요." : "눈을 몇 번 깜빡이고 먼 곳을 20초 바라보세요.");
+      fsDesc.textContent = lines.join("\n");
+      fsAgainBtn.classList.remove("hidden");
+      fsCloseBtn.textContent = "확인";
+    } else {
+      resultEmoji.textContent = "⏸️";
+      fsTitle.textContent = "운동을 멈췄어요";
+      fsDesc.textContent = "기록은 저장되지 않았어요.\n언제든 다시 시작할 수 있어요.";
+      fsAgainBtn.classList.add("hidden");
+      fsCloseBtn.textContent = "돌아가기";
+    }
+    // 운동을 완주했고 누적 3회 이상일 때만, 화면 보호기 모드에서는 절대 띄우지 않습니다.
+    if (completed && !session.saver) maybeShowReviewCard();
+    else hideReviewCard();
+    focusResult.classList.remove("hidden");
+  }
+
+  function closeFocusView() {
+    setKeepScreenOn(false);
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+    running = false;
+    paused = false;
+    focusResult.classList.add("hidden");
+    restGuide.classList.add("hidden");
+    pauseNote.classList.add("hidden");
+    saverBar.classList.add("hidden");
+    focusView.classList.add("hidden");
+    document.body.classList.remove("focus-open");
+    exitFullscreenIfNeeded();
+    renderStats();
+  }
+
+  function togglePause() {
+    if (!running) return;
+    paused = !paused;
+    pauseBtn.textContent = paused ? "계속하기" : "일시정지";
+    pauseNote.classList.toggle("hidden", !paused);
+    if (!paused) {
+      lastTs = 0;
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  /* ---------------- Fullscreen & saver helpers ---------------- */
+  function fsSupported() {
+    return !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+  }
+  function isFullscreen() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+  function toggleFullscreen() {
+    try {
+      if (isFullscreen()) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) {
+          const p = exit.call(document);
+          if (p && p.catch) p.catch(() => {});
+        }
+      } else {
+        const req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+        if (req) {
+          const p = req.call(document.documentElement);
+          if (p && p.catch) p.catch(() => {});
+        }
+      }
+    } catch (_) {}
+  }
+  function exitFullscreenIfNeeded() {
+    if (!isFullscreen()) return;
+    try {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) {
+        const p = exit.call(document);
+        if (p && p.catch) p.catch(() => {});
+      }
+    } catch (_) {}
+  }
+  function updateFsLabels() {
+    const label = isFullscreen() ? "창 모드" : "전체화면";
+    if (focusFsBtn) focusFsBtn.textContent = label;
+    if (saverFsBtn) saverFsBtn.textContent = label;
+  }
+  function updateSaverSoundBtn() {
+    saverSoundBtn.textContent = saverSoundOn ? "🔊 소리 켜짐" : "🔇 소리 꺼짐";
+    saverSoundBtn.setAttribute("aria-pressed", saverSoundOn ? "true" : "false");
+  }
+
+  /* ---------------- Events ---------------- */
+  soundBtn.addEventListener("click", () => {
+    soundOn = !soundOn;
+    setLS("eye_sound", soundOn ? "on" : "off");
+    syncAllUI();
+    if (soundOn) playTone(560, 0.08);
+  });
+
+  courseGrid.addEventListener("click", (e) => {
+    const card = e.target.closest(".course-card");
+    if (!card) return;
+    selectedCourse = card.dataset.course;
+    setLS("eye_pref_course", selectedCourse);
+    syncCourseUI();
+  });
+
+  patternGroup.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip-btn");
+    if (!btn) return;
+    selectedPattern = btn.dataset.pattern;
+    setLS("eye_pref_pattern", selectedPattern);
+    syncGroup(patternGroup, "pattern", selectedPattern);
+  });
+
+  speedGroup.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip-btn");
+    if (!btn) return;
+    selectedSpeed = btn.dataset.speed;
+    setLS("eye_pref_speed", selectedSpeed);
+    syncGroup(speedGroup, "speed", selectedSpeed);
+  });
+
+  durationGroup.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip-btn");
+    if (!btn) return;
+    selectedDuration = parseInt(btn.dataset.sec, 10);
+    setLS("eye_pref_duration", String(selectedDuration));
+    syncGroup(durationGroup, "sec", selectedDuration);
+    syncCourseUI();
+  });
+
+  sizeGroup.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip-btn");
+    if (!btn) return;
+    targetRadius = parseInt(btn.dataset.size, 10);
+    setLS("eye_pref_size", String(targetRadius));
+    syncGroup(sizeGroup, "size", targetRadius);
+  });
+
+  targetGroup.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip-btn");
+    if (!btn) return;
+    selectedTarget = btn.dataset.target;
+    setLS("eye_pref_target", selectedTarget);
+    syncGroup(targetGroup, "target", selectedTarget);
+  });
+
+  themeGroup.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip-btn");
+    if (!btn) return;
+    selectedTheme = btn.dataset.theme;
+    setLS("eye_pref_theme", selectedTheme);
+    applyTheme();
+  });
+
+  goalGroup.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip-btn");
+    if (!btn) return;
+    weeklyGoal = parseInt(btn.dataset.goal, 10);
+    if (!GOALS.includes(weeklyGoal)) weeklyGoal = 5;
+    setLS("eye_weekly_goal", String(weeklyGoal));
+    renderStats();
+  });
+
+  document.querySelectorAll(".tab").forEach((t) => {
+    t.addEventListener("click", () => switchTab(t.dataset.tab));
+  });
+
+  startBtn.addEventListener("click", () => {
+    startSession({ kind: "course", course: selectedCourse });
+  });
+
+  restBtn.addEventListener("click", () => {
+    startSession({ kind: "rest" });
+  });
+
+  saverBtn.addEventListener("click", () => {
+    startSession({ kind: "saver" });
+  });
+
+  pauseBtn.addEventListener("click", togglePause);
+
+  focusFsBtn.addEventListener("click", toggleFullscreen);
+  saverFsBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    toggleFullscreen();
+  });
+  saverSoundBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    saverSoundOn = !saverSoundOn;
+    updateSaverSoundBtn();
+    if (saverSoundOn) playChime([523.25, 659.25], 0.12);
+  });
+  focusView.addEventListener("click", (e) => {
+    if (!session || !session.saver) return;
+    if (!focusResult.classList.contains("hidden")) return;
+    if (e.target.closest(".focus-btn")) return;
+    closeFocusView();
+  });
+  document.addEventListener("fullscreenchange", updateFsLabels);
+  document.addEventListener("webkitfullscreenchange", updateFsLabels);
+
+  window.addEventListener("keydown", (e) => {
+    if (focusView.classList.contains("hidden")) return;
+    const resultOpen = !focusResult.classList.contains("hidden");
+    if (e.code === "Space" || e.key === " ") {
+      if (resultOpen || (session && session.saver)) return;
+      e.preventDefault();
+      if (!e.repeat) togglePause();
+    } else if (e.key === "Escape" || e.key === "Esc") {
+      e.preventDefault();
+      if (resultOpen) { closeFocusView(); return; }
+      if (session && session.saver) { closeFocusView(); return; }
+      if (running || paused) finishSession(false);
+    } else if (e.key === "Enter" && resultOpen) {
+      e.preventDefault();
+      fsCloseBtn.click();
+    }
+  });
+
+  stopBtn.addEventListener("click", () => {
+    finishSession(false);
+  });
+
+  fsCloseBtn.addEventListener("click", closeFocusView);
+
+  fsAgainBtn.addEventListener("click", () => {
+    if (!lastStartSpec) { closeFocusView(); return; }
+    startSession(lastStartSpec);
+  });
+
+  reviewRateBtn.addEventListener("click", (ev) => {
+    setLS(REVIEW_KEY, "done");
+    handleExternalLink(ev, STORE_URL);
+    hideReviewCard();
+  });
+  reviewMailBtn.addEventListener("click", (ev) => {
+    setLS(REVIEW_KEY, "done");
+    handleExternalLink(ev, reviewMailBtn.getAttribute("href"));
+    hideReviewCard();
+  });
+  reviewLaterBtn.addEventListener("click", () => {
+    setLS(REVIEW_KEY, String(Date.now()));
+    hideReviewCard();
+  });
+  const guideMailBtn = $("guideMailBtn");
+  if (guideMailBtn) guideMailBtn.addEventListener("click", (ev) => {
+    handleExternalLink(ev, guideMailBtn.getAttribute("href"));
+  });
+
+  /* ---------------- Backup & restore ---------------- */
+  let pendingRestore = null;
+
+  exportBackupBtn.addEventListener("click", () => {
+    const data = {};
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.indexOf("eye_") === 0) data[k] = localStorage.getItem(k);
+      }
+    } catch (_) {}
+    const now = new Date();
+    const payload = JSON.stringify({ app: "아이케어365", version: 2, exportedAt: now.toISOString(), data }, null, 2);
+    const blob = new Blob([payload], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `eyecare365_backup_${fileDateOf(now)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (_) {} }, 1000);
+    backupStatusMsg.textContent = `백업 파일을 저장했어요 (${Object.keys(data).length}개 항목)`;
+  });
+
+  importBackupBtn.addEventListener("click", () => {
+    importBackupInput.click();
+  });
+
+  importBackupInput.addEventListener("change", (ev) => {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || "{}"));
+        if (!parsed || typeof parsed !== "object") throw new Error("bad");
+        if (parsed.app && parsed.app !== "아이케어365" && parsed.app !== "안구 운동") throw new Error("app");
+        const raw = (parsed.data && typeof parsed.data === "object" && parsed.data) ? parsed.data : parsed;
+        const restore = {};
+        Object.keys(raw).forEach((k) => {
+          if (k.indexOf("eye_") !== 0) return;
+          const v = raw[k];
+          if (v !== null && v !== undefined && typeof v !== "object") restore[k] = String(v);
+        });
+        const keys = Object.keys(restore);
+        if (!keys.length) throw new Error("empty");
+        pendingRestore = restore;
+        backupConfirmText.textContent = `백업 파일에서 ${keys.length}개 항목을 찾았어요. 지금 기록에 덮어쓸까요?`;
+        backupConfirmBox.classList.remove("hidden");
+        backupStatusMsg.textContent = "";
+      } catch (err) {
+        pendingRestore = null;
+        backupConfirmBox.classList.add("hidden");
+        backupStatusMsg.textContent = "⚠️ 아이케어365 백업 파일(.json)이 아니에요.";
+      }
+    };
+    reader.readAsText(file);
+    ev.target.value = "";
+  });
+
+  cancelRestoreBtn.addEventListener("click", () => {
+    pendingRestore = null;
+    backupConfirmBox.classList.add("hidden");
+  });
+
+  confirmRestoreBtn.addEventListener("click", () => {
+    if (!pendingRestore) return;
+    const count = Object.keys(pendingRestore).length;
+    Object.keys(pendingRestore).forEach((k) => setLS(k, pendingRestore[k]));
+    pendingRestore = null;
+    backupConfirmBox.classList.add("hidden");
+    backupStatusMsg.textContent = `✅ ${count}개 항목을 복원했어요`;
+    loadPrefs();
+    applyTheme();
+    syncAllUI();
+    renderStats();
+  });
+
+  /* ---------------- Resize & system theme ---------------- */
+  window.addEventListener("resize", () => {
+    if (focusView.classList.contains("hidden")) return;
+    resizeCanvas();
+    if (session && (!running || paused)) {
+      const st = getFrameState(elapsedSec);
+      drawFrame(st, 0);
+      updateHUD(st);
+    }
+  });
+
+  const darkMQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  if (darkMQ && darkMQ.addEventListener) {
+    darkMQ.addEventListener("change", () => {
+      if (selectedTheme === "auto") applyTheme();
+    });
+  }
+
+  /* ---------------- Init ---------------- */
+  loadPrefs();
+  applyTheme();
+  syncAllUI();
+  renderStats();
+  if (fsSupported()) {
+    focusFsBtn.classList.remove("hidden");
+    saverFsBtn.classList.remove("hidden");
+  }
+  updateSaverSoundBtn();
+  switchTab(currentTab);
+})();
+</script>
+</body>
+</html>

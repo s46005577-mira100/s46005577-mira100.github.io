@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>365 시리즈 — 매일의 365, 다섯 가지 방식 | Mira100</title>
-<meta name="description" content="작심365, 아이케어365, 두뇌365, 포춘365, 직장365. 습관·눈 건강·두뇌·운세·직장 예절을 위한 다섯 앱의 시간대별 루틴과 이야기를 만나보세요.">
+<meta name="description" content="작심365, 아이케어365, 두뇌365, 포춘365, 직장365. 습관·눈 건강·두뇌·운세·직장 예절을 위한 다섯 앱. 작심·아이케어·두뇌·포춘365는 지금 웹에서 바로 체험할 수 있습니다.">
 <meta name="theme-color" content="#F6F3EC">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://mira365.kr/">
@@ -34,9 +34,9 @@
   "name": "365 Series",
   "url": "https://mira365.kr/",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "작심365", "url": "https://mira365.kr/#app-jaksim" },
-    { "@type": "ListItem", "position": 2, "name": "아이케어365", "url": "https://mira365.kr/#app-eyecare" },
-    { "@type": "ListItem", "position": 3, "name": "두뇌365", "url": "https://mira365.kr/#app-brain" },
+    { "@type": "ListItem", "position": 1, "name": "작심365", "url": "https://mira365.kr/jaksim365/" },
+    { "@type": "ListItem", "position": 2, "name": "아이케어365", "url": "https://mira365.kr/eyecare365/" },
+    { "@type": "ListItem", "position": 3, "name": "두뇌365", "url": "https://mira365.kr/brain365/" },
     { "@type": "ListItem", "position": 4, "name": "포춘365", "url": "https://mira365.kr/fortune365/" },
     { "@type": "ListItem", "position": 5, "name": "직장365", "url": "https://mira365.kr/#app-work" }
   ]
@@ -239,7 +239,8 @@ html[data-theme="dark"] .icon-moon { display: none; }
 .hero-copy > *:nth-child(3) { animation-delay: .17s; }
 .hero-copy > *:nth-child(4) { animation-delay: .24s; }
 .hero-copy > *:nth-child(5) { animation-delay: .31s; }
-.hero-copy > *:nth-child(6) { animation-delay: .4s; }
+.hero-copy > *:nth-child(6) { animation-delay: .36s; }
+.hero-copy > *:nth-child(7) { animation-delay: .42s; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
 .tri-rule { display: flex; gap: 5px; margin-bottom: 18px; }
@@ -262,6 +263,16 @@ html[data-theme="dark"] .icon-moon { display: none; }
   font-size: clamp(1rem, 1.45vw, 1.13rem); line-height: 1.82; color: var(--muted);
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.hero-try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.hero-try-label { flex: 0 0 100%; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--muted); }
+.hero-try-link {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 7px 14px;
+  border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  font-size: 13px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none;
+  transition: transform .2s ease, border-color .2s ease, color .2s ease, background-color .2s ease;
+}
+.hero-try-link:hover, .hero-try-link:focus-visible { transform: translateY(-2px); border-color: var(--accent, var(--ink)); color: var(--accent, var(--ink)); background: var(--surface); }
+.hero-try-link .arrow { font-size: 12px; color: var(--accent, var(--ink)); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 48px; padding: 12px 24px; border-radius: 999px;
@@ -467,6 +478,7 @@ html[data-theme="dark"] .hero-stage::before {
 .status i { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 .status[data-status="testing"] i { background: #D79A2B; box-shadow: 0 0 0 3px rgba(215, 154, 43, .18); }
 .status[data-status="web"] i { background: #1F9D6B; box-shadow: 0 0 0 3px rgba(31, 157, 107, .18); }
+.status[data-status="both"] i { background: linear-gradient(135deg, #D79A2B 50%, #1F9D6B 50%); box-shadow: 0 0 0 3px rgba(31, 157, 107, .16); }
 .status[data-status="preparing"] i { background: #7C8896; box-shadow: 0 0 0 3px rgba(124, 136, 150, .18); }
 .card-more { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--accent); }
 .card-more .arrow { transition: transform .3s ease; }
@@ -572,7 +584,7 @@ html[data-theme="dark"] .hero-stage::before {
 .roadmap-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 32px; margin-bottom: 20px; }
 .roadmap-head h3 { margin: 8px 0 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -0.015em; line-height: 1.25; }
 .roadmap-head p { margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--muted); max-width: 44em; }
-.roadmap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
 .roadmap-col {
   display: flex; flex-direction: column; gap: 8px; min-width: 0;
   padding: 20px 18px 16px; border-radius: var(--r-md);
@@ -583,10 +595,14 @@ html[data-theme="dark"] .hero-stage::before {
 .roadmap-stage i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--gold)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot, var(--gold)) 18%, transparent); flex-shrink: 0; }
 .roadmap-desc { margin: 0 0 4px; font-size: 13px; line-height: 1.55; color: var(--muted); }
 .roadmap-items { display: flex; flex-direction: column; gap: 4px; }
+.roadmap-col[data-stage="web"] .roadmap-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 6px 8px; }
+.roadmap-go { margin-left: auto; display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 700; color: var(--accent, var(--gold)); white-space: nowrap; }
+.roadmap-item .roadmap-go .arrow { margin-left: 0; color: var(--accent, var(--gold)); }
+.roadmap-item:hover .roadmap-go .arrow { transform: translate(2px, -2px); color: var(--accent, var(--gold)); }
 .roadmap-item {
   display: flex; align-items: center; gap: 11px; width: 100%;
   padding: 8px 9px 8px 7px; border-radius: 14px; border: 1px solid transparent;
-  background: transparent; cursor: pointer; text-align: left; font: inherit; color: var(--ink);
+  background: transparent; cursor: pointer; text-align: left; font: inherit; color: var(--ink); text-decoration: none;
   transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
 }
 .roadmap-item:hover { background: var(--surface-2); border-color: var(--line); transform: translateX(2px); }
@@ -901,8 +917,8 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
 30년 현장을 지킨 실무 기획의 시선으로, 매일 조금씩 더 나은 하루를 만드는 다섯 개의 앱을 한곳에 모았습니다.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#apps"><span data-i18n="heroCta">다섯 앱 둘러보기</span><span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="https://mira365.kr/fortune365/" target="_blank" rel="noopener"><span data-i18n="heroCtaAlt">포춘365 바로 체험</span><span class="arrow" aria-hidden="true">↗</span></a>
       </div>
+      <div class="hero-try" id="heroTry" role="group" aria-label="웹에서 바로 체험" data-i18n-aria="heroTryAria"></div>
       <ul class="metrics" id="metrics" aria-label="365 Series">
         <li class="metric">
           <span class="metric-num"><span data-count="5">5</span></span>
@@ -985,7 +1001,7 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
             <span class="kicker" data-i18n="roadmapKicker">RELEASE ROADMAP</span>
             <h3 data-i18n="roadmapTitle">다섯 앱의 지금</h3>
           </div>
-          <p data-i18n="roadmapDesc">비공개 테스트 세 앱은 정식 출시를 준비하고, 포춘365는 지금 웹에서 체험할 수 있으며, 직장365는 출시를 준비 중입니다.</p>
+          <p data-i18n="roadmapDesc">작심365·아이케어365·두뇌365·포춘365 네 앱은 지금 웹에서 바로 체험할 수 있고, 직장365는 출시를 준비 중입니다.</p>
         </div>
         <div class="roadmap-grid" id="roadmap"></div>
       </div>
@@ -1080,59 +1096,59 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
    ========================================================= */
 const APPS = [
   {
-    id: 'jaksim', num: '01', accent: '#B8324A', status: 'testing',
+    id: 'jaksim', num: '01', accent: '#B8324A', status: 'both',
     icon: 'assets/apps/jaksim/icon.png',
     privacy: 'https://sites.google.com/view/jaksim365-privacy',
-    live: null,
+    live: 'https://mira365.kr/jaksim365/',
     shots: 4,
     ko: {
       name: '작심365', latin: 'Jaksim365', tagline: '매일 습관 체크 & 루틴 관리',
       preview: '오늘의 습관에 체크 한 번, 꾸준함이 쌓이는 매일의 플래너.',
-      summary: '터치 한 번으로 오늘의 습관을 체크하고, 연속 달성일과 주간·월간 성적표로 꾸준함을 지켜 주는 데일리 플래너.',
+      summary: '터치 한 번으로 오늘의 습관을 체크하고, 연속 달성일과 주간·월간 성적표로 꾸준함을 지켜 주는 데일리 플래너. 설치 없이 지금 웹에서 바로 체험할 수 있습니다.',
       features: ['오늘 체크 · 최근 7일 · 기록 통계', '기본 습관 10가지 자동 세팅, 내 생활에 맞게 편집', '포춘쿠키 · 화분 · 훈장으로 이어지는 작은 재미', '기기 안에 저장되는 JSON 백업 · 복원']
     },
     en: {
       name: 'Jaksim365', latin: 'Daily habit & routine planner', tagline: 'Daily habit check & routine planner',
       preview: 'One tap on today’s habit — a daily planner that keeps the streak alive.',
-      summary: 'A daily planner that turns a single tap into a habit checked. Streaks, weekly and monthly scorecards and small rewards keep the rhythm going.',
+      summary: 'A daily planner that turns a single tap into a habit checked. Streaks, weekly and monthly scorecards and small rewards keep the rhythm going. Try it right now in your browser — no install needed.',
       features: ['Today\'s check, last 7 days, records & stats', 'Ten starter habits, fully editable', 'Fortune cookies, a growing plant and medals', 'JSON backup & restore on your device']
     }
   },
   {
-    id: 'eyecare', num: '02', accent: '#147A6B', status: 'testing',
+    id: 'eyecare', num: '02', accent: '#147A6B', status: 'both',
     icon: 'assets/apps/eyecare/icon.png',
     privacy: 'https://sites.google.com/view/eyecare365-privacy',
-    live: null,
+    live: 'https://mira365.kr/eyecare365/',
     shots: 4,
     ko: {
       name: '아이케어365', latin: 'EyeCare365', tagline: '3분 눈 운동 · VDT 눈 피로 회복',
       preview: '하루 3분, 화면에 지친 눈을 위한 부드러운 스트레칭.',
-      summary: '하루 3분, 지친 눈을 위한 스트레칭. 화면 앞에서 지친 눈에 맞춘 코스로 눈 근육을 부드럽게 풀어 주는 아이 케어 앱.',
+      summary: '하루 3분, 지친 눈을 위한 스트레칭. 화면 앞에서 지친 눈에 맞춘 코스로 눈 근육을 부드럽게 풀어 주는 아이 케어 앱. 설치 없이 지금 웹에서 바로 체험할 수 있습니다.',
       features: ['VDT 눈 피로 회복 등 맞춤 코스 4종 + 자유 설정', '순간 도약 · 원근 초점 · 20초 눈 휴식', '집중 화면 · 4가지 테마 · 3가지 표적', '무제한 화면 보호기와 운동 기록 통계']
     },
     en: {
       name: 'EyeCare365', latin: 'Eye exercise & VDT relief', tagline: '3-minute eye exercise · VDT fatigue relief',
       preview: 'Three minutes a day — a gentle stretch for screen-tired eyes.',
-      summary: 'A gentle three-minute stretch for tired eyes. Tailored courses for screen fatigue, from VDT relief to morning and bedtime routines.',
+      summary: 'A gentle three-minute stretch for tired eyes. Tailored courses for screen fatigue, from VDT relief to morning and bedtime routines. Try it right now in your browser — no install needed.',
       features: ['Four tailored courses + custom setup', 'Gaze jumps, near-far focus and 20-second rests', 'Focus view, four themes and three targets', 'Endless screensaver mode & workout stats']
     }
   },
   {
-    id: 'brain', num: '03', accent: '#2A4E82', status: 'testing',
+    id: 'brain', num: '03', accent: '#2A4E82', status: 'both',
     icon: 'assets/apps/brain/icon.png',
     privacy: 'https://sites.google.com/view/brain365-privacy',
-    live: null,
+    live: 'https://mira365.kr/brain365/',
     shots: 4,
     ko: {
       name: '두뇌365', latin: 'Brain365', tagline: '매일 1분 기억력 · 순발력 · 암산 챌린지',
       preview: '하루 1분, 기억력·순발력·암산으로 깨우는 두뇌 챌린지.',
-      summary: '하루 1분, 매일 깨우는 두뇌 챌린지. 세 가지 게임으로 오늘의 두뇌 점수를 확인하고, 레이더 차트와 상위 % 랭킹으로 성장을 살펴봅니다.',
+      summary: '하루 1분, 매일 깨우는 두뇌 챌린지. 세 가지 게임으로 오늘의 두뇌 점수를 확인하고, 레이더 차트와 상위 % 랭킹으로 성장을 살펴봅니다. 설치 없이 지금 웹에서 바로 체험할 수 있습니다.',
       features: ['순발력 · 암산 · 기억력 3종 게임', '오늘의 두뇌 점수와 S/A/B/C 등급', '3대 두뇌 레이더 · 상위 % 랭킹 비교', '친구 도전장 · 맞대결']
     },
     en: {
       name: 'Brain365', latin: 'Daily brain challenge', tagline: 'A 1-minute daily challenge for memory, speed & mental math',
       preview: 'One minute a day — memory, speed and mental math in a quick challenge.',
-      summary: 'One minute a day to wake up your brain. Three quick games give you today\'s Brain Score, a radar chart and a percentile ranking to track progress.',
+      summary: 'One minute a day to wake up your brain. Three quick games give you today\'s Brain Score, a radar chart and a percentile ranking to track progress. Try it right now in your browser — no install needed.',
       features: ['Speed, mental math and memory games', 'Today\'s Brain Score with S/A/B/C grade', 'Three-axis brain radar & percentile rank', 'Challenge a friend and go head-to-head']
     }
   },
@@ -1245,14 +1261,13 @@ const FAQ = [
     a: { ko: '비공개 테스트 중인 작심365·아이케어365·두뇌365는 테스터 참여 문의를 이메일로 받고 있습니다. 관심 있는 앱 이름을 적어 보내 주시면 참여 방법을 안내해 드립니다.', en: 'For Jaksim365, EyeCare365 and Brain365, now in closed beta, email us with the app you are interested in and we will send you how to join. Release news goes to the same address.' }
   },
   {
-    q: { ko: '정식 출시는 언제인가요? 포춘365는 지금 쓸 수 있나요?', en: 'When do the apps launch? Can I use Fortune365 now?' },
-    a: { ko: '포춘365는 설치 없이 지금 웹에서 바로 체험할 수 있습니다. 나머지 네 앱은 비공개 테스트와 마무리 점검을 거쳐 Google Play에 차례로 선보일 예정입니다.', en: 'Fortune365 is available right now in your browser — no install needed. The other four apps will appear on Google Play in turn after closed beta and final checks.' }
+    q: { ko: '정식 출시는 언제인가요? 지금 바로 체험할 수 있는 앱은 어떤 것인가요?', en: 'When do the apps launch? Which can I try right now?' },
+    a: { ko: '작심365·아이케어365·두뇌365·포춘365 네 앱은 설치 없이 지금 웹에서 바로 체험할 수 있습니다. 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트도 함께 진행 중이며, 직장365는 마무리 점검을 거쳐 Google Play에 선보일 예정입니다.', en: 'Jaksim365, EyeCare365, Brain365 and Fortune365 are available right now in your browser — no install needed. Jaksim365, EyeCare365 and Brain365 are also in closed beta on Google Play, and Work365 will arrive on Google Play after final checks.' }
   }
 ];
 
 const ROADMAP = [
-  { stage: 'testing', ids: ['jaksim', 'eyecare', 'brain'] },
-  { stage: 'web', ids: ['fortune'] },
+  { stage: 'web', ids: ['jaksim', 'eyecare', 'brain', 'fortune'] },
   { stage: 'preparing', ids: ['work'] }
 ];
 const STAGE_META = {
@@ -1266,7 +1281,7 @@ const CONTACT = { email: 's46005577@gmail.com', link: 'https://mira365.kr' };
 const I18N = {
   ko: {
     metaTitle: '365 시리즈 — 매일의 365, 다섯 가지 방식 | Mira100',
-    metaDesc: '작심365, 아이케어365, 두뇌365, 포춘365, 직장365. 습관·눈 건강·두뇌·운세·직장 예절을 위한 다섯 앱의 시간대별 루틴과 이야기를 만나보세요.',
+    metaDesc: '작심365, 아이케어365, 두뇌365, 포춘365, 직장365. 습관·눈 건강·두뇌·운세·직장 예절을 위한 다섯 앱. 작심·아이케어·두뇌·포춘365는 지금 웹에서 바로 체험할 수 있습니다.',
     skip: '본문으로 건너뛰기',
     navApps: '앱', navRoutine: '루틴', navAbout: '스토리', navFaq: 'FAQ', navContact: '문의',
     mobileNavLabel: '섹션 바로가기',
@@ -1274,7 +1289,7 @@ const I18N = {
     heroTitle: '매일의 365,<br>다섯 가지 방식.',
     heroLede: '습관, 눈 건강, 두뇌, 운세, 그리고 직장 예절.\n30년 현장을 지킨 실무 기획의 시선으로, 매일 조금씩 더 나은 하루를 만드는 다섯 개의 앱을 한곳에 모았습니다.',
     heroCta: '다섯 앱 둘러보기',
-    heroCtaAlt: '포춘365 바로 체험',
+    heroTryLabel: '설치 없이 웹에서 바로 체험', heroTryAria: '웹에서 바로 체험',
     m1: '전용 앱', m2: '기기 내 저장', m3: '광고·추적',
     stageLabel: '365 시리즈 앱 미리보기',
     stageFoot: '아이콘에 올리거나 눌러 미리보기 · 자세히 보기에서 스크린샷까지',
@@ -1287,6 +1302,7 @@ const I18N = {
     openApp: (n) => `${n} 자세히 보기`,
     statusTesting: 'Google Play 비공개 테스트',
     statusWeb: '웹에서 바로 체험',
+    statusBoth: '웹 체험 · Google Play 비공개 테스트',
     statusPreparing: '출시 준비 중',
     routineKicker: 'DAILY RHYTHM',
     routineTitle: '하루의 흐름에 맞춘<br>365 루틴',
@@ -1308,9 +1324,10 @@ const I18N = {
     ],
     roadmapKicker: 'RELEASE ROADMAP',
     roadmapTitle: '다섯 앱의 지금',
-    roadmapDesc: '비공개 테스트 세 앱은 정식 출시를 준비하고, 포춘365는 지금 웹에서 체험할 수 있으며, 직장365는 출시를 준비 중입니다.',
+    roadmapDesc: '작심365·아이케어365·두뇌365·포춘365 네 앱은 지금 웹에서 바로 체험할 수 있고, 직장365는 출시를 준비 중입니다.',
     rdTestingDesc: '테스터와 함께 완성도를 다듬고 있습니다.',
-    rdWebDesc: '설치 없이 지금 바로 체험할 수 있습니다.',
+    rdWebDesc: '설치 없이 지금 바로 체험할 수 있습니다. 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트도 함께 진행 중입니다.',
+    roadmapTry: '바로 체험', openLiveFor: (n) => `${n} 바로 체험 (새 창)`,
     rdPreparingDesc: '출시를 앞두고 마지막 손질 중입니다.',
     faqKicker: 'FAQ',
     faqTitle: '자주 묻는 질문',
@@ -1342,7 +1359,7 @@ const I18N = {
   },
   en: {
     metaTitle: '365 Series — Five everyday apps, one 365 series | Mira100',
-    metaDesc: 'Jaksim365, EyeCare365, Brain365, Fortune365 and Work365 — five focused apps for habits, eye care, brain training, fortune and workplace etiquette, with a routine for every hour of the day.',
+    metaDesc: 'Jaksim365, EyeCare365, Brain365, Fortune365 and Work365 — five focused apps for habits, eye care, brain training, fortune and workplace etiquette. Try Jaksim365, EyeCare365, Brain365 and Fortune365 right in your browser.',
     skip: 'Skip to content',
     navApps: 'Apps', navRoutine: 'Routine', navAbout: 'Story', navFaq: 'FAQ', navContact: 'Contact',
     mobileNavLabel: 'Section shortcuts',
@@ -1350,7 +1367,7 @@ const I18N = {
     heroTitle: 'Every day,<br>five ways forward.',
     heroLede: 'Habits, eye care, brain training, fortune and workplace etiquette.\nFive focused apps in one place — shaped by thirty years of hands-on planning in the field — to make each day a little better.',
     heroCta: 'Explore the five apps',
-    heroCtaAlt: 'Try Fortune365 now',
+    heroTryLabel: 'Try them in your browser — no install', heroTryAria: 'Try in your browser',
     m1: 'Dedicated apps', m2: 'Stored on device', m3: 'Ads & tracking',
     stageLabel: 'Preview a 365 Series app',
     stageFoot: 'Hover or tap an icon to preview · open details for screenshots',
@@ -1363,6 +1380,7 @@ const I18N = {
     openApp: (n) => `View details for ${n}`,
     statusTesting: 'Closed beta on Google Play',
     statusWeb: 'Live in your browser',
+    statusBoth: 'Web demo · Google Play closed beta',
     statusPreparing: 'Coming soon',
     routineKicker: 'DAILY RHYTHM',
     routineTitle: 'A 365 routine for<br>every hour of the day',
@@ -1384,9 +1402,10 @@ const I18N = {
     ],
     roadmapKicker: 'RELEASE ROADMAP',
     roadmapTitle: 'Where the five apps stand',
-    roadmapDesc: 'Three apps are in closed beta, Fortune365 is live right now in your browser, and Work365 is in final preparation.',
+    roadmapDesc: 'Jaksim365, EyeCare365, Brain365 and Fortune365 are live right now in your browser, and Work365 is in final preparation.',
     rdTestingDesc: 'Being polished together with testers.',
-    rdWebDesc: 'Try it right now — no install needed.',
+    rdWebDesc: 'Try them right now — no install needed. Jaksim365, EyeCare365 and Brain365 are also in closed beta on Google Play.',
+    roadmapTry: 'Try now', openLiveFor: (n) => `Try ${n} (opens in a new tab)`,
     rdPreparingDesc: 'In final touches before release.',
     faqKicker: 'FAQ',
     faqTitle: 'Frequently asked questions',
@@ -1446,10 +1465,11 @@ const privacyLinksEl = document.getElementById('privacyLinks');
 const langBtn = document.getElementById('langBtn');
 const themeBtn = document.getElementById('themeBtn');
 const toast = document.getElementById('toast');
+const heroTryEl = document.getElementById('heroTry');
 
 const t = (key) => I18N[lang][key];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const statusKey = (status) => ({ testing: 'statusTesting', web: 'statusWeb', preparing: 'statusPreparing' }[status]);
+const statusKey = (status) => ({ testing: 'statusTesting', web: 'statusWeb', both: 'statusBoth', preparing: 'statusPreparing' }[status]);
 const appById = (id) => APPS.find((a) => a.id === id);
 
 /* =========================================================
@@ -1477,6 +1497,12 @@ function observeReveals() {
 /* =========================================================
    Renderers
    ========================================================= */
+function renderHeroTry() {
+  const liveApps = APPS.filter((a) => a.live);
+  heroTryEl.innerHTML = `<span class="hero-try-label">${esc(t('heroTryLabel'))}</span>` + liveApps.map((a) =>
+    `<a class="hero-try-link" href="${a.live}" target="_blank" rel="noopener" style="--accent:${a.accent}">${esc(a[lang].name)} <span class="arrow" aria-hidden="true">↗</span></a>`).join('');
+}
+
 function renderStage() {
   stageGrid.innerHTML = APPS.map((a) => {
     const name = a[lang].name;
@@ -1613,9 +1639,17 @@ function renderRoadmap() {
     const meta = STAGE_META[g.stage];
     const items = g.ids.map((id) => {
       const a = appById(id);
-      return `<button class="roadmap-item" type="button" data-detail="${a.id}" aria-haspopup="dialog" aria-label="${esc(t('openApp')(a[lang].name))}">
+      const c = a[lang];
+      if (a.live) {
+        return `<a class="roadmap-item" href="${a.live}" target="_blank" rel="noopener" style="--accent:${a.accent}" aria-label="${esc(t('openLiveFor')(c.name))}">
+          <img src="${a.icon}" alt="" width="40" height="40" loading="lazy" decoding="async">
+          <strong>${esc(c.name)}</strong>
+          <span class="roadmap-go">${esc(t('roadmapTry'))} <span class="arrow" aria-hidden="true">↗</span></span>
+        </a>`;
+      }
+      return `<button class="roadmap-item" type="button" data-detail="${a.id}" aria-haspopup="dialog" aria-label="${esc(t('openApp')(c.name))}">
         <img src="${a.icon}" alt="" width="40" height="40" loading="lazy" decoding="async">
-        <strong>${esc(a[lang].name)}</strong>
+        <strong>${esc(c.name)}</strong>
         <span class="arrow" aria-hidden="true">→</span>
       </button>`;
     }).join('');
@@ -1725,6 +1759,7 @@ function applyLang() {
   langBtn.setAttribute('aria-label', t('langSwitch'));
   dialogClose.setAttribute('aria-label', t('close'));
 
+  renderHeroTry();
   renderStage();
   renderCards();
   renderRoutine();
