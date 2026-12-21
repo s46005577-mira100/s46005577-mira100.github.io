@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>365 시리즈 — 매일의 365, 여섯 가지 방식 | Mira100</title>
-<meta name="description" content="작심365, 아이케어365, 두뇌365, 포춘365, 스피치365, 직장365. 습관·눈 건강·두뇌·운세·스피치·직장 예절을 위한 여섯 앱. 작심·아이케어·두뇌·포춘·스피치365는 지금 웹에서 바로 체험할 수 있습니다.">
+<meta name="description" content="작심365, 아이케어365, 두뇌365, 포춘365, 스피치365, 직장365. 습관·눈 건강·두뇌·운세·스피치·직장 예절을 위한 여섯 앱. 여섯 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다.">
 <meta name="theme-color" content="#FAF9F6">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://mira365.kr/">
@@ -38,7 +38,7 @@
     { "@type": "ListItem", "position": 2, "name": "아이케어365", "url": "https://mira365.kr/eyecare365/" },
     { "@type": "ListItem", "position": 3, "name": "두뇌365", "url": "https://mira365.kr/brain365/" },
     { "@type": "ListItem", "position": 4, "name": "포춘365", "url": "https://mira365.kr/fortune365/" },
-    { "@type": "ListItem", "position": 5, "name": "직장365", "url": "https://mira365.kr/#app-work" },
+    { "@type": "ListItem", "position": 5, "name": "직장365", "url": "https://mira365.kr/work365/" },
     { "@type": "ListItem", "position": 6, "name": "스피치365", "url": "https://mira365.kr/speech365/" }
   ]
 }
@@ -265,10 +265,10 @@ html[data-theme="dark"] .icon-moon { display: none; }
   font-size: clamp(1rem, 1.45vw, 1.13rem); line-height: 1.82; color: var(--muted);
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-.hero-try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
-.hero-try-label { flex: 0 0 100%; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--muted); }
+.hero-try { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 8px; margin-top: 14px; }
+.hero-try-label { grid-column: 1 / -1; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--muted); }
 .hero-try-link {
-  display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 7px 11px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 40px; padding: 7px 8px; white-space: nowrap;
   border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
   font-size: 13px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none;
   transition: transform .2s ease, border-color .2s ease, color .2s ease, background-color .2s ease;
@@ -641,6 +641,7 @@ html[data-theme="dark"] .keeper-note { --note-gold: #E8C98C; }
 .roadmap-desc { margin: 0 0 4px; font-size: 13px; line-height: 1.55; color: var(--muted); }
 .roadmap-items { display: flex; flex-direction: column; gap: 4px; }
 .roadmap-col[data-stage="web"] .roadmap-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 6px 8px; }
+@media (min-width: 760px) { .roadmap-col[data-stage="web"] .roadmap-items { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .roadmap-go { margin-left: auto; display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 700; color: var(--accent, var(--gold)); white-space: nowrap; }
 .roadmap-item .roadmap-go .arrow { margin-left: 0; color: var(--accent, var(--gold)); }
 .roadmap-item:hover .roadmap-go .arrow { transform: translate(2px, -2px); color: var(--accent, var(--gold)); }
@@ -911,6 +912,8 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
   .icon-btn { width: 38px; }
   .lang-btn { padding: 0 11px; }
   .hero-actions .btn { flex: 1 1 auto; text-align: center; }
+  .hero-try { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-try-link { font-size: 12.5px; padding: 7px 6px; }
   .combo-card { flex-wrap: wrap; row-gap: 7px; padding: 13px 14px; }
   .combo-body { flex: 1 1 calc(100% - 66px); }
   .combo-go { width: 100%; padding-left: 66px; justify-content: flex-start; }
@@ -1113,7 +1116,7 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
             <span class="kicker" data-i18n="roadmapKicker">RELEASE ROADMAP</span>
             <h3 data-i18n="roadmapTitle">여섯 앱의 지금</h3>
           </div>
-          <p data-i18n="roadmapDesc">작심365·아이케어365·두뇌365·포춘365·스피치365 다섯 앱은 지금 웹에서 바로 체험할 수 있고, 직장365는 출시를 준비 중입니다.</p>
+          <p data-i18n="roadmapDesc">여섯 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다. 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트도 함께 진행 중입니다.</p>
         </div>
         <div class="roadmap-grid" id="roadmap"></div>
       </div>
@@ -1284,21 +1287,21 @@ const APPS = [
     }
   },
   {
-    id: 'work', num: '05', accent: '#1E5B6E', status: 'preparing',
+    id: 'work', num: '05', accent: '#1E5B6E', status: 'web',
     icon: 'assets/apps/work/icon.png',
     privacy: null,
-    live: null,
+    live: 'https://mira365.kr/work365/',
     shots: 6,
     ko: {
       name: '직장365', latin: 'Work365', tagline: '상석 배치도 · 실전 화법 · 상황별 매뉴얼',
       preview: '상석 배치도부터 실전 화법·경조사 매뉴얼까지, 직장인의 매너 가이드.',
-      summary: '회의실 상석부터 경조사 매뉴얼, 말실수 교정과 보고 화법, 출퇴근길에 듣는 오디오까지. 직장 생활의 순간순간을 돕는 실무 매너 가이드.',
+      summary: '회의실 상석부터 경조사 매뉴얼, 말실수 교정과 보고 화법, 출퇴근길에 듣는 오디오까지. 직장 생활의 순간순간을 돕는 실무 매너 가이드. 설치 없이 지금 웹에서 바로 체험할 수 있습니다.',
       features: ['자리 안내 상석 배치도 5종', '말실수 교정 · 보고 템플릿', '상황별 매뉴얼 36카드', '출퇴근 오디오 · 경조사비 장부']
     },
     en: {
       name: 'Work365', latin: 'Workplace manners guide', tagline: 'Seating charts · workplace phrasing · situation manuals',
       preview: 'Seating charts, workplace phrasing and etiquette manuals for every workday.',
-      summary: 'From the seat of honour in a meeting room to condolence etiquette, phrase corrections and reporting templates, plus audio for the commute — a practical guide to everyday workplace manners.',
+      summary: 'From the seat of honour in a meeting room to condolence etiquette, phrase corrections and reporting templates, plus audio for the commute — a practical guide to everyday workplace manners. Try it right now in your browser — no install needed.',
       features: ['Five seating charts for every setting', 'Phrase corrections & reporting templates', '36 situation manuals', 'Commute audio & celebration-expense ledger']
     }
   },
@@ -1393,13 +1396,12 @@ const FAQ = [
   },
   {
     q: { ko: '정식 출시는 언제인가요? 지금 바로 체험할 수 있는 앱은 어떤 것인가요?', en: 'When do the apps launch? Which can I try right now?' },
-    a: { ko: '작심365·아이케어365·두뇌365·포춘365·스피치365 다섯 앱은 설치 없이 지금 웹에서 바로 체험할 수 있습니다. 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트도 함께 진행 중이며, 직장365는 마무리 점검을 거쳐 Google Play에 선보일 예정입니다.', en: 'Jaksim365, EyeCare365, Brain365, Fortune365 and Speech365 are available right now in your browser — no install needed. Jaksim365, EyeCare365 and Brain365 are also in closed beta on Google Play, and Work365 will arrive on Google Play after final checks.' }
+    a: { ko: '여섯 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다. 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트도 함께 진행 중입니다.', en: 'All six apps can be tried right now in your browser — no install needed. Jaksim365, EyeCare365 and Brain365 are also in closed beta on Google Play.' }
   }
 ];
 
 const ROADMAP = [
-  { stage: 'web', ids: ['jaksim', 'eyecare', 'brain', 'fortune', 'speech365'] },
-  { stage: 'preparing', ids: ['work'] }
+  { stage: 'web', ids: ['jaksim', 'eyecare', 'brain', 'fortune', 'work', 'speech365'] }
 ];
 const STAGE_META = {
   testing: { key: 'statusTesting', descKey: 'rdTestingDesc', color: '#D79A2B' },
@@ -1412,7 +1414,7 @@ const CONTACT = { email: 's46005577@gmail.com', link: 'https://mira365.kr' };
 const I18N = {
   ko: {
     metaTitle: '365 시리즈 — 매일의 365, 여섯 가지 방식 | Mira100',
-    metaDesc: '작심365, 아이케어365, 두뇌365, 포춘365, 스피치365, 직장365. 습관·눈 건강·두뇌·운세·스피치·직장 예절을 위한 여섯 앱. 작심·아이케어·두뇌·포춘·스피치365는 지금 웹에서 바로 체험할 수 있습니다.',
+    metaDesc: '작심365, 아이케어365, 두뇌365, 포춘365, 스피치365, 직장365. 습관·눈 건강·두뇌·운세·스피치·직장 예절을 위한 여섯 앱. 여섯 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다.',
     skip: '본문으로 건너뛰기',
     navApps: '앱', navRoutine: '루틴', navAbout: '스토리', navFaq: 'FAQ', navContact: '문의',
     mobileNavLabel: '섹션 바로가기',
@@ -1462,7 +1464,7 @@ const I18N = {
     ],
     roadmapKicker: 'RELEASE ROADMAP',
     roadmapTitle: '여섯 앱의 지금',
-    roadmapDesc: '작심365·아이케어365·두뇌365·포춘365·스피치365 다섯 앱은 지금 웹에서 바로 체험할 수 있고, 직장365는 출시를 준비 중입니다.',
+    roadmapDesc: '여섯 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다. 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트도 함께 진행 중입니다.',
     rdTestingDesc: '테스터와 함께 완성도를 다듬고 있습니다.',
     rdWebDesc: '설치 없이 지금 바로 체험할 수 있습니다. 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트도 함께 진행 중입니다.',
     roadmapTry: '바로 체험', openLiveFor: (n) => `${n} 바로 체험 (새 창)`,
@@ -1497,7 +1499,7 @@ const I18N = {
   },
   en: {
     metaTitle: '365 Series — Six everyday apps, one 365 series | Mira100',
-    metaDesc: 'Jaksim365, EyeCare365, Brain365, Fortune365, Speech365 and Work365 — six focused apps for habits, eye care, brain training, fortune, speech and workplace etiquette. Try Jaksim365, EyeCare365, Brain365, Fortune365 and Speech365 right in your browser.',
+    metaDesc: 'Jaksim365, EyeCare365, Brain365, Fortune365, Speech365 and Work365 — six focused apps for habits, eye care, brain training, fortune, speech and workplace etiquette. Try all six right in your browser — no install needed.',
     skip: 'Skip to content',
     navApps: 'Apps', navRoutine: 'Routine', navAbout: 'Story', navFaq: 'FAQ', navContact: 'Contact',
     mobileNavLabel: 'Section shortcuts',
@@ -1547,7 +1549,7 @@ const I18N = {
     ],
     roadmapKicker: 'RELEASE ROADMAP',
     roadmapTitle: 'Where the six apps stand',
-    roadmapDesc: 'Jaksim365, EyeCare365, Brain365, Fortune365 and Speech365 are live right now in your browser, and Work365 is in final preparation.',
+    roadmapDesc: 'All six apps are live right now in your browser — no install needed. Jaksim365, EyeCare365 and Brain365 are also in closed beta on Google Play.',
     rdTestingDesc: 'Being polished together with testers.',
     rdWebDesc: 'Try them right now — no install needed. Jaksim365, EyeCare365 and Brain365 are also in closed beta on Google Play.',
     roadmapTry: 'Try now', openLiveFor: (n) => `Try ${n} (opens in a new tab)`,
