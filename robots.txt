@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://s46005577-mira100.github.io/sitemap.xml
