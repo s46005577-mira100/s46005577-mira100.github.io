@@ -553,6 +553,52 @@ html[data-theme="dark"] .hero-stage::before {
 
 /* ---- About / Story ---- */
 .band { background: var(--band); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.keeper-note {
+  --note-gold: #5F4412;
+  position: relative; overflow: hidden; isolation: isolate;
+  margin: 0 0 clamp(32px, 5vw, 60px);
+  padding: clamp(28px, 3.8vw, 48px) clamp(22px, 4vw, 54px) clamp(24px, 3.2vw, 40px) clamp(26px, 4.4vw, 60px);
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-md);
+  box-shadow: var(--shadow-soft); color: var(--ink);
+}
+html[data-theme="dark"] .keeper-note { --note-gold: #E8C98C; }
+.keeper-note::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 4px;
+  background: linear-gradient(180deg, var(--note-gold) 0%, color-mix(in srgb, var(--note-gold) 40%, transparent) 100%);
+}
+.keeper-note::after {
+  content: "\201C"; position: absolute; z-index: -1; pointer-events: none; user-select: none;
+  right: clamp(16px, 2.6vw, 34px); top: clamp(6px, 1vw, 16px);
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(84px, 9.5vw, 132px); line-height: 1;
+  color: var(--note-gold); opacity: .14;
+}
+.keeper-note-lead {
+  position: relative; margin: 0 0 clamp(14px, 1.8vw, 22px);
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(1.32rem, 2.1vw, 1.72rem); line-height: 1.42; letter-spacing: -0.015em;
+  color: var(--ink); word-break: keep-all;
+}
+.keeper-note-text p, .keeper-note-thanks {
+  margin: 0 0 clamp(12px, 1.5vw, 16px); max-width: 46em;
+  font-size: clamp(1rem, 1.12vw, 1.06rem); line-height: 1.92; font-weight: 500;
+  color: var(--ink-2); word-break: keep-all;
+}
+.keeper-note-thanks {
+  margin: clamp(18px, 2.2vw, 24px) 0 0;
+  font-weight: 600; color: var(--ink);
+}
+.keeper-note-sign {
+  margin: clamp(10px, 1.2vw, 14px) 0 0; text-align: right;
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.5; letter-spacing: .015em;
+  color: var(--note-gold); word-break: keep-all;
+}
+.keeper-note-sign::before {
+  content: ""; display: inline-block; vertical-align: middle;
+  width: clamp(20px, 3vw, 34px); height: 1.5px;
+  margin-right: clamp(8px, 1vw, 12px);
+  background: currentColor; opacity: .8;
+}
 .story { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(26px, 4.6vw, 60px); align-items: start; }
 .story-body { border-left: 2px solid var(--gold); padding-left: clamp(18px, 2.4vw, 28px); min-width: 0; }
 .story-body p { margin: 0 0 18px; font-size: clamp(1rem, 1.25vw, 1.08rem); line-height: 1.95; color: var(--ink-2); }
@@ -820,6 +866,9 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
   .combo-reason { font-size: 15px; line-height: 1.6; font-weight: 500; }
   .combo-go { font-size: 13.5px; }
   .story-body p { font-size: 17.5px; line-height: 1.92; }
+  .keeper-note-lead { font-size: 1.78rem; }
+  .keeper-note-text p, .keeper-note-thanks { font-size: 17px; line-height: 1.9; }
+  .keeper-note-sign { font-size: 1.14rem; }
   .pull-quote .note { font-size: 15px; }
   .principle p { font-size: 15.5px; line-height: 1.74; font-weight: 500; }
   .roadmap-head p, .roadmap-desc { font-size: 15px; }
@@ -885,7 +934,19 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
   .d-features { grid-template-columns: minmax(0, 1fr); gap: 9px; }
   .d-actions .btn { flex: 1 1 auto; }
 }
+@media (max-width: 560px) {
+  .keeper-note { padding: 24px 22px 22px 24px; }
+  .keeper-note-lead { font-size: 1.28rem; }
+  .keeper-note-text p, .keeper-note-thanks { font-size: 1rem; line-height: 1.85; }
+  .keeper-note-sign { font-size: 1rem; }
+}
 @media (max-width: 400px) {
+  .keeper-note { padding: 22px 18px 20px 20px; border-radius: var(--r-sm); }
+  .keeper-note-lead { font-size: 1.2rem; }
+  .keeper-note-text p, .keeper-note-thanks { font-size: .97rem; line-height: 1.82; }
+  .keeper-note-sign { font-size: .95rem; }
+  .keeper-note-sign::before { width: 16px; margin-right: 8px; }
+  .keeper-note::after { font-size: 70px; right: 8px; top: 4px; }
   .stage-icon { width: 54px; height: 54px; border-radius: 16px; }
   .stage-name { font-size: 12px; }
   .stage-preview { padding: 13px 13px 14px; min-height: 124px; }
@@ -1016,6 +1077,17 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
         <span class="kicker" data-i18n="aboutKicker">OUR STORY</span>
         <h2 data-i18n="aboutTitle">왜, 여섯 개의<br>365인가.</h2>
         <p data-i18n="aboutLede">365 시리즈는 화려한 기능보다 매일 손이 가는 작은 루틴을 소중히 여깁니다.</p>
+      </div>
+
+      <div class="keeper-note reveal" role="note" data-i18n-aria="greetingAria" aria-label="지키미 인사말">
+        <p class="keeper-note-lead" data-i18n="greetingLead">mira365를 찾아주셔서 감사합니다.</p>
+        <div class="keeper-note-text">
+          <p data-i18n="greetingP1">mira365는 ‘미라클 365일(Miracle 365)’의 줄임말입니다.<br>우리가 살아가는 1년 365일, 그 하루하루가 모두 기적처럼 소중한 날들이라는 믿음에서 출발했습니다.</p>
+          <p data-i18n="greetingP2">그 소중한 하루를 만들어 가는 데 조금이나마 보탬이 되고자,<br>생활 속 작은 불편함을 덜어내고 더 나은 방법을 찾아 꾸준히 고민하고 있습니다.</p>
+          <p data-i18n="greetingP3">앞으로도 일상에 꼭 필요한 쓰임으로 보답하겠습니다.<br>따뜻한 시선과 많은 격려 부탁드립니다.</p>
+        </div>
+        <p class="keeper-note-thanks" data-i18n="greetingThanks">감사합니다.</p>
+        <p class="keeper-note-sign" data-i18n="greetingSign">Mira365 지키미 Mira100 올림</p>
       </div>
 
       <div class="story">
@@ -1371,6 +1443,13 @@ const I18N = {
     aboutKicker: 'OUR STORY',
     aboutTitle: '왜, 여섯 개의<br>365인가.',
     aboutLede: '365 시리즈는 화려한 기능보다 매일 손이 가는 작은 루틴을 소중히 여깁니다.',
+    greetingAria: '지키미 인사말',
+    greetingLead: 'mira365를 찾아주셔서 감사합니다.',
+    greetingP1: 'mira365는 ‘미라클 365일(Miracle 365)’의 줄임말입니다.<br>우리가 살아가는 1년 365일, 그 하루하루가 모두 기적처럼 소중한 날들이라는 믿음에서 출발했습니다.',
+    greetingP2: '그 소중한 하루를 만들어 가는 데 조금이나마 보탬이 되고자,<br>생활 속 작은 불편함을 덜어내고 더 나은 방법을 찾아 꾸준히 고민하고 있습니다.',
+    greetingP3: '앞으로도 일상에 꼭 필요한 쓰임으로 보답하겠습니다.<br>따뜻한 시선과 많은 격려 부탁드립니다.',
+    greetingThanks: '감사합니다.',
+    greetingSign: 'Mira365 지키미 Mira100 올림',
     storyP1: '365 시리즈는 거창한 변화가 아니라, 매일 손이 가는 작은 루틴에서 시작했습니다. 오늘의 습관에 체크 한 번, 3분의 눈 휴식, 1분의 두뇌 챌린지, 1분의 낭독. 그런 작은 일들이 하루의 질서를 만든다고 믿었습니다.',
     storyP2: '30년 현장을 지킨 실무 기획의 시선으로, 화려한 기능을 덜어 내고 꼭 필요한 것만 남겼습니다. 계정도 서버도 광고도 없이 모든 기록은 사용자의 기기 안에만 머뭅니다. 여섯 개의 앱은 각자 하나의 목적에 집중하며, 같은 원칙 위에 서 있습니다.',
     pullQuote: '좋은 도구는 조용합니다. 매일 쓰게 될 뿐입니다.',
@@ -1449,6 +1528,13 @@ const I18N = {
     aboutKicker: 'OUR STORY',
     aboutTitle: 'Why six<br>365 apps.',
     aboutLede: '365 Series values the small routines you return to daily over flashy features.',
+    greetingAria: 'A greeting from the keeper',
+    greetingLead: 'Thank you for stopping by mira365.',
+    greetingP1: 'mira365 is short for “Miracle 365.”<br>It began with the belief that every one of the 365 days in our year is as precious as a miracle.',
+    greetingP2: 'To add even a small hand in shaping those precious days,<br>we keep looking for better ways to ease the little inconveniences of everyday life.',
+    greetingP3: 'We will continue to repay you with uses that are truly needed in daily life.<br>We warmly ask for your kind attention and encouragement.',
+    greetingThanks: 'Thank you.',
+    greetingSign: 'Mira100, Keeper of Mira365',
     storyP1: '365 Series began not with a grand change, but with small routines that fit every day: a tap on today’s habit, three minutes of rest for tired eyes, one minute to wake up your brain, one minute of reading aloud. We believe little things, done daily, bring order to the day.',
     storyP2: 'Shaped by thirty years of hands-on planning in the field, we took away the flashy and kept only what matters. No account, no server, no ads — every record stays on your own device. Six apps, each focused on one purpose, standing on the same principles.',
     pullQuote: 'A good tool is quiet. You just find yourself using it every day.',
