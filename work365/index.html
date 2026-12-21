@@ -70,7 +70,7 @@
   .tab:active{transform:scale(.97);}
   .tab.active{background:var(--navy);color:var(--on-navy);box-shadow:0 2px 8px -2px rgba(31,58,99,.4);}
   @media (min-width:660px){
-    .tabs{grid-template-columns:repeat(5,minmax(0,1fr));border-radius:999px;}
+    .tabs{grid-template-columns:repeat(6,minmax(0,1fr));border-radius:999px;}
     .tab{border-radius:999px;}
   }
 
@@ -406,7 +406,8 @@
   .lg-entry-sub{font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.45;}
   .lg-entry-go{flex:none;font-size:22px;font-weight:900;color:var(--gold-deep);line-height:1;}
 
-  .lg-head{display:flex;align-items:center;margin-bottom:10px;}
+  .lg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
+  .lg-title{margin:0;font-size:21px;font-weight:900;letter-spacing:-0.02em;line-height:1.3;min-width:0;}
   .lg-back{min-height:44px;padding:0 14px;font-size:14.5px;}
   .lg-summary{position:relative;overflow:hidden;background:linear-gradient(140deg,var(--g-dark-a) 0%,var(--g-dark-b) 56%,var(--g-dark-c) 100%);color:#FFFBF3;border-radius:22px;padding:16px 16px 14px;margin-bottom:12px;box-shadow:var(--shadow-hero);}
   .lg-summary::after{content:"";position:absolute;right:-56px;top:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.13),rgba(255,255,255,0) 68%);pointer-events:none;}
@@ -685,6 +686,7 @@
   .lg-entry-title { font-size: 18px; }
   .lg-entry-sub { font-size: 15px; }
   .lg-back { font-size: 15px; }
+  .lg-title { font-size: 24px; }
   .lg-sum-k { font-size: 14px; }
   .lg-sum-v { font-size: 20px; }
   .lg-sum-cnt { font-size: 14px; }
@@ -746,6 +748,7 @@
       <button type="button" class="tab" data-tab="manual" role="tab" aria-selected="false" data-i18n="tabManual">📋 매뉴얼</button>
       <button type="button" class="tab" data-tab="mind" role="tab" aria-selected="false" data-i18n="tabMind">🧭 마인드</button>
       <button type="button" class="tab" data-tab="seat" role="tab" aria-selected="false" data-i18n="tabSeat">🗺️ 상석</button>
+      <button type="button" class="tab" data-tab="ledger" role="tab" aria-selected="false" data-i18n="tabLedger">📒 장부</button>
     </nav>
   </div>
 
@@ -860,73 +863,6 @@
       <div class="chip-row man-chips" id="manChips"></div>
       <div id="manList"></div>
 
-      <!-- Ceremonial gift ledger (경조사비 수입·지출 장부) -->
-      <div id="ledgerPanel" class="hidden">
-        <div class="lg-head">
-          <button type="button" class="btn soft lg-back" id="lgBack">← <span data-i18n="lgBack">매뉴얼로</span></button>
-        </div>
-        <div class="lg-summary" id="lgSummary" aria-live="polite"></div>
-
-        <div class="card lg-tools">
-          <div class="chip-row lg-type-chips" id="lgTypeChips" role="group" data-i18n-aria="lgFilterAria" aria-label="내역 필터"></div>
-          <div class="search-row lg-search-row">
-            <span class="search-ico" aria-hidden="true">🔍</span>
-            <label class="sr" for="lgSearch" data-i18n="lgSearchAria">경조사비 내역 검색</label>
-            <input id="lgSearch" class="search-input" type="search" autocomplete="off" enterkeyhint="search" data-i18n-ph="lgSearchPh" placeholder="이름·행사·메모 검색 (예: 홍길동, 결혼)">
-            <button type="button" id="lgSearchClear" class="search-clear hidden" data-i18n-aria="clearAria" aria-label="검색어 지우기">✕</button>
-          </div>
-        </div>
-
-        <div id="lgPeople" class="hidden"></div>
-
-        <div class="card lg-form-card" id="lgFormCard">
-          <button type="button" class="lg-add-btn" id="lgAddToggle" aria-expanded="false" aria-controls="lgForm">＋ <span data-i18n="lgAdd">내역 추가</span></button>
-          <form id="lgForm" class="lg-form hidden" novalidate>
-            <h3 class="lg-form-title" id="lgFormTitle" data-i18n="lgAdd">내역 추가</h3>
-            <div class="lg-field">
-              <span class="lg-label" id="lgDirLabel" data-i18n="lgDir">구분</span>
-              <div class="seg lg-dir" id="lgDirSeg" role="group" aria-labelledby="lgDirLabel">
-                <button type="button" class="seg-btn" data-lgdir="out" data-i18n="lgDirOut">지출 · 낸 돈</button>
-                <button type="button" class="seg-btn" data-lgdir="in" data-i18n="lgDirIn">수입 · 받은 돈</button>
-              </div>
-            </div>
-            <div class="lg-grid2">
-              <div class="lg-field">
-                <label class="lg-label" for="lgDate" data-i18n="lgDate">날짜</label>
-                <input id="lgDate" class="lg-input" type="date">
-              </div>
-              <div class="lg-field">
-                <label class="lg-label" for="lgName" data-i18n="lgName">이름</label>
-                <input id="lgName" class="lg-input" type="text" maxlength="30" autocomplete="off" data-i18n-ph="lgNamePh" placeholder="예: 김철수">
-              </div>
-            </div>
-            <div class="lg-field">
-              <span class="lg-label" id="lgRelLabel" data-i18n="lgRel">관계</span>
-              <div class="chip-row lg-chips" id="lgRelChips" role="group" aria-labelledby="lgRelLabel"></div>
-            </div>
-            <div class="lg-field">
-              <span class="lg-label" id="lgEvLabel" data-i18n="lgEv">행사</span>
-              <div class="chip-row lg-chips" id="lgEvChips" role="group" aria-labelledby="lgEvLabel"></div>
-            </div>
-            <div class="lg-field">
-              <label class="lg-label" for="lgAmt" data-i18n="lgAmt">금액(원)</label>
-              <input id="lgAmt" class="lg-input lg-amt" type="text" inputmode="numeric" autocomplete="off" placeholder="0" data-i18n-aria="lgAmtAria" aria-label="금액 입력">
-              <div class="chip-row lg-quick" id="lgAmtChips" role="group" data-i18n-aria="lgQuickAria" aria-label="빠른 금액 선택"></div>
-            </div>
-            <div class="lg-field">
-              <label class="lg-label" for="lgMemo" data-i18n="lgMemo">메모</label>
-              <input id="lgMemo" class="lg-input" type="text" maxlength="60" autocomplete="off" data-i18n-ph="lgMemoPh" placeholder="예: 부서 단체로 참석">
-            </div>
-            <p class="form-msg err" id="lgErr" role="alert"></p>
-            <div class="form-actions">
-              <button type="button" class="btn soft" id="lgCancel" data-i18n="cancelBtn">취소</button>
-              <button type="submit" class="btn primary" id="lgSave" data-i18n="lgSave">저장</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="lg-list" id="lgList"></div>
-      </div>
     </section>
 
     <!-- ================= MIND ================= -->
@@ -991,6 +927,79 @@
         </div>
       </div>
     </section>
+
+    <!-- ================= LEDGER ================= -->
+    <section id="view-ledger" class="view hidden" role="tabpanel">
+
+      <!-- Ceremonial gift ledger (경조사비 수입·지출 장부) -->
+      <div id="ledgerPanel">
+        <div class="lg-head">
+          <h2 class="lg-title" data-i18n="lgLedgerFull">경조사비 장부</h2>
+          <button type="button" class="btn soft lg-back" id="lgBack">← <span data-i18n="lgBack">홈으로</span></button>
+        </div>
+        <div class="lg-summary" id="lgSummary" aria-live="polite"></div>
+
+        <div class="card lg-tools">
+          <div class="chip-row lg-type-chips" id="lgTypeChips" role="group" data-i18n-aria="lgFilterAria" aria-label="내역 필터"></div>
+          <div class="search-row lg-search-row">
+            <span class="search-ico" aria-hidden="true">🔍</span>
+            <label class="sr" for="lgSearch" data-i18n="lgSearchAria">경조사비 내역 검색</label>
+            <input id="lgSearch" class="search-input" type="search" autocomplete="off" enterkeyhint="search" data-i18n-ph="lgSearchPh" placeholder="이름·행사·메모 검색 (예: 홍길동, 결혼)">
+            <button type="button" id="lgSearchClear" class="search-clear hidden" data-i18n-aria="clearAria" aria-label="검색어 지우기">✕</button>
+          </div>
+        </div>
+
+        <div id="lgPeople" class="hidden"></div>
+
+        <div class="card lg-form-card" id="lgFormCard">
+          <button type="button" class="lg-add-btn" id="lgAddToggle" aria-expanded="false" aria-controls="lgForm">＋ <span data-i18n="lgAdd">내역 추가</span></button>
+          <form id="lgForm" class="lg-form hidden" novalidate>
+            <h3 class="lg-form-title" id="lgFormTitle" data-i18n="lgAdd">내역 추가</h3>
+            <div class="lg-field">
+              <span class="lg-label" id="lgDirLabel" data-i18n="lgDir">구분</span>
+              <div class="seg lg-dir" id="lgDirSeg" role="group" aria-labelledby="lgDirLabel">
+                <button type="button" class="seg-btn" data-lgdir="out" data-i18n="lgDirOut">지출 · 낸 돈</button>
+                <button type="button" class="seg-btn" data-lgdir="in" data-i18n="lgDirIn">수입 · 받은 돈</button>
+              </div>
+            </div>
+            <div class="lg-grid2">
+              <div class="lg-field">
+                <label class="lg-label" for="lgDate" data-i18n="lgDate">날짜</label>
+                <input id="lgDate" class="lg-input" type="date">
+              </div>
+              <div class="lg-field">
+                <label class="lg-label" for="lgName" data-i18n="lgName">이름</label>
+                <input id="lgName" class="lg-input" type="text" maxlength="30" autocomplete="off" data-i18n-ph="lgNamePh" placeholder="예: 김철수">
+              </div>
+            </div>
+            <div class="lg-field">
+              <span class="lg-label" id="lgRelLabel" data-i18n="lgRel">관계</span>
+              <div class="chip-row lg-chips" id="lgRelChips" role="group" aria-labelledby="lgRelLabel"></div>
+            </div>
+            <div class="lg-field">
+              <span class="lg-label" id="lgEvLabel" data-i18n="lgEv">행사</span>
+              <div class="chip-row lg-chips" id="lgEvChips" role="group" aria-labelledby="lgEvLabel"></div>
+            </div>
+            <div class="lg-field">
+              <label class="lg-label" for="lgAmt" data-i18n="lgAmt">금액(원)</label>
+              <input id="lgAmt" class="lg-input lg-amt" type="text" inputmode="numeric" autocomplete="off" placeholder="0" data-i18n-aria="lgAmtAria" aria-label="금액 입력">
+              <div class="chip-row lg-quick" id="lgAmtChips" role="group" data-i18n-aria="lgQuickAria" aria-label="빠른 금액 선택"></div>
+            </div>
+            <div class="lg-field">
+              <label class="lg-label" for="lgMemo" data-i18n="lgMemo">메모</label>
+              <input id="lgMemo" class="lg-input" type="text" maxlength="60" autocomplete="off" data-i18n-ph="lgMemoPh" placeholder="예: 부서 단체로 참석">
+            </div>
+            <p class="form-msg err" id="lgErr" role="alert"></p>
+            <div class="form-actions">
+              <button type="button" class="btn soft" id="lgCancel" data-i18n="cancelBtn">취소</button>
+              <button type="submit" class="btn primary" id="lgSave" data-i18n="lgSave">저장</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="lg-list" id="lgList"></div>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -1046,7 +1055,7 @@ function bi(ko, en){ return { ko: ko, en: en }; }
 const UI = {
   ko: {
     brandName: '직장', todayLocale: 'ko',
-    tabHome: '🏠 홈', tabSeat: '🗺️ 상석', tabSpeech: '💬 화법', tabManual: '📋 매뉴얼', tabMind: '🧭 마인드',
+    tabHome: '🏠 홈', tabSeat: '🗺️ 상석', tabSpeech: '💬 화법', tabManual: '📋 매뉴얼', tabMind: '🧭 마인드', tabLedger: '📒 장부',
     searchAria: '키워드 검색', searchPh: '상석, 조의금, 수고… 3초 검색', clearAria: '검색어 지우기', kwLabel: '자주 찾는 키워드',
     resultsFor: '검색 결과 {n}건', noResults: "'{q}'에 맞는 내용을 찾지 못했어요. 다른 키워드로 검색해 보세요.",
     tipLabel: '오늘의 직장생활 팁', listen: '듣기', commuteTitle: '🎧 출퇴근 이어듣기',
@@ -1057,7 +1066,7 @@ const UI = {
     quickSeat: '상석 배치도', quickSeatSub: '차량·회의실·엘리베이터·식당', quickSpeech: '말실수 교정', quickSpeechSub: '흔한 실수 → 상황별 표현',
     quickManual: '상황별 매뉴얼', quickManualSub: '인사·전화·회식·경조사', quickMind: '10대 덕목 자가진단', quickMindSub: '강점과 보완 영역 찾기',
     quickLedger: '경조사비 장부', quickLedgerSub: '낸 돈·받은 돈·순차액 한눈에',
-    lgLedgerFull: '경조사비 수입·지출 장부', lgEntrySub: '낸 돈·받은 돈과 순차액을 한눈에', lgBack: '매뉴얼로',
+    lgLedgerFull: '경조사비 장부', lgEntrySub: '낸 돈·받은 돈과 순차액을 한눈에', lgBack: '홈으로',
     lgSumIn: '받은 돈', lgSumOut: '낸 돈', lgSumNet: '순차액', lgSumCnt: '총 {n}건',
     lgTypeAll: '전체', lgTypeOut: '지출(낸 돈)', lgTypeIn: '수입(받은 돈)', lgFilterAria: '내역 필터',
     lgSearchAria: '경조사비 내역 검색', lgSearchPh: '이름·행사·메모 검색 (예: 홍길동, 결혼)', lgFilterCount: '보이는 내역 {n}건',
@@ -1094,7 +1103,7 @@ const UI = {
     how5t: '10대 덕목 자가진단', how5d: '1~5점으로 점검하면 레이더 차트와 맞춤 액션 팁을 보여 드립니다.',
     how6t: '출퇴근 오디오', how6d: '출퇴근 이어듣기로 5개 핵심 오디오 트랙을 차례로 듣거나, 홈에서 원하는 트랙을 바로 고를 수 있습니다. 카드의 듣기 버튼은 음성 읽기를 지원하는 환경에서는 문장을 읽고, 피클 앱에서는 주제에 맞는 트랙을 재생합니다. 배속과 이전·다음도 지원합니다.',
     how7t: '데이터 보관', how7d: '모든 기록은 이 기기의 저장소에만 저장됩니다. JSON으로 백업·복원하거나 초기화할 수 있습니다.',
-    how8t: '경조사비 장부', how8d: '매뉴얼의 경조사 맨 위나 홈의 경조사비 장부 타일에서 엽니다. 낸 돈(지출)과 받은 돈(수입)을 기록하면 합계·순차액과 인물별 주고받은 내역을 바로 보고, 경조사비·장부·축의금·조의금·수입·지출로 검색해도 열립니다.',
+    how8t: '경조사비 장부', how8d: '상단의 장부 탭이나 홈의 경조사비 장부 타일에서 엽니다. 낸 돈(지출)과 받은 돈(수입)을 기록하면 합계·순차액과 인물별 주고받은 내역을 바로 보고, 경조사비·장부·축의금·조의금·수입·지출로 검색해도 열립니다.',
     setLang: '언어', setTheme: '테마', themeAuto: '자동', themeLight: '라이트', themeDark: '다크',
     backupTitle: '데이터 백업 · 복원', backupDesc: '즐겨찾기, 체크리스트, 퀴즈 기록, 자가진단 점수, 경조사비 장부 내역을 JSON으로 내보내 보관하거나 다시 불러올 수 있습니다.',
     backupExport: '내보내기', backupPaste: '불러오기', backupRestore: '복원하기',
@@ -1111,7 +1120,7 @@ const UI = {
   },
   en: {
     brandName: 'Work', todayLocale: 'en',
-    tabHome: '🏠 Home', tabSeat: '🗺️ Seating', tabSpeech: '💬 Speech', tabManual: '📋 Manual', tabMind: '🧭 Mindset',
+    tabHome: '🏠 Home', tabSeat: '🗺️ Seating', tabSpeech: '💬 Speech', tabManual: '📋 Manual', tabMind: '🧭 Mindset', tabLedger: '📒 Ledger',
     searchAria: 'Search keywords', searchPh: 'Seating, condolence, phrases…', clearAria: 'Clear search', kwLabel: 'Popular keywords',
     resultsFor: '{n} results', noResults: "Nothing found for '{q}'. Try another keyword.",
     tipLabel: "Today's workplace tip", listen: 'Listen', commuteTitle: '🎧 Commute listening',
@@ -1122,7 +1131,7 @@ const UI = {
     quickSeat: 'Seating map', quickSeatSub: 'Car · meeting room · elevator · dining', quickSpeech: 'Phrase fixes', quickSpeechSub: 'Common slips → better phrasing',
     quickManual: 'Situation manual', quickManualSub: 'Greetings · phone · dinner · ceremonies', quickMind: '10 virtues self-check', quickMindSub: 'Find your strengths and growth areas',
     quickLedger: 'Gift ledger', quickLedgerSub: 'Given, received and net at a glance',
-    lgLedgerFull: 'Ceremonial gift ledger', lgEntrySub: 'Track money given and received at a glance', lgBack: 'Manual',
+    lgLedgerFull: 'Gift ledger', lgEntrySub: 'Track money given and received at a glance', lgBack: 'Home',
     lgSumIn: 'Received', lgSumOut: 'Given', lgSumNet: 'Net', lgSumCnt: '{n} in total',
     lgTypeAll: 'All', lgTypeOut: 'Given (out)', lgTypeIn: 'Received (in)', lgFilterAria: 'Entry filter',
     lgSearchAria: 'Search ledger entries', lgSearchPh: 'Search name, event or memo (e.g. Kim, wedding)', lgFilterCount: '{n} matching',
@@ -1159,7 +1168,7 @@ const UI = {
     how5t: '10 virtues self-check', how5d: 'Rate yourself 1 to 5 and get a radar chart with tailored action tips.',
     how6t: 'Commute audio', how6d: 'Play all runs the five core audio tracks in order, or pick any track on Home. A card\'s Listen button reads its sentence where speech is supported, and plays the matching track in the Pickle app. Previous/next and playback speed are supported.',
     how7t: 'Your data', how7d: 'Everything is stored only on this device. Export or restore a JSON backup, or reset it here.',
-    how8t: 'Gift ledger', how8d: 'Open it at the top of the Ceremonies category in the Manual tab, or from the Gift ledger tile on Home. Record gifts given and received to see totals, the net balance and per-person history at once — search “ledger”, “gift”, “income” or “expense” to jump to it.',
+    how8t: 'Gift ledger', how8d: 'Open it from the Ledger tab at the top, or from the Gift ledger tile on Home. Record gifts given and received to see totals, the net balance and per-person history at once — search “ledger”, “gift”, “income” or “expense” to jump to it.',
     setLang: 'Language', setTheme: 'Theme', themeAuto: 'Auto', themeLight: 'Light', themeDark: 'Dark',
     backupTitle: 'Backup & Restore', backupDesc: 'Export your saved items, checklists, quiz record, self-check scores and gift ledger entries as JSON, and load them back later.',
     backupExport: 'Export', backupPaste: 'Load backup', backupRestore: 'Restore',
@@ -1836,11 +1845,6 @@ function ledgerFiltered(all){
   return all.filter(r => (lgType === 'all' || r.dir === lgType) && tokens.every(tk => ledgerHay(r).indexOf(tk) >= 0));
 }
 
-function ledgerEntryHtml(){
-  const st = ledgerStats(ledgerRecords());
-  const sub = st.n ? (t('lgSumCnt', { n: st.n }) + ' · ' + t('lgSumNet') + ' ' + lgMoney(st.net, true)) : t('lgEntrySub');
-  return `<button type="button" class="lg-entry" id="lgEntry"><span class="lg-entry-ico" aria-hidden="true">📒</span><span class="lg-entry-txt"><span class="lg-entry-title">${esc(t('lgLedgerFull'))}</span><span class="lg-entry-sub">${esc(sub)}</span></span><span class="lg-entry-go" aria-hidden="true">›</span></button>`;
-}
 function ledgerSearchItem(){
   return { key: 'ledger', type: 'ledger', raw: 'ledger', typeLabel: t('searchTypeLedger'), title: t('lgLedgerFull'), sub: t('lgEntrySub'),
     hay: ['경조사비', '장부', '축의금', '조의금', '부의금', '수입', '지출', '낸 돈', '받은 돈', '순차액', '내역', '경조사', '경조사비 장부',
@@ -1927,14 +1931,12 @@ function renderLedger(){
 }
 
 function openLedger(){
-  ledgerOpen = true;
   lgDelId = null;
-  switchTab('manual');
+  switchTab('ledger');
 }
 function closeLedger(){
   ledgerOpen = false; lgFormOpen = false; lgEditId = null; lgDelId = null; lgQ = ''; lgType = 'all';
-  renderManual();
-  try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch(e){ window.scrollTo(0, 0); }
+  switchTab('home');
 }
 
 function ledgerFormReset(){
@@ -2010,7 +2012,6 @@ function bindLedger(){
   const amtIn = $('#lgAmt'); if (amtIn) amtIn.addEventListener('input', e => { const v = String(e.target.value || '').replace(/[^0-9]/g, '').slice(0, 11); if (e.target.value !== v) e.target.value = v; });
   const sc = $('#lgSearch'); if (sc) sc.addEventListener('input', e => { lgQ = e.target.value; lgDelId = null; renderLedger(); });
   const scc = $('#lgSearchClear'); if (scc) scc.addEventListener('click', () => { lgQ = ''; renderLedger(); const el = $('#lgSearch'); if (el) el.focus(); });
-  const ml = $('#manList'); if (ml) ml.addEventListener('click', e => { if (e.target.closest('#lgEntry')) openLedger(); });
   const panel = $('#ledgerPanel');
   if (!panel) return;
   panel.addEventListener('click', e => {
@@ -2084,7 +2085,7 @@ const SESS = {
 
 let LANG = store.get('w365_lang') === 'en' ? 'en' : 'ko';
 let THEME = (function(){ const th = store.get('w365_theme'); return (th === 'light' || th === 'dark' || th === 'auto') ? th : 'auto'; })();
-const TABS = ['home', 'speech', 'manual', 'mind', 'seat'];
+const TABS = ['home', 'speech', 'manual', 'mind', 'seat', 'ledger'];
 const MAN_UI_KEYS = { greet: 'manGreet', contact: 'manContact', work: 'manWork', visit: 'manVisit', dinner: 'manDinner', ceremony: 'manCeremony', global: 'manGlobal' };
 const FIX_UI_KEYS = { greet: 'fixGreet', report: 'fixReport', call: 'fixCall', decline: 'fixDecline', relation: 'fixRelation' };
 
@@ -2893,11 +2894,6 @@ function renderSpeech(){
 function bmKey(id){ return 'w365_b|' + id; }
 function chkKey(id, idx){ return 'w365_c|' + id + '|' + idx; }
 function renderManual(){
-  const chipsEl = $('#manChips'), listEl = $('#manList'), panel = $('#ledgerPanel');
-  if (panel) {
-    if (ledgerOpen) { chipsEl.classList.add('hidden'); listEl.classList.add('hidden'); panel.classList.remove('hidden'); renderLedger(); return; }
-    panel.classList.add('hidden'); chipsEl.classList.remove('hidden'); listEl.classList.remove('hidden');
-  }
   const chips = [{ k: 'all', label: t('manAll') }, { k: 'fav', label: t('manFav') }].concat(MAN_CATS.map(c => ({ k: c, label: t(MAN_UI_KEYS[c]) })));
   $('#manChips').innerHTML = chips.map(c => `<button type="button" class="chip sm${manCat === c.k ? ' active' : ''}" data-mcat="${c.k}">${esc(c.label)}</button>`).join('');
   let list = MANUALS.slice();
@@ -2905,7 +2901,6 @@ function renderManual(){
   else if (manCat !== 'all') list = list.filter(m => m.cat === manCat);
   if (!list.length) { $('#manList').innerHTML = `<div class="mn-empty">${esc(t('emptyFav'))}</div>`; return; }
   let html = '';
-  if (manCat === 'all' || manCat === 'ceremony') html += ledgerEntryHtml();
   html += list.map(m => {
     const open = !!openMan[m.id];
     const bm = store.get(bmKey(m.id)) === '1';
@@ -3075,11 +3070,13 @@ function renderTab(tab){
   else if (tab === 'speech') renderSpeech();
   else if (tab === 'manual') renderManual();
   else if (tab === 'mind') { renderMind(); renderGuide(); }
+  else if (tab === 'ledger') renderLedger();
 }
 function renderAll(){ SEARCH_INDEX = []; ensureIndex(); TABS.forEach(renderTab); }
 function switchTab(tab, opts){
   if (TABS.indexOf(tab) < 0) tab = 'home';
   activeTab = tab;
+  ledgerOpen = (tab === 'ledger');
   try { SESS.set('w365_tab', tab); } catch(e){}
   $$('.tab').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
   TABS.forEach(x => { const v = document.getElementById('view-' + x); if (v) v.classList.toggle('hidden', x !== tab); });
@@ -3095,7 +3092,7 @@ function bindEvents(){
   if (mqDark && mqDark.addEventListener) mqDark.addEventListener('change', () => { if (THEME === 'auto') applyTheme(); });
 
   /* tabs */
-  $('#tabNav').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; if (b.dataset.tab === 'manual') ledgerOpen = false; switchTab(b.dataset.tab); });
+  $('#tabNav').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; if (b.dataset.tab !== 'ledger' && ledgerOpen) { lgFormOpen = false; lgEditId = null; lgDelId = null; } switchTab(b.dataset.tab); });
 
   /* search */
   $('#searchInput').addEventListener('input', e => { searchQ = e.target.value; renderSearch(); renderKwChips(); });
@@ -3143,7 +3140,7 @@ function bindEvents(){
     if (cp) { copyText(cp.dataset.copy, cp); return; }
 
     const goto = tgt.closest('[data-goto]');
-    if (goto) { if (goto.dataset.goto === 'ledger') { openLedger(); } else { ledgerOpen = false; switchTab(goto.dataset.goto); } return; }
+    if (goto) { if (goto.dataset.goto === 'ledger') openLedger(); else switchTab(goto.dataset.goto); return; }
 
     const res = tgt.closest('.res-card[data-res]');
     if (res) { jumpToResult(res.dataset.res); return; }
