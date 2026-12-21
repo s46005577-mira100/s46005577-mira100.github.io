@@ -742,10 +742,10 @@
   <div class="tabs-wrap" id="tabBar">
     <nav class="tabs" role="tablist" id="tabNav" aria-label="직장365">
       <button type="button" class="tab active" data-tab="home" role="tab" aria-selected="true" data-i18n="tabHome">🏠 홈</button>
-      <button type="button" class="tab" data-tab="seat" role="tab" aria-selected="false" data-i18n="tabSeat">🗺️ 상석</button>
       <button type="button" class="tab" data-tab="speech" role="tab" aria-selected="false" data-i18n="tabSpeech">💬 화법</button>
       <button type="button" class="tab" data-tab="manual" role="tab" aria-selected="false" data-i18n="tabManual">📋 매뉴얼</button>
       <button type="button" class="tab" data-tab="mind" role="tab" aria-selected="false" data-i18n="tabMind">🧭 마인드</button>
+      <button type="button" class="tab" data-tab="seat" role="tab" aria-selected="false" data-i18n="tabSeat">🗺️ 상석</button>
     </nav>
   </div>
 
@@ -2084,7 +2084,7 @@ const SESS = {
 
 let LANG = store.get('w365_lang') === 'en' ? 'en' : 'ko';
 let THEME = (function(){ const th = store.get('w365_theme'); return (th === 'light' || th === 'dark' || th === 'auto') ? th : 'auto'; })();
-const TABS = ['home', 'seat', 'speech', 'manual', 'mind'];
+const TABS = ['home', 'speech', 'manual', 'mind', 'seat'];
 const MAN_UI_KEYS = { greet: 'manGreet', contact: 'manContact', work: 'manWork', visit: 'manVisit', dinner: 'manDinner', ceremony: 'manCeremony', global: 'manGlobal' };
 const FIX_UI_KEYS = { greet: 'fixGreet', report: 'fixReport', call: 'fixCall', decline: 'fixDecline', relation: 'fixRelation' };
 
@@ -2687,10 +2687,10 @@ function renderKwChips(){
 }
 function renderQuick(){
   const tiles = [
-    { tab: 'seat', name: 'quickSeat', sub: 'quickSeatSub' },
     { tab: 'speech', name: 'quickSpeech', sub: 'quickSpeechSub' },
     { tab: 'manual', name: 'quickManual', sub: 'quickManualSub' },
-    { tab: 'mind', name: 'quickMind', sub: 'quickMindSub' }
+    { tab: 'mind', name: 'quickMind', sub: 'quickMindSub' },
+    { tab: 'seat', name: 'quickSeat', sub: 'quickSeatSub' }
   ];
   let html = tiles.map(x => `<button type="button" class="quick-tile" data-goto="${x.tab}"><span class="quick-name">${esc(t(x.name))}</span><span class="quick-sub">${esc(t(x.sub))}</span></button>`).join('');
   html += `<button type="button" class="quick-tile quick-wide" data-goto="ledger"><span class="quick-tile-txt"><span class="quick-name">📒 ${esc(t('quickLedger'))}</span><span class="quick-sub">${esc(t('quickLedgerSub'))}</span></span><span class="quick-go" aria-hidden="true">›</span></button>`;
