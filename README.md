@@ -1,7 +1,8 @@
-# 365 Series — 공식 안내 홈페이지
+# 365 Series — 공식 안내 홈페이지 (mira365.kr)
 
 365 시리즈 다섯 앱(작심365 · 아이케어365 · 두뇌365 · 포춘365 · 직장365)을 소개하는 정적 홈페이지입니다.
-`https://s46005577-mira100.github.io/` (GitHub Pages, `main` 브랜치 루트)에 배포됩니다.
+`https://mira365.kr/` (GitHub Pages, `main` 브랜치 루트, `CNAME` = `mira365.kr`)에 배포됩니다.
+포춘365 웹 체험은 별도 저장소(`s46005577-mira100/fortune365`)가 `https://mira365.kr/fortune365/` 로 게시됩니다.
 
 ## 구성
 
@@ -11,29 +12,33 @@ assets/og.png         공유용 Open Graph 이미지 (1200×630)
 assets/favicon-*.png  파비콘
 assets/apps/<앱>/icon.png          앱 아이콘 (256×256)
 assets/apps/<앱>/shots/shotN.webp  상세 모달용 스크린샷 (9:16)
-README.md · robots.txt · sitemap.xml · .nojekyll
+README.md · robots.txt · sitemap.xml · .nojekyll · CNAME
 ```
 
 ## 기능
 
-- 라이트 / 다크 모드 (시스템 설정 자동 감지 + 수동 전환, `localStorage` 저장)
-- 한국어 / English 전환 (`lang` 속성·문서 제목·메타 설명까지 갱신)
-- 320px(갤럭시 Z 폴드2 접은 화면) · 412px · 1280px 반응형, 가로 넘침 없음
-- 앱 카드·히어로 아이콘 클릭 시 상세 모달(주요 기능·스크린샷 갤러리·링크), `#app-<id>` 딥링크 지원
-- 포춘365는 `https://s46005577-mira100.github.io/fortune365/` 로 바로 연결
+- **히어로 & 인터랙티브 앱 스테이지**: 3·6·5 시그니처 악센트, 핵심 지표 3종(전용 앱 5 · 기기 내 저장 100% · 광고·추적 0) 카운트업, 아이콘 호버/선택 시 한 줄 미리보기와 상세 보기·체험 연결
+- **다섯 개의 앱 컬렉션**: 앱 카드 클릭 시 상세 모달(주요 기능·스크린샷 갤러리·링크), `#app-<id>` 딥링크 지원
+- **시간대별 365 루틴**: `아침 07:30` · `오후 14:00` · `퇴근 18:30` · `주말·특별한 날` 탭 전환(키보드 좌우 이동 지원). 카드 클릭 시 상세 모달 또는 포춘365 웹 체험으로 이동
+- **브랜드 스토리 · 원칙 · 출시 로드맵 (`#about`)**: 제작 스토리, 세 가지 원칙, 다섯 앱의 출시 단계(비공개 테스트 3 · 웹 체험 1 · 출시 준비 1)
+- **FAQ 아코디언 (`#faq`)**: 무료·광고 여부, 기기 내 저장, JSON 백업, 테스터 참여, 출시 일정 5문항
+- **문의 & 원클릭 공유 (`#contact`)**: 이메일 주소·홈페이지 링크 원클릭 복사(`navigator.clipboard` + `execCommand('copy')` 폴백)와 토스트 피드백, 메일 보내기 버튼
+- 라이트 / 다크 모드(시스템 설정 자동 감지 + 수동 전환, `localStorage` 저장)
+- 한국어 / English 전환(`lang` 속성·문서 제목·메타 설명까지 갱신)
+- 320px(갤럭시 Z 폴드2 접은 화면) · 412px · 768px · 1280px 반응형, 가로 넘침 없음
+- 포춘365는 `https://mira365.kr/fortune365/` 로 바로 연결
 - 개인정보처리방침: 작심365 · 아이케어365 · 두뇌365 (Google Sites)
 - 문의: s46005577@gmail.com
 
 ## 고치기
 
-1. `index.html` 안의 `APPS` 배열(앱 이름·소개·기능·상태·링크)과 `I18N` 객체(화면 문구)를 수정합니다.
+1. `index.html` 안의 `APPS` · `ROUTINES` · `FAQ` · `ROADMAP` 배열과 `I18N` 객체(화면 문구)를 수정합니다.
 2. 스크린샷은 `assets/apps/<앱>/shots/`에 `shot1.webp` … 순서로 넣고, `APPS[].shots` 개수를 맞춥니다.
 3. `main` 브랜치에 커밋·푸시하면 GitHub Pages가 자동으로 다시 배포합니다.
+   배포 확인: `gh api repos/s46005577-mira100/s46005577-mira100.github.io/pages --jq .status` → `built`
 
-## 나중에 개인 도메인(.kr / .com) 연결하기
+## 도메인
 
-1. GitHub 저장소 → **Settings → Pages → Custom domain** 에 도메인을 입력하고 Save.
-2. 도메인 등록기관 DNS에서 사용자 페이지용 A 레코드(`185.199.108.153`, `185.199.109.153`,
-   `185.199.110.153`, `185.199.111.153`) 또는 `www` CNAME(`s46005577-mira100.github.io`)을 설정합니다.
-3. 인증서가 발급되면 **Enforce HTTPS** 를 켭니다.
-4. 저장소 루트에 CNAME 파일이 자동 생성되며, `index.html` 의 `canonical`·`og:url`·`og:image` 주소를 새 도메인으로 바꿔 주세요.
+- `CNAME` 파일과 도메인 등록기관 DNS(A 레코드 4개 또는 `www` CNAME)로 `mira365.kr`을 연결합니다.
+- `index.html` 의 `canonical` · `og:url` · `og:image` 주소를 도메인에 맞게 유지합니다.
+- `robots.txt` 와 `sitemap.xml` 은 `https://mira365.kr/` 기준입니다.
