@@ -3,13 +3,14 @@
 365 시리즈 다섯 앱(작심365 · 아이케어365 · 두뇌365 · 포춘365 · 직장365)을 소개하는 정적 홈페이지입니다.
 `https://mira365.kr/` (GitHub Pages, `main` 브랜치 루트, `CNAME` = `mira365.kr`)에 배포됩니다.
 포춘365 웹 체험은 별도 저장소(`s46005577-mira100/fortune365`)가 `https://mira365.kr/fortune365/` 로 게시됩니다.
-작심365·아이케어365·두뇌365 웹 체험판은 이 저장소의 하위 폴더(`jaksim365/` · `eyecare365/` · `brain365/`)로 함께 게시됩니다.
+작심365·아이케어365·두뇌365 웹 체험판은 이 저장소의 하위 폴더(`try/jaksim365/` · `eyecare365/` · `brain365/`)로 함께 게시됩니다.
+(참고: 공개 저장소 `s46005577-mira100/jaksim365`의 Pi Next Hackathon 사이트가 `https://mira365.kr/jaksim365/` 경로를 쓰고 있어, 작심365 웹 체험판만 `try/jaksim365/`에 둡니다.)
 
 ## 구성
 
 ```
 index.html            단일 페이지 (스타일·스크립트 포함, 외부 빌드 도구 불필요)
-jaksim365/            작심365 웹 체험판 (index.html + guide_0~5.png + guide_audio.mp3, 공유용 10가지 기본 습관·개인정보 없음)
+try/jaksim365/        작심365 웹 체험판 (index.html + guide_0~5.png + guide_audio.mp3, 공유용 10가지 기본 습관·개인정보 없음)
 eyecare365/           아이케어365 웹 체험판 (index.html 단일 파일)
 brain365/             두뇌365 웹 체험판 (index.html 단일 파일)
 assets/og.png         공유용 Open Graph 이미지 (1200×630)
@@ -31,7 +32,7 @@ README.md · robots.txt · sitemap.xml · .nojekyll · CNAME
 - 한국어 / English 전환(`lang` 속성·문서 제목·메타 설명까지 갱신)
 - 320px(갤럭시 Z 폴드2 접은 화면) · 412px · 768px · 1280px 반응형, 가로 넘침 없음
 - 작심365 · 아이케어365 · 두뇌365 · 포춘365는 웹에서 바로 체험 가능
-  - 작심365 → `https://mira365.kr/jaksim365/` (공유용 버전 기반, 개인 습관표·기록 없음)
+  - 작심365 → `https://mira365.kr/try/jaksim365/` (공유용 버전 기반, 개인 습관표·기록 없음)
   - 아이케어365 → `https://mira365.kr/eyecare365/`
   - 두뇌365 → `https://mira365.kr/brain365/`
   - 포춘365 → `https://mira365.kr/fortune365/`
