@@ -475,6 +475,56 @@
   .lg-del-btns .btn{min-height:42px;padding:0 14px;font-size:14px;}
   .lg-empty{padding:22px 14px;text-align:center;color:var(--muted);font-size:15px;line-height:1.6;background:var(--surface);border:1px dashed var(--line);border-radius:16px;}
 
+  /* Ledger 전체 조회 compact list + CSV 내려받기·올리기 */
+  .lg-find{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .lg-find .lg-search-row{flex:1 1 220px;min-width:0;}
+  .lg-io-row{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin-left:auto;}
+  .lg-io-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--navy);font-size:13.5px;font-weight:800;letter-spacing:-0.01em;cursor:pointer;white-space:nowrap;transition:transform .12s ease-out,background .15s ease-out;}
+  .lg-io-btn:active{transform:scale(.96);}
+  .lg-io-msg{margin:0 0 10px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--good-soft);color:var(--ink);font-size:13.5px;font-weight:700;line-height:1.45;overflow-wrap:anywhere;}
+  .lg-io-msg.err{background:var(--bad-soft);color:var(--bad);}
+
+  .lg-summary.compact{padding:12px 14px 10px;margin-bottom:10px;border-radius:18px;}
+  .lg-summary.compact .lg-sum-v{font-size:17px;}
+  .lg-summary.compact .lg-sum-net{margin-top:8px;padding-top:8px;}
+  .lg-summary.compact .lg-sum-net .lg-sum-v{font-size:21px;}
+  .lg-tools.compact{padding:10px;margin-bottom:10px;}
+  .lg-tools.compact .lg-type-chips{margin-bottom:8px;}
+  .lg-cmp{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;}
+  .lg-cmp-head{display:none;}
+  .lg-cmp-row{display:grid;grid-template-columns:max-content minmax(0,max-content) minmax(0,1fr) auto;grid-template-areas:"name name name amt" "date kind memo memo";align-items:baseline;column-gap:5px;row-gap:1px;padding:8px 12px 9px;border-top:1px solid var(--line);min-width:0;}
+  .lg-cmp-head + .lg-cmp-row{border-top:none;}
+  .lg-cmp-name{grid-area:name;min-width:0;font-size:15.5px;font-weight:800;letter-spacing:-0.01em;line-height:1.4;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .lg-cmp-amt{grid-area:amt;justify-self:end;font-size:15.5px;font-weight:900;letter-spacing:-0.01em;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink);}
+  .lg-cmp-amt.in{color:var(--good);}
+  .lg-cmp-date{grid-area:date;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .lg-cmp-date::after{content:"·";margin-left:5px;color:var(--faint);font-weight:600;}
+  .lg-cmp-kind{grid-area:kind;display:inline-flex;align-items:baseline;gap:4px;min-width:0;font-size:12.5px;font-weight:600;line-height:1.45;color:var(--muted);white-space:nowrap;}
+  .lg-cmp-kind.has-memo::after{content:"·";margin-left:2px;color:var(--faint);}
+  .lg-cmp-dir{font-weight:800;flex:none;}
+  .lg-cmp-dir.in{color:var(--good);}
+  .lg-cmp-ev{min-width:0;overflow:hidden;text-overflow:ellipsis;}
+  .lg-cmp-memo{grid-area:memo;min-width:0;font-size:12.5px;font-weight:600;line-height:1.45;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  @media (min-width:660px){
+    .lg-summary.compact{display:flex;align-items:center;gap:10px 20px;padding:10px 16px;border-radius:16px;}
+    .lg-summary.compact .lg-sum-grid{flex:1 1 auto;display:flex;align-items:baseline;gap:20px;min-width:0;}
+    .lg-summary.compact .lg-sum-cell{flex-direction:row;align-items:baseline;gap:6px;}
+    .lg-summary.compact .lg-sum-net{margin-top:0;padding-top:0;border-top:none;flex:0 0 auto;align-items:baseline;gap:6px;flex-wrap:nowrap;}
+    .lg-summary.compact .lg-sum-cnt{margin-left:8px;}
+    .lg-tools.compact{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;}
+    .lg-tools.compact .lg-type-chips{margin-bottom:0;}
+    .lg-cmp-head{display:grid;grid-template-columns:96px minmax(80px,1fr) minmax(150px,1.3fr) minmax(0,1.7fr) minmax(96px,auto);align-items:center;column-gap:12px;padding:8px 14px;background:var(--surface-2);font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.01em;}
+    .lg-cmp-head span:last-child{text-align:right;}
+    .lg-cmp-row{grid-template-columns:96px minmax(80px,1fr) minmax(150px,1.3fr) minmax(0,1.7fr) minmax(96px,auto);grid-template-areas:"date name kind memo amt";align-items:center;column-gap:12px;row-gap:0;padding:7px 14px;min-height:40px;}
+    .lg-cmp-name{font-size:15px;}
+    .lg-cmp-amt{justify-self:auto;text-align:right;font-size:15px;}
+    .lg-cmp-date{font-size:13px;}
+    .lg-cmp-date::after{content:none;}
+    .lg-cmp-kind{font-size:13px;gap:5px;}
+    .lg-cmp-kind.has-memo::after{content:none;}
+    .lg-cmp-memo{font-size:13.5px;}
+  }
+
   .lg-people{padding:14px;margin-bottom:12px;}
   .lg-people-h{margin:0 0 6px;font-size:15.5px;font-weight:900;letter-spacing:-0.01em;}
   .lg-person{padding:10px 0;border-top:1px solid var(--line);min-width:0;}
@@ -939,15 +989,24 @@
         </div>
         <div class="lg-summary" id="lgSummary" aria-live="polite"></div>
 
-        <div class="card lg-tools">
+        <div class="card lg-tools" id="lgTools">
           <div class="chip-row lg-type-chips" id="lgTypeChips" role="group" data-i18n-aria="lgFilterAria" aria-label="내역 필터"></div>
-          <div class="search-row lg-search-row">
-            <span class="search-ico" aria-hidden="true">🔍</span>
-            <label class="sr" for="lgSearch" data-i18n="lgSearchAria">경조사비 내역 검색</label>
-            <input id="lgSearch" class="search-input" type="search" autocomplete="off" enterkeyhint="search" data-i18n-ph="lgSearchPh" placeholder="이름·행사·메모 검색 (예: 홍길동, 결혼)">
-            <button type="button" id="lgSearchClear" class="search-clear hidden" data-i18n-aria="clearAria" aria-label="검색어 지우기">✕</button>
+          <div class="lg-find">
+            <div class="search-row lg-search-row">
+              <span class="search-ico" aria-hidden="true">🔍</span>
+              <label class="sr" for="lgSearch" data-i18n="lgSearchAria">경조사비 내역 검색</label>
+              <input id="lgSearch" class="search-input" type="search" autocomplete="off" enterkeyhint="search" data-i18n-ph="lgSearchPh" placeholder="이름·행사·메모 검색 (예: 홍길동, 결혼)">
+              <button type="button" id="lgSearchClear" class="search-clear hidden" data-i18n-aria="clearAria" aria-label="검색어 지우기">✕</button>
+            </div>
+            <div class="lg-io-row">
+              <button type="button" class="lg-io-btn" id="lgExport">⬇ <span data-i18n="lgExport">내려받기</span></button>
+              <button type="button" class="lg-io-btn" id="lgImport">⬆ <span data-i18n="lgImport">올리기</span></button>
+              <input type="file" id="lgImportFile" class="sr" accept=".csv,.json,text/csv,application/json" tabindex="-1" aria-hidden="true">
+            </div>
           </div>
         </div>
+
+        <div id="lgIoMsg" class="lg-io-msg hidden" role="status" aria-live="polite"></div>
 
         <div id="lgPeople" class="hidden"></div>
 
@@ -1068,7 +1127,18 @@ const UI = {
     quickLedger: '경조사비 장부', quickLedgerSub: '낸 돈·받은 돈·순차액 한눈에',
     lgLedgerFull: '경조사비 장부', lgEntrySub: '낸 돈·받은 돈과 순차액을 한눈에', lgBack: '홈으로',
     lgSumIn: '받은 돈', lgSumOut: '낸 돈', lgSumNet: '순차액', lgSumCnt: '총 {n}건',
-    lgTypeAll: '전체', lgTypeOut: '지출(낸 돈)', lgTypeIn: '수입(받은 돈)', lgFilterAria: '내역 필터',
+    lgTypeAll: '전체 조회', lgTypeOut: '지출(낸 돈)', lgTypeIn: '수입(받은 돈)', lgFilterAria: '내역 필터',
+    lgColKind: '구분·행사', lgColAmt: '금액',
+    lgExport: '내려받기', lgImport: '올리기',
+    lgExpDone: '경조사 내역 {n}건을 CSV로 내려받았습니다.', lgExpEmpty: '내려받을 경조사 내역이 없어요.',
+    lgExpFilteredNote: '(필터와 관계없이 전체 기준)',
+    lgExpFail: '파일 내려받기가 막혀 CSV 내용을 열었어요. 길게 눌러 복사해 엑셀에 붙여 넣어 주세요.',
+    lgImpEmpty: '파일이 비어 있어요. 내역이 들어 있는 CSV나 JSON 파일을 골라 주세요.',
+    lgImpTooBig: '파일이 너무 커요. 2MB 이하의 CSV나 JSON 파일을 골라 주세요.',
+    lgImpReadErr: '파일을 읽지 못했어요. 다시 시도해 주세요.',
+    lgImpFormat: '파일을 읽을 수 없어요. 경조사 장부 CSV나 JSON 형식인지 확인해 주세요.',
+    lgImpNoRows: '가져올 경조사 내역을 찾지 못했어요. 날짜·이름·금액 열이 있는지 확인해 주세요.',
+    lgImpAdded: '내역 {n}건을 추가했습니다.', lgImpDup: '중복 {n}건은 건너뛰었습니다.', lgImpBad: '형식이 맞지 않는 {n}건은 건너뛰었습니다.', lgImpNone: '추가할 새 내역이 없습니다.',
     lgSearchAria: '경조사비 내역 검색', lgSearchPh: '이름·행사·메모 검색 (예: 홍길동, 결혼)', lgFilterCount: '보이는 내역 {n}건',
     lgAdd: '내역 추가', lgEdit: '내역 수정', lgSave: '저장',
     lgDir: '구분', lgDirOut: '지출 · 낸 돈', lgDirIn: '수입 · 받은 돈',
@@ -1077,7 +1147,7 @@ const UI = {
     lgErrName: '이름을 입력해 주세요.', lgErrAmt: '금액을 숫자로 입력해 주세요.', lgErrDate: '날짜를 확인해 주세요.',
     lgSavedAdd: '내역을 추가했습니다.', lgSavedEdit: '내역을 수정했습니다.', lgDeleted: '내역을 삭제했습니다.',
     lgEditBtn: '수정', lgDelBtn: '삭제', lgDelAsk: '이 내역을 삭제할까요?', lgDelYes: '삭제',
-    lgEmptyAll: '아직 기록한 경조사비 내역이 없어요. 내역 추가로 첫 기록을 남겨 보세요.', lgEmptyFilter: '조건에 맞는 내역이 없어요.', lgEmptySearch: "'{q}'에 맞는 내역이 없어요.",
+    lgEmptyAll: '아직 기록한 경조사비 내역이 없어요. 지출(낸 돈)이나 수입(받은 돈) 탭에서 첫 기록을 남겨 보세요.', lgEmptyFilter: '조건에 맞는 내역이 없어요.', lgEmptySearch: "'{q}'에 맞는 내역이 없어요.",
     lgPeopleTitle: '인물별 합계', lgPersonLine: '받은 돈 {i} · 낸 돈 {o} · {n}건', lgInTag: '수입', lgOutTag: '지출',
     seatLegend1: '최상석', seatLegend2: '상석', seatLegend3: '말석·안내자',
     elevOne: '버튼 한쪽', elevTwo: '버튼 양쪽',
@@ -1133,7 +1203,18 @@ const UI = {
     quickLedger: 'Gift ledger', quickLedgerSub: 'Given, received and net at a glance',
     lgLedgerFull: 'Gift ledger', lgEntrySub: 'Track money given and received at a glance', lgBack: 'Home',
     lgSumIn: 'Received', lgSumOut: 'Given', lgSumNet: 'Net', lgSumCnt: '{n} in total',
-    lgTypeAll: 'All', lgTypeOut: 'Given (out)', lgTypeIn: 'Received (in)', lgFilterAria: 'Entry filter',
+    lgTypeAll: 'View all', lgTypeOut: 'Given (out)', lgTypeIn: 'Received (in)', lgFilterAria: 'Entry filter',
+    lgColKind: 'Type · Event', lgColAmt: 'Amount',
+    lgExport: 'Export', lgImport: 'Import',
+    lgExpDone: 'Exported {n} entries as CSV.', lgExpEmpty: 'There are no entries to export.',
+    lgExpFilteredNote: '(all entries, regardless of filter)',
+    lgExpFail: 'Download was blocked, so the CSV text is open. Press and hold to copy it into a spreadsheet.',
+    lgImpEmpty: 'The file is empty. Choose a CSV or JSON file that contains entries.',
+    lgImpTooBig: 'The file is too large. Choose a CSV or JSON file under 2 MB.',
+    lgImpReadErr: 'Could not read the file. Please try again.',
+    lgImpFormat: 'Could not read this file. Check that it is a gift ledger CSV or JSON.',
+    lgImpNoRows: 'No ledger entries found to import. Check that the file has date, name and amount columns.',
+    lgImpAdded: 'Added {n} entries.', lgImpDup: 'Skipped {n} duplicates.', lgImpBad: 'Skipped {n} invalid rows.', lgImpNone: 'No new entries to add.',
     lgSearchAria: 'Search ledger entries', lgSearchPh: 'Search name, event or memo (e.g. Kim, wedding)', lgFilterCount: '{n} matching',
     lgAdd: 'Add entry', lgEdit: 'Edit entry', lgSave: 'Save',
     lgDir: 'Type', lgDirOut: 'Given', lgDirIn: 'Received',
@@ -1142,7 +1223,7 @@ const UI = {
     lgErrName: 'Please enter a name.', lgErrAmt: 'Please enter an amount in numbers.', lgErrDate: 'Please check the date.',
     lgSavedAdd: 'Entry added.', lgSavedEdit: 'Entry updated.', lgDeleted: 'Entry deleted.',
     lgEditBtn: 'Edit', lgDelBtn: 'Delete', lgDelAsk: 'Delete this entry?', lgDelYes: 'Delete',
-    lgEmptyAll: 'No gift ledger entries yet. Tap Add entry to record your first one.', lgEmptyFilter: 'No entries match this filter.', lgEmptySearch: "No entries match '{q}'.",
+    lgEmptyAll: 'No gift ledger entries yet. Add your first one from the Given (out) or Received (in) tab.', lgEmptyFilter: 'No entries match this filter.', lgEmptySearch: "No entries match '{q}'.",
     lgPeopleTitle: 'Totals by person', lgPersonLine: 'Received {i} · Given {o} · {n}', lgInTag: 'Income', lgOutTag: 'Expense',
     seatLegend1: 'Top seat', seatLegend2: 'Second seat', seatLegend3: 'Lowest / host',
     elevOne: 'Buttons on one side', elevTwo: 'Buttons on both sides',
@@ -1857,6 +1938,7 @@ function renderLedger(){
   const st = ledgerStats(all);
   const list = ledgerFiltered(all);
   const q = lgQ.trim();
+  const isAll = lgType === 'all';
 
   const types = [{ k: 'all', label: t('lgTypeAll') }, { k: 'out', label: t('lgTypeOut') }, { k: 'in', label: t('lgTypeIn') }];
   $('#lgTypeChips').innerHTML = types.map(x => `<button type="button" class="chip${lgType === x.k ? ' active' : ''}" data-lgtype="${x.k}" aria-pressed="${lgType === x.k}">${esc(x.label)}</button>`).join('');
@@ -1870,6 +1952,9 @@ function renderLedger(){
       <div class="lg-sum-cell"><span class="lg-sum-k">${esc(t('lgSumOut'))}</span><span class="lg-sum-v">${esc(lgMoney(st.exp, false))}</span></div>
     </div>
     <div class="lg-sum-net"><span class="lg-sum-k">${esc(t('lgSumNet'))}</span><span class="lg-sum-v ${netCls}">${esc(lgMoney(st.net, true))}</span><span class="lg-sum-cnt">${esc(t('lgSumCnt', { n: st.n }))}</span></div>`;
+  $('#lgSummary').classList.toggle('compact', isAll);
+  const toolsCard = $('#lgTools'); if (toolsCard) toolsCard.classList.toggle('compact', isAll);
+  const formCard = $('#lgFormCard'); if (formCard) formCard.classList.toggle('hidden', isAll);
 
   const pp = $('#lgPeople');
   if (q && list.length) {
@@ -1894,6 +1979,25 @@ function renderLedger(){
     lw.innerHTML = `<div class="lg-empty">${esc(t('lgEmptyAll'))}</div>`;
   } else if (!list.length) {
     lw.innerHTML = `<div class="lg-empty">${esc(q ? t('lgEmptySearch', { q: q }) : t('lgEmptyFilter'))}</div>`;
+  } else if (isAll) {
+    let html = '';
+    if (q) html += `<div class="lg-count">${esc(t('lgFilterCount', { n: list.length }))}</div>`;
+    html += `<div class="lg-cmp" id="lgCmpList">`;
+    html += `<div class="lg-cmp-head" aria-hidden="true"><span>${esc(t('lgDate'))}</span><span>${esc(t('lgName'))}</span><span>${esc(t('lgColKind'))}</span><span>${esc(t('lgMemo'))}</span><span>${esc(t('lgColAmt'))}</span></div>`;
+    html += list.map(r => {
+      const ev = lgLabel(LG_EVS, r.ev);
+      const dirTag = r.dir === 'in' ? t('lgInTag') : t('lgOutTag');
+      const amount = r.dir === 'in' ? lgMoney(r.amt, true) : lgMoney(-r.amt, true);
+      return `<div class="lg-cmp-row" data-lg-row="${esc(r.id)}">
+        <span class="lg-cmp-date">${esc(r.date || '—')}</span>
+        <span class="lg-cmp-name">${esc(r.name)}</span>
+        <span class="lg-cmp-kind${r.memo ? ' has-memo' : ''}"><span class="lg-cmp-dir ${r.dir}">${esc(dirTag)}</span><span class="lg-cmp-ev">${esc(ev)}</span></span>
+        <span class="lg-cmp-memo">${esc(r.memo || '')}</span>
+        <span class="lg-cmp-amt ${r.dir}">${esc(amount)}</span>
+      </div>`;
+    }).join('');
+    html += `</div>`;
+    lw.innerHTML = html;
   } else {
     let html = '';
     if (q || lgType !== 'all') html += `<div class="lg-count">${esc(t('lgFilterCount', { n: list.length }))}</div>`;
@@ -1932,15 +2036,17 @@ function renderLedger(){
 
 function openLedger(){
   lgDelId = null;
+  const im = $('#lgIoMsg'); if (im) { im.classList.add('hidden'); im.textContent = ''; im.classList.remove('err'); }
   switchTab('ledger');
 }
 function closeLedger(){
   ledgerOpen = false; lgFormOpen = false; lgEditId = null; lgDelId = null; lgQ = ''; lgType = 'all';
+  const im = $('#lgIoMsg'); if (im) { im.classList.add('hidden'); im.textContent = ''; im.classList.remove('err'); }
   switchTab('home');
 }
 
-function ledgerFormReset(){
-  lgSel = { dir: 'out', rel: 'work', ev: 'other' };
+function ledgerFormReset(dir){
+  lgSel = { dir: dir === 'in' ? 'in' : 'out', rel: 'work', ev: 'other' };
   const d = $('#lgDate'); if (d) d.value = todayStr();
   const n = $('#lgName'); if (n) n.value = '';
   const a = $('#lgAmt'); if (a) a.value = '';
@@ -1958,7 +2064,7 @@ function ledgerOpenForm(id){
     $('#lgMemo').value = rec.memo || '';
   } else {
     lgEditId = null;
-    ledgerFormReset();
+    ledgerFormReset(lgType === 'in' ? 'in' : 'out');
   }
   lgFormOpen = true; lgDelId = null;
   const err = $('#lgErr'); if (err) err.textContent = '';
@@ -1986,11 +2092,13 @@ function ledgerSave(e){
     const old = ledgerRecords().find(r => r.id === lgEditId);
     if (old && old.ts) rec.ts = old.ts;
     store.set(lgKey(lgEditId), JSON.stringify(rec));
+    if (lgType !== 'all' && rec.dir !== lgType) lgType = rec.dir;
     toast(t('lgSavedEdit'));
   } else {
     const id = 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     store.set(lgKey(id), JSON.stringify(rec));
-    lgType = 'all'; lgQ = '';
+    lgQ = '';
+    if (lgType !== 'all' && lgSel.dir !== lgType) lgType = lgSel.dir;
     toast(t('lgSavedAdd'));
   }
   lgFormOpen = false; lgEditId = null; lgDelId = null;
@@ -2002,6 +2110,204 @@ function ledgerDelete(id){
   lgDelId = null;
   toast(t('lgDeleted'));
   renderLedger();
+}
+
+/* ---------- Ledger CSV 내려받기 · 올리기 (CSV/JSON) ---------- */
+function lgCsvCell(v){
+  const s = String(v == null ? '' : v);
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function lgCsvDate(){
+  const d = new Date();
+  return '' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+}
+function lgShowIoMsg(text, isErr){
+  const el = $('#lgIoMsg'); if (!el) return;
+  el.textContent = text;
+  el.classList.remove('hidden');
+  el.classList.toggle('err', !!isErr);
+}
+function ledgerExportCsv(){
+  const all = ledgerRecords();
+  if (!all.length) { toast(t('lgExpEmpty')); lgShowIoMsg(t('lgExpEmpty'), true); return; }
+  const head = ['날짜', '구분', '이름', '관계', '행사', '금액', '메모'];
+  const lines = [head.join(',')];
+  all.forEach(r => {
+    lines.push([r.date, r.dir === 'in' ? '수입' : '지출', r.name, lgLabel(LG_RELS, r.rel), lgLabel(LG_EVS, r.ev), r.amt, r.memo].map(lgCsvCell).join(','));
+  });
+  const csv = '\uFEFF' + lines.join('\r\n') + '\r\n';
+  const filename = 'work365_경조사장부_' + lgCsvDate() + '.csv';
+  let clicked = false;
+  try {
+    if (window.Blob && window.URL && URL.createObjectURL) {
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.rel = 'noopener'; a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      clicked = true;
+      setTimeout(() => { try { a.parentNode && a.parentNode.removeChild(a); } catch(e){} try { URL.revokeObjectURL(url); } catch(e){} }, 4000);
+    }
+  } catch(e){ clicked = false; }
+  if (clicked) {
+    const filtered = (lgType !== 'all' || lgQ.trim()) && ledgerFiltered(all).length !== all.length;
+    toast(t('lgExpDone', { n: all.length }));
+    lgShowIoMsg(t('lgExpDone', { n: all.length }) + (filtered ? ' ' + t('lgExpFilteredNote') : ''), false);
+  } else {
+    toast(t('lgExpFail'));
+    lgShowIoMsg(t('lgExpFail'), true);
+    try { openCopySheet(csv, null); } catch(e){}
+  }
+}
+function lgParseCsv(text){
+  const rows = []; let row = [], cell = '', inQ = false;
+  for (let i = 0; i < text.length; i++){
+    const ch = text[i];
+    if (inQ){
+      if (ch === '"'){ if (text[i + 1] === '"'){ cell += '"'; i++; } else inQ = false; }
+      else cell += ch;
+    } else if (ch === '"'){ inQ = true; }
+    else if (ch === ','){ row.push(cell); cell = ''; }
+    else if (ch === '\n'){ row.push(cell); rows.push(row); row = []; cell = ''; }
+    else if (ch !== '\r'){ cell += ch; }
+  }
+  if (cell !== '' || row.length){ row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(c => String(c).trim() !== ''));
+}
+function lgNormDate(v){
+  const s = String(v == null ? '' : v).trim();
+  const m = s.match(/^(\d{4})[.\-\/]?\s*(\d{1,2})[.\-\/]?\s*(\d{1,2})\.?$/);
+  if (!m) return '';
+  const y = +m[1], mo = +m[2], d = +m[3];
+  const dt = new Date(y, mo - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return '';
+  return m[1] + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+}
+function lgDirKey(v){
+  const s = String(v == null ? '' : v).trim().toLowerCase();
+  if (!s) return '';
+  if (s === 'in' || s === '+' || s.indexOf('수입') >= 0 || s.indexOf('받은') >= 0 || s.indexOf('income') >= 0 || s.indexOf('received') >= 0) return 'in';
+  if (s === 'out' || s === '-' || s.indexOf('지출') >= 0 || s.indexOf('낸') >= 0 || s.indexOf('expense') >= 0 || s.indexOf('given') >= 0) return 'out';
+  return '';
+}
+function lgLabelToKey(list, v){
+  const s = String(v == null ? '' : v).trim().toLowerCase();
+  if (!s) return 'other';
+  const hit = list.find(x => x.k === s || String(x.l.ko).toLowerCase() === s || String(x.l.en).toLowerCase() === s);
+  return hit ? hit.k : 'other';
+}
+function lgCsvHeaderKey(h){
+  const v = String(h == null ? '' : h).replace(/^\uFEFF/, '').trim().toLowerCase().replace(/\s+/g, '');
+  if (/^(날짜|일자|일시|date)$/.test(v)) return 'date';
+  if (/^(구분|구분\(수입\/지출\)|type|kind|direction)$/.test(v)) return 'dir';
+  if (/^(이름|성명|name)$/.test(v)) return 'name';
+  if (/^(관계|relation|relationship|rel)$/.test(v)) return 'rel';
+  if (/^(행사|경조사|event|ev)$/.test(v)) return 'ev';
+  if (/^(금액|금액\(원\)|amount|amt|price)$/.test(v)) return 'amt';
+  if (/^(메모|비고|memo|note|remark)$/.test(v)) return 'memo';
+  return '';
+}
+function lgPick(row, keys){
+  for (let i = 0; i < keys.length; i++){
+    const k = keys[i];
+    if (row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== '') return row[k];
+  }
+  return '';
+}
+function lgNormalizeRecord(o){
+  if (!o || typeof o !== 'object') return null;
+  const name = String(lgPick(o, ['name', '이름', '성명'])).trim().slice(0, 60);
+  const date = lgNormDate(lgPick(o, ['date', '날짜', '일자', '일시']));
+  const amt = parseInt(String(lgPick(o, ['amt', 'amount', '금액', '금액(원)', 'price'])).replace(/[^0-9]/g, '') || '0', 10);
+  if (!name || !date || !(amt > 0)) return null;
+  const dir = lgDirKey(lgPick(o, ['dir', 'type', 'kind', '구분'])) || 'out';
+  const rel = lgLabelToKey(LG_RELS, lgPick(o, ['rel', 'relation', 'relationship', '관계']));
+  const ev = lgLabelToKey(LG_EVS, lgPick(o, ['ev', 'event', '행사', '경조사']));
+  const memo = String(lgPick(o, ['memo', 'note', '메모', '비고'])).trim().slice(0, 120);
+  return { dir: dir, date: date, name: name, rel: rel, ev: ev, amt: amt, memo: memo };
+}
+function lgRowsFromCsv(text){
+  const rows = lgParseCsv(text);
+  if (!rows.length) return [];
+  const keys = rows[0].map(lgCsvHeaderKey);
+  let map = {}, start = 0;
+  if (keys.filter(Boolean).length >= 2) {
+    keys.forEach((k, i) => { if (k && map[k] === undefined) map[k] = i; });
+    start = 1;
+  } else {
+    if (rows[0].length < 5) return null;
+    map = { date: 0, dir: 1, name: 2, rel: 3, ev: 4, amt: 5, memo: 6 };
+    start = 0;
+  }
+  const out = [];
+  for (let i = start; i < rows.length; i++){
+    const r = rows[i], o = {};
+    Object.keys(map).forEach(k => { const idx = map[k]; o[k] = r[idx] === undefined ? '' : r[idx]; });
+    out.push(o);
+  }
+  return out;
+}
+function lgRowsFromJson(text){
+  let obj = null;
+  try { obj = JSON.parse(text); } catch(e){ return null; }
+  const out = [];
+  const add = x => { if (x && typeof x === 'object' && !Array.isArray(x)) out.push(x); };
+  const take = o => {
+    if (Array.isArray(o)) { o.forEach(add); return; }
+    if (!o || typeof o !== 'object') return;
+    if (Array.isArray(o.entries)) { o.entries.forEach(add); return; }
+    if (Array.isArray(o.ledger)) { o.ledger.forEach(add); return; }
+    if (Array.isArray(o.records)) { o.records.forEach(add); return; }
+    if (o.data && typeof o.data === 'object') {
+      const keys = Object.keys(o.data).filter(k => k.indexOf('w365_e|') === 0);
+      if (keys.length) { keys.forEach(k => { try { const v = o.data[k]; add(typeof v === 'string' ? JSON.parse(v) : v); } catch(e){} }); return; }
+      if (Array.isArray(o.data)) { o.data.forEach(add); return; }
+    }
+    if (o.name !== undefined || o['이름'] !== undefined) add(o);
+  };
+  take(obj);
+  return out;
+}
+function ledgerImportFile(file){
+  if (!file) return;
+  if (!file.size) { toast(t('lgImpEmpty')); lgShowIoMsg(t('lgImpEmpty'), true); return; }
+  if (file.size > 2 * 1024 * 1024) { toast(t('lgImpTooBig')); lgShowIoMsg(t('lgImpTooBig'), true); return; }
+  let fr;
+  try { fr = new FileReader(); } catch(e){ toast(t('lgImpReadErr')); lgShowIoMsg(t('lgImpReadErr'), true); return; }
+  fr.onerror = () => { toast(t('lgImpReadErr')); lgShowIoMsg(t('lgImpReadErr'), true); };
+  fr.onload = () => { ledgerImportText(String(fr.result == null ? '' : fr.result)); };
+  try { fr.readAsText(file, 'utf-8'); } catch(e){ toast(t('lgImpReadErr')); lgShowIoMsg(t('lgImpReadErr'), true); }
+}
+function ledgerImportText(rawIn){
+  const raw = String(rawIn || '').replace(/^\uFEFF/, '').trim();
+  if (!raw) { toast(t('lgImpEmpty')); lgShowIoMsg(t('lgImpEmpty'), true); return; }
+  const isJson = raw.charAt(0) === '{' || raw.charAt(0) === '[';
+  const rows = isJson ? lgRowsFromJson(raw) : lgRowsFromCsv(raw);
+  if (rows === null) { toast(t('lgImpFormat')); lgShowIoMsg(t('lgImpFormat'), true); return; }
+  if (!rows.length) { toast(t('lgImpNoRows')); lgShowIoMsg(t('lgImpNoRows'), true); return; }
+  const existing = ledgerRecords();
+  const seen = {};
+  existing.forEach(r => { seen[[r.date, r.dir, r.name.trim(), r.amt, r.ev].join('|')] = true; });
+  let added = 0, dup = 0, bad = 0;
+  const baseTs = Date.now();
+  rows.forEach((row, idx) => {
+    const rec = lgNormalizeRecord(row);
+    if (!rec) { bad++; return; }
+    const sig = [rec.date, rec.dir, rec.name, rec.amt, rec.ev].join('|');
+    if (seen[sig]) { dup++; return; }
+    seen[sig] = true;
+    const id = 'e' + baseTs.toString(36) + idx.toString(36) + Math.random().toString(36).slice(2, 5);
+    store.set(lgKey(id), JSON.stringify({ dir: rec.dir, date: rec.date, name: rec.name, rel: rec.rel, ev: rec.ev, amt: rec.amt, memo: rec.memo, ts: baseTs + idx }));
+    added++;
+  });
+  const parts = [added ? t('lgImpAdded', { n: added }) : t('lgImpNone')];
+  if (dup) parts.push(t('lgImpDup', { n: dup }));
+  if (bad) parts.push(t('lgImpBad', { n: bad }));
+  const text = parts.join(' · ');
+  toast(text);
+  lgShowIoMsg(text, !added && !dup && bad > 0);
+  if (added) renderLedger();
 }
 
 function bindLedger(){
@@ -2020,12 +2326,20 @@ function bindLedger(){
     const rel = tg.closest('[data-lgrel]'); if (rel) { lgSel.rel = rel.dataset.lgrel; renderLedger(); return; }
     const ev = tg.closest('[data-lgev]'); if (ev) { lgSel.ev = ev.dataset.lgev; renderLedger(); return; }
     const qa = tg.closest('[data-lgamt]'); if (qa) { const el = $('#lgAmt'); if (el) el.value = qa.dataset.lgamt; const er = $('#lgErr'); if (er) er.textContent = ''; return; }
-    const ty = tg.closest('#lgTypeChips [data-lgtype]'); if (ty) { lgType = ty.dataset.lgtype; lgDelId = null; renderLedger(); return; }
+    const ty = tg.closest('#lgTypeChips [data-lgtype]');
+    if (ty) {
+      const nt = ty.dataset.lgtype;
+      if (nt !== lgType) { lgType = nt; lgDelId = null; if (nt === 'all') { lgFormOpen = false; lgEditId = null; } }
+      renderLedger(); return;
+    }
     const ed = tg.closest('[data-lg-edit]'); if (ed) { ledgerOpenForm(ed.dataset.lgEdit); return; }
     const dl = tg.closest('[data-lg-del]'); if (dl) { lgDelId = dl.dataset.lgDel; renderLedger(); return; }
     const dn = tg.closest('[data-lg-delno]'); if (dn) { lgDelId = null; renderLedger(); return; }
     const dok = tg.closest('[data-lg-delok]'); if (dok) { ledgerDelete(dok.dataset.lgDelok); return; }
   });
+  const ex = $('#lgExport'); if (ex) ex.addEventListener('click', ledgerExportCsv);
+  const im = $('#lgImport'); if (im) im.addEventListener('click', () => { const f = $('#lgImportFile'); if (f) f.click(); });
+  const imf = $('#lgImportFile'); if (imf) imf.addEventListener('change', e => { const f = e.target.files && e.target.files[0]; try { ledgerImportFile(f); } finally { e.target.value = ''; } });
 }
 
 /* ---------- Commute audio tracks (5 offline MP3 narrations) ---------- */
