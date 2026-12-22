@@ -626,7 +626,7 @@ var UI = {
     pStartCustom: '이 원고로 시작', pFromTemplates: '템플릿에서 고르기', pFromToday: '오늘의 낭독으로 연습',
     pChange: '원고 바꾸기', pPlay: '시작', pPause: '일시정지', pResume: '계속', pReset: '처음으로',
     pSpeed: '속도', pFont: '글자', pSizeDown: '글자 작게', pSizeUp: '글자 크게', pTargetLabel: '목표',
-    pPauses: '끊어 읽기 · 숨', pOn: '켜짐', pOff: '꺼짐', pBreathMark: '숨', pLegPause: '짧게 끊기', pLegBreath2: '쉬기',
+    pPauses: '끊어 읽기 · 들숨', pOn: '켜짐', pOff: '꺼짐', pBreathMark: '들숨', pLegPause: '짧게 끊기', pLegBreath2: '',
     pReady: '시작을 누르면 스크롤과 타이머가 함께 움직여요.',
     pGuiding: '목표 시간에 맞춰 자동으로 스크롤하고 있어요.',
     pWarnInline: '10초 남았어요 — 마무리 문장으로 들어가세요.',
@@ -733,7 +733,7 @@ var UI = {
     pStartCustom: 'Use this script', pFromTemplates: 'Browse templates', pFromToday: "Practise today's passage",
     pChange: 'Change script', pPlay: 'Start', pPause: 'Pause', pResume: 'Resume', pReset: 'Restart',
     pSpeed: 'Speed', pFont: 'Text', pSizeDown: 'Smaller text', pSizeUp: 'Larger text', pTargetLabel: 'Target',
-    pPauses: 'Pauses', pOn: 'On', pOff: 'Off', pBreathMark: 'breath', pLegPause: 'pause', pLegBreath2: '',
+    pPauses: 'Pauses · inhale', pOn: 'On', pOff: 'Off', pBreathMark: 'inhale', pLegPause: 'pause', pLegBreath2: '',
     pReady: 'Press Start and the scroll and timer run together.',
     pGuiding: 'Scrolling automatically to match your target time.',
     pWarnInline: '10 seconds left — move to your closing line.',
@@ -2730,11 +2730,14 @@ function pfShortMark(){ return '<span class="pp-s" aria-hidden="true"></span>'; 
 function pfBreathMark(){ return '<span class="pp-b" aria-hidden="true">// ' + esc(t('pBreathMark')) + '</span>'; }
 function pfDecorate(text){
   var s = String(text || '');
-  var out = [], clause = 0, i = 0, n = s.length;
+  var out = [], clause = 0, i = 0, n = s.length, need = true;
   var CLOSERS = /["'”’)\]}»]/;
   while(i < n){
     var ch = s.charAt(i);
-    if(ch === '\n'){ out.push('\n'); clause = 0; i++; continue; }
+    if(ch === '\n'){ out.push('\n'); clause = 0; need = true; i++; continue; }
+    if(/\s/.test(ch)){ out.push(esc(ch)); i++; continue; }
+    /* inhale badge sits once at each sentence start (first sentence, after a sentence end, and at a new paragraph) */
+    if(need){ out.push(pfBreathMark()); need = false; clause = 0; }
     if(clause >= 8 && pfLeadAt(s, i) > 0){
       out.push(pfShortMark()); clause = 0;
     }
@@ -2746,7 +2749,7 @@ function pfDecorate(text){
       var nextP = k < n ? s.charAt(k) : '';
       if((k >= n || /\s/.test(nextP)) && pfSentenceOk(s, i, j)){
         for(var a = i; a < k; a++) out.push(esc(s.charAt(a)));
-        out.push(pfBreathMark()); clause = 0; i = k; continue;
+        need = true; clause = 0; i = k; continue; /* next sentence's start gets the badge; nothing is added after the final sentence */
       }
     }
     if(ch === ',' || ch === '，'){
@@ -2769,8 +2772,9 @@ function pfDecorate(text){
 function pfLegendHtml(){
   var bar = '<span class="lg-b" aria-hidden="true"></span>';
   var br = '<span class="lg-breath" aria-hidden="true">// ' + esc(t('pBreathMark')) + '</span>';
-  if(S.lang === 'en') return bar + ' ' + esc(t('pLegPause')) + ' <span class="lg-dot">·</span> ' + br;
-  return bar + ' ' + esc(t('pLegPause')) + ' <span class="lg-dot">·</span> ' + br + ' ' + esc(t('pLegBreath2'));
+  var tail = t('pLegBreath2');
+  if(S.lang === 'en' || !tail) return bar + ' ' + esc(t('pLegPause')) + ' <span class="lg-dot">·</span> ' + br;
+  return bar + ' ' + esc(t('pLegPause')) + ' <span class="lg-dot">·</span> ' + br + ' ' + esc(tail);
 }
 function pfApplyPauses(){
   var on = S.pf.pauses !== false;
