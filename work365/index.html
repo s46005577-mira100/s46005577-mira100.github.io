@@ -388,6 +388,11 @@
   .set-block{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;}
   .set-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
   .set-label{font-size:14.5px;font-weight:800;color:var(--ink);}
+  .set-select{-webkit-appearance:none;appearance:none;min-height:44px;max-width:100%;padding:0 38px 0 14px;border-radius:13px;border:1.5px solid var(--line);background-color:var(--surface-2);color:var(--ink);font-family:inherit;font-size:14.5px;font-weight:800;letter-spacing:-0.01em;line-height:1.25;cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234E5A6E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 13px center;}
+  .set-select:focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+  :root[data-theme="dark"] .set-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23B6C1D2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");}
   .reset-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap;}
   .confirm-box{margin-top:10px;padding:12px 13px;border-radius:14px;background:var(--bad-soft);border:1px solid var(--line);}
   .confirm-box p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink);font-weight:600;}
@@ -732,6 +737,7 @@
   .how-text { font-size: 15px; }
   .how-num { font-size: 14px; }
   .set-label { font-size: 15.5px; }
+  .set-select { font-size: 15.5px; }
   .confirm-box p { font-size: 15.5px; }
   .lg-entry-title { font-size: 18px; }
   .lg-entry-sub { font-size: 15px; }
@@ -947,6 +953,17 @@
               <button type="button" class="seg-btn" data-settheme="light" data-i18n="themeLight">라이트</button>
               <button type="button" class="seg-btn" data-settheme="dark" data-i18n="themeDark">다크</button>
             </div>
+          </div>
+          <div class="set-row">
+            <label class="set-label" for="startTabSel" data-i18n="setStartTab">앱 열 때 시작 화면</label>
+            <select id="startTabSel" class="set-select" data-i18n-aria="setStartTab" aria-label="앱 열 때 시작 화면">
+              <option value="home" data-i18n="startTab_home">홈</option>
+              <option value="speech" data-i18n="startTab_speech">화법</option>
+              <option value="manual" data-i18n="startTab_manual">매뉴얼</option>
+              <option value="mind" data-i18n="startTab_mind">마인드</option>
+              <option value="seat" data-i18n="startTab_seat">상석</option>
+              <option value="ledger" data-i18n="startTab_ledger">경조사장부</option>
+            </select>
           </div>
         </div>
         <p class="note" data-i18n="sourceNote"></p>
@@ -1175,6 +1192,8 @@ const UI = {
     how7t: '데이터 보관', how7d: '모든 기록은 이 기기의 저장소에만 저장됩니다. JSON으로 백업·복원하거나 초기화할 수 있습니다.',
     how8t: '경조사비 장부', how8d: '상단의 경조사장부 탭이나 홈의 경조사비 장부 타일에서 엽니다. 낸 돈(지출)과 받은 돈(수입)을 기록하면 합계·순차액과 인물별 주고받은 내역을 바로 보고, 경조사비·장부·축의금·조의금·수입·지출로 검색해도 열립니다.',
     setLang: '언어', setTheme: '테마', themeAuto: '자동', themeLight: '라이트', themeDark: '다크',
+    setStartTab: '앱 열 때 시작 화면', startTab_home: '홈', startTab_speech: '화법', startTab_manual: '매뉴얼', startTab_mind: '마인드', startTab_seat: '상석', startTab_ledger: '경조사장부',
+    startTabToast: "시작 화면이 '{tab}'{josa} 설정되었습니다.",
     backupTitle: '데이터 백업 · 복원', backupDesc: '즐겨찾기, 체크리스트, 퀴즈 기록, 자가진단 점수, 경조사비 장부 내역을 JSON으로 내보내 보관하거나 다시 불러올 수 있습니다.',
     backupExport: '내보내기', backupPaste: '불러오기', backupRestore: '복원하기',
     backupMsgExport: '백업 내용을 내보냈습니다. 아래 내용을 복사해 보관해도 됩니다.', backupMsgPasteHint: '백업 JSON을 붙여넣고 복원하기를 누르세요.',
@@ -1251,6 +1270,8 @@ const UI = {
     how7t: 'Your data', how7d: 'Everything is stored only on this device. Export or restore a JSON backup, or reset it here.',
     how8t: 'Gift ledger', how8d: 'Open it from the Ledger tab at the top, or from the Gift ledger tile on Home. Record gifts given and received to see totals, the net balance and per-person history at once — search “ledger”, “gift”, “income” or “expense” to jump to it.',
     setLang: 'Language', setTheme: 'Theme', themeAuto: 'Auto', themeLight: 'Light', themeDark: 'Dark',
+    setStartTab: 'Start screen on open', startTab_home: 'Home', startTab_speech: 'Speech', startTab_manual: 'Manual', startTab_mind: 'Mindset', startTab_seat: 'Seating', startTab_ledger: 'Ledger',
+    startTabToast: "Start screen set to '{tab}'.",
     backupTitle: 'Backup & Restore', backupDesc: 'Export your saved items, checklists, quiz record, self-check scores and gift ledger entries as JSON, and load them back later.',
     backupExport: 'Export', backupPaste: 'Load backup', backupRestore: 'Restore',
     backupMsgExport: 'Backup exported. You can also copy the text below to keep it.', backupMsgPasteHint: 'Paste a backup JSON and tap Restore.',
@@ -2400,6 +2421,16 @@ const SESS = {
 let LANG = store.get('w365_lang') === 'en' ? 'en' : 'ko';
 let THEME = (function(){ const th = store.get('w365_theme'); return (th === 'light' || th === 'dark' || th === 'auto') ? th : 'auto'; })();
 const TABS = ['home', 'speech', 'manual', 'mind', 'seat', 'ledger'];
+const START_TAB_KEY = 'w365_start_tab';
+function getStartTab(){ const v = store.get(START_TAB_KEY); return (v && TABS.indexOf(v) >= 0) ? v : 'home'; }
+function hasBatchimKo(s){ if (!s) return false; const c = s.charCodeAt(s.length - 1); return c >= 0xAC00 && c <= 0xD7A3 && ((c - 0xAC00) % 28) !== 0; }
+function setStartTab(v){
+  if (TABS.indexOf(v) < 0) v = 'home';
+  store.set(START_TAB_KEY, v);
+  const ss = $('#startTabSel'); if (ss) ss.value = v;
+  const name = t('startTab_' + v);
+  toast(t('startTabToast', { tab: name, josa: hasBatchimKo(name) ? '으로' : '로' }));
+}
 const MAN_UI_KEYS = { greet: 'manGreet', contact: 'manContact', work: 'manWork', visit: 'manVisit', dinner: 'manDinner', ceremony: 'manCeremony', global: 'manGlobal' };
 const FIX_UI_KEYS = { greet: 'fixGreet', report: 'fixReport', call: 'fixCall', decline: 'fixDecline', relation: 'fixRelation' };
 
@@ -3330,6 +3361,7 @@ function renderGuide(){
   $('#howList').innerHTML = html;
   $$('#langSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === LANG));
   $$('#themeSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.settheme === THEME));
+  const ss = $('#startTabSel'); if (ss) ss.value = getStartTab();
 }
 function w365Keys(){ return store.keys('w365_'); }
 function backupExport(){
@@ -3537,6 +3569,9 @@ function bindEvents(){
     if (cb.checked) store.set(chkKey(id, idx), '1'); else store.del(chkKey(id, idx));
   });
 
+  /* settings */
+  $('#startTabSel').addEventListener('change', function(){ setStartTab(this.value); });
+
   /* backup & reset */
   $('#backupExport').addEventListener('click', backupExport);
   $('#backupPaste').addEventListener('click', backupPaste);
@@ -3574,6 +3609,7 @@ function init(){
   let start = 'home';
   const st = SESS.get('w365_tab');
   if (st && TABS.indexOf(st) >= 0) start = st;
+  else start = getStartTab();
   switchTab(start, { scroll: false });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
