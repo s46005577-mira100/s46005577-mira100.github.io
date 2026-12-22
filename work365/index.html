@@ -554,7 +554,7 @@
     .mn-head{padding:4px 2px 4px 2px;}
     .brand h1{font-size:27px;}
     .today-date{font-size:13px;}
-    .tab{font-size:13.5px;}
+    .tab{font-size:13px;padding:0 2px;letter-spacing:-0.02em;}
     .hero{padding:14px 14px 14px;border-radius:20px;}
     .hero-title{font-size:20px;}
     .hero-body{font-size:15px;}
@@ -748,7 +748,7 @@
       <button type="button" class="tab" data-tab="manual" role="tab" aria-selected="false" data-i18n="tabManual">📋 매뉴얼</button>
       <button type="button" class="tab" data-tab="mind" role="tab" aria-selected="false" data-i18n="tabMind">🧭 마인드</button>
       <button type="button" class="tab" data-tab="seat" role="tab" aria-selected="false" data-i18n="tabSeat">🗺️ 상석</button>
-      <button type="button" class="tab" data-tab="ledger" role="tab" aria-selected="false" data-i18n="tabLedger">📒 장부</button>
+      <button type="button" class="tab" data-tab="ledger" role="tab" aria-selected="false" data-i18n="tabLedger">📒 경조사장부</button>
     </nav>
   </div>
 
@@ -1055,7 +1055,7 @@ function bi(ko, en){ return { ko: ko, en: en }; }
 const UI = {
   ko: {
     brandName: '직장', todayLocale: 'ko',
-    tabHome: '🏠 홈', tabSeat: '🗺️ 상석', tabSpeech: '💬 화법', tabManual: '📋 매뉴얼', tabMind: '🧭 마인드', tabLedger: '📒 장부',
+    tabHome: '🏠 홈', tabSeat: '🗺️ 상석', tabSpeech: '💬 화법', tabManual: '📋 매뉴얼', tabMind: '🧭 마인드', tabLedger: '📒 경조사장부',
     searchAria: '키워드 검색', searchPh: '상석, 조의금, 수고… 3초 검색', clearAria: '검색어 지우기', kwLabel: '자주 찾는 키워드',
     resultsFor: '검색 결과 {n}건', noResults: "'{q}'에 맞는 내용을 찾지 못했어요. 다른 키워드로 검색해 보세요.",
     tipLabel: '오늘의 직장생활 팁', listen: '듣기', commuteTitle: '🎧 출퇴근 이어듣기',
@@ -1103,7 +1103,7 @@ const UI = {
     how5t: '10대 덕목 자가진단', how5d: '1~5점으로 점검하면 레이더 차트와 맞춤 액션 팁을 보여 드립니다.',
     how6t: '출퇴근 오디오', how6d: '출퇴근 이어듣기로 5개 핵심 오디오 트랙을 차례로 듣거나, 홈에서 원하는 트랙을 바로 고를 수 있습니다. 카드의 듣기 버튼은 음성 읽기를 지원하는 환경에서는 문장을 읽고, 피클 앱에서는 주제에 맞는 트랙을 재생합니다. 배속과 이전·다음도 지원합니다.',
     how7t: '데이터 보관', how7d: '모든 기록은 이 기기의 저장소에만 저장됩니다. JSON으로 백업·복원하거나 초기화할 수 있습니다.',
-    how8t: '경조사비 장부', how8d: '상단의 장부 탭이나 홈의 경조사비 장부 타일에서 엽니다. 낸 돈(지출)과 받은 돈(수입)을 기록하면 합계·순차액과 인물별 주고받은 내역을 바로 보고, 경조사비·장부·축의금·조의금·수입·지출로 검색해도 열립니다.',
+    how8t: '경조사비 장부', how8d: '상단의 경조사장부 탭이나 홈의 경조사비 장부 타일에서 엽니다. 낸 돈(지출)과 받은 돈(수입)을 기록하면 합계·순차액과 인물별 주고받은 내역을 바로 보고, 경조사비·장부·축의금·조의금·수입·지출로 검색해도 열립니다.',
     setLang: '언어', setTheme: '테마', themeAuto: '자동', themeLight: '라이트', themeDark: '다크',
     backupTitle: '데이터 백업 · 복원', backupDesc: '즐겨찾기, 체크리스트, 퀴즈 기록, 자가진단 점수, 경조사비 장부 내역을 JSON으로 내보내 보관하거나 다시 불러올 수 있습니다.',
     backupExport: '내보내기', backupPaste: '불러오기', backupRestore: '복원하기',
