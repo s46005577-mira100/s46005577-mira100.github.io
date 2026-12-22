@@ -600,6 +600,71 @@
   .pl-rates button{min-height:40px;min-width:36px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,251,243,.18);background:transparent;color:rgba(255,251,243,.82);font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;}
   .pl-rates button.on{background:#FFFBF3;color:var(--navy-strong);border-color:transparent;}
 
+  /* Meeting & focus timer (회의·집중 타이머) */
+  .timer-chip{position:sticky;top:68px;z-index:35;display:flex;align-items:center;gap:6px;margin:0 0 10px;padding:4px 5px 4px 12px;border-radius:999px;min-width:0;max-width:100%;
+    background:linear-gradient(135deg,var(--g-dark-a),var(--g-dark-b));color:#FFFBF3;border:1px solid var(--gold-line);box-shadow:var(--shadow);}
+  .timer-chip-main{flex:1 1 auto;min-width:0;min-height:44px;display:flex;align-items:center;gap:7px;padding:0;border:none;border-radius:999px;background:transparent;color:#FFFBF3;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;text-align:left;transition:transform .12s ease-out;}
+  .timer-chip-main:active{transform:scale(.98);}
+  .timer-chip-ico{flex:none;font-size:15px;line-height:1;}
+  .timer-chip-rem{flex:none;font-size:16.5px;font-weight:900;letter-spacing:-0.01em;color:var(--gold-c);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .timer-chip-memo{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:14px;color:rgba(255,251,243,.92);}
+  .timer-chip-stop{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,251,243,.32);background:rgba(255,255,255,.10);color:#FFFBF3;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap;transition:transform .12s ease-out,background .15s ease-out;}
+  .timer-chip-stop:active{transform:scale(.95);}
+  @media (max-width:659px){ .timer-chip{top:116px;} }
+  @media (min-width:820px){ .timer-chip{top:72px;} }
+
+  .timer-card{margin-bottom:12px;}
+  .timer-sound{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:13.5px;}
+  .timer-sound.on{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold-deep);}
+  .timer-seg{margin-bottom:10px;}
+  .timer-presets{gap:6px;margin-bottom:10px;}
+  .timer-presets .chip{min-height:44px;padding:0 14px;font-size:14.5px;background:var(--surface-2);border-color:transparent;}
+  .timer-presets .chip.active{background:var(--navy);border-color:var(--navy);color:var(--on-navy);}
+  .timer-custom{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;}
+  .timer-label{font-size:13.5px;font-weight:800;color:var(--muted);letter-spacing:.01em;}
+  .timer-input{min-height:48px;border-radius:13px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-family:inherit;font-size:16px;font-weight:700;min-width:0;}
+  .timer-input:focus{outline:none;border-color:var(--navy-mid);}
+  .timer-input::placeholder{color:var(--faint);font-weight:500;}
+  .timer-num{width:96px;text-align:right;font-variant-numeric:tabular-nums;}
+  .timer-time{width:100%;max-width:190px;-webkit-appearance:none;appearance:none;text-align:left;font-variant-numeric:tabular-nums;}
+  .timer-unit{font-size:14px;font-weight:800;color:var(--muted);}
+  .timer-memo-row{margin-top:10px;min-width:0;}
+  .timer-memo{display:block;width:100%;font-weight:600;font-size:15.5px;}
+  .timer-action{display:flex;gap:8px;margin-top:10px;}
+  .timer-action .btn{flex:1 1 auto;min-height:48px;}
+  .timer-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+  .timer-list:empty{display:none;}
+  .timer-item{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"memo rem" "meta del";align-items:center;gap:0 10px;padding:5px 6px 5px 13px;border-radius:15px;background:var(--surface-2);border:1.5px solid var(--line);min-width:0;}
+  .timer-item.ringing{border-color:var(--gold-deep);background:var(--gold-soft);}
+  .timer-item-memo{grid-area:memo;min-width:0;font-size:15.5px;font-weight:800;letter-spacing:-0.01em;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .timer-item-rem{grid-area:rem;font-size:21px;font-weight:900;letter-spacing:-0.01em;line-height:1.2;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .timer-item-meta{grid-area:meta;min-width:0;padding:0 0 5px;font-size:13px;font-weight:700;color:var(--muted);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .timer-del{grid-area:del;justify-self:end;min-height:44px;padding:0 12px;border:none;border-radius:11px;background:transparent;color:var(--bad);font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap;transition:transform .12s ease-out;}
+  .timer-del:active{transform:scale(.95);}
+  .timer-foot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;}
+  .timer-notify{align-self:flex-start;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0;border:none;background:transparent;color:var(--ink);font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;text-align:left;}
+  .timer-switch{position:relative;flex:none;width:46px;height:28px;border-radius:999px;background:var(--surface-3);border:1.5px solid var(--line);transition:background .15s ease-out,border-color .15s ease-out;}
+  .timer-switch::after{content:"";position:absolute;left:2px;top:2px;width:21px;height:21px;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .15s ease-out;}
+  .timer-notify[aria-checked="true"] .timer-switch{background:var(--navy);border-color:var(--navy);}
+  .timer-notify[aria-checked="true"] .timer-switch::after{transform:translateX(18px);}
+  .timer-hint{margin:0;font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.5;overflow-wrap:anywhere;}
+  .timer-hint:empty{display:none;}
+  .timer-note{margin:0;font-size:13.5px;font-weight:700;color:var(--gold-deep);line-height:1.5;}
+
+  body.timer-ring-open{overflow:hidden;}
+  .timer-ring{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:18px;}
+  .timer-ring-backdrop{position:absolute;inset:0;background:rgba(7,14,28,.66);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fadeIn .18s ease-out;}
+  .timer-ring-panel{position:relative;width:100%;max-width:420px;border-radius:24px;padding:24px 20px 20px;text-align:center;color:#FFFBF3;background:linear-gradient(150deg,var(--g-dark-a) 0%,var(--g-dark-b) 55%,var(--g-dark-c) 100%);border:1px solid var(--gold-line);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);animation:popIn .22s ease-out;}
+  .timer-ring-ico{font-size:44px;line-height:1;animation:ringShake 1.2s ease-in-out infinite;}
+  @keyframes ringShake{0%,100%{transform:rotate(-8deg);}50%{transform:rotate(8deg);}}
+  .timer-ring-kicker{margin-top:10px;font-size:13.5px;font-weight:800;color:var(--gold-c);letter-spacing:.02em;}
+  .timer-ring-title{margin:6px 0 0;font-family:'Hahmlet','Pretendard',Georgia,serif;font-size:28px;font-weight:700;line-height:1.3;overflow-wrap:anywhere;word-break:keep-all;}
+  .timer-ring-sub{margin:8px 0 0;font-size:15.5px;font-weight:600;color:rgba(255,251,243,.9);}
+  .timer-ring-actions{display:flex;gap:8px;margin-top:18px;}
+  .timer-ring-actions .btn{flex:1 1 0;min-width:0;min-height:50px;font-size:15.5px;}
+  .timer-ring-actions .btn.soft{background:rgba(255,251,243,.14);color:#FFFBF3;border:1px solid rgba(255,251,243,.30);}
+  .timer-ring-actions .btn.primary{background:linear-gradient(135deg,var(--gold-a),var(--gold-c));color:#2B1B06;}
+
   @media (max-width:370px){
     .wrap{padding-left:12px;padding-right:12px;}
     .listen-btn{padding:0 10px;}
@@ -620,6 +685,12 @@
     .lg-tools{padding:10px;}
     .lg-row{padding:12px 12px;}
     .lg-row-amt{font-size:16px;}
+    .timer-item{padding:5px 4px 5px 11px;}
+    .timer-item-rem{font-size:19px;}
+    .timer-ring{padding:12px;}
+    .timer-ring-panel{padding:20px 14px 16px;}
+    .timer-ring-title{font-size:24px;}
+    .timer-ring-actions .btn{font-size:14px;padding:0 8px;white-space:normal;line-height:1.2;}
   }
   @media (max-width:419px){
     .lg-grid2{grid-template-columns:minmax(0,1fr);}
@@ -767,6 +838,17 @@
   .copy-sheet-hint { font-size: 15.5px; }
   .copy-sheet-text { font-size: 16.5px; }
   .toast { font-size: 15.5px; }
+  .timer-item-memo { font-size: 16.5px; }
+  .timer-item-rem { font-size: 23px; }
+  .timer-item-meta { font-size: 14px; }
+  .timer-label, .timer-unit, .timer-hint, .timer-note { font-size: 14.5px; }
+  .timer-notify { font-size: 15.5px; }
+  .timer-presets .chip { font-size: 15.5px; }
+  .timer-chip-rem { font-size: 18px; }
+  .timer-chip-memo { font-size: 15px; }
+  .timer-ring-title { font-size: 31px; }
+  .timer-ring-sub { font-size: 16.5px; }
+  .timer-ring-kicker { font-size: 14.5px; }
   .card, .search-card, .res-card, .commute-card, .fx-card, .tpl-card, .mn-card, .vt-card, .quick-tile, .lg-entry, .lg-row, .lg-tools, .lg-form-card, .lg-people, .seat-card { box-shadow: none; border: 1px solid var(--line); }
   .seat-svg-wrap { background: var(--surface); border: 1px solid var(--line); }
   .lg-entry, .commute-card, .quick-tile.quick-wide { border: 1px solid var(--gold-line); }
@@ -805,6 +887,11 @@
       <button type="button" class="tab" data-tab="seat" role="tab" aria-selected="false" data-i18n="tabSeat">🗺️ 상석</button>
       <button type="button" class="tab" data-tab="ledger" role="tab" aria-selected="false" data-i18n="tabLedger">📒 경조사장부</button>
     </nav>
+  </div>
+
+  <div id="timerChip" class="timer-chip hidden" role="region" data-i18n-aria="timerAria" aria-label="회의·집중 타이머">
+    <button type="button" class="timer-chip-main" id="timerChipMain"><span class="timer-chip-ico" aria-hidden="true">⏱</span><span class="timer-chip-rem" id="timerChipRem"></span><span class="timer-chip-memo" id="timerChipMemo"></span></button>
+    <button type="button" class="timer-chip-stop" id="timerChipStop" data-i18n="timerQuickStop">중지</button>
   </div>
 
   <main>
@@ -847,6 +934,54 @@
           <div class="track-picker" id="trackPicker">
             <div class="track-picker-label" id="trackPickLabel" data-i18n="trackPickLabel">원하는 트랙 바로 듣기</div>
             <div class="track-list" id="trackList" role="group" aria-labelledby="trackPickLabel"></div>
+          </div>
+        </div>
+
+        <div class="card timer-card" id="timerCard">
+          <div class="card-head">
+            <h2 class="card-h" data-i18n="timerTitle">⏱ 회의·집중 타이머</h2>
+            <button type="button" class="link-btn timer-sound" id="timerSoundTest" data-i18n="timerSoundTest">🔔 소리 미리 듣기</button>
+          </div>
+          <div class="seg timer-seg" id="timerSeg" role="tablist" data-i18n-aria="timerAria" aria-label="회의·집중 타이머">
+            <button type="button" class="seg-btn active" data-tmode="min" role="tab" aria-selected="true" data-i18n="timerModeMin">몇 분 후</button>
+            <button type="button" class="seg-btn" data-tmode="at" role="tab" aria-selected="false" data-i18n="timerModeAt">지정 시각</button>
+          </div>
+          <div id="timerPaneMin">
+            <div class="chip-row timer-presets" id="timerPresets" role="group" data-i18n-aria="timerPresetsAria" aria-label="빠른 선택">
+              <button type="button" class="chip timer-preset" data-min="10" data-i18n="timerPreset10">10분</button>
+              <button type="button" class="chip timer-preset" data-min="15" data-i18n="timerPreset15">15분</button>
+              <button type="button" class="chip timer-preset" data-min="30" data-i18n="timerPreset30">30분</button>
+              <button type="button" class="chip timer-preset" data-min="60" data-i18n="timerPreset60">60분</button>
+            </div>
+            <div class="timer-custom">
+              <label class="timer-label" for="timerMinInput" data-i18n="timerCustom">직접 입력</label>
+              <input id="timerMinInput" class="timer-input timer-num" type="number" inputmode="numeric" min="1" max="720" step="1" value="30" data-i18n-aria="timerMinAria" aria-label="분 직접 입력 (1~720분)">
+              <span class="timer-unit" data-i18n="timerMinUnit">분</span>
+            </div>
+          </div>
+          <div id="timerPaneAt" class="hidden">
+            <div class="timer-custom">
+              <label class="timer-label" for="timerAtInput" data-i18n="timerAtLabel">시각</label>
+              <input id="timerAtInput" class="timer-input timer-time" type="time" data-i18n-aria="timerAtAria" aria-label="알람 시각 선택">
+            </div>
+            <p class="timer-hint hidden" id="timerAtHint" role="status"></p>
+          </div>
+          <div class="timer-memo-row">
+            <label class="sr" for="timerMemo" data-i18n="timerMemoAria">알람 메모</label>
+            <input id="timerMemo" class="timer-input timer-memo" type="text" maxlength="40" autocomplete="off" data-i18n-ph="timerMemoPh" data-i18n-aria="timerMemoAria" placeholder="메모 (예: 주간 회의 · 선택)" aria-label="알람 메모">
+          </div>
+          <div class="timer-action">
+            <button type="button" class="btn primary" id="timerStartBtn">시작</button>
+          </div>
+          <p class="form-msg err" id="timerMsg" role="alert"></p>
+          <div class="timer-list" id="timerList"></div>
+          <div class="timer-foot">
+            <button type="button" class="timer-notify" id="timerNotifyToggle" role="switch" aria-checked="false">
+              <span class="timer-switch" aria-hidden="true"></span>
+              <span data-i18n="timerNotify">다른 탭에서도 알림 받기</span>
+            </button>
+            <p class="timer-hint" id="timerNotifyHint" role="status"></p>
+            <p class="timer-note" data-i18n="timerNote">이 브라우저 탭이 열려 있을 때 울립니다</p>
           </div>
         </div>
 
@@ -1119,6 +1254,20 @@
   </div>
 </div>
 
+<div id="timerRing" class="timer-ring hidden" role="alertdialog" aria-modal="true" aria-labelledby="timerRingTitle" aria-describedby="timerRingSub">
+  <div class="timer-ring-backdrop" id="timerRingBackdrop"></div>
+  <div class="timer-ring-panel">
+    <div class="timer-ring-ico" aria-hidden="true">⏰</div>
+    <div class="timer-ring-kicker" data-i18n="timerRingKicker">알람 시간입니다</div>
+    <h2 class="timer-ring-title" id="timerRingTitle"></h2>
+    <p class="timer-ring-sub" id="timerRingSub"></p>
+    <div class="timer-ring-actions">
+      <button type="button" class="btn soft" id="timerSnooze" data-i18n="timerSnooze">5분 뒤 다시</button>
+      <button type="button" class="btn primary" id="timerConfirm" data-i18n="timerOk">확인</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
 "use strict";
@@ -1204,6 +1353,20 @@ const UI = {
     commuteDescTracks: '5개 핵심 오디오 트랙을 1번부터 5번까지 차례로 들려드립니다.', trackPickLabel: '원하는 트랙 바로 듣기',
     audioTapResume: '재생 버튼을 눌러 이어 들으세요.',
     ttsUnsupported: '이 환경에서는 음성 읽어 주기를 지원하지 않아요.', ttsError: '음성을 재생할 수 없어요. 잠시 후 다시 시도해 주세요.', audioError: '오디오를 재생할 수 없어요. 잠시 후 다시 시도해 주세요.',
+    timerTitle: '⏱ 회의·집중 타이머', timerSoundTest: '🔔 소리 미리 듣기', timerSoundUnsupported: '이 브라우저에서는 소리를 낼 수 없어요.',
+    timerModeMin: '몇 분 후', timerModeAt: '지정 시각', timerPresetsAria: '빠른 선택', timerPreset10: '10분', timerPreset15: '15분', timerPreset30: '30분', timerPreset60: '60분',
+    timerCustom: '직접 입력', timerMinUnit: '분', timerMinAria: '분 직접 입력 (1~720분)', timerStart: '시작', timerAdd: '알람 추가',
+    timerAtLabel: '시각', timerAtAria: '알람 시각 선택', timerAtTomorrow: '내일 {hhmm}으로 설정됩니다',
+    timerMemoPh: '메모 (예: 주간 회의 · 선택)', timerMemoAria: '알람 메모', timerDefaultMemo: '타이머', timerDefaultMemoAt: '회의 알람',
+    timerNote: '이 브라우저 탭이 열려 있을 때 울립니다', timerNotify: '다른 탭에서도 알림 받기',
+    timerNotifyUnsupported: '이 환경에서는 브라우저 알림을 지원하지 않아요.', timerNotifyDenied: '브라우저 알림이 차단되어 있어요. 주소창의 알림 설정에서 허용해 주세요.',
+    timerNotifyFailed: '브라우저 알림을 켜지 못했어요. 잠시 후 다시 시도해 주세요.', timerNotifyOn: '다른 탭에서도 알림을 보내 드립니다.',
+    timerErrMin: '1~720 사이의 분을 입력해 주세요.', timerErrAt: '알람 시각을 선택해 주세요.', timerErrMax: '알람은 최대 5개까지 동시에 설정할 수 있어요.',
+    timerAddedMin: '{n}분 타이머를 시작했습니다. {hhmm}에 울립니다.', timerAddedAt: '{hhmm} 알람을 추가했습니다.', timerDeleted: '알람을 삭제했습니다.', timerStopped: '알람을 중지했습니다.', timerCleaned: '지난 알람 {n}개를 정리했습니다.',
+    timerTargetToday: '오늘 {hhmm}', timerTargetTomorrow: '내일 {hhmm}', timerTargetDate: '{m}/{d} {hhmm}',
+    timerDel: '삭제', timerDelAria: '{memo} 알람 삭제',
+    timerRingKicker: '알람 시간입니다', timerRingSub: '{when} 알람', timerSnooze: '5분 뒤 다시', timerOk: '확인', timerSnoozed: '5분 뒤에 다시 울립니다.',
+    timerChipGo: '홈 타이머로 이동', timerQuickStop: '중지', timerChipStopAria: '가장 빠른 알람 중지', timerAria: '회의·집중 타이머',
     searchTypeManual: '상황별 매뉴얼', searchTypeFix: '말실수 교정', searchTypeTpl: '보고 템플릿', searchTypeSeat: '상석 배치도', searchTypeVirtue: '10대 덕목', searchTypeLedger: '경조사비 장부'
   },
   en: {
@@ -1282,6 +1445,20 @@ const UI = {
     commuteDescTracks: 'Five curated audio tracks, played in order from 1 to 5.', trackPickLabel: 'Play a track now',
     audioTapResume: 'Tap play to continue listening.',
     ttsUnsupported: 'Speech playback is not supported in this environment.', ttsError: 'Could not play audio. Please try again.', audioError: 'Could not play the audio. Please try again.',
+    timerTitle: '⏱ Meeting & Focus Timer', timerSoundTest: '🔔 Test sound', timerSoundUnsupported: 'This browser cannot play the chime.',
+    timerModeMin: 'After minutes', timerModeAt: 'At a set time', timerPresetsAria: 'Quick choices', timerPreset10: '10 min', timerPreset15: '15 min', timerPreset30: '30 min', timerPreset60: '60 min',
+    timerCustom: 'Custom', timerMinUnit: 'min', timerMinAria: 'Enter minutes (1 to 720)', timerStart: 'Start', timerAdd: 'Add alarm',
+    timerAtLabel: 'Time', timerAtAria: 'Choose alarm time', timerAtTomorrow: 'That time has passed, so it will be set for tomorrow {hhmm}',
+    timerMemoPh: 'Memo (optional): Weekly meeting', timerMemoAria: 'Alarm memo', timerDefaultMemo: 'Timer', timerDefaultMemoAt: 'Meeting alarm',
+    timerNote: 'Rings while this browser tab stays open', timerNotify: 'Notify in other tabs too',
+    timerNotifyUnsupported: 'Browser notifications are not supported in this environment.', timerNotifyDenied: 'Browser notifications are blocked. Allow them in your browser site settings.',
+    timerNotifyFailed: 'Could not turn on browser notifications. Please try again.', timerNotifyOn: 'Browser notifications are on for your alarms.',
+    timerErrMin: 'Enter a number between 1 and 720.', timerErrAt: 'Choose an alarm time.', timerErrMax: 'You can have up to 5 alarms at once.',
+    timerAddedMin: 'Started a {n}-minute timer. It rings at {hhmm}.', timerAddedAt: 'Alarm added for {hhmm}.', timerDeleted: 'Alarm deleted.', timerStopped: 'Alarm stopped.', timerCleaned: 'Cleared {n} past alarm(s).',
+    timerTargetToday: 'Today {hhmm}', timerTargetTomorrow: 'Tomorrow {hhmm}', timerTargetDate: '{m}/{d} {hhmm}',
+    timerDel: 'Delete', timerDelAria: 'Delete {memo} alarm',
+    timerRingKicker: 'Time is up', timerRingSub: '{when} alarm', timerSnooze: 'Snooze 5 min', timerOk: 'OK', timerSnoozed: 'Will ring again in 5 minutes.',
+    timerChipGo: 'Open timer on Home', timerQuickStop: 'Stop', timerChipStopAria: 'Stop the earliest alarm', timerAria: 'Meeting and focus timer',
     searchTypeManual: 'Manual', searchTypeFix: 'Phrase fix', searchTypeTpl: 'Template', searchTypeSeat: 'Seating', searchTypeVirtue: 'Virtue', searchTypeLedger: 'Gift ledger'
   }
 };
@@ -2574,6 +2751,7 @@ function applyI18n(){
   const pr = $('#plRates'); if (pr) pr.setAttribute('aria-label', LANG === 'ko' ? '재생 속도' : 'Playback speed');
   const cd = $('#commuteDesc');
   if (cd) cd.textContent = t((TTS && TTS.commuteUsesTracks && TTS.commuteUsesTracks()) ? 'commuteDescTracks' : 'commuteDesc');
+  timerSyncI18n();
 }
 function setLang(lang){
   LANG = lang === 'en' ? 'en' : 'ko';
@@ -2582,6 +2760,427 @@ function setLang(lang){
   applyI18n();
   renderAll();
   syncListenButtons();
+}
+
+/* ============================================================
+   TIMER — meeting & focus timer (localStorage w365_timers)
+   ============================================================ */
+const TIMER_KEY = 'w365_timers';
+const TIMER_NOTIFY_KEY = 'w365_timers_notify';
+const TIMER_MAX = 5;
+const TIMER_BASE_TITLE = document.title;
+let timers = [];
+let timerMode = 'min';
+let timerRingingId = null;
+let timerRingLoop = null;
+
+const timerChime = (function(){
+  let ctx = null;
+  function Ctor(){ return window.AudioContext || window.webkitAudioContext || null; }
+  function ensure(){
+    const C = Ctor(); if (!C) return null;
+    try {
+      if (!ctx) ctx = new C();
+      if (ctx.state === 'suspended' && ctx.resume) { const pr = ctx.resume(); if (pr && pr.catch) pr.catch(function(){}); }
+    } catch(e){ return null; }
+    return ctx;
+  }
+  function tone(c, freq, at, dur, peak){
+    try {
+      const t0 = c.currentTime + at;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(peak, t0 + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g); g.connect(c.destination);
+      osc.start(t0); osc.stop(t0 + dur + 0.06);
+    } catch(e){}
+  }
+  function play(){
+    const c = ensure(); if (!c) return false;
+    try {
+      const notes = [[659.25, 0], [830.61, 0.36], [987.77, 0.72], [830.61, 1.12], [659.25, 1.48]];
+      notes.forEach(function(n){ tone(c, n[0], n[1], 1.25, 0.10); });
+    } catch(e){}
+    return true;
+  }
+  return { ensure: ensure, play: play, supported: !!Ctor() };
+})();
+
+function timerNewId(){ return 'tm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function timerDefaultMemo(kind){ return t(kind === 'at' ? 'timerDefaultMemoAt' : 'timerDefaultMemo'); }
+function timerMemoOf(tr){ return (tr && tr.memo) ? tr.memo : timerDefaultMemo(tr ? tr.kind : 'min'); }
+function timerSort(){ timers.sort(function(a, b){ return a.ts - b.ts || a.createdAt - b.createdAt; }); }
+function timerSave(){
+  try { if (timers.length) store.set(TIMER_KEY, JSON.stringify(timers)); else store.del(TIMER_KEY); } catch(e){}
+}
+function timerFmtHHMM(ts){ const d = new Date(ts); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+function timerFmtRemain(ms){
+  let sec = Math.max(0, Math.ceil(Number(ms) / 1000));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  if (h > 0) return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+  return pad2(m) + ':' + pad2(s);
+}
+function timerFmtTitle(ms){
+  let sec = Math.max(0, Math.ceil(Number(ms) / 1000));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  if (h > 0) return h + ':' + pad2(m) + ':' + pad2(s);
+  return pad2(m) + ':' + pad2(s);
+}
+function timerTargetText(tr){
+  const d = new Date(tr.ts), now = new Date();
+  const diff = dayNumber(d) - dayNumber(now);
+  const hhmm = timerFmtHHMM(tr.ts);
+  if (diff === 0) return t('timerTargetToday', { hhmm: hhmm });
+  if (diff === 1) return t('timerTargetTomorrow', { hhmm: hhmm });
+  return t('timerTargetDate', { m: d.getMonth() + 1, d: d.getDate(), hhmm: hhmm });
+}
+function timerLoad(){
+  let arr = [];
+  const raw = store.get(TIMER_KEY);
+  if (raw) { try { const o = JSON.parse(raw); if (Array.isArray(o)) arr = o; } catch(e){ arr = []; } }
+  const now = Date.now();
+  const out = []; let past = 0;
+  arr.forEach(function(x){
+    if (!x || typeof x !== 'object') return;
+    const ts = Number(x.ts);
+    if (!isFinite(ts) || ts <= now) { if (isFinite(ts) && ts <= now) past++; return; }
+    if (out.length >= TIMER_MAX) return;
+    out.push({
+      id: (typeof x.id === 'string' && x.id) ? x.id : timerNewId(),
+      ts: ts,
+      memo: (typeof x.memo === 'string') ? x.memo.slice(0, 40) : '',
+      kind: (x.kind === 'at') ? 'at' : 'min',
+      durMin: Number(x.durMin) || 0,
+      createdAt: Number(x.createdAt) || ts
+    });
+  });
+  out.sort(function(a, b){ return a.ts - b.ts || a.createdAt - b.createdAt; });
+  timers = out;
+  const rawLen = Array.isArray(arr) ? arr.length : 0;
+  if (raw && timers.length !== rawLen) timerSave();
+  return past;
+}
+function timerShowMsg(text, isErr){
+  const el = $('#timerMsg'); if (!el) return;
+  el.textContent = text || '';
+  el.classList.toggle('err', isErr !== false);
+}
+function timerRenderList(){
+  const box = $('#timerList'); if (!box) return;
+  const now = Date.now();
+  box.innerHTML = timers.map(function(tr){
+    const memo = timerMemoOf(tr);
+    const ring = (tr.id === timerRingingId);
+    return '<div class="timer-item' + (ring ? ' ringing' : '') + '" data-tid="' + esc(tr.id) + '">' +
+      '<div class="timer-item-memo">' + esc(memo) + '</div>' +
+      '<div class="timer-item-rem" data-trem="' + esc(tr.id) + '">' + esc(timerFmtRemain(tr.ts - now)) + '</div>' +
+      '<div class="timer-item-meta">' + esc(timerTargetText(tr)) + '</div>' +
+      '<button type="button" class="timer-del" data-tdel="' + esc(tr.id) + '" aria-label="' + esc(t('timerDelAria', { memo: memo })) + '">' + esc(t('timerDel')) + '</button>' +
+      '</div>';
+  }).join('');
+}
+function timerPresetActive(min){
+  $$('#timerPresets .timer-preset').forEach(function(b){ b.classList.toggle('active', parseInt(b.dataset.min, 10) === min); });
+}
+function timerRenderTicks(){
+  const now = Date.now();
+  $$('#timerList [data-trem]').forEach(function(el){
+    const id = el.getAttribute('data-trem');
+    const tr = timers.find(function(x){ return x.id === id; });
+    const txt = tr ? timerFmtRemain(tr.ts - now) : '';
+    if (el.textContent !== txt) el.textContent = txt;
+  });
+  if (timers.length) {
+    const next = timers[0];
+    const want = '[' + timerFmtTitle(next.ts - now) + '] ' + TIMER_BASE_TITLE;
+    if (document.title !== want) document.title = want;
+  } else if (document.title !== TIMER_BASE_TITLE) {
+    document.title = TIMER_BASE_TITLE;
+  }
+  const chip = $('#timerChip');
+  if (chip) {
+    const show = timers.length > 0 && activeTab !== 'home';
+    chip.classList.toggle('hidden', !show);
+    if (show) {
+      const next = timers[0];
+      const remEl = $('#timerChipRem'), memoEl = $('#timerChipMemo');
+      if (remEl) { const s = timerFmtRemain(next.ts - now); if (remEl.textContent !== s) remEl.textContent = s; }
+      if (memoEl) { const m = timerMemoOf(next); if (memoEl.textContent !== m) memoEl.textContent = m; }
+      const main = $('#timerChipMain');
+      if (main) main.setAttribute('aria-label', t('timerChipGo') + ': ' + timerMemoOf(next));
+      const stop = $('#timerChipStop');
+      if (stop) stop.setAttribute('aria-label', t('timerChipStopAria'));
+    }
+  }
+}
+function timerStartRing(tr){
+  if (!tr) return;
+  timerRingingId = tr.id;
+  const ring = $('#timerRing');
+  if (ring) {
+    const titleEl = $('#timerRingTitle'), subEl = $('#timerRingSub');
+    if (titleEl) titleEl.textContent = timerMemoOf(tr);
+    if (subEl) subEl.textContent = t('timerRingSub', { when: timerTargetText(tr) });
+    ring.classList.remove('hidden');
+    document.body.classList.add('timer-ring-open');
+    const okBtn = $('#timerConfirm'); if (okBtn) { try { okBtn.focus(); } catch(e){} }
+  }
+  timerRenderList();
+  timerChime.play();
+  if (timerRingLoop) clearInterval(timerRingLoop);
+  timerRingLoop = setInterval(function(){ if (timerRingingId) timerChime.play(); }, 2600);
+  if (store.get(TIMER_NOTIFY_KEY) === '1' && typeof Notification !== 'undefined') {
+    try {
+      if (Notification.permission === 'granted') {
+        const n = new Notification(timerMemoOf(tr), { body: t('timerRingSub', { when: timerTargetText(tr) }), tag: 'w365-timer-' + tr.id });
+        n.onclick = function(){ try { window.focus(); n.close(); } catch(e){} };
+      }
+    } catch(e){}
+  }
+}
+function timerStopRing(){
+  if (timerRingLoop) { clearInterval(timerRingLoop); timerRingLoop = null; }
+  timerRingingId = null;
+  const ring = $('#timerRing');
+  if (ring) ring.classList.add('hidden');
+  document.body.classList.remove('timer-ring-open');
+}
+function timerCheckDue(){
+  if (timerRingingId) return;
+  const now = Date.now();
+  const due = timers.find(function(x){ return x.ts <= now; });
+  if (due) timerStartRing(due);
+}
+function timerRemove(id){
+  if (timerRingingId === id) timerStopRing();
+  const before = timers.length;
+  timers = timers.filter(function(x){ return x.id !== id; });
+  if (timers.length === before) return false;
+  timerSave();
+  timerRenderList();
+  timerRenderTicks();
+  return true;
+}
+function timerDelete(id){
+  if (timerRemove(id)) toast(t('timerDeleted'));
+}
+function timerConfirmRing(){
+  const id = timerRingingId;
+  timerStopRing();
+  if (id) { timers = timers.filter(function(x){ return x.id !== id; }); timerSave(); }
+  timerRenderList();
+  timerRenderTicks();
+  timerCheckDue();
+}
+function timerSnoozeRing(){
+  const id = timerRingingId;
+  timerStopRing();
+  if (id) {
+    const tr = timers.find(function(x){ return x.id === id; });
+    if (tr) { tr.ts = Date.now() + 5 * 60000; timerSort(); timerSave(); toast(t('timerSnoozed')); }
+  }
+  timerRenderList();
+  timerRenderTicks();
+  timerCheckDue();
+}
+function timerQuickStop(){
+  if (!timers.length) return;
+  if (timerRemove(timers[0].id)) toast(t('timerStopped'));
+}
+function timerAddTimer(ts, memo, kind, durMin){
+  if (timers.length >= TIMER_MAX) { timerShowMsg(t('timerErrMax'), true); return null; }
+  timerShowMsg('');
+  const tr = { id: timerNewId(), ts: ts, memo: (memo || '').trim().slice(0, 40), kind: kind === 'at' ? 'at' : 'min', durMin: Number(durMin) || 0, createdAt: Date.now() };
+  timers.push(tr); timerSort(); timerSave();
+  const memoEl = $('#timerMemo'); if (memoEl) memoEl.value = '';
+  timerRenderList(); timerRenderTicks();
+  return tr;
+}
+function timerStartMin(){
+  timerChime.ensure();
+  const input = $('#timerMinInput');
+  const raw = input ? String(input.value).trim() : '';
+  const n = Number(raw);
+  if (!raw || !isFinite(n) || Math.floor(n) !== n || n < 1 || n > 720) { timerShowMsg(t('timerErrMin'), true); if (input) { try { input.focus(); } catch(e){} } return; }
+  const memoEl = $('#timerMemo');
+  const tr = timerAddTimer(Date.now() + n * 60000, memoEl ? memoEl.value : '', 'min', n);
+  if (!tr) return;
+  timerPresetActive([10, 15, 30, 60].indexOf(n) >= 0 ? n : -1);
+  toast(t('timerAddedMin', { n: n, hhmm: timerFmtHHMM(tr.ts) }));
+  try { input.blur(); } catch(e){}
+}
+function timerParseHHMM(v){
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || ''));
+  if (!m) return null;
+  const hh = parseInt(m[1], 10), mm = parseInt(m[2], 10);
+  if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
+  return { hh: hh, mm: mm };
+}
+function timerIsPastHHMM(v){
+  const p = timerParseHHMM(v); if (!p) return false;
+  const d = new Date(); d.setHours(p.hh, p.mm, 0, 0);
+  return d.getTime() <= Date.now();
+}
+function timerTargetTsFromHHMM(v){
+  const p = timerParseHHMM(v); if (!p) return null;
+  const d = new Date(); d.setHours(p.hh, p.mm, 0, 0);
+  if (d.getTime() <= Date.now()) d.setDate(d.getDate() + 1);
+  return d.getTime();
+}
+function timerUpdateAtHint(){
+  const input = $('#timerAtInput'), hint = $('#timerAtHint');
+  if (!input || !hint) return;
+  const v = input.value;
+  if (v && timerIsPastHHMM(v)) { hint.textContent = t('timerAtTomorrow', { hhmm: v }); hint.classList.remove('hidden'); }
+  else { hint.textContent = ''; hint.classList.add('hidden'); }
+}
+function timerStartAt(){
+  timerChime.ensure();
+  const input = $('#timerAtInput');
+  const v = input ? input.value : '';
+  const ts = timerTargetTsFromHHMM(v);
+  if (!ts) { timerShowMsg(t('timerErrAt'), true); if (input) { try { input.focus(); } catch(e){} } return; }
+  const memoEl = $('#timerMemo');
+  const tr = timerAddTimer(ts, memoEl ? memoEl.value : '', 'at', 0);
+  if (!tr) return;
+  toast(t('timerAddedAt', { hhmm: timerFmtHHMM(tr.ts) }));
+  timerUpdateAtHint();
+  try { input.blur(); } catch(e){}
+}
+function timerDefaultAtValue(){
+  const d = new Date(Date.now() + 30 * 60000);
+  const total = d.getHours() * 60 + d.getMinutes();
+  const rounded = Math.round(total / 30) * 30;
+  const mins = ((rounded % 1440) + 1440) % 1440;
+  return pad2(Math.floor(mins / 60)) + ':' + pad2(mins % 60);
+}
+function timerSetMode(mode){
+  timerMode = (mode === 'at') ? 'at' : 'min';
+  $$('#timerSeg .seg-btn').forEach(function(b){
+    const on = b.dataset.tmode === timerMode;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const pm = $('#timerPaneMin'), pa = $('#timerPaneAt'), btn = $('#timerStartBtn');
+  if (pm) pm.classList.toggle('hidden', timerMode !== 'min');
+  if (pa) pa.classList.toggle('hidden', timerMode !== 'at');
+  if (btn) btn.textContent = t(timerMode === 'min' ? 'timerStart' : 'timerAdd');
+  timerShowMsg('');
+  timerUpdateAtHint();
+}
+function timerNotifyAllowed(){ return typeof Notification !== 'undefined'; }
+function timerNotifySetUi(){
+  const btn = $('#timerNotifyToggle'); if (!btn) return;
+  const on = store.get(TIMER_NOTIFY_KEY) === '1' && timerNotifyAllowed();
+  btn.setAttribute('aria-checked', on ? 'true' : 'false');
+}
+function timerNotifyHint(text){ const el = $('#timerNotifyHint'); if (el) el.textContent = text || ''; }
+function timerNotifyAfterPrompt(res, apply){
+  if (res === 'granted') apply(true, t('timerNotifyOn'));
+  else if (res === 'denied') apply(false, t('timerNotifyDenied'));
+  else apply(false, t('timerNotifyFailed'));
+}
+function timerNotifyEnable(){
+  const apply = function(on, hint){ store.set(TIMER_NOTIFY_KEY, on ? '1' : '0'); timerNotifySetUi(); timerNotifyHint(hint || ''); };
+  if (!timerNotifyAllowed()) { timerNotifyHint(t('timerNotifyUnsupported')); return; }
+  let perm = 'denied';
+  try { perm = Notification.permission; } catch(e){ timerNotifyHint(t('timerNotifyFailed')); return; }
+  if (perm === 'granted') { apply(true, t('timerNotifyOn')); return; }
+  if (perm === 'denied') { timerNotifyHint(t('timerNotifyDenied')); return; }
+  try {
+    const ret = Notification.requestPermission(function(res){ timerNotifyAfterPrompt(res, apply); });
+    if (ret && typeof ret.then === 'function') ret.then(function(res){ timerNotifyAfterPrompt(res, apply); }).catch(function(){ timerNotifyHint(t('timerNotifyFailed')); });
+  } catch(e){ timerNotifyHint(t('timerNotifyFailed')); }
+}
+function timerSyncI18n(){
+  const btn = $('#timerStartBtn');
+  if (btn) btn.textContent = t(timerMode === 'min' ? 'timerStart' : 'timerAdd');
+  const memo = $('#timerMemo');
+  if (memo) memo.placeholder = t('timerMemoPh');
+  timerRenderList();
+  timerUpdateAtHint();
+  timerNotifySetUi();
+  if (timerRingingId) {
+    const tr = timers.find(function(x){ return x.id === timerRingingId; });
+    if (tr) {
+      const titleEl = $('#timerRingTitle'), subEl = $('#timerRingSub');
+      if (titleEl) titleEl.textContent = timerMemoOf(tr);
+      if (subEl) subEl.textContent = t('timerRingSub', { when: timerTargetText(tr) });
+    }
+  }
+  timerRenderTicks();
+}
+function bindTimerEvents(){
+  const seg = $('#timerSeg');
+  if (seg) seg.addEventListener('click', function(e){ const b = e.target.closest('.seg-btn'); if (b) timerSetMode(b.dataset.tmode); });
+  $$('#timerPresets .timer-preset').forEach(function(b){
+    b.addEventListener('click', function(){
+      const n = parseInt(b.dataset.min, 10);
+      const mi = $('#timerMinInput'); if (mi) mi.value = String(n);
+      timerPresetActive(n);
+      timerShowMsg('');
+    });
+  });
+  const sBtn = $('#timerStartBtn');
+  if (sBtn) sBtn.addEventListener('click', function(){ if (timerMode === 'at') timerStartAt(); else timerStartMin(); });
+  const minInput = $('#timerMinInput');
+  if (minInput) {
+    minInput.addEventListener('input', function(){
+      const raw = String(minInput.value).trim();
+      const n = Number(raw);
+      timerPresetActive(raw !== '' && Math.floor(n) === n ? n : -1);
+      timerShowMsg('');
+    });
+    minInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); timerStartMin(); } });
+  }
+  const memoInput = $('#timerMemo');
+  if (memoInput) memoInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); if (timerMode === 'at') timerStartAt(); else timerStartMin(); } });
+  const atInput = $('#timerAtInput');
+  if (atInput) {
+    atInput.addEventListener('input', function(){ timerUpdateAtHint(); timerShowMsg(''); });
+    atInput.addEventListener('change', function(){ timerUpdateAtHint(); timerShowMsg(''); });
+  }
+  const list = $('#timerList');
+  if (list) list.addEventListener('click', function(e){ const b = e.target.closest('[data-tdel]'); if (b) timerDelete(b.getAttribute('data-tdel')); });
+  const chipMain = $('#timerChipMain');
+  if (chipMain) chipMain.addEventListener('click', function(){ switchTab('home'); flashScroll('#timerCard'); });
+  const chipStop = $('#timerChipStop');
+  if (chipStop) chipStop.addEventListener('click', timerQuickStop);
+  const soundBtn = $('#timerSoundTest');
+  if (soundBtn) soundBtn.addEventListener('click', function(){
+    const ok = timerChime.play();
+    const b = soundBtn;
+    b.classList.add('on');
+    setTimeout(function(){ b.classList.remove('on'); }, 1200);
+    if (!ok) toast(t('timerSoundUnsupported'));
+  });
+  const nBtn = $('#timerNotifyToggle');
+  if (nBtn) nBtn.addEventListener('click', function(){
+    const on = nBtn.getAttribute('aria-checked') === 'true';
+    if (on) { store.set(TIMER_NOTIFY_KEY, '0'); timerNotifySetUi(); timerNotifyHint(''); }
+    else timerNotifyEnable();
+  });
+  const cBtn = $('#timerConfirm'); if (cBtn) cBtn.addEventListener('click', timerConfirmRing);
+  const snBtn = $('#timerSnooze'); if (snBtn) snBtn.addEventListener('click', timerSnoozeRing);
+  const unlock = function(){ timerChime.ensure(); };
+  document.addEventListener('pointerdown', unlock, { once: true, passive: true });
+  document.addEventListener('keydown', unlock, { once: true });
+}
+function initTimers(){
+  const past = timerLoad();
+  const atInput = $('#timerAtInput');
+  if (atInput && !atInput.value) atInput.value = timerDefaultAtValue();
+  timerSetMode('min');
+  bindTimerEvents();
+  timerNotifySetUi();
+  timerRenderList();
+  timerRenderTicks();
+  timerUpdateAtHint();
+  setInterval(function(){ timerRenderTicks(); timerCheckDue(); }, 250);
+  if (past > 0) toast(t('timerCleaned', { n: past }));
 }
 
 /* ============================================================
@@ -3088,7 +3687,7 @@ function renderHome(){
   $('#tipCat').textContent = L(tip.cat);
   $('#tipTitle').textContent = L(tip.t);
   $('#tipBody').textContent = L(tip.b);
-  renderKwChips(); renderQuick(); renderTrackList(); renderQuiz(); renderSearch();
+  renderKwChips(); renderQuick(); renderTrackList(); renderQuiz(); renderSearch(); timerSyncI18n();
 }
 
 /* ---------- Quiz ---------- */
@@ -3428,6 +4027,7 @@ function switchTab(tab, opts){
   renderTab(tab);
   if (!opts || opts.scroll !== false) { try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch(e){ window.scrollTo(0, 0); } }
   syncListenButtons();
+  timerRenderTicks();
 }
 
 function bindEvents(){
@@ -3604,6 +4204,7 @@ function init(){
   applyI18n();
   ensureIndex();
   bindEvents();
+  initTimers();
   renderAll();
   let start = 'home';
   const st = SESS.get('w365_tab');
