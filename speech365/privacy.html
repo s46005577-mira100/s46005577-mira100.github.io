@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>스피치365 개인정보처리방침 | 365 Series</title>
+<meta name="description" content="스피치365 개인정보처리방침. 작성한 원고와 연습 설정을 기기 안에만 저장하며, 서버·광고·추적·마이크 사용이 없습니다.">
+<link rel="canonical" href="https://mira365.kr/speech365/privacy.html">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('s365-theme');
+    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', saved === 'dark' || saved === 'light' ? saved : (dark ? 'dark' : 'light'));
+  } catch (e) {
+    try { if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark'); } catch (e2) {}
+  }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Hahmlet:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --font-display:"Bodoni Moda","Hahmlet",Georgia,"Times New Roman",serif;
+  --font-body:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --bg:#FAF9F6; --surface:#FFFFFF; --surface-2:#F2F1ED;
+  --ink:#0D1117; --ink-2:#1E242B; --muted:#3F4754;
+  --line:rgba(13,17,23,.17); --line-strong:rgba(13,17,23,.38);
+  --gold:#7A5A1F;
+  --app-accent:#8F6424; --app-accent-soft:rgba(143, 100, 36, .10);
+  --c3:#D42A50; --c6:#2B5BD7; --c5:#D9A514;
+  --shadow:0 1px 2px rgba(20,20,20,.04),0 28px 64px -32px rgba(20,20,20,.30);
+  --r-md:24px;
+  --fs:17px;
+}
+html[data-theme="dark"]{
+  --bg:#0A0D12; --surface:#121720; --surface-2:#1A212B;
+  --ink:#F8F9FA; --ink-2:#DDE4EC; --muted:#B8C2D0;
+  --line:rgba(255,255,255,.17); --line-strong:rgba(255,255,255,.36);
+  --gold:#DFBC7B;
+  --app-accent:#E6BC7A; --app-accent-soft:rgba(230, 188, 122, .15);
+  --c3:#FB5B76; --c6:#7AA0FF; --c5:#F2C94C;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 30px 72px -34px rgba(0,0,0,.85);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; font-family:var(--font-body); font-size:17px; line-height:1.72; font-weight:450; color:var(--ink);
+  background:
+    radial-gradient(1100px 560px at 88% -8%, rgba(212,42,80,.05), transparent 62%),
+    radial-gradient(900px 520px at -12% 14%, rgba(43,91,215,.05), transparent 62%),
+    radial-gradient(700px 460px at 50% 108%, rgba(217,165,20,.055), transparent 60%),
+    var(--bg);
+  background-attachment:fixed; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  word-break:keep-all; overflow-wrap:anywhere; transition:background-color .3s ease,color .3s ease;
+}
+a{color:var(--app-accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--app-accent);outline-offset:3px;border-radius:6px}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:60;background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:10px;border:1px solid var(--line-strong);font-weight:700;text-decoration:none}
+.skip-link:focus{left:12px}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:40;background:rgba(250,249,246,.94);-webkit-backdrop-filter:saturate(120%) blur(6px);backdrop-filter:saturate(120%) blur(6px);border-bottom:1px solid var(--line)}
+html[data-theme="dark"] .site-header{background:rgba(10,13,18,.94)}
+.header-inner{max-width:960px;margin-inline:auto;padding:0 clamp(16px,4vw,28px);min-height:66px;display:flex;align-items:center;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex-shrink:0}
+.brand-mark{font-family:var(--font-display);font-weight:700;font-size:26px;line-height:1;letter-spacing:-.05em;display:inline-flex;align-items:baseline}
+.brand-mark .d3{color:var(--c3)} .brand-mark .d6{color:var(--c6)} .brand-mark .d5{color:var(--c5)}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.brand-text small{font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin-top:2px}
+.app-chip{margin-left:4px;display:inline-flex;align-items:center;gap:7px;min-width:0;padding:6px 12px;border-radius:999px;border:1px solid var(--app-accent);color:var(--app-accent);background:var(--app-accent-soft);font-size:13px;font-weight:700;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-chip b{font-family:var(--font-display);font-weight:700;letter-spacing:.02em}
+.header-tools{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.icon-btn,.lang-btn{height:40px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-family:inherit;transition:background-color .2s ease,border-color .2s ease,transform .2s ease}
+.icon-btn{width:40px;padding:0}
+.lang-btn{padding:0 13px;font-size:12px;font-weight:700;letter-spacing:.07em;min-width:40px}
+.icon-btn:hover,.lang-btn:hover{background:var(--surface);border-color:var(--ink)}
+.icon-btn:active,.lang-btn:active{transform:scale(.96)}
+.icon-btn svg{width:18px;height:18px}
+.icon-sun{display:none}
+html[data-theme="dark"] .icon-sun{display:block}
+html[data-theme="dark"] .icon-moon{display:none}
+
+/* main */
+.wrap{max-width:920px;margin-inline:auto;padding:0 clamp(16px,4.5vw,28px) 56px}
+.back-link{display:inline-flex;align-items:center;gap:6px;margin:22px 0 0;font-size:15px;font-weight:650;color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .2s,color .2s}
+.back-link:hover{color:var(--ink);border-color:var(--ink)}
+.hero{padding:clamp(18px,3.2vw,32px) 0 clamp(18px,2.6vw,26px)}
+.tri-rule{display:flex;gap:5px;margin-bottom:16px}
+.tri-rule span{width:26px;height:3px;border-radius:2px}
+.tri-rule span:nth-child(1){background:var(--c3)}
+.tri-rule span:nth-child(2){background:var(--c6)}
+.tri-rule span:nth-child(3){background:var(--c5)}
+.eyebrow{margin:0 0 12px;font-size:11.5px;font-weight:700;letter-spacing:.25em;color:var(--gold)}
+.hero h1{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,4.8vw,3.2rem);line-height:1.16;letter-spacing:-.02em}
+.hero-sub{margin:14px 0 0;font-size:clamp(1rem,1.6vw,1.1rem);color:var(--muted);line-height:1.7}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--muted)}
+.pill.strong{background:var(--app-accent-soft);border-color:transparent;color:var(--app-accent)}
+
+.summary{position:relative;background:var(--app-accent-soft);border:1px solid var(--line);border-radius:var(--r-md);padding:clamp(20px,3vw,28px) clamp(20px,3vw,30px);margin-bottom:16px}
+.summary::before{content:"";position:absolute;left:14px;top:24px;bottom:24px;width:3px;border-radius:3px;background:var(--app-accent)}
+.summary > *{padding-left:8px}
+.summary h2{margin:0 0 8px;font-size:20px;font-weight:750;letter-spacing:-.01em;color:var(--app-accent)}
+.summary-lead{margin:0 0 10px;font-size:17.5px;font-weight:600;line-height:1.7}
+.summary ul{margin:0;padding-left:28px}
+.summary li{margin:6px 0;font-size:16.5px;line-height:1.72}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow);padding:clamp(20px,3.2vw,30px);margin-bottom:14px}
+.card h2{margin:0 0 12px;display:flex;align-items:baseline;gap:12px;font-size:clamp(1.2rem,2.2vw,1.42rem);font-weight:750;line-height:1.35;letter-spacing:-.01em}
+.card h2 .num{flex:none;font-family:var(--font-display);font-weight:700;font-size:.82em;color:var(--app-accent);letter-spacing:.02em}
+.card p{margin:10px 0;font-size:var(--fs);line-height:1.82}
+.card p:last-child{margin-bottom:0}
+.doc-list{margin:10px 0 0;padding:0;list-style:none}
+.doc-list li{position:relative;margin:9px 0;padding-left:20px;font-size:var(--fs);line-height:1.8}
+.doc-list li::before{content:"";position:absolute;left:2px;top:.76em;width:6px;height:6px;border-radius:50%;background:var(--app-accent);opacity:.85}
+.card a{color:var(--app-accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.card strong{font-weight:700}
+.contact-actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;font-size:15.5px;font-weight:650;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s ease,opacity .2s ease;font-family:inherit}
+.card a.btn-mail{background:var(--app-accent);color:#fff;text-decoration:none}
+html[data-theme="dark"] .card a.btn-mail{color:#0A0D12}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+
+.site-footer{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:14px;line-height:1.9}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:6px}
+.footer-links a{color:var(--ink-2);font-weight:650;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+.footer-links a:hover{border-color:var(--ink)}
+.footer-note{margin:0;font-size:13.5px}
+
+@media (max-width:640px){
+  :root{--fs:16px}
+  body{font-size:16px}
+  .brand-text{display:none}
+  .summary-lead{font-size:16.5px}
+  .summary li{font-size:15.8px}
+  .card h2{gap:10px}
+}
+@media (max-width:360px){
+  .app-chip b{display:none}
+  .app-chip{padding:6px 10px;font-size:12px}
+  .header-inner{gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" id="skipLink" data-i18n="skip">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="https://mira365.kr/" aria-label="365 Series">
+      <span class="brand-mark" aria-hidden="true"><span class="d3">3</span><span class="d6">6</span><span class="d5">5</span></span>
+      <span class="brand-text"><strong>Series</strong><small>by Mira100</small></span>
+    </a>
+    <span class="app-chip"><b>06</b><span>Speech365</span></span>
+    <div class="header-tools">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to English">EN</button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드로 전환">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.4M19.6 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <a class="back-link" href="https://mira365.kr/" data-i18n="back">← mira365.kr 홈으로</a>
+
+  <section class="hero">
+    <div class="tri-rule" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p class="eyebrow" data-i18n="eyebrow">PRIVACY POLICY · SPEECH365</p>
+    <h1 data-i18n="heroTitle">스피치365 개인정보처리방침</h1>
+    <p class="hero-sub" data-i18n="heroSub">대본 조립기 · 프롬프터 · 실전 템플릿 · 1분 복식호흡</p>
+    <div class="meta-row">
+      <span class="pill strong" data-i18n="pillDate">시행일 2026-12-24</span>
+      <span class="pill" data-i18n="pillVer">버전 1.0</span>
+      <span class="pill" data-i18n="pillLocal">기기 내 저장 · 광고 없음</span>
+    </div>
+  </section>
+
+  <section class="summary" aria-labelledby="summaryTitle">
+    <h2 id="summaryTitle" data-i18n="summaryH">한 줄 요약</h2>
+    <p class="summary-lead" data-i18n="summaryLead"><strong>스피치365</strong>는 회원가입도, 운영 서버도, 광고도 없습니다.</p>
+    <ul>
+        <li data-i18n="summaryLi0">작성한 원고, 대본 조립기 설정, 프롬프터 설정(끊어 읽기·들숨 표시 포함), 워밍업 기록은 <strong>이용자 기기의 브라우저 저장소(localStorage)</strong>에만 저장됩니다.</li>
+        <li data-i18n="summaryLi1">JSON 내보내기·가져오기는 <strong>기기 안에서만</strong> 처리되며, 어떤 서버로도 전송되지 않습니다.</li>
+        <li data-i18n="summaryLi2">마이크·카메라를 사용하지 않습니다. 광고·분석·추적 도구도 넣지 않았습니다.</li>
+        <li data-i18n="summaryLi3"><strong>문의:</strong> <a href="mailto:s46005577@gmail.com">s46005577@gmail.com</a></li>
+    </ul>
+  </section>
+
+  <section class="card" id="collect" aria-labelledby="collect-h">
+    <h2 id="collect-h"><span class="num" aria-hidden="true">01</span><span data-i18n="s01h">수집하는 개인정보</span></h2>
+    <p data-i18n="s01b0p">스피치365는 운영자가 운영하는 서버가 없으며, 어떤 개인정보도 수집·전송·보관하지 않습니다.</p>
+    <ul class="doc-list">
+        <li data-i18n="s01b1l0">회원가입·로그인: 없음 (계정을 만들지 않습니다)</li>
+        <li data-i18n="s01b1l1">이름·연락처·이메일 등 계정 정보: 수집하지 않습니다</li>
+        <li data-i18n="s01b1l2">마이크·카메라·위치 정보·연락처·주소록: 접근하지 않습니다. 이 버전은 실제 음성 녹음이나 음성 인식 기능이 없습니다</li>
+        <li data-i18n="s01b1l3">작성한 원고와 연습 기록: 이용자 기기에만 저장되며 운영자에게 전송되지 않습니다</li>
+        <li data-i18n="s01b1l4">광고 식별자, 이용 기록 분석, 오류 보고: 수집하지 않습니다</li>
+        <li data-i18n="s01b1l5"><strong>파일 선택(선택)</strong>: JSON 백업 가져오기 때 이용자가 직접 고른 파일만 읽습니다</li>
+      </ul>
+  </section>
+
+  <section class="card" id="storage" aria-labelledby="storage-h">
+    <h2 id="storage-h"><span class="num" aria-hidden="true">02</span><span data-i18n="s02h">기기에 저장되는 정보</span></h2>
+    <p data-i18n="s02b0p">앱을 사용하면 아래 내용이 브라우저의 <strong>localStorage</strong>에만 저장됩니다. 운영자는 이 내용을 열람할 수 없습니다.</p>
+    <ul class="doc-list">
+        <li data-i18n="s02b1l0"><strong>원고함</strong>: 저장한 원고의 제목과 본문</li>
+        <li data-i18n="s02b1l1"><strong>대본 조립기</strong>: 상황·길이·톤 선택, 키워드, 목표 시간</li>
+        <li data-i18n="s02b1l2"><strong>프롬프터</strong>: 목표 시간, 자동 스크롤 속도, 글자 크기, <strong>끊어 읽기·들숨 표시</strong> 켜기·끄기</li>
+        <li data-i18n="s02b1l3"><strong>워밍업</strong>: 복식호흡·발음 연습을 마친 날짜</li>
+        <li data-i18n="s02b1l4"><strong>화면 설정</strong>: 언어(한국어·영어), 라이트·다크 테마</li>
+      </ul>
+    <p data-i18n="s02b2p">작성 중인 대본(초안), 프롬프터에 올린 원고, 오늘의 1분 낭독으로 고른 지문, 현재 탭은 탭을 닫으면 사라지는 <strong>sessionStorage</strong>에만 임시로 보관됩니다.</p>
+    <p data-i18n="s02b3p">원고는 원고함에서 언제든 편집하거나 삭제할 수 있고, <strong>전체 초기화</strong>로 앱이 저장한 모든 항목을 지울 수 있습니다.</p>
+  </section>
+
+  <section class="card" id="files" aria-labelledby="files-h">
+    <h2 id="files-h"><span class="num" aria-hidden="true">03</span><span data-i18n="s03h">파일 내보내기 · 가져오기</span></h2>
+    <p data-i18n="s03b0p">백업 파일은 모두 <strong>이용자 기기 안에서 만들어지고 읽힙니다</strong>. 운영자나 제3자의 서버를 거치지 않습니다.</p>
+    <ul class="doc-list">
+        <li data-i18n="s03b1l0"><strong>JSON 내보내기</strong>: 원고함의 원고, 조립기 설정, 워밍업 기록을 하나의 JSON 파일로 만들어 기기에 저장합니다.</li>
+        <li data-i18n="s03b1l1"><strong>JSON 가져오기</strong>: 이용자가 직접 고른 백업 파일만 기기에서 읽어 원고함과 설정을 덮어씁니다.</li>
+        <li data-i18n="s03b1l2">백업 파일에는 작성한 원고가 들어 있으니 안전한 곳에 보관해 주세요. 파일은 이용자의 것이며 운영자는 열람할 수 없습니다.</li>
+      </ul>
+  </section>
+
+  <section class="card" id="network" aria-labelledby="network-h">
+    <h2 id="network-h"><span class="num" aria-hidden="true">04</span><span data-i18n="s04h">외부 전송 · 제3자 제공 · 광고</span></h2>
+    <ul class="doc-list">
+        <li data-i18n="s04b0l0"><strong>서버 전송 없음</strong>: 작성한 원고와 설정은 어떤 서버로도 전송되지 않습니다.</li>
+        <li data-i18n="s04b0l1"><strong>제3자 제공·처리 위탁</strong>: 없음</li>
+        <li data-i18n="s04b0l2"><strong>광고·분석·추적</strong>: 없음. 광고 SDK, 방문자 분석, 쿠키, 추적 픽셀을 넣지 않았습니다.</li>
+        <li data-i18n="s04b0l3"><strong>외부 스크립트·폰트·이미지</strong>: 없음. 앱은 외부 요청 없이 하나의 HTML 파일로 동작합니다.</li>
+        <li data-i18n="s04b0l4"><strong>알림음·진동</strong>: 프롬프터 타이머 알림음은 기기 안에서 소리를 만들어 재생하고, 진동은 기기의 진동 기능만 사용합니다. 외부 통신은 없습니다.</li>
+      </ul>
+  </section>
+
+  <section class="card" id="manage" aria-labelledby="manage-h">
+    <h2 id="manage-h"><span class="num" aria-hidden="true">05</span><span data-i18n="s05h">이용자가 데이터를 관리하는 방법</span></h2>
+    <ul class="doc-list">
+        <li data-i18n="s05b0l0"><strong>원고 편집·삭제</strong>: 원고함에서 원고를 언제든 편집하거나 삭제할 수 있습니다.</li>
+        <li data-i18n="s05b0l1"><strong>전체 초기화</strong>: 원고함의 <strong>전체 초기화</strong>를 누르면 저장한 원고, 워밍업 기록, 조립기·프롬프터 설정이 모두 지워집니다. 보고 있는 화면의 언어·테마와 끊어 읽기·들숨 표시 설정만 그대로 남습니다.</li>
+        <li data-i18n="s05b0l2"><strong>JSON 백업</strong>: 원고함의 <strong>JSON 내보내기</strong>로 원고와 설정을 파일로 보관할 수 있습니다.</li>
+        <li data-i18n="s05b0l3">브라우저의 사이트 데이터를 지우거나 비공개(시크릿) 모드로 사용하면 기록이 사라질 수 있습니다. 기기를 바꾸기 전에 백업을 권장합니다.</li>
+      </ul>
+  </section>
+
+  <section class="card" id="retention" aria-labelledby="retention-h">
+    <h2 id="retention-h"><span class="num" aria-hidden="true">06</span><span data-i18n="s06h">보관 기간과 삭제</span></h2>
+    <p data-i18n="s06b0p">저장된 정보는 이용자가 기기에서 지우거나 브라우저 저장소를 비울 때까지 <strong>이용자 기기에만</strong> 보관됩니다. 운영자는 정보를 보관하지 않으므로, 별도로 삭제를 요청할 대상이 없습니다.</p>
+    <p data-i18n="s06b1p">이용자는 앱 안에서 직접 입력한 내용을 수정·삭제할 수 있고, <strong>전체 초기화</strong>로 이 앱이 저장한 항목을 모두 지울 수 있습니다.</p>
+  </section>
+
+  <section class="card" id="children" aria-labelledby="children-h">
+    <h2 id="children-h"><span class="num" aria-hidden="true">07</span><span data-i18n="s07h">아동의 개인정보</span></h2>
+    <p data-i18n="s07b0p">스피치365는 만 14세 미만 아동을 대상으로 하지 않으며, 아동을 포함한 어떤 이용자의 개인정보도 수집하지 않습니다.</p>
+  </section>
+
+  <section class="card" id="changes" aria-labelledby="changes-h">
+    <h2 id="changes-h"><span class="num" aria-hidden="true">08</span><span data-i18n="s08h">방침의 변경</span></h2>
+    <p data-i18n="s08b0p">앱 기능이 바뀌어 이 방침의 내용이 달라지는 경우, 변경된 방침을 이 페이지에 게시하고 시행일과 버전을 함께 표시합니다. 중요한 변경은 앱이나 홈페이지에서도 안내합니다.</p>
+  </section>
+
+  <section class="card" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h"><span class="num" aria-hidden="true">09</span><span data-i18n="s09h">문의처</span></h2>
+    <p data-i18n="s09b0p">개인정보처리방침에 관해 궁금한 점이나 요청이 있으면 이메일로 연락해 주세요.</p>
+    <ul class="doc-list">
+        <li data-i18n="s09b1l0">운영: Mira100 · 365 Series</li>
+        <li data-i18n="s09b1l1">이메일: <a href="mailto:s46005577@gmail.com">s46005577@gmail.com</a></li>
+        <li data-i18n="s09b1l2">시행일: 2026년 12월 24일 (버전 1.0)</li>
+      </ul>
+      <div class="contact-actions"><a class="btn btn-mail" href="mailto:s46005577@gmail.com"><span data-i18n="mailBtn">이메일 보내기</span><span aria-hidden="true">→</span></a></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://mira365.kr/speech365/" data-i18n="footerApp">앱 열기 ↗</a>
+      <a href="https://mira365.kr/" data-i18n="footerHome">mira365.kr 홈</a>
+      <a href="mailto:s46005577@gmail.com" data-i18n="footerContact">문의</a>
+    </div>
+    <p class="footer-note"><span data-i18n="footerNote">광고·추적 없음 · 기기 내 저장</span> · © 2026 365 Series · Mira100</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var EN = {"back": "← mira365.kr home", "skip": "Skip to content", "eyebrow": "PRIVACY POLICY · SPEECH365", "heroTitle": "Speech365 Privacy Policy", "heroSub": "Speech builder · teleprompter · real-world templates · one-minute breathing warm-up", "pillDate": "Effective 2026-12-24", "pillVer": "Version 1.0", "pillLocal": "On-device · No ads", "summaryH": "In one line", "summaryLead": "<strong>Speech365</strong> has no sign-up, no server, and no ads.", "summaryLi0": "Your scripts, builder settings, teleprompter settings (including the pause and inhale guide) and warm-up records are stored <strong>only in your own browser’s local storage (localStorage)</strong> on your device.", "summaryLi1": "JSON export and import are handled <strong>only on your device</strong>. Nothing is sent to any server.", "summaryLi2": "The app does not use your microphone or camera, and contains no ads, analytics or tracking tools.", "summaryLi3": "<strong>Contact:</strong> <a href=\"mailto:s46005577@gmail.com\">s46005577@gmail.com</a>", "mailBtn": "Send email", "footerApp": "Open the app ↗", "footerHome": "mira365.kr home", "footerContact": "Contact", "footerNote": "No ads · No tracking · Stored on your device", "s01h": "Information we collect", "s01b0p": "Speech365 has no server operated by the developer, and does not collect, transmit or retain any personal information.", "s01b1l0": "Sign-up and login: none (no account is created)", "s01b1l1": "Account details such as name, phone number or email: not collected", "s01b1l2": "Microphone, camera, location, contacts and address book: not accessed. This version has no voice recording or speech recognition feature", "s01b1l3": "Scripts you write and your practice records: stored only on your device and never sent to the developer", "s01b1l4": "Advertising identifiers, usage analytics and error reports: not collected", "s01b1l5": "<strong>File selection (optional)</strong>: when you import a JSON backup, only the file you choose is read", "s02h": "What is stored on your device", "s02b0p": "When you use the app, the following is stored only in your browser’s <strong>localStorage</strong>. The developer cannot see it.", "s02b1l0": "<strong>Script library</strong>: the title and body of each saved script", "s02b1l1": "<strong>Speech builder</strong>: selected situation, length and tone, keyword and target time", "s02b1l2": "<strong>Teleprompter</strong>: target time, auto-scroll speed, text size and the <strong>pause and inhale guide</strong> on/off setting", "s02b1l3": "<strong>Warm-up</strong>: the date on which you completed breathing or pronunciation practice", "s02b1l4": "<strong>Display settings</strong>: language (Korean or English) and light or dark theme", "s02b2p": "The draft you are editing, the script placed in the teleprompter, the passage chosen for today’s one-minute reading and the current tab are kept temporarily in <strong>sessionStorage</strong>, which is cleared when you close the tab.", "s02b3p": "You can edit or delete a script in the library at any time, and erase everything the app has stored with <strong>Reset all</strong>.", "s03h": "Exporting and importing files", "s03b0p": "Backup files are <strong>created and read on your device</strong>. They do not pass through any server operated by the developer or a third party.", "s03b1l0": "<strong>JSON export</strong>: your library scripts, builder settings and warm-up records are written to a single JSON file and saved on your device.", "s03b1l1": "<strong>JSON import</strong>: only the backup file you choose is read on your device and replaces the library and settings.", "s03b1l2": "A backup file contains the scripts you wrote, so keep it somewhere safe. The file is yours and the developer cannot see it.", "s04h": "Network, sharing and ads", "s04b0l0": "<strong>No server transmission</strong>: your scripts and settings are never sent to any server.", "s04b0l1": "<strong>Third-party sharing or processing</strong>: none", "s04b0l2": "<strong>Ads, analytics and tracking</strong>: none. The app contains no ad SDK, visitor analytics, cookies or tracking pixels.", "s04b0l3": "<strong>External scripts, fonts or images</strong>: none. The app runs as a single HTML file without external requests.", "s04b0l4": "<strong>Chime and vibration</strong>: the prompter timer chime is generated on your device, and vibration uses only your device’s built-in vibrator. There is no external communication.", "s05h": "Managing your data", "s05b0l0": "<strong>Edit and delete scripts</strong>: you can edit or delete any script in the library at any time.", "s05b0l1": "<strong>Reset all</strong>: <strong>Reset all</strong> in the library erases every saved script, warm-up record and builder or teleprompter setting. Only your current language, theme and the pause and inhale guide setting are kept.", "s05b0l2": "<strong>JSON backup</strong>: use <strong>Export JSON</strong> in the library to keep your scripts and settings in a file.", "s05b0l3": "Your records may be lost if you clear site data in your browser or use private browsing. We recommend a backup before changing devices.", "s06h": "Retention and deletion", "s06b0p": "Saved information stays <strong>only on your device</strong> until you delete it or clear your browser storage. Because the developer keeps no information, there is nothing to request a separate deletion of.", "s06b1p": "You can edit or delete what you entered inside the app, and erase everything this app has stored with <strong>Reset all</strong>.", "s07h": "Children’s privacy", "s07b0p": "Speech365 is not directed at children under 14, and does not collect personal information from any user, including children.", "s08h": "Changes to this policy", "s08b0p": "If app features change and this policy needs to change, the revised policy will be posted on this page with a new effective date and version. Material changes will also be announced in the app or on the website.", "s09h": "Contact", "s09b0p": "If you have a question or request about this privacy policy, please contact us by email.", "s09b1l0": "Operator: Mira100 · 365 Series", "s09b1l1": "Email: <a href=\"mailto:s46005577@gmail.com\">s46005577@gmail.com</a>", "s09b1l2": "Effective date: December 24, 2026 (version 1.0)"};
+  var META = {"title_ko": "스피치365 개인정보처리방침 | 365 Series", "title_en": "Speech365 Privacy Policy | 365 Series", "desc_ko": "스피치365 개인정보처리방침. 작성한 원고와 연습 설정을 기기 안에만 저장하며, 서버·광고·추적·마이크 사용이 없습니다.", "desc_en": "Speech365 privacy policy. Your scripts and practice settings stay only on your device — no server, ads, tracking or microphone."};
+  var root = document.documentElement;
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+  var koCache = {};
+  nodes.forEach(function (el) { koCache[el.getAttribute('data-i18n')] = el.innerHTML; });
+
+  var lang = 'ko';
+  try { if (localStorage.getItem('s365-lang') === 'en') lang = 'en'; } catch (e) {}
+
+  var langBtn = document.getElementById('langBtn');
+  var themeBtn = document.getElementById('themeBtn');
+  var descMeta = document.querySelector('meta[name="description"]');
+
+  function applyThemeLabels() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    if (lang === 'en') {
+      themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    } else {
+      themeBtn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+    }
+  }
+
+  function applyLang(next) {
+    lang = next === 'en' ? 'en' : 'ko';
+    root.lang = lang;
+    nodes.forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (lang === 'en' && Object.prototype.hasOwnProperty.call(EN, k)) el.innerHTML = EN[k];
+      else el.innerHTML = koCache[k];
+    });
+    document.title = lang === 'en' ? META.title_en : META.title_ko;
+    if (descMeta) descMeta.setAttribute('content', lang === 'en' ? META.desc_en : META.desc_ko);
+    if (langBtn) {
+      langBtn.textContent = lang === 'ko' ? 'EN' : 'KO';
+      langBtn.setAttribute('aria-label', lang === 'ko' ? 'Switch to English' : '한국어로 보기');
+    }
+    try { localStorage.setItem('s365-lang', lang); } catch (e) {}
+    applyThemeLabels();
+  }
+
+  if (langBtn) {
+    langBtn.addEventListener('click', function () { applyLang(lang === 'ko' ? 'en' : 'ko'); });
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('s365-theme', next); } catch (e) {}
+      applyThemeLabels();
+    });
+  }
+  applyLang(lang);
+})();
+</script>
+</body>
+</html>

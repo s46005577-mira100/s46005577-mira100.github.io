@@ -14,7 +14,10 @@ try/jaksim365/        작심365 웹 체험판 (index.html + guide_0~5.png + guid
 eyecare365/           아이케어365 웹 체험판 (index.html 단일 파일)
 brain365/             두뇌365 웹 체험판 (index.html 단일 파일)
 speech365/            스피치365 웹 체험판 (index.html 단일 파일, 외부 CDN·개인정보 없음)
+speech365/privacy.html 스피치365 개인정보처리방침 (한/영, 라이트/다크)
 work365/              직장365 웹 체험판 (index.html 단일 파일, MP3 오디오 5트랙 내장, 외부 CDN·개인정보 없음)
+work365/privacy.html   직장365 개인정보처리방침 (한/영, 라이트/다크)
+(포춘365 개인정보처리방침은 별도 저장소 `fortune365/privacy.html` → https://mira365.kr/fortune365/privacy.html)
 assets/og.png         공유용 Open Graph 이미지 (1200×630)
 assets/favicon-*.png  파비콘
 assets/apps/<앱>/icon.png          앱 아이콘 (256×256)
@@ -40,7 +43,7 @@ README.md · robots.txt · sitemap.xml · .nojekyll · CNAME
   - 포춘365 → `https://mira365.kr/fortune365/`
   - 스피치365 → `https://mira365.kr/speech365/`
   - 직장365 → `https://mira365.kr/work365/`
-- 개인정보처리방침: 작심365 · 아이케어365 · 두뇌365 (Google Sites)
+- 개인정보처리방침: 작심365 · 아이케어365 · 두뇌365(Google Sites), 포춘365 · 직장365 · 스피치365(전용 페이지 `/fortune365/privacy.html` · `/work365/privacy.html` · `/speech365/privacy.html`)
 - 문의: s46005577@gmail.com
 
 ## 고치기
