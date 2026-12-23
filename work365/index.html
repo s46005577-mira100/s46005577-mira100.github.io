@@ -2590,6 +2590,23 @@ const FIX_AUDIO_TRACKS = (function(){
   });
 })();
 
+/* ---------- Situation-manual clips (36 on-demand MP3s; fetched only when a card is tapped) ---------- */
+const MANUAL_AUDIO_TRACKS = (function(){
+  const DUR = { m1: 52.41, m2: 40.35, m3: 32.23, m4: 34.99, m5: 35.54, m6: 35.3, m7: 29.26, m8: 30.1, m9: 44.25, m10: 31.76, m11: 37.08, m12: 35.7, m13: 31.96, m14: 34.85, m15: 32.83, m16: 30.18, m17: 28.73, m18: 33.72, m19: 35.7, m20: 29.22, m21: 32.76, m22: 29.9, m23: 29.53, m24: 41.31, m25: 30.97, m26: 31.19, m27: 28.48, m28: 36.76, m29: 42.37, m30: 33.58, m31: 31.13, m32: 26.09, m33: 44.84, m34: 35.05, m35: 35.66, m36: 40.43 };
+  let dir = 'audio/';
+  try { dir = /\/work365(\/|$)/.test(location.pathname) ? 'audio/' : ''; } catch(e){ dir = 'audio/'; }
+  return MANUALS.map(function(m, i){
+    const file = 'manual-' + ('0' + (i + 1)).slice(-2) + '.mp3';
+    const paths = dir ? [dir + file, file] : [file, 'audio/' + file];
+    return {
+      id: 'mn-' + m.id, num: i + 1, dur: DUR[m.id] || 0,
+      title: bi('상황별 매뉴얼 ' + (i + 1) + ' · ' + m.title.ko, 'Situation manual ' + (i + 1) + ' · ' + m.title.en),
+      short: m.title,
+      sources: paths
+    };
+  });
+})();
+
 /* ============================================================
    WORK365 — app logic
    ============================================================ */
@@ -3260,7 +3277,11 @@ const TTS = (function(){
   const hasTracks = !!(tracks.length && audio && typeof audio.play === 'function');
   const fixTracks = (typeof FIX_AUDIO_TRACKS !== 'undefined' && Array.isArray(FIX_AUDIO_TRACKS)) ? FIX_AUDIO_TRACKS : [];
   const hasFixTracks = !!(fixTracks.length && audio && typeof audio.play === 'function');
+  const manualTracks = (typeof MANUAL_AUDIO_TRACKS !== 'undefined' && Array.isArray(MANUAL_AUDIO_TRACKS)) ? MANUAL_AUDIO_TRACKS : [];
+  const hasManualTracks = !!(manualTracks.length && audio && typeof audio.play === 'function');
   const st = { mode: '', kind: '', list: null, queue: [], idx: -1, playing: false, paused: false, rate: 1.0, gen: 0, commute: false, trigger: null, srcIdx: 0, attempt: 0 };
+  function isMp3Kind(k){ return k === 'fix' || k === 'manual'; }
+  function hasKindTracks(k){ return k === 'manual' ? hasManualTracks : (k === 'fix' ? hasFixTracks : hasTracks); }
   let voices = [];
 
   function loadVoices(){ if (!canSpeak) return; try { voices = synth.getVoices() || []; } catch(e){ voices = []; } }
@@ -3305,7 +3326,7 @@ const TTS = (function(){
   }
   function highlightTrack(idx, triggerId){
     clearHighlight();
-    const chip = (st.kind === 'fix') ? null : document.querySelector('#trackList [data-track="' + idx + '"]');
+    const chip = isMp3Kind(st.kind) ? null : document.querySelector('#trackList [data-track="' + idx + '"]');
     if (chip) chip.classList.add('active');
     if (triggerId) {
       const el = findEl(triggerId); if (el) el.classList.add('is-playing');
@@ -3430,7 +3451,7 @@ const TTS = (function(){
     speakCurrent();
   }
   function playFixSource(myGen, attempt){
-    if (myGen !== st.gen || st.mode !== 'audio' || st.kind !== 'fix') return;
+    if (myGen !== st.gen || st.mode !== 'audio' || !isMp3Kind(st.kind)) return;
     const tr = currentTrack(); const srcs = currentSources(tr);
     if (!tr || st.srcIdx < 0 || st.srcIdx >= srcs.length) { fallbackFixToTTS(myGen); return; }
     try {
@@ -3450,7 +3471,7 @@ const TTS = (function(){
     } catch(e){ onFixAudioFail(myGen, attempt); }
   }
   function onFixAudioFail(myGen, attempt){
-    if (myGen !== st.gen || st.mode !== 'audio' || st.kind !== 'fix') return;
+    if (myGen !== st.gen || st.mode !== 'audio' || !isMp3Kind(st.kind)) return;
     if (attempt !== undefined && attempt !== st.attempt) return;
     const tr = currentTrack(); const srcs = currentSources(tr);
     if (!tr || st.srcIdx >= srcs.length - 1) { st.attempt++; fallbackFixToTTS(myGen); return; }
@@ -3459,14 +3480,14 @@ const TTS = (function(){
   }
   function onAudioError(myGen){
     if (myGen !== st.gen) return;
-    if (st.mode === 'audio' && st.kind === 'fix') { onFixAudioFail(myGen, st.attempt); return; }
+    if (st.mode === 'audio' && isMp3Kind(st.kind)) { onFixAudioFail(myGen, st.attempt); return; }
     st.playing = false; st.paused = true;
     updateBar(); toast(t('audioError'));
   }
   function playAudioAt(myGen){
     if (myGen !== st.gen || st.mode !== 'audio' || !audio) return;
     const tr = currentTrack(); if (!tr) { finish(); return; }
-    if (st.kind === 'fix') {
+    if (isMp3Kind(st.kind)) {
       if (audio.dataset.trackId !== tr.id) {
         audio.dataset.trackId = tr.id;
         st.srcIdx = 0;
@@ -3497,7 +3518,7 @@ const TTS = (function(){
   }
   function playCurrentAudio(){
     if (st.mode !== 'audio' || !audio) return;
-    if (st.kind === 'fix' ? !hasFixTracks : !hasTracks) return;
+    if (!hasKindTracks(st.kind)) return;
     st.gen++; const myGen = st.gen;
     st.playing = true; st.paused = false;
     highlightTrack(st.idx, st.trigger);
@@ -3530,11 +3551,27 @@ const TTS = (function(){
     st.commute = false; st.trigger = triggerId || st.queue[index];
     playCurrentAudio();
   }
+  function manualTrackIndex(id){ return manualTracks.findIndex(function(tr){ return tr.id === id; }); }
+  function manualAudioWanted(id){
+    if (LANG !== 'ko' || !hasManualTracks || typeof id !== 'string' || id.indexOf('mn-') !== 0) return false;
+    try { if (typeof navigator !== 'undefined' && navigator.onLine === false) return false; } catch(e){}
+    return manualTrackIndex(id) >= 0;
+  }
+  function playManualAudio(index, triggerId){
+    if (!hasManualTracks) { toast(t('ttsUnsupported')); return; }
+    st.gen++;
+    try { if (canSpeak) synth.cancel(); } catch(e){}
+    index = Math.max(0, Math.min((index | 0), manualTracks.length - 1));
+    st.mode = 'audio'; st.kind = 'manual'; st.list = manualTracks; st.srcIdx = 0;
+    st.queue = manualTracks.map(tr => tr.id); st.idx = index;
+    st.commute = false; st.trigger = triggerId || st.queue[index];
+    playCurrentAudio();
+  }
 
   function onItemEnd(){
     if (st.idx < st.queue.length - 1) {
       st.idx++;
-      if (st.mode === 'audio') { st.trigger = st.kind === 'fix' ? st.queue[st.idx] : null; playCurrentAudio(); }
+      if (st.mode === 'audio') { st.trigger = isMp3Kind(st.kind) ? st.queue[st.idx] : null; playCurrentAudio(); }
       else speakCurrent();
     } else {
       const wasCommute = st.commute;
@@ -3566,8 +3603,9 @@ const TTS = (function(){
     speakCurrent();
   }
   function playById(id){
-    if (st.mode === 'audio' && st.kind === 'fix' && st.queue[st.idx] === id) { togglePause(); return; }
+    if (st.mode === 'audio' && isMp3Kind(st.kind) && st.queue[st.idx] === id) { togglePause(); return; }
     if (fixAudioWanted(id)) { playFixAudio(fixTrackIndex(id), id); return; }
+    if (manualAudioWanted(id)) { playManualAudio(manualTrackIndex(id), id); return; }
     if (!canSpeak) {
       const ti = trackIndexForAudioId(id);
       if (ti >= 0 && hasTracks) { playAudioStart(ti, false, id); return; }
@@ -3608,7 +3646,7 @@ const TTS = (function(){
           p.catch(function(err){
             if (myGen !== st.gen) return;
             if (err && err.name === 'AbortError') return;
-            if (st.kind === 'fix') { onFixAudioFail(myGen, st.attempt); return; }
+            if (isMp3Kind(st.kind)) { onFixAudioFail(myGen, st.attempt); return; }
             st.playing = false; st.paused = true; updateBar(); toast(t('audioError'));
           });
         }
@@ -3626,7 +3664,7 @@ const TTS = (function(){
   function prev(){
     if (st.idx < 0) return;
     if (st.mode === 'audio') {
-      if (st.idx > 0) { st.idx--; st.trigger = st.kind === 'fix' ? st.queue[st.idx] : null; playCurrentAudio(); }
+      if (st.idx > 0) { st.idx--; st.trigger = isMp3Kind(st.kind) ? st.queue[st.idx] : null; playCurrentAudio(); }
       else if (audio) { try { audio.currentTime = 0; } catch(e){} updateTimeUI(); }
       return;
     }
@@ -3635,7 +3673,7 @@ const TTS = (function(){
   function next(){
     if (st.idx < 0) return;
     if (st.mode === 'audio') {
-      if (st.idx < st.queue.length - 1) { st.idx++; st.trigger = st.kind === 'fix' ? st.queue[st.idx] : null; playCurrentAudio(); }
+      if (st.idx < st.queue.length - 1) { st.idx++; st.trigger = isMp3Kind(st.kind) ? st.queue[st.idx] : null; playCurrentAudio(); }
       else { const wasCommute = st.commute; finish(); if (wasCommute) toast(t('plDone')); }
       return;
     }
@@ -3665,7 +3703,7 @@ const TTS = (function(){
     audio.addEventListener('ended', function(){ if (st.mode === 'audio') onItemEnd(); });
     audio.addEventListener('error', function(){
       if (st.mode !== 'audio') return;
-      if (st.kind === 'fix') { onFixAudioFail(st.gen, st.attempt); return; }
+      if (isMp3Kind(st.kind)) { onFixAudioFail(st.gen, st.attempt); return; }
       if (st.playing && !st.paused) { st.playing = false; st.paused = true; updateBar(); toast(t('audioError')); }
     });
   }
@@ -3676,6 +3714,7 @@ const TTS = (function(){
     isSupported: function(){ return canSpeak; },
     hasTracks: function(){ return hasTracks; },
     hasFixTracks: function(){ return hasFixTracks; },
+    hasManualTracks: function(){ return hasManualTracks; },
     commuteUsesTracks: commuteUsesTracks,
     trackForAudioId: trackIndexForAudioId,
     state: function(){
