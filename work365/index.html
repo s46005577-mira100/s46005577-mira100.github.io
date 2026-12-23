@@ -2573,6 +2573,23 @@ const AUDIO_TRACKS = [
   }
 ];
 
+/* ---------- Phrase-fix clips (15 on-demand MP3s; fetched only when a card is tapped) ---------- */
+const FIX_AUDIO_TRACKS = (function(){
+  const DUR = { fx1: 33.76, fx2: 27.71, fx3: 29.61, fx4: 25.74, fx5: 27.3, fx6: 24.94, fx7: 28.83, fx8: 25.49, fx9: 24.28, fx10: 25.83, fx11: 27.35, fx12: 23.8, fx13: 25.19, fx14: 24.96, fx15: 22.33 };
+  let dir = 'audio/';
+  try { dir = /\/work365(\/|$)/.test(location.pathname) ? 'audio/' : ''; } catch(e){ dir = 'audio/'; }
+  return FIXES.map(function(f, i){
+    const file = 'fix-' + ('0' + (i + 1)).slice(-2) + '.mp3';
+    const paths = dir ? [dir + file, file] : [file, 'audio/' + file];
+    return {
+      id: 'fix-' + f.id, num: i + 1, dur: DUR[f.id] || 0,
+      title: bi('말실수 교정 ' + (i + 1) + ' · ' + f.wrong.ko, 'Phrase fix ' + (i + 1) + ' · ' + f.wrong.en),
+      short: f.wrong,
+      sources: paths
+    };
+  });
+})();
+
 /* ============================================================
    WORK365 — app logic
    ============================================================ */
@@ -3241,7 +3258,9 @@ const TTS = (function(){
   })();
   const tracks = (typeof AUDIO_TRACKS !== 'undefined' && Array.isArray(AUDIO_TRACKS)) ? AUDIO_TRACKS : [];
   const hasTracks = !!(tracks.length && audio && typeof audio.play === 'function');
-  const st = { mode: '', queue: [], idx: -1, playing: false, paused: false, rate: 1.0, gen: 0, commute: false, trigger: null };
+  const fixTracks = (typeof FIX_AUDIO_TRACKS !== 'undefined' && Array.isArray(FIX_AUDIO_TRACKS)) ? FIX_AUDIO_TRACKS : [];
+  const hasFixTracks = !!(fixTracks.length && audio && typeof audio.play === 'function');
+  const st = { mode: '', kind: '', list: null, queue: [], idx: -1, playing: false, paused: false, rate: 1.0, gen: 0, commute: false, trigger: null, srcIdx: 0, attempt: 0 };
   let voices = [];
 
   function loadVoices(){ if (!canSpeak) return; try { voices = synth.getVoices() || []; } catch(e){ voices = []; } }
@@ -3262,11 +3281,12 @@ const TTS = (function(){
   }
 
   function findEl(id){ return document.querySelector('[data-audio="' + id + '"]'); }
-  function currentTrack(){ return (st.mode === 'audio' && st.idx >= 0) ? (tracks[st.idx] || null) : null; }
+  function currentTrack(){ return (st.mode === 'audio' && st.idx >= 0) ? (((st.list || tracks)[st.idx]) || null) : null; }
+  function currentSources(tr){ if (!tr) return []; if (tr.sources && tr.sources.length) return tr.sources; return tr.src ? [tr.src] : []; }
   function updateTrackButtons(){
     $$('#trackList [data-track]').forEach(function(b){
       const i = parseInt(b.dataset.track, 10);
-      const cur = st.mode === 'audio' && st.idx === i;
+      const cur = st.mode === 'audio' && st.kind === 'commute' && st.idx === i;
       b.classList.toggle('active', cur);
       b.classList.toggle('playing', cur && st.playing && !st.paused);
       b.classList.toggle('paused', cur && st.paused);
@@ -3285,7 +3305,7 @@ const TTS = (function(){
   }
   function highlightTrack(idx, triggerId){
     clearHighlight();
-    const chip = document.querySelector('#trackList [data-track="' + idx + '"]');
+    const chip = (st.kind === 'fix') ? null : document.querySelector('#trackList [data-track="' + idx + '"]');
     if (chip) chip.classList.add('active');
     if (triggerId) {
       const el = findEl(triggerId); if (el) el.classList.add('is-playing');
@@ -3398,14 +3418,63 @@ const TTS = (function(){
     try { audio.pause(); } catch(e){}
     try { audio.currentTime = 0; } catch(e){}
   }
+  function fallbackFixToTTS(myGen){
+    if (myGen !== st.gen) return;
+    try { if (audio) audio.pause(); } catch(e){}
+    if (!canSpeak) {
+      st.playing = false; st.paused = true;
+      updateBar(); toast(t('audioError'));
+      return;
+    }
+    st.kind = ''; st.list = null; st.srcIdx = 0;
+    speakCurrent();
+  }
+  function playFixSource(myGen, attempt){
+    if (myGen !== st.gen || st.mode !== 'audio' || st.kind !== 'fix') return;
+    const tr = currentTrack(); const srcs = currentSources(tr);
+    if (!tr || st.srcIdx < 0 || st.srcIdx >= srcs.length) { fallbackFixToTTS(myGen); return; }
+    try {
+      audio.src = srcs[st.srcIdx];
+      try { audio.load(); } catch(e){}
+      try { audio.currentTime = 0; } catch(e){}
+      try { audio.playbackRate = st.rate; if ('preservesPitch' in audio) audio.preservesPitch = true; } catch(e){}
+      let p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function(err){
+          if (myGen !== st.gen || st.attempt !== attempt) return;
+          if (err && err.name === 'AbortError') return;
+          if (err && err.name === 'NotAllowedError') { st.playing = false; st.paused = true; updateBar(); toast(t('audioTapResume')); return; }
+          onFixAudioFail(myGen, attempt);
+        });
+      }
+    } catch(e){ onFixAudioFail(myGen, attempt); }
+  }
+  function onFixAudioFail(myGen, attempt){
+    if (myGen !== st.gen || st.mode !== 'audio' || st.kind !== 'fix') return;
+    if (attempt !== undefined && attempt !== st.attempt) return;
+    const tr = currentTrack(); const srcs = currentSources(tr);
+    if (!tr || st.srcIdx >= srcs.length - 1) { st.attempt++; fallbackFixToTTS(myGen); return; }
+    st.srcIdx++; st.attempt++;
+    playFixSource(myGen, st.attempt);
+  }
   function onAudioError(myGen){
     if (myGen !== st.gen) return;
+    if (st.mode === 'audio' && st.kind === 'fix') { onFixAudioFail(myGen, st.attempt); return; }
     st.playing = false; st.paused = true;
     updateBar(); toast(t('audioError'));
   }
   function playAudioAt(myGen){
     if (myGen !== st.gen || st.mode !== 'audio' || !audio) return;
     const tr = currentTrack(); if (!tr) { finish(); return; }
+    if (st.kind === 'fix') {
+      if (audio.dataset.trackId !== tr.id) {
+        audio.dataset.trackId = tr.id;
+        st.srcIdx = 0;
+      }
+      st.attempt++;
+      playFixSource(myGen, st.attempt);
+      return;
+    }
     if (audio.dataset.trackId !== tr.id) {
       audio.dataset.trackId = tr.id;
       audio.src = tr.src;
@@ -3427,7 +3496,8 @@ const TTS = (function(){
     }
   }
   function playCurrentAudio(){
-    if (st.mode !== 'audio' || !hasTracks) return;
+    if (st.mode !== 'audio' || !audio) return;
+    if (st.kind === 'fix' ? !hasFixTracks : !hasTracks) return;
     st.gen++; const myGen = st.gen;
     st.playing = true; st.paused = false;
     highlightTrack(st.idx, st.trigger);
@@ -3439,15 +3509,32 @@ const TTS = (function(){
     st.gen++;
     try { if (canSpeak) synth.cancel(); } catch(e){}
     index = Math.max(0, Math.min((index | 0), tracks.length - 1));
-    st.mode = 'audio'; st.queue = tracks.map(tr => tr.id); st.idx = index;
+    st.mode = 'audio'; st.kind = 'commute'; st.list = tracks; st.srcIdx = 0;
+    st.queue = tracks.map(tr => tr.id); st.idx = index;
     st.commute = !!commute; st.trigger = triggerId || null;
+    playCurrentAudio();
+  }
+  function fixTrackIndex(id){ return fixTracks.findIndex(function(tr){ return tr.id === id; }); }
+  function fixAudioWanted(id){
+    if (LANG !== 'ko' || !hasFixTracks || typeof id !== 'string' || id.indexOf('fix-') !== 0) return false;
+    try { if (typeof navigator !== 'undefined' && navigator.onLine === false) return false; } catch(e){}
+    return fixTrackIndex(id) >= 0;
+  }
+  function playFixAudio(index, triggerId){
+    if (!hasFixTracks) { toast(t('ttsUnsupported')); return; }
+    st.gen++;
+    try { if (canSpeak) synth.cancel(); } catch(e){}
+    index = Math.max(0, Math.min((index | 0), fixTracks.length - 1));
+    st.mode = 'audio'; st.kind = 'fix'; st.list = fixTracks; st.srcIdx = 0;
+    st.queue = fixTracks.map(tr => tr.id); st.idx = index;
+    st.commute = false; st.trigger = triggerId || st.queue[index];
     playCurrentAudio();
   }
 
   function onItemEnd(){
     if (st.idx < st.queue.length - 1) {
       st.idx++;
-      if (st.mode === 'audio') { st.trigger = null; playCurrentAudio(); }
+      if (st.mode === 'audio') { st.trigger = st.kind === 'fix' ? st.queue[st.idx] : null; playCurrentAudio(); }
       else speakCurrent();
     } else {
       const wasCommute = st.commute;
@@ -3456,7 +3543,7 @@ const TTS = (function(){
     }
   }
   function finish(){
-    st.gen++; st.playing = false; st.paused = false; st.queue = []; st.idx = -1; st.commute = false; st.mode = ''; st.trigger = null;
+    st.gen++; st.playing = false; st.paused = false; st.queue = []; st.idx = -1; st.commute = false; st.mode = ''; st.trigger = null; st.kind = ''; st.list = null; st.srcIdx = 0;
     try { if (canSpeak) synth.cancel(); } catch(e){}
     stopAudio();
     clearHighlight(); updateBar();
@@ -3465,7 +3552,7 @@ const TTS = (function(){
     st.gen++;
     try { if (canSpeak) synth.cancel(); } catch(e){}
     stopAudio();
-    st.playing = false; st.paused = false; st.queue = []; st.idx = -1; st.commute = false; st.mode = ''; st.trigger = null;
+    st.playing = false; st.paused = false; st.queue = []; st.idx = -1; st.commute = false; st.mode = ''; st.trigger = null; st.kind = ''; st.list = null; st.srcIdx = 0;
     clearHighlight(); updateBar();
   }
   function start(list, index, commute){
@@ -3479,6 +3566,8 @@ const TTS = (function(){
     speakCurrent();
   }
   function playById(id){
+    if (st.mode === 'audio' && st.kind === 'fix' && st.queue[st.idx] === id) { togglePause(); return; }
+    if (fixAudioWanted(id)) { playFixAudio(fixTrackIndex(id), id); return; }
     if (!canSpeak) {
       const ti = trackIndexForAudioId(id);
       if (ti >= 0 && hasTracks) { playAudioStart(ti, false, id); return; }
@@ -3502,7 +3591,7 @@ const TTS = (function(){
     if (!hasTracks) { toast(t('ttsUnsupported')); return; }
     index = parseInt(index, 10);
     if (!(index >= 0 && index < tracks.length)) return;
-    if (st.mode === 'audio' && st.idx === index) { togglePause(); return; }
+    if (st.mode === 'audio' && st.kind === 'commute' && st.idx === index) { togglePause(); return; }
     playAudioStart(index, false, null);
   }
   function togglePause(){
@@ -3519,6 +3608,7 @@ const TTS = (function(){
           p.catch(function(err){
             if (myGen !== st.gen) return;
             if (err && err.name === 'AbortError') return;
+            if (st.kind === 'fix') { onFixAudioFail(myGen, st.attempt); return; }
             st.playing = false; st.paused = true; updateBar(); toast(t('audioError'));
           });
         }
@@ -3536,7 +3626,7 @@ const TTS = (function(){
   function prev(){
     if (st.idx < 0) return;
     if (st.mode === 'audio') {
-      if (st.idx > 0) { st.idx--; st.trigger = null; playCurrentAudio(); }
+      if (st.idx > 0) { st.idx--; st.trigger = st.kind === 'fix' ? st.queue[st.idx] : null; playCurrentAudio(); }
       else if (audio) { try { audio.currentTime = 0; } catch(e){} updateTimeUI(); }
       return;
     }
@@ -3545,7 +3635,7 @@ const TTS = (function(){
   function next(){
     if (st.idx < 0) return;
     if (st.mode === 'audio') {
-      if (st.idx < st.queue.length - 1) { st.idx++; st.trigger = null; playCurrentAudio(); }
+      if (st.idx < st.queue.length - 1) { st.idx++; st.trigger = st.kind === 'fix' ? st.queue[st.idx] : null; playCurrentAudio(); }
       else { const wasCommute = st.commute; finish(); if (wasCommute) toast(t('plDone')); }
       return;
     }
@@ -3574,7 +3664,9 @@ const TTS = (function(){
     audio.addEventListener('loadedmetadata', function(){ if (st.mode === 'audio') updateTimeUI(); });
     audio.addEventListener('ended', function(){ if (st.mode === 'audio') onItemEnd(); });
     audio.addEventListener('error', function(){
-      if (st.mode === 'audio' && st.playing && !st.paused) { st.playing = false; st.paused = true; updateBar(); toast(t('audioError')); }
+      if (st.mode !== 'audio') return;
+      if (st.kind === 'fix') { onFixAudioFail(st.gen, st.attempt); return; }
+      if (st.playing && !st.paused) { st.playing = false; st.paused = true; updateBar(); toast(t('audioError')); }
     });
   }
 
@@ -3583,10 +3675,11 @@ const TTS = (function(){
     prev: prev, next: next, setRate: setRate, refreshHighlight: refreshHighlight,
     isSupported: function(){ return canSpeak; },
     hasTracks: function(){ return hasTracks; },
+    hasFixTracks: function(){ return hasFixTracks; },
     commuteUsesTracks: commuteUsesTracks,
     trackForAudioId: trackIndexForAudioId,
     state: function(){
-      return { mode: st.mode, idx: st.idx, playing: st.playing, paused: st.paused, rate: st.rate, commute: st.commute,
+      return { mode: st.mode, kind: st.kind, idx: st.idx, playing: st.playing, paused: st.paused, rate: st.rate, commute: st.commute, srcIdx: st.srcIdx,
         current: st.idx >= 0 ? st.queue[st.idx] : null, trigger: st.trigger,
         time: (audio && st.mode === 'audio' && isFinite(audio.currentTime)) ? audio.currentTime : 0,
         duration: st.mode === 'audio' ? audioDuration() : 0 };
