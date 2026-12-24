@@ -703,6 +703,97 @@
     .tpl-list-wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;}
     .tpl-list-wide .tpl-card{margin-bottom:0;}
   }
+  /* Speech · 설득 한 줄 (persuasion pack) */
+  .seg.seg-3col{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .pers-chips{margin-bottom:12px;}
+  .ps-list-wide{display:flex;flex-direction:column;gap:10px;}
+  .ps-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:14px;min-width:0;transition:border-color .15s ease-out;}
+  .ps-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;}
+  .ps-pr{display:inline-block;font-size:12px;font-weight:800;color:var(--gold-deep);background:var(--gold-soft);border-radius:999px;padding:2px 9px;white-space:nowrap;}
+  .ps-title{margin:0;font-size:16.5px;font-weight:900;letter-spacing:-0.01em;line-height:1.4;min-width:0;}
+  .ps-before{margin-top:10px;padding:0 2px;}
+  .ps-tag{display:block;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.01em;margin-bottom:2px;}
+  .ps-before-tx{margin:0;font-size:14px;line-height:1.55;color:var(--muted);font-weight:500;}
+  .ps-before-tx s{text-decoration-color:var(--faint);text-decoration-thickness:1px;}
+  .ps-after{display:flex;align-items:flex-start;gap:8px;margin-top:8px;padding:10px 11px;border-radius:14px;background:var(--navy-soft);border:1px solid var(--line);border-left:3px solid var(--navy);min-width:0;}
+  .ps-after-main{min-width:0;flex:1 1 180px;}
+  .ps-tag-on{color:var(--navy);}
+  .ps-after-tx{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink);font-weight:700;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;}
+  .ps-copy{flex:none;margin-top:15px;}
+  .ps-why{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);}
+  .ps-why-k{display:block;font-size:12px;font-weight:800;color:var(--gold-deep);margin-bottom:2px;}
+  .ps-why-tx{margin:0;font-size:14px;line-height:1.6;color:var(--muted);font-weight:500;}
+  .ps-caution{margin:7px 0 0;font-size:13px;line-height:1.55;color:var(--muted);font-weight:600;}
+  .ps-caution b{color:var(--warn);font-weight:800;}
+  @media (min-width:820px){
+    .ps-list-wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;}
+  }
+
+  /* Mind · 나의 영향력 10문항 자가진단 */
+  .inf-card{margin-bottom:14px;scroll-margin-top:130px;}
+  .inf-intro{margin:0 0 10px;font-size:14.5px;color:var(--muted);line-height:1.6;font-weight:500;}
+  .inf-prog{display:flex;align-items:center;gap:10px;margin:0 0 8px;}
+  .inf-prog-bar{flex:1;height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line);}
+  .inf-prog-bar span{display:block;height:100%;border-radius:999px;background:var(--navy);transition:width .25s ease-out;}
+  .inf-prog-tx{flex:none;font-size:13px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .inf-legend{margin:0 0 12px;font-size:12.5px;color:var(--faint);font-weight:600;line-height:1.5;}
+  .inf-list{display:flex;flex-direction:column;gap:9px;}
+  .inf-q{padding:11px 12px 12px;border-radius:15px;background:var(--surface-2);min-width:0;}
+  .inf-q-head{display:flex;align-items:flex-start;gap:8px;}
+  .inf-q-num{flex:none;font-family:'Bodoni Moda',Georgia,serif;font-size:16px;font-weight:700;color:var(--gold-deep);line-height:1.45;width:22px;}
+  .inf-q-text{margin:0;font-size:15px;font-weight:700;line-height:1.55;letter-spacing:-0.01em;color:var(--ink);min-width:0;}
+  .inf-scale{display:flex;gap:6px;margin-top:10px;}
+  .inf-dot{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-size:15px;font-weight:900;cursor:pointer;font-family:inherit;transition:transform .12s ease-out,background .15s ease-out,color .15s ease-out,border-color .15s ease-out;}
+  .inf-dot:active{transform:scale(.95);}
+  .inf-dot.on{background:var(--navy);border-color:var(--navy);color:var(--on-navy);}
+  .inf-result{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  .inf-total{position:relative;overflow:hidden;background:linear-gradient(140deg,var(--g-dark-a) 0%,var(--g-dark-b) 56%,var(--g-dark-c) 100%);color:#FFFBF3;border-radius:18px;padding:15px 16px;box-shadow:var(--shadow-hero);}
+  .inf-total::after{content:"";position:absolute;right:-46px;top:-60px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.13),rgba(255,255,255,0) 68%);pointer-events:none;}
+  .inf-total-top{position:relative;z-index:1;display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+  .inf-total-k{font-size:13px;font-weight:800;color:rgba(255,251,243,.82);letter-spacing:.01em;}
+  .inf-total-v{font-family:'Bodoni Moda','Pretendard',Georgia,serif;font-size:34px;font-weight:700;line-height:1;color:var(--gold-c);font-variant-numeric:tabular-nums;}
+  .inf-total-v small{font-family:'Pretendard',-apple-system,sans-serif;font-size:13.5px;font-weight:800;color:rgba(255,251,243,.72);margin-left:2px;}
+  .inf-tier{position:relative;z-index:1;margin:8px 0 0;font-family:'Hahmlet','Pretendard',Georgia,serif;font-size:21px;font-weight:700;letter-spacing:-0.01em;line-height:1.35;color:#FFFBF3;}
+  .inf-sum{position:relative;z-index:1;margin:6px 0 0;font-size:14.5px;line-height:1.62;color:rgba(255,251,243,.92);font-weight:500;}
+  .inf-adv{position:relative;z-index:1;margin:9px 0 0;padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.11);font-size:13.5px;line-height:1.55;color:#FFFBF3;font-weight:600;}
+  .inf-doms{margin-top:12px;display:flex;flex-direction:column;gap:9px;}
+  .inf-dom{padding:11px 12px;border-radius:15px;background:var(--surface-2);min-width:0;}
+  .inf-dom-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+  .inf-dom-name{font-size:15px;font-weight:900;letter-spacing:-0.01em;}
+  .inf-dom-score{font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .inf-dom-score small{font-size:12px;font-weight:700;color:var(--muted);}
+  .inf-bar{height:8px;border-radius:999px;background:var(--surface-3);overflow:hidden;margin-top:7px;}
+  .inf-bar span{display:block;height:100%;border-radius:999px;background:var(--navy);}
+  .inf-dom.lvl-low .inf-bar span{background:var(--gold);}
+  .inf-dom.lvl-mid .inf-bar span{background:var(--navy);}
+  .inf-dom.lvl-high .inf-bar span{background:var(--good);}
+  .inf-diag{margin:8px 0 0;font-size:14px;line-height:1.58;color:var(--muted);font-weight:500;}
+  .inf-lvl{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 8px;margin-right:6px;vertical-align:1px;white-space:nowrap;}
+  .inf-lvl.low{background:var(--bad-soft);color:var(--bad);}
+  .inf-lvl.mid{background:var(--gold-soft);color:var(--gold-deep);}
+  .inf-lvl.high{background:var(--good-soft);color:var(--good);}
+  .inf-recs{margin-top:12px;}
+  .inf-recs-k{font-size:12.5px;font-weight:800;color:var(--gold-deep);margin-bottom:6px;}
+  .inf-rec-list{display:flex;flex-direction:column;gap:6px;}
+  .inf-rec{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:8px 11px;border-radius:13px;border:1px solid var(--gold-line);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;text-align:left;min-width:0;transition:transform .12s ease-out,border-color .15s ease-out;}
+  .inf-rec:active{transform:scale(.985);}
+  .inf-rec-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;}
+  .inf-rec-pr{align-self:flex-start;font-size:11.5px;font-weight:800;color:var(--gold-deep);background:var(--gold-soft);border-radius:999px;padding:1px 8px;white-space:nowrap;}
+  .inf-rec-tx{font-size:14px;font-weight:700;line-height:1.45;letter-spacing:-0.01em;}
+  .inf-rec-go{flex:none;font-size:17px;font-weight:900;color:var(--gold-deep);line-height:1;}
+  .inf-eth{margin-top:14px;padding:12px 13px 6px;border-radius:15px;background:var(--gold-soft);border:1px solid var(--gold-line);}
+  .inf-eth-h{margin:0 0 2px;font-size:14.5px;font-weight:900;letter-spacing:-0.01em;color:var(--ink);}
+  .inf-eth-row{display:flex;align-items:flex-start;gap:9px;min-height:44px;padding:6px 0;font-size:14px;font-weight:600;line-height:1.5;color:var(--ink);cursor:pointer;}
+  .inf-eth-row input{width:21px;height:21px;accent-color:var(--navy);flex:none;margin:1px 0 0;}
+  .inf-eth-row input:checked + span{color:var(--muted);}
+  .inf-foot{display:flex;justify-content:flex-end;margin-top:10px;}
+  @media (max-width:370px){
+    .ps-after{gap:6px;padding:9px 9px;}
+    .ps-copy{padding:0 9px;}
+    .inf-q{padding:10px 10px 11px;}
+    .inf-scale{gap:4px;}
+    .inf-eth{padding:11px 11px 5px;}
+  }
   @media (prefers-reduced-motion: reduce){
     *, *::before, *::after{animation:none !important;transition:none !important;}
   }
@@ -790,6 +881,27 @@
   .tpl-title { font-size: 18px; }
   .tpl-when { font-size: 14.5px; }
   .tpl-body { font-size: 16.5px; line-height: 1.68; }
+  .ps-pr { font-size: 13.5px; }
+  .ps-title { font-size: 18px; }
+  .ps-before-tx { font-size: 15px; }
+  .ps-after-tx { font-size: 16.5px; }
+  .ps-why-tx { font-size: 15.5px; }
+  .ps-caution { font-size: 14px; }
+  .ps-tag, .ps-why-k { font-size: 13px; }
+  .inf-intro { font-size: 15.5px; }
+  .inf-legend { font-size: 13.5px; }
+  .inf-q-text { font-size: 16.5px; }
+  .inf-dot { font-size: 16px; }
+  .inf-tier { font-size: 23px; }
+  .inf-sum { font-size: 16px; }
+  .inf-adv { font-size: 14.5px; }
+  .inf-dom-name { font-size: 16.5px; }
+  .inf-dom-score { font-size: 15.5px; }
+  .inf-diag { font-size: 15px; }
+  .inf-rec-pr { font-size: 12.5px; }
+  .inf-rec-tx { font-size: 15px; }
+  .inf-eth-h { font-size: 16px; }
+  .inf-eth-row { font-size: 15px; }
   .mn-title { font-size: 17.5px; }
   .mn-sum { font-size: 15px; }
   .mn-points li, .mn-chk { font-size: 16px; }
@@ -849,10 +961,11 @@
   .timer-ring-title { font-size: 31px; }
   .timer-ring-sub { font-size: 16.5px; }
   .timer-ring-kicker { font-size: 14.5px; }
-  .card, .search-card, .res-card, .commute-card, .fx-card, .tpl-card, .mn-card, .vt-card, .quick-tile, .lg-entry, .lg-row, .lg-tools, .lg-form-card, .lg-people, .seat-card { box-shadow: none; border: 1px solid var(--line); }
+  .card, .search-card, .res-card, .commute-card, .fx-card, .tpl-card, .mn-card, .vt-card, .quick-tile, .lg-entry, .lg-row, .lg-tools, .lg-form-card, .lg-people, .seat-card, .ps-card, .inf-card { box-shadow: none; border: 1px solid var(--line); }
   .seat-svg-wrap { background: var(--surface); border: 1px solid var(--line); }
   .lg-entry, .commute-card, .quick-tile.quick-wide { border: 1px solid var(--gold-line); }
   .fx-card.open, .mn-card.open, .lg-row.editing { border-color: var(--gold-deep); }
+  .ps-after { background: var(--navy-soft); }
   .tabs { border: 1px solid var(--line); }
   .copy-sheet-panel { border: 1px solid var(--line); }
 }
@@ -1023,9 +1136,10 @@
 
     <!-- ================= SPEECH ================= -->
     <section id="view-speech" class="view hidden" role="tabpanel">
-      <div class="seg" id="speechSeg">
+      <div class="seg seg-3col" id="speechSeg">
         <button type="button" class="seg-btn active" data-speech="fix" data-i18n="segFix">말실수 교정</button>
         <button type="button" class="seg-btn" data-speech="report" data-i18n="segReport">보고·화법 템플릿</button>
+        <button type="button" class="seg-btn" data-speech="persuade" data-i18n="segPersuade">설득 한 줄</button>
       </div>
       <div id="speechFix">
         <div class="chip-row fix-chips" id="fixChips"></div>
@@ -1046,6 +1160,10 @@
         </div>
         <div id="tplList"></div>
       </div>
+      <div id="speechPersuade" class="hidden">
+        <div class="chip-row pers-chips" id="persChips"></div>
+        <div id="persList"></div>
+      </div>
     </section>
 
     <!-- ================= MANUAL ================= -->
@@ -1062,6 +1180,19 @@
         <p class="radar-sum" id="radarSum"></p>
         <div class="radar-wrap" id="radarWrap"><svg id="mindRadar" viewBox="0 0 360 360" role="img" aria-label="10 virtues radar"></svg></div>
         <div class="advice" id="mindAdvice"></div>
+      </div>
+      <div class="card inf-card" id="infCard">
+        <h2 class="card-h" id="infTitle"></h2>
+        <p class="inf-intro" id="infIntro"></p>
+        <div class="inf-prog">
+          <div class="inf-prog-bar" id="infProgBar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span id="infProgFill" style="width:0%"></span></div>
+          <span class="inf-prog-tx" id="infProgTx">0 / 10</span>
+        </div>
+        <p class="inf-legend" id="infLegend"></p>
+        <div class="inf-list" id="infList"></div>
+        <div id="infResult" class="inf-result hidden"></div>
+        <div class="inf-eth" id="infEth"></div>
+        <div class="inf-foot"><button type="button" class="btn soft" id="infRedo"></button></div>
       </div>
       <div class="virtue-head">
         <h2 class="sec-title" data-i18n="mindTitle">일잘러 10대 덕목</h2>
@@ -1316,7 +1447,11 @@ const UI = {
     lgPeopleTitle: '인물별 합계', lgPersonLine: '받은 돈 {i} · 낸 돈 {o} · {n}건', lgInTag: '수입', lgOutTag: '지출',
     seatLegend1: '최상석', seatLegend2: '상석', seatLegend3: '말석·안내자',
     elevOne: '버튼 한쪽', elevTwo: '버튼 양쪽',
-    segFix: '말실수 교정', segReport: '보고·화법 템플릿',
+    segFix: '말실수 교정', segReport: '보고·화법 템플릿', segPersuade: '설득 한 줄',
+    persAll: '전체', pers_approval: '결재·예산', pers_collab: '타부서 협조', pers_refuse: '거절', pers_conflict: '이견 조율', pers_opening: '첫마디',
+    persBefore: '안 통하는 말', persAfter: '통하는 한 줄', persWhy: '왜 통할까요', persCaution: '주의',
+    infProgress: '{n} / {t} 문항', infTotal: '총점', infLvl_low: '보완 필요', infLvl_mid: '안정', infLvl_high: '강점',
+    infRecs: '약점 영역 추천 설득 한 줄', infRedo: '다시 진단하기', infRedoToast: '답변을 비웠습니다. 다시 진단해 보세요.',
     fixAll: '전체', fixGreet: '인사', fixReport: '보고·업무', fixCall: '전화·메시지', fixDecline: '거절·사과', fixRelation: '관계',
     fixWhy: '왜 어색할까요', fixBetter: '이렇게 말해 보세요', fixTip: '한 줄 팁',
     copy: '복사', copied: '복사했습니다.', copyFailed: '복사하지 못했어요. 길게 눌러 선택해 복사해 주세요.',
@@ -1333,9 +1468,9 @@ const UI = {
     radarAria: '10대 덕목 레이더 차트',
     guideTitle: '사용 안내', how1t: '3초 검색', how1d: "홈 검색창에 '상석, 조의금, 수고'처럼 상황을 입력하면 관련 카드가 바로 나옵니다.",
     how2t: '상석 배치도', how2d: '차량·회의실·엘리베이터·식당의 자리를 그림으로 확인합니다.',
-    how3t: '화법 · 보고 사전', how3d: '흔한 말실수와 대체 표현을 복사해 바로 쓰고, 상황별 보고 템플릿도 꺼내 씁니다.',
+    how3t: '화법 · 보고 사전', how3d: '흔한 말실수와 대체 표현, 상황별 설득 한 줄을 복사해 바로 쓰고, 보고 템플릿도 꺼내 씁니다.',
     how4t: '상황별 매뉴얼', how4d: '카테고리별 체크리스트로 그날의 예절을 점검하고, 자주 보는 항목은 ☆로 저장합니다.',
-    how5t: '10대 덕목 자가진단', how5d: '1~5점으로 점검하면 레이더 차트와 맞춤 액션 팁을 보여 드립니다.',
+    how5t: '10대 덕목 자가진단', how5d: '1~5점으로 점검하면 레이더 차트와 맞춤 액션 팁을 보여 드리고, 영향력 10문항 자가진단으로 설득 습관도 살펴볼 수 있습니다.',
     how6t: '출퇴근 오디오', how6d: '출퇴근 이어듣기로 5개 핵심 오디오 트랙을 차례로 듣거나, 홈에서 원하는 트랙을 바로 고를 수 있습니다. 카드의 듣기 버튼은 음성 읽기를 지원하는 환경에서는 문장을 읽고, 피클 앱에서는 주제에 맞는 트랙을 재생합니다. 배속과 이전·다음도 지원합니다.',
     how7t: '데이터 보관', how7d: '모든 기록은 이 기기의 저장소에만 저장됩니다. JSON으로 백업·복원하거나 초기화할 수 있습니다.',
     how8t: '경조사비 장부', how8d: '상단의 경조사장부 탭이나 홈의 경조사비 장부 타일에서 엽니다. 낸 돈(지출)과 받은 돈(수입)을 기록하면 합계·순차액과 인물별 주고받은 내역을 바로 보고, 경조사비·장부·축의금·조의금·수입·지출로 검색해도 열립니다.',
@@ -1367,7 +1502,7 @@ const UI = {
     timerDel: '삭제', timerDelAria: '{memo} 알람 삭제',
     timerRingKicker: '알람 시간입니다', timerRingSub: '{when} 알람', timerSnooze: '5분 뒤 다시', timerOk: '확인', timerSnoozed: '5분 뒤에 다시 울립니다.',
     timerChipGo: '홈 타이머로 이동', timerQuickStop: '중지', timerChipStopAria: '가장 빠른 알람 중지', timerAria: '회의·집중 타이머',
-    searchTypeManual: '상황별 매뉴얼', searchTypeFix: '말실수 교정', searchTypeTpl: '보고 템플릿', searchTypeSeat: '상석 배치도', searchTypeVirtue: '10대 덕목', searchTypeLedger: '경조사비 장부'
+    searchTypeManual: '상황별 매뉴얼', searchTypeFix: '말실수 교정', searchTypeTpl: '보고 템플릿', searchTypeSeat: '상석 배치도', searchTypeVirtue: '10대 덕목', searchTypeLedger: '경조사비 장부', searchTypePersuade: '설득 한 줄'
   },
   en: {
     brandName: 'Work', todayLocale: 'en',
@@ -1408,7 +1543,11 @@ const UI = {
     lgPeopleTitle: 'Totals by person', lgPersonLine: 'Received {i} · Given {o} · {n}', lgInTag: 'Income', lgOutTag: 'Expense',
     seatLegend1: 'Top seat', seatLegend2: 'Second seat', seatLegend3: 'Lowest / host',
     elevOne: 'Buttons on one side', elevTwo: 'Buttons on both sides',
-    segFix: 'Phrase fixes', segReport: 'Reporting templates',
+    segFix: 'Phrase fixes', segReport: 'Reporting templates', segPersuade: 'One-line persuasion',
+    persAll: 'All', pers_approval: 'Approval & budget', pers_collab: 'Cross-team', pers_refuse: 'Declining', pers_conflict: 'Disagreement', pers_opening: 'Opening',
+    persBefore: "Doesn't land", persAfter: 'What lands', persWhy: 'Why it works', persCaution: 'Watch out',
+    infProgress: '{n} of {t} answered', infTotal: 'Total', infLvl_low: 'To build', infLvl_mid: 'Steady', infLvl_high: 'Strength',
+    infRecs: 'Suggested lines for your growth area', infRedo: 'Retake the check', infRedoToast: 'Answers cleared. Take the check again.',
     fixAll: 'All', fixGreet: 'Greetings', fixReport: 'Reporting', fixCall: 'Phone & chat', fixDecline: 'Decline & apology', fixRelation: 'Relationships',
     fixWhy: 'Why it lands wrong', fixBetter: 'Say it like this', fixTip: 'One-line tip',
     copy: 'Copy', copied: 'Copied.', copyFailed: 'Could not copy. Press and hold to select the text.',
@@ -1425,9 +1564,9 @@ const UI = {
     radarAria: 'Radar chart of 10 virtues',
     guideTitle: 'How to use', how1t: '3-second search', how1d: "Type a situation in the home search box, like 'seating', 'condolence' or 'phrases', and matching cards appear at once.",
     how2t: 'Seating map', how2d: 'See seat rankings for a car, meeting room, elevator and dining table as diagrams.',
-    how3t: 'Phrase & report guide', how3d: 'Copy a better phrasing in one tap, or pull up a ready reporting template.',
+    how3t: 'Phrase & report guide', how3d: 'Copy a better phrasing or a one-line persuasion line for the situation, or pull up a ready reporting template.',
     how4t: 'Situation manual', how4d: 'Tick through checklists by category and save the ones you use often with ☆.',
-    how5t: '10 virtues self-check', how5d: 'Rate yourself 1 to 5 and get a radar chart with tailored action tips.',
+    how5t: '10 virtues self-check', how5d: 'Rate yourself 1 to 5 for a radar chart and tailored action tips, and take the 10-question influence self-check for your persuasion habits.',
     how6t: 'Commute audio', how6d: 'Play all runs the five core audio tracks in order, or pick any track on Home. A card\'s Listen button reads its sentence where speech is supported, and plays the matching track in the Pickle app. Previous/next and playback speed are supported.',
     how7t: 'Your data', how7d: 'Everything is stored only on this device. Export or restore a JSON backup, or reset it here.',
     how8t: 'Gift ledger', how8d: 'Open it from the Ledger tab at the top, or from the Gift ledger tile on Home. Record gifts given and received to see totals, the net balance and per-person history at once — search “ledger”, “gift”, “income” or “expense” to jump to it.',
@@ -1459,13 +1598,13 @@ const UI = {
     timerDel: 'Delete', timerDelAria: 'Delete {memo} alarm',
     timerRingKicker: 'Time is up', timerRingSub: '{when} alarm', timerSnooze: 'Snooze 5 min', timerOk: 'OK', timerSnoozed: 'Will ring again in 5 minutes.',
     timerChipGo: 'Open timer on Home', timerQuickStop: 'Stop', timerChipStopAria: 'Stop the earliest alarm', timerAria: 'Meeting and focus timer',
-    searchTypeManual: 'Manual', searchTypeFix: 'Phrase fix', searchTypeTpl: 'Template', searchTypeSeat: 'Seating', searchTypeVirtue: 'Virtue', searchTypeLedger: 'Gift ledger'
+    searchTypeManual: 'Manual', searchTypeFix: 'Phrase fix', searchTypeTpl: 'Template', searchTypeSeat: 'Seating', searchTypeVirtue: 'Virtue', searchTypeLedger: 'Gift ledger', searchTypePersuade: 'Persuasion line'
   }
 };
 
 const KW = {
-  ko: ['상석', '조의금', '수고', '중간보고', '명함', '메일', '회식', '축의금', '엘리베이터', '전화', '보고', '거절', '사과', '경조사비', '장부'],
-  en: ['seating', 'condolence', 'phrases', 'report', 'business card', 'email', 'dinner', 'wedding', 'elevator', 'phone', 'decline', 'apology', 'ledger']
+  ko: ['상석', '조의금', '수고', '중간보고', '명함', '메일', '회식', '축의금', '엘리베이터', '전화', '보고', '거절', '사과', '경조사비', '장부', '설득'],
+  en: ['seating', 'condolence', 'phrases', 'report', 'business card', 'email', 'dinner', 'wedding', 'elevator', 'phone', 'decline', 'apology', 'ledger', 'persuasion']
 };
 
 /* ---------- Today's tips (30) ---------- */
@@ -1502,15 +1641,57 @@ const TIPS = [
   { cat: bi('화법', 'Phrasing'), t: bi("반대 의견은 '○○도 좋은데, ○○는 어떨까요'", "Disagree with 'X is good, and what about Y?'"), b: bi('상대의 의도를 먼저 인정하고 대안을 제안하면 관계를 지키며 바꿀 수 있습니다.', 'Acknowledge the intent first, then propose the alternative. You keep the relationship and still move the idea.') }
 ];
 
+/* ---------- Persuasion pack (설득 한 줄 18장 · 영향력 자가진단 10문항 · 설득 퀴즈 8문항 · 설득 팁 6개) ---------- */
+const PERSUASION_CATS = ['approval', 'collab', 'refuse', 'conflict', 'opening'];
+const PERSUASION_CARDS = [
+  {"id": "p1", "cat": "approval", "principle": {"ko": "손실 프레이밍", "en": "Loss framing"}, "title": {"ko": "예산 증액 결재를 올릴 때", "en": "Requesting approval for a bigger budget"}, "before": {"ko": "예산이 부족하니 꼭 좀 증액해 주세요.", "en": "We are short on budget — please increase it for us."}, "after": {"ko": "이 예산이 없으면 다음 달부터 ○○건이 중단됩니다. 지금 승인해 주시면 ○○일까지 정상 가동할 수 있습니다.", "en": "Without this budget, ○○ cases stop from next month. If you approve now, we can stay on schedule through ○○."}, "why": {"ko": "같은 크기의 이득보다 손실이 더 크게 다가오기 때문에, 멈추는 일과 시점을 보여 주면 결재의 우선순위가 분명해집니다.", "en": "Losses weigh more heavily than equal gains, so showing what stops and when makes the priority of the approval clear."}, "caution": {"ko": "과장된 손실은 한 번의 신뢰 손상으로 돌아옵니다. 실제 수치와 근거만 담으세요.", "en": "An exaggerated loss costs trust the moment it is checked. Use only real figures and evidence."}},
+  {"id": "p2", "cat": "approval", "principle": {"ko": "선택지 제공", "en": "Options plus a recommendation"}, "title": {"ko": "새 방안을 결재받을 때", "en": "Getting a new proposal approved"}, "before": {"ko": "이 방안이 가장 좋습니다. 이걸로 승인해 주세요.", "en": "This is the best option. Please approve it."}, "after": {"ko": "A안은 비용이 적고 빠르며, B안은 효과가 큽니다. 제 추천은 B안이고, 이유는 ○○입니다. 결정은 팀장님께 맡기겠습니다.", "en": "Option A is leaner and faster; option B has more impact. I recommend B because ○○ — and the call is yours."}, "why": {"ko": "답이 하나만 있으면 상사는 검토할 여지가 없어 방어적으로 됩니다. 기준이 다른 두 안과 추천 이유를 주면 결정 권한은 상사에게 남고 판단은 빨라집니다.", "en": "A single answer leaves your manager nothing to weigh and invites resistance. Two distinct options plus a reasoned recommendation leave the decision with them and speed up judgment."}, "caution": {"ko": "형식적인 선택지는 바로 간파됩니다. 상사가 다른 안을 실제로 고를 수 있어야 합니다.", "en": "Token options are easy to spot. Your manager must genuinely be able to pick the other one."}},
+  {"id": "p3", "cat": "approval", "principle": {"ko": "3의 법칙", "en": "Rule of three"}, "title": {"ko": "인력·리소스 지원을 요청할 때", "en": "Asking for more hands or resources"}, "before": {"ko": "사람이 너무 부족해서 일이 안 됩니다.", "en": "We are so short-staffed that nothing gets done."}, "after": {"ko": "이번 달 처리할 일이 세 가지입니다. 그중 ○○만 사람을 더하면 ○○일까지 끝낼 수 있습니다.", "en": "We have three things to finish this month. With extra hands on just ○○, we can finish by ○○."}, "why": {"ko": "막연한 불평 대신 세 가지 안건으로 정리하면 상사는 무엇을 결정할지 바로 알 수 있습니다. 구체적인 숫자는 부탁이 아니라 안건으로 들립니다.", "en": "Three concrete items turn a vague complaint into an agenda your manager can act on. Specific numbers sound like a decision, not a plea."}, "caution": {"ko": "'사람이 없다'는 팀의 문제로 들립니다. 내 업무 기준으로 사실만 말하고 요청 범위를 좁히세요.", "en": "'We have no people' sounds like a team problem. Speak to your own workload and narrow the ask."}},
+  {"id": "p4", "cat": "approval", "principle": {"ko": "희소성(기한)", "en": "Limited window"}, "title": {"ko": "기한이 있는 지출 결재를 올릴 때", "en": "Submitting a time-bound expense for approval"}, "before": {"ko": "빨리 결재해 주세요.", "en": "Please approve this quickly."}, "after": {"ko": "○○일까지 발주하지 않으면 단가가 ○○% 오르거나 납기가 ○○주 밀립니다. 오늘 오후까지 회신 주시면 기한 안에 처리하겠습니다.", "en": "If we do not place the order by ○○, the price rises ○○% or delivery slips by ○○ weeks. Reply by this afternoon and we can make the window."}, "why": {"ko": "'빨리'는 기준이 없어 미루기 쉽습니다. 지나면 사라지는 실제 기한과 그 결과를 보여 주면 결정의 시급성이 상대의 기준으로 이해됩니다.", "en": "'Quickly' gives no reference point, so it is easy to defer. A real deadline and its consequence make the urgency legible on the other person's terms."}, "caution": {"ko": "기한을 매번 앞당기면 신뢰가 떨어집니다. 실제 마감에서 나온 날짜만 쓰세요.", "en": "Crying deadline too often erodes trust. Use only dates that come from a real cut-off."}},
+  {"id": "p5", "cat": "collab", "principle": {"ko": "상호성", "en": "Reciprocity"}, "title": {"ko": "타부서에 자료를 부탁할 때", "en": "Asking another team for data"}, "before": {"ko": "○○ 자료 좀 보내 주세요. 오늘까지 필요합니다.", "en": "Please send me the ○○ files. I need them today."}, "after": {"ko": "이번 보고에 ○○님 자료가 꼭 필요합니다. 제가 ○○ 부분은 정리해 드리겠습니다. ○○일까지 받을 수 있을까요?", "en": "I really need your ○○ data for this report. I will put together the ○○ section for you. Could I have it by ○○?"}, "why": {"ko": "내가 먼저 무엇을 하겠다고 밝히면 상대는 일방적 요청이 아니라 교환으로 받아들입니다. 기한을 묻는 형태라 거절할 여지도 남습니다.", "en": "Saying what you will do first turns a one-way request into an exchange. Asking about the date also leaves room to say no."}, "caution": {"ko": "내가 준다고 한 일은 반드시 지켜야 합니다. 빈 말로 시작하면 다음 부탁이 어려워집니다.", "en": "Deliver what you offered. An empty offer makes the next request harder."}},
+  {"id": "p6", "cat": "collab", "principle": {"ko": "연대감", "en": "Shared identity"}, "title": {"ko": "타부서에 협조를 요청할 때", "en": "Requesting cooperation from another team"}, "before": {"ko": "이건 팀장님 지시 사항이라 꼭 해 주셔야 합니다.", "en": "This came down from the manager, so you have to do it."}, "after": {"ko": "이 건이 늦어지면 고객 응대가 ○○일 밀립니다. 두 팀이 ○○일까지 맞춰야 해서, ○○ 부분만 도와주시면 됩니다.", "en": "If this slips, customer responses fall behind by ○○ days. Both teams need this by ○○ — and we only need your help with ○○."}, "why": {"ko": "권한을 내세우면 상대는 남의 일로 느낍니다. 함께 해결할 같은 목표와 상대가 맡을 부분을 좁혀 주면 협조의 부담이 줄어듭니다.", "en": "Pulling rank makes it someone else's problem. A shared goal — and a narrowed part for them — reduces the weight of the favor."}, "caution": {"ko": "윗사람 권위를 반복해서 앞세우면 협조가 아니라 명령이 됩니다. 상대의 몫을 먼저 줄여 두세요.", "en": "Repeated appeals to authority sound like orders, not cooperation. Shrink their share first."}},
+  {"id": "p7", "cat": "collab", "principle": {"ko": "작은 약속", "en": "Small commitment"}, "title": {"ko": "제출 기한을 조금 늦춰 달라고 할 때", "en": "Asking for a small extension"}, "before": {"ko": "죄송한데 며칠만 더 주세요.", "en": "Sorry — could I have a few more days?"}, "after": {"ko": "○○일까지 ○○ 부분을 먼저 드리고, 나머지는 ○○일 정오에 완성본으로 드리겠습니다. 이 일정이면 괜찮으실까요?", "en": "I will send the ○○ section by ○○, and the full version by noon on ○○. Does that schedule work for you?"}, "why": {"ko": "막연한 연기는 가장 믿기 어려운 약속입니다. 중간에 받을 수 있는 작은 결과와 최종 기한을 함께 주면 상대는 통제감을 잃지 않습니다.", "en": "A vague delay is the hardest promise to trust. An early partial result plus a final date keeps the other person in control."}, "caution": {"ko": "지킬 수 있는 날짜만 말하세요. 한 번 어기면 다음부터는 어떤 약속도 미뤄지지 않을 수 있습니다.", "en": "Name only dates you can keep. Break one and the next extension may not come."}},
+  {"id": "p8", "cat": "collab", "principle": {"ko": "사회적 증거", "en": "Social proof"}, "title": {"ko": "회의에 타부서 담당자를 모실 때", "en": "Inviting another team's specialist to a meeting"}, "before": {"ko": "○○님도 회의에 나와 주세요.", "en": "Please join the meeting too."}, "after": {"ko": "이 안건은 ○○팀도 같은 방식으로 진행해 반응이 좋았습니다. ○○님이 가장 잘 아시는 부분이라 ○○분만 와 주시면 큰 도움이 됩니다. ○○시에 30분이면 충분합니다.", "en": "○○ team took a similar approach and it landed well. You know this area best, so thirty minutes at ○○ would help a lot."}, "why": {"ko": "비슷한 팀의 사례는 이 부탁이 특별한 무리수가 아니라는 안심을 줍니다. 여기에 상대의 전문성과 소요 시간을 밝히면 참석 이유가 분명해집니다.", "en": "A comparable team's example reassures them this is not an unusual ask. Naming their expertise and the time needed makes the reason to attend clear."}, "caution": {"ko": "사례는 실제로 확인된 것만 쓰세요. 출처 없는 '다들 그렇게 합니다'는 역효과입니다.", "en": "Cite only cases you can verify. 'Everyone does it' without a source backfires."}},
+  {"id": "p9", "cat": "refuse", "principle": {"ko": "대안 제시", "en": "Alternative offered"}, "title": {"ko": "오늘 안에 다른 일을 부탁받았을 때", "en": "Asked to take on another task today"}, "before": {"ko": "지금은 안 됩니다.", "en": "I can't do that now."}, "after": {"ko": "말씀은 이해했습니다. 다만 오늘 ○○ 마감이 있어서, ○○일 오전까지라면 먼저 처리해 드릴 수 있습니다. 이 일정도 괜찮으실까요?", "en": "I understand. I have the ○○ deadline today, so I could take this first thing ○○ morning. Would that timing work?"}, "why": {"ko": "단호한 거절은 관계를 닫지만, 이유와 대안을 함께 주면 거절이 아니라 일정 조율이 됩니다. 상대가 선택할 수 있어 불만이 줄어듭니다.", "en": "A flat no closes the door. A reason plus an alternative turns a refusal into scheduling. Giving them a choice softens the disappointment."}, "caution": {"ko": "대안은 실제로 가능한 일정만 말하세요. 피하려고 가능한 척하면 더 큰 부탁이 옵니다.", "en": "Offer only dates you can truly deliver. Pretending to be available invites a bigger ask."}},
+  {"id": "p10", "cat": "refuse", "principle": {"ko": "기준 명확화", "en": "Clear boundary"}, "title": {"ko": "퇴근 직전 야근을 부탁받았을 때", "en": "Asked to stay late just before leaving"}, "before": {"ko": "오늘은 안 될 것 같아요.", "en": "I don't think I can today."}, "after": {"ko": "오늘 저녁에는 가족과 약속이 있어 어렵습니다. 대신 내일 아침 8시 반에 먼저 확인하고, ○○시까지 마무리하겠습니다.", "en": "I have a family commitment tonight, so I can't stay. I will check it first thing at 8:30 tomorrow and finish by ○○."}, "why": {"ko": "사적인 사정만 말하면 설득력이 약하지만, 지키겠다고 한 다음 행동을 함께 제시하면 신뢰가 유지됩니다. 기준이 분명한 거절은 반복해서 오지 않습니다.", "en": "A personal reason alone is thin; adding the next action you will take keeps trust intact. Clear boundaries are not tested twice."}, "caution": {"ko": "사정을 길게 설명할수록 협상의 여지가 커 보입니다. 한 문장으로 분명히 말하고 대안에 집중하세요.", "en": "The longer the excuse, the more it looks negotiable. Say it in one sentence and focus on the alternative."}},
+  {"id": "p11", "cat": "refuse", "principle": {"ko": "역할 명확화", "en": "Clear ownership"}, "title": {"ko": "내 담당이 아닌 일을 대신 해 달라고 할 때", "en": "Asked to do work outside your remit"}, "before": {"ko": "그건 제 일이 아닌데요.", "en": "That's not my job."}, "after": {"ko": "이 부분은 ○○팀 담당이라 제가 처리하면 오류 위험이 있습니다. 대신 담당자분께 연결해 드리고, 제가 아는 내용은 정리해서 전달드리겠습니다.", "en": "That sits with ○○ team, so my handling it risks errors. I will connect you with the owner and pass along what I know."}, "why": {"ko": "'내 일이 아니다'는 선을 긋는 말로 들리지만, '정확한 담당을 연결해 준다'는 도움으로 들립니다. 역할을 지키면서 상대의 문제는 해결됩니다.", "en": "'Not my job' draws a line. 'Let me connect you to the right owner' sounds like help — you protect the role and still solve their problem."}, "caution": {"ko": "책임을 피하는 태도로 보이지 않게, 내가 할 수 있는 연결·정리부터 먼저 제안하세요.", "en": "So it does not read as dodging, lead with the connection or summary you can provide."}},
+  {"id": "p12", "cat": "refuse", "principle": {"ko": "경계 설정", "en": "Bounded availability"}, "title": {"ko": "주말 출근을 부탁받았을 때", "en": "Asked to come in on the weekend"}, "before": {"ko": "주말에는 개인 사정이 있어서요.", "en": "I have personal plans this weekend."}, "after": {"ko": "주말에는 어려워서, 금요일 퇴근 전에 ○○을 끝내 두겠습니다. 토요일 오전에 급한 확인이 필요하면 메신저로 먼저 답드릴 수 있습니다.", "en": "I can't do the weekend, so I will finish ○○ before I leave on Friday. If something urgent needs checking Saturday morning, I can answer briefly by message."}, "why": {"ko": "안 된다에서 끝내지 않고 미리 해 둘 일과 연락 가능한 범위를 밝히면 상대는 계획을 세울 수 있습니다. 거절과 협력을 한 문장에 담았습니다.", "en": "Stating what you will finish early and how far you can be reached lets them plan. Refusal and cooperation in one sentence."}, "caution": {"ko": "연락 가능하다고 한 범위를 넘겨 주말 내내 응하게 되면 기준이 무너집니다. 약속한 시간만 지키세요.", "en": "If you answer all weekend, the boundary you set disappears. Keep only to the window you named."}},
+  {"id": "p13", "cat": "conflict", "principle": {"ko": "공감·신뢰", "en": "Empathy and trust"}, "title": {"ko": "상사의 방향에 다른 의견이 있을 때", "en": "Disagreeing with your manager's direction"}, "before": {"ko": "그 방식은 문제가 있습니다.", "en": "That approach has problems."}, "after": {"ko": "말씀하신 ○○은 동의합니다. 다만 ○○ 부분에서 ○○ 위험이 보여서, ○○로 보완하는 건 어떨까요?", "en": "I agree with your point on ○○. I do see a risk around ○○, though — how about addressing it with ○○?"}, "why": {"ko": "상대의 주장 중 맞는 부분을 먼저 인정하면 방어막이 내려갑니다. 반박이 아니라 보완의 형태로 말하면 결정권을 존중하면서 대안을 전할 수 있습니다.", "en": "Acknowledging what is right lowers their guard. Framing it as a refinement rather than a rebuttal respects their authority while still offering your alternative."}, "caution": {"ko": "인정하는 부분은 진심이어야 합니다. 형식적 동의 뒤 반대만 이어지면 더 고집스럽게 들립니다.", "en": "The agreement must be sincere. A token nod followed by pure objection sounds more stubborn, not less."}},
+  {"id": "p14", "cat": "conflict", "principle": {"ko": "공동 목표", "en": "Common goal"}, "title": {"ko": "동료와 처리 방식이 다를 때", "en": "When a colleague works differently"}, "before": {"ko": "제 방식이 맞습니다. 그렇게 하면 안 됩니다.", "en": "My way is right. That won't work."}, "after": {"ko": "우리 둘 다 기한 안에 끝내는 게 목표니까 기준을 하나로 맞춰 보죠. ○○은 빠르게, ○○은 꼼꼼하게 나누는 건 어떨까요?", "en": "We both want this done on time, so let's agree on one standard. How about you take speed on ○○ and I take care on ○○?"}, "why": {"ko": "옳고 그름의 싸움으로 가면 감정이 앞섭니다. 같은 목표를 먼저 확인하고 기준을 나누면 상대도 자기 방식을 고집하지 않습니다.", "en": "A right-versus-wrong fight puts emotion in charge. Naming the shared goal and dividing the standard stops the tug of war over methods."}, "caution": {"ko": "위에서 가르치려는 태도는 역효과입니다. 상대 방식이 더 나은 곳을 먼저 찾아 인정해 보세요.", "en": "A lecturing tone backfires. Find the place where their way is better and say so first."}},
+  {"id": "p15", "cat": "conflict", "principle": {"ko": "초점 열기", "en": "Question as opener"}, "title": {"ko": "회의에서 반대 의견을 말해야 할 때", "en": "Raising disagreement in a meeting"}, "before": {"ko": "저는 반대입니다.", "en": "I disagree."}, "after": {"ko": "이 안이 나오게 된 배경을 한 가지 여쭤봐도 될까요? ○○ 조건이 달라지면 결과도 달라질 수 있어서 확인하고 싶습니다.", "en": "May I ask one thing about what led to this proposal? I want to check whether ○○ changes the outcome."}, "why": {"ko": "곧바로 반대하면 사람은 자기 결론을 지키려 합니다. 질문으로 시작하면 상대가 스스로 전제를 점검하게 되고, 반대가 아니라 확인의 대화가 됩니다.", "en": "A head-on objection makes people defend their conclusion. Opening with a question lets them re-examine the premise — it becomes a conversation of checking, not opposing."}, "caution": {"ko": "질문이 추궁처럼 들리지 않게 하세요. 상대의 설명을 끝까지 들은 뒤에 내 의견을 말합니다.", "en": "Do not let the question sound like an interrogation. Hear their full answer before giving your view."}},
+  {"id": "p16", "cat": "opening", "principle": {"ko": "결론 우선", "en": "Conclusion first"}, "title": {"ko": "상사에게 보고를 시작할 때", "en": "Opening a report to your manager"}, "before": {"ko": "그동안 진행한 과정을 말씀드리면요…", "en": "Let me walk you through what we've been doing…"}, "after": {"ko": "결론부터 말씀드리면 ○○는 ○○일까지 마무리 가능합니다. 근거는 두 가지이고, 한 가지 확인이 필요합니다.", "en": "Bottom line: ○○ can be finished by ○○. There are two reasons, and I need one confirmation from you."}, "why": {"ko": "상사는 첫 문장에서 그래서 어떻게 됐는지를 찾습니다. 결론과 근거, 요청을 차례로 열면 대화의 초점이 흐트러지지 않습니다.", "en": "Managers look for the outcome in the first sentence. Conclusion, evidence, then request keeps the conversation on point."}, "caution": {"ko": "결론만 앞세우고 근거를 생략하면 신뢰를 잃습니다. 숫자와 사실을 한두 개 붙이세요.", "en": "A conclusion without evidence loses trust. Attach one or two facts or figures."}},
+  {"id": "p17", "cat": "opening", "principle": {"ko": "호감", "en": "Liking"}, "title": {"ko": "처음 연락하는 담당자에게 용건을 꺼낼 때", "en": "Contacting a new counterpart for the first time"}, "before": {"ko": "안녕하세요. ○○ 때문에 연락드립니다.", "en": "Hello. I'm calling about ○○."}, "after": {"ko": "바쁘신 중에 잠깐 확인 부탁드립니다. ○○ 건으로 ○○님이 담당이시라고 해서 연락드렸습니다. 5분이면 될 것 같습니다.", "en": "Thanks for your time — a quick check. I was told you handle ○○, so I'm reaching out. It should take about five minutes."}, "why": {"ko": "상대의 상황을 먼저 헤아리고 어떻게 알게 됐는지, 얼마나 걸리는지 밝히면 낯선 연락의 경계심이 누그러집니다.", "en": "Acknowledging their time and saying how you found them and how long it takes eases the wariness of an unfamiliar call."}, "caution": {"ko": "5분이라 한 시간을 넘기면 신뢰를 잃습니다. 정말 5분이면 끝나는 용건으로 준비하세요.", "en": "Saying five minutes and taking fifteen loses trust. Prepare a request that truly fits in five."}},
+  {"id": "p18", "cat": "opening", "principle": {"ko": "구체성", "en": "Specificity"}, "title": {"ko": "첫 부탁을 꺼낼 때", "en": "Making a first request"}, "before": {"ko": "혹시 시간 되시면 한 가지 부탁드려도 될까요?", "en": "If you have a moment, could I ask a small favor?"}, "after": {"ko": "○○님께 여쭤볼 일이 있어 연락드렸습니다. ○○일 전까지 ○○만 확인해 주시면 되고, 나머지는 제가 정리하겠습니다.", "en": "I'm reaching out because this is something you'd know best. I only need you to check ○○ by ○○; I will handle the rest."}, "why": {"ko": "'혹시 시간 되시면'은 부탁의 내용과 크기를 숨겨 상대를 불안하게 합니다. 무엇을 얼마나 부탁하는지 먼저 밝히면 수락도 거절도 쉬워집니다.", "en": "'If you have a moment' hides the size of the ask and makes people uneasy. Saying what you need and how much makes yes — or no — easy."}, "caution": {"ko": "구체적으로 말하되 상대에게 일이 몰리지 않게, 내가 맡을 부분을 꼭 함께 적으세요.", "en": "Be specific — and always state your share so the request does not all land on them."}}
+];
+const INFLUENCE_TEST = {"title": {"ko": "나의 영향력 10문항 자가진단", "en": "My Influence Self-Check — 10 Questions"}, "intro": {"ko": "최근 직장에서의 모습을 떠올리며 10문항에 답해 보세요. 정답은 없으며, 결과는 나의 설득 습관을 돌아보는 거울입니다.", "en": "Answer with your recent work self in mind. There are no right answers — the result is a mirror for your persuasion habits."}, "scale": [{"score": 1, "label": {"ko": "전혀 아니다", "en": "Not at all"}}, {"score": 2, "label": {"ko": "거의 아니다", "en": "Rarely"}}, {"score": 3, "label": {"ko": "가끔 그렇다", "en": "Sometimes"}}, {"score": 4, "label": {"ko": "자주 그렇다", "en": "Often"}}, {"score": 5, "label": {"ko": "매우 그렇다", "en": "Always"}}], "domains": {"relation": {"label": {"ko": "관계 기반", "en": "Relationship"}, "desc": {"ko": "신뢰·공감·호감으로 상대가 마음을 여는 힘", "en": "The trust, empathy and rapport that open the door"}, "count": 3, "max": 15, "levels": {"lowMax": 8, "midMax": 12}}, "decision": {"label": {"ko": "결정 기반", "en": "Decision"}, "desc": {"ko": "선택지·기준·근거로 결정을 돕는 힘", "en": "Helping someone decide with options, criteria and evidence"}, "count": 4, "max": 20, "levels": {"lowMax": 11, "midMax": 16}}, "action": {"label": {"ko": "행동 기반", "en": "Action"}, "desc": {"ko": "합의를 작은 행동과 다음 단계로 옮기는 힘", "en": "Turning agreement into a small action and the next step"}, "count": 3, "max": 15, "levels": {"lowMax": 8, "midMax": 12}}}, "questions": [{"id": "i1", "domain": "relation", "text": {"ko": "동료나 상사가 말할 때, 내 의견을 말하기 전에 상대의 형편과 이유를 먼저 묻는다.", "en": "Before giving my view, I ask about the other person's situation and reasons."}, "choices": [{"score": 1, "label": {"ko": "전혀 아니다", "en": "Not at all"}}, {"score": 2, "label": {"ko": "거의 아니다", "en": "Rarely"}}, {"score": 3, "label": {"ko": "가끔 그렇다", "en": "Sometimes"}}, {"score": 4, "label": {"ko": "자주 그렇다", "en": "Often"}}, {"score": 5, "label": {"ko": "매우 그렇다", "en": "Always"}}]}, {"id": "i2", "domain": "relation", "text": {"ko": "부탁할 때는 함께 해결할 일임을 드러내고, 일이 잘되면 공을 상대에게 돌린다.", "en": "When I ask for help, I frame it as a shared goal and give credit where it is due."}, "choices": [{"score": 1, "label": {"ko": "전혀 아니다", "en": "Not at all"}}, {"score": 2, "label": {"ko": "거의 아니다", "en": "Rarely"}}, {"score": 3, "label": {"ko": "가끔 그렇다", "en": "Sometimes"}}, {"score": 4, "label": {"ko": "자주 그렇다", "en": "Often"}}, {"score": 5, "label": {"ko": "매우 그렇다", "en": "Always"}}]}, {"id": "i3", "domain": "relation", "text": {"ko": "거절할 때도 상대가 선택할 여지를 남기고, 관계를 이어 갈 말을 덧붙인다.", "en": "Even when I decline, I leave room for choice and a way to keep the relationship intact."}, "choices": [{"score": 1, "label": {"ko": "전혀 아니다", "en": "Not at all"}}, {"score": 2, "label": {"ko": "거의 아니다", "en": "Rarely"}}, {"score": 3, "label": {"ko": "가끔 그렇다", "en": "Sometimes"}}, {"score": 4, "label": {"ko": "자주 그렇다", "en": "Often"}}, {"score": 5, "label": {"ko": "매우 그렇다", "en": "Always"}}]}, {"id": "i4", "domain": "decision", "text": {"ko": "제안할 때 '무엇을 해 달라'보다 '결정하면 무엇이 좋아지는지'를 먼저 말한다.", "en": "When proposing, I lead with what improves if they decide, not with what I want them to do."}, "choices": [{"score": 1, "label": {"ko": "전혀 아니다", "en": "Not at all"}}, {"score": 2, "label": {"ko": "거의 아니다", "en": "Rarely"}}, {"score": 3, "label": {"ko": "가끔 그렇다", "en": "Sometimes"}}, {"score": 4, "label": {"ko": "자주 그렇다", "en": "Often"}}, {"score": 5, "label": {"ko": "매우 그렇다", "en": "Always"}}]}, {"id": "i5", "domain": "decision", "text": {"ko": "선택지를 줄 때는 기준이 다른 2~3가지 안과 내 추천안을 함께 제시한다.", "en": "I offer two or three genuinely different options together with my recommendation."}, "choices": [{"score": 1, "label": {"ko": "전혀 아니다", "en": "Not at all"}}, {"score": 2, "label": {"ko": "거의 아니다", "en": "Rarely"}}, {"score": 3, "label": {"ko": "가끔 그렇다", "en": "Sometimes"}}, {"score": 4, "label": {"ko": "자주 그렇다", "en": "Often"}}, {"score": 5, "label": {"ko": "매우 그렇다", "en": "Always"}}]}, {"id": "i6", "domain": "decision", "text": {"ko": "예산·일정 문제는 막연한 불편보다 기한·비용처럼 눈에 보이는 기준으로 설명한다.", "en": "On budget or schedule issues, I point to visible criteria such as deadlines and costs rather than vague discomfort."}, "choices": [{"score": 1, "label": {"ko": "전혀 아니다", "en": "Not at all"}}, {"score": 2, "label": {"ko": "거의 아니다", "en": "Rarely"}}, {"score": 3, "label": {"ko": "가끔 그렇다", "en": "Sometimes"}}, {"score": 4, "label": {"ko": "자주 그렇다", "en": "Often"}}, {"score": 5, "label": {"ko": "매우 그렇다", "en": "Always"}}]}, {"id": "i7", "domain": "decision", "text": {"ko": "결정을 앞둔 사람이 판단하기 쉽도록 근거와 숫자를 짧게 정리해 준다.", "en": "I make decisions easier by briefly laying out the evidence and the numbers."}, "choices": [{"score": 1, "label": {"ko": "전혀 아니다", "en": "Not at all"}}, {"score": 2, "label": {"ko": "거의 아니다", "en": "Rarely"}}, {"score": 3, "label": {"ko": "가끔 그렇다", "en": "Sometimes"}}, {"score": 4, "label": {"ko": "자주 그렇다", "en": "Often"}}, {"score": 5, "label": {"ko": "매우 그렇다", "en": "Always"}}]}, {"id": "i8", "domain": "action", "text": {"ko": "합의한 내용은 그 자리에서 세 줄 이내로 정리해 서로 같은 이해인지 확인한다.", "en": "I recap each agreement in three lines or fewer and confirm we understood it the same way."}, "choices": [{"score": 1, "label": {"ko": "전혀 아니다", "en": "Not at all"}}, {"score": 2, "label": {"ko": "거의 아니다", "en": "Rarely"}}, {"score": 3, "label": {"ko": "가끔 그렇다", "en": "Sometimes"}}, {"score": 4, "label": {"ko": "자주 그렇다", "en": "Often"}}, {"score": 5, "label": {"ko": "매우 그렇다", "en": "Always"}}]}, {"id": "i9", "domain": "action", "text": {"ko": "대화가 끝나기 전에 바로 할 수 있는 작은 행동 하나와 다음 시점을 함께 정한다.", "en": "Before a conversation ends, we agree on one small next action and a date."}, "choices": [{"score": 1, "label": {"ko": "전혀 아니다", "en": "Not at all"}}, {"score": 2, "label": {"ko": "거의 아니다", "en": "Rarely"}}, {"score": 3, "label": {"ko": "가끔 그렇다", "en": "Sometimes"}}, {"score": 4, "label": {"ko": "자주 그렇다", "en": "Often"}}, {"score": 5, "label": {"ko": "매우 그렇다", "en": "Always"}}]}, {"id": "i10", "domain": "action", "text": {"ko": "설득이 안 되면 같은 말을 반복하기보다 순서나 표현을 바꿔 다시 시도한다.", "en": "If persuasion does not land, I change the order or wording rather than repeating myself."}, "choices": [{"score": 1, "label": {"ko": "전혀 아니다", "en": "Not at all"}}, {"score": 2, "label": {"ko": "거의 아니다", "en": "Rarely"}}, {"score": 3, "label": {"ko": "가끔 그렇다", "en": "Sometimes"}}, {"score": 4, "label": {"ko": "자주 그렇다", "en": "Often"}}, {"score": 5, "label": {"ko": "매우 그렇다", "en": "Always"}}]}], "results": [{"key": "start", "min": 10, "max": 24, "title": {"ko": "첫걸음 설득가", "en": "The emerging persuader"}, "summary": {"ko": "상대를 배려하는 마음은 있지만, 제안의 기준과 다음 행동이 아직 흐릿합니다. 준비된 한 문장이 큰 차이를 만드는 단계입니다.", "en": "You care about the other person, but the criteria and next step in your proposals are still blurry. One well-prepared sentence will change a lot at this stage."}, "advice": {"ko": "이번 주에 부탁 하나를 골라 '결론 → 이유 → 요청' 세 문장으로 다시 써 보세요.", "en": "Pick one request this week and rewrite it in three sentences: conclusion, reason, ask."}, "cards": ["p13", "p16", "p2", "p18"]}, {"key": "steady", "min": 25, "max": 38, "title": {"ko": "단단한 실무 설득가", "en": "The steady practitioner"}, "summary": {"ko": "기본기가 잘 잡혀 있습니다. 상황에 따라 선택지와 기준을 조금만 더 다듬으면 결정이 빨라집니다.", "en": "Your fundamentals are solid. Sharpen the options and criteria a little for each situation and decisions will come faster."}, "advice": {"ko": "다음 제안에는 기준이 다른 두 가지 안과 내 추천 이유를 꼭 붙여 보세요.", "en": "In your next proposal, add two distinct options and a one-line reason for your recommendation."}, "cards": ["p1", "p2", "p4", "p6"]}, {"key": "trusted", "min": 39, "max": 50, "title": {"ko": "신뢰의 설득 리더", "en": "The trusted persuader"}, "summary": {"ko": "상대가 먼저 마음을 열고, 말이 행동으로 이어지는 단계입니다. 이제는 이 방식을 동료에게 나눠 줄 차례입니다.", "en": "People open up to you first and your words turn into action. Now it is time to pass this way of working on to colleagues."}, "advice": {"ko": "동료가 막힌 제안 하나를 함께 다듬어 주며 기준을 나눠 보세요.", "en": "Help a colleague refine one stuck proposal and share your criteria."}, "cards": ["p3", "p14", "p15", "p16"]}], "diagnostics": {"relation": {"low": {"text": {"ko": "관계의 기반이 아직 얇습니다. 먼저 듣고 상대의 형편을 확인한 뒤 말하는 습관을 만들어 보세요.", "en": "The relational base is still thin. Build the habit of listening and checking the other person's situation before speaking."}, "cards": ["p13", "p17", "p5"]}, "mid": {"text": {"ko": "신뢰는 쌓였습니다. 한 박자 더 상대의 입장을 묻는 말이 설득력을 높입니다.", "en": "Trust is there. One extra question about their side will raise your persuasive pull."}, "cards": ["p13", "p6", "p18"]}, "high": {"text": {"ko": "상대가 먼저 마음을 여는 관계입니다. 이 신뢰를 바탕으로 제안을 이어 가세요.", "en": "People open up to you first. Build your proposals on that trust."}, "cards": ["p2", "p14", "p16"]}}, "decision": {"low": {"text": {"ko": "좋은 생각이 있어도 상대가 결정할 기준이 부족합니다. 선택지와 근거를 갖춰 제시해 보세요.", "en": "Even a good idea needs decision criteria. Bring options and evidence."}, "cards": ["p2", "p4", "p1"]}, "mid": {"text": {"ko": "제안은 통하지만 판단 근거가 더 선명하면 결정이 빨라집니다. 숫자와 기한을 한 줄로 붙여 보세요.", "en": "Your proposals land, but sharper evidence will speed the decision. Add one line of numbers and dates."}, "cards": ["p1", "p3", "p7"]}, "high": {"text": {"ko": "상대가 판단하기 쉽게 기준을 주는 편입니다. 지금 방식을 유지하세요.", "en": "You give people the criteria they need to decide. Keep it."}, "cards": ["p2", "p4", "p16"]}}, "action": {"low": {"text": {"ko": "좋은 대화가 실행으로 이어지지 않고 있습니다. 합의를 세 줄로 정리하고 작은 다음 행동을 정해 보세요.", "en": "Good conversations are not turning into action. Recap in three lines and agree on one small next step."}, "cards": ["p7", "p16", "p18"]}, "mid": {"text": {"ko": "마무리는 잘하지만 다음 단계 약속이 가끔 빠집니다. 대화 끝에 '누가, 언제까지'를 한 줄 더해 보세요.", "en": "You close well, but the next step is sometimes missing. End with who does what by when."}, "cards": ["p7", "p9", "p12"]}, "high": {"text": {"ko": "말이 곧 행동으로 이어집니다. 이 리듬을 팀에 나눠 보세요.", "en": "Your words turn straight into action. Share that rhythm with the team."}, "cards": ["p16", "p9", "p3"]}}}, "ethicsTitle": {"ko": "설득 전 윤리 점검 3원칙", "en": "Three ethics checks before you persuade"}, "ethicsCheck": [{"ko": "사실인가 — 말하는 내용은 확인된 사실이고, 과장이나 숨김은 없는가?", "en": "Is it true — is everything I say verified, with no exaggeration or omission?"}, {"ko": "상대에게 이득인가 — 상대와 조직에 실제로 도움이 되는 제안인가?", "en": "Is it good for them — does this genuinely help the person and the team?"}, {"ko": "선택할 수 있는가 — 상대가 거절하거나 다른 안을 고를 자유가 있는가?", "en": "Can they choose — are they free to say no or pick a different option?"}]};
+const PERSUASION_QUIZ = [
+  {"q": {"ko": "예산 증액을 요청할 때, 상사가 더 빨리 승인하는 표현은?", "en": "When asking for a larger budget, which wording gets faster approval?"}, "opts": [{"ko": "이 예산이 없으면 다음 달부터 ○○건이 중단됩니다. 지금 승인하시면 일정대로 진행합니다.", "en": "Without this budget, ○○ cases stop next month. Approve now and we stay on schedule."}, {"ko": "예산이 부족하니 꼭 증액해 주세요.", "en": "We are short on budget — please increase it."}, {"ko": "다른 팀도 다 받았다고 합니다.", "en": "Other teams got one too."}], "ans": 0, "exp": {"ko": "멈추는 일과 시점을 보여 주는 손실 프레이밍이 막연한 호소보다 결정의 우선순위를 분명하게 만듭니다. 단, 수치는 사실이어야 합니다.", "en": "Loss framing — what stops and when — makes the priority clearer than a vague plea. The figures must be real."}},
+  {"q": {"ko": "새 방안을 제안할 때 상사가 더 편하게 결정하는 말은?", "en": "Which wording makes a new proposal easier for your manager to decide?"}, "opts": [{"ko": "이 방안이 제일 좋습니다. 이걸로 해 주세요.", "en": "This is the best one. Please go with it."}, {"ko": "A안과 B안이 있고, 저는 비용이 덜 드는 A안을 추천합니다. 결정은 팀장님께 맡기겠습니다.", "en": "There are options A and B; I recommend A since it costs less. The decision is yours."}, {"ko": "어느 쪽이든 상관없습니다.", "en": "Either one is fine with me."}], "ans": 1, "exp": {"ko": "기준이 다른 선택지와 추천 이유를 함께 주면 상사는 판단할 재료를 얻고, 결정 권한도 존중받습니다.", "en": "Distinct options plus a reasoned recommendation give your manager the material to judge — and keep the decision theirs."}},
+  {"q": {"ko": "인력 지원을 요청할 때 더 설득력 있는 말은?", "en": "Which wording is more persuasive when asking for extra staff?"}, "opts": [{"ko": "일이 너무 많아서 사람이 부족합니다.", "en": "There is too much work and we are short-staffed."}, {"ko": "다른 팀은 다 사람이 많습니다.", "en": "Other teams all have more people."}, {"ko": "이번 달 처리할 일이 세 가지인데, ○○만 도와주시면 ○○일까지 끝낼 수 있습니다.", "en": "We have three things to finish this month; help with just ○○ and we finish by ○○."}], "ans": 2, "exp": {"ko": "막연한 불평 대신 세 가지 안건과 필요한 지원 범위를 좁히면 상대는 무엇을 결정할지 바로 알 수 있습니다.", "en": "Three concrete items with a narrowed ask show your manager exactly what they are deciding."}},
+  {"q": {"ko": "타부서에 자료를 부탁할 때 더 잘 받아지는 말은?", "en": "Which wording gets a better response when asking another team for data?"}, "opts": [{"ko": "○○ 자료 좀 오늘까지 보내 주세요.", "en": "Please send me the ○○ files by today."}, {"ko": "이번 보고에 ○○님 자료가 꼭 필요합니다. 제가 ○○ 부분은 정리해서 드리겠습니다. ○○일까지 받을 수 있을까요?", "en": "I really need your ○○ data for this report. I will prepare the ○○ section for you. Could I have it by ○○?"}, {"ko": "팀장님께서 보내라고 하셨습니다.", "en": "My manager told me to ask you for it."}], "ans": 1, "exp": {"ko": "내가 먼저 무엇을 하겠다고 밝히면 요청이 일방적 부탁이 아니라 교환으로 느껴지고, 기한을 묻는 말이라 거절할 여지도 남습니다.", "en": "Offering your part first turns a one-way request into an exchange, and asking about the date leaves room to say no."}},
+  {"q": {"ko": "타부서에 협조를 요청할 때 더 흔쾌히 움직이게 하는 말은?", "en": "Which wording gets another team moving more willingly?"}, "opts": [{"ko": "이 건이 늦어지면 고객 응대가 밀립니다. 두 팀이 ○○일까지 맞춰야 해서 ○○ 부분만 도와주시면 됩니다.", "en": "If this slips, customer responses fall behind. Both teams need this by ○○ — just help with ○○."}, {"ko": "상부 지시니까 해 주셔야 합니다.", "en": "This came from above, so you have to do it."}, {"ko": "이건 원래 ○○팀이 해야 하는 일입니다.", "en": "This is really ○○ team's job."}], "ans": 0, "exp": {"ko": "권한을 내세우면 남의 일로 느껴지고, 같은 목표와 상대의 몫을 좁혀 주면 함께 해결할 일로 받아들입니다.", "en": "Pulling rank makes it someone else's problem; a shared goal with a narrowed share makes it a joint task."}},
+  {"q": {"ko": "급한 부탁을 거절해야 할 때, 관계를 가장 덜 상하게 하는 말은?", "en": "When you must decline an urgent request, which wording hurts the relationship least?"}, "opts": [{"ko": "지금은 안 됩니다.", "en": "I can't do that now."}, {"ko": "그 일은 제 업무가 아닙니다.", "en": "That isn't my job."}, {"ko": "말씀은 이해했습니다. 오늘은 ○○ 마감이 있어 어렵고, ○○일 오전까지라면 먼저 처리해 드릴 수 있습니다.", "en": "I understand. I have the ○○ deadline today, but I could take this first thing ○○ morning."}], "ans": 2, "exp": {"ko": "이유와 가능한 대안을 함께 주면 거절이 아니라 일정 조율이 됩니다. 상대도 선택할 여지를 갖게 됩니다.", "en": "A reason plus an alternative turns a refusal into scheduling, and the other person keeps a choice."}},
+  {"q": {"ko": "회의에서 반대 의견을 말할 때 더 잘 받아들여지는 표현은?", "en": "Which phrasing is better received when disagreeing in a meeting?"}, "opts": [{"ko": "그건 문제가 있습니다.", "en": "That has problems."}, {"ko": "말씀하신 ○○은 동의합니다. 다만 ○○ 위험이 보여서, ○○로 보완하는 건 어떨까요?", "en": "I agree on ○○. I do see a risk around ○○ — how about addressing it with ○○?"}, {"ko": "제 생각에는 완전히 다릅니다.", "en": "My view is completely different."}], "ans": 1, "exp": {"ko": "맞는 부분을 먼저 인정하면 방어가 줄고, 반박이 아닌 보완의 형태라 대안이 검토될 가능성이 높아집니다.", "en": "Acknowledging what is right lowers defenses; framing it as a refinement rather than a rebuttal makes the alternative easier to consider."}},
+  {"q": {"ko": "처음 연락하는 담당자에게 부탁할 때 더 친절하게 응대받는 말은?", "en": "Which wording gets a warmer response from a new counterpart?"}, "opts": [{"ko": "바쁘신 중에 잠깐 확인 부탁드립니다. ○○ 건으로 ○○님이 담당이시라 연락드렸고, 5분이면 될 것 같습니다.", "en": "Thanks for your time — a quick check. I was told you handle ○○, and it should take about five minutes."}, {"ko": "혹시 시간 되시면 한 가지 부탁드려도 될까요?", "en": "If you have a moment, could I ask a favor?"}, {"ko": "급한 건데 지금 바로 확인 부탁드립니다.", "en": "This is urgent — please check it right now."}], "ans": 0, "exp": {"ko": "상대의 상황을 헤아리고 용건과 소요 시간을 먼저 밝히면 낯선 연락의 경계심이 낮아지고, 응대할 마음이 생깁니다.", "en": "Acknowledging their time and stating the reason and length of the call eases the wariness of an unfamiliar contact."}}
+];
+const PERSUASION_TIPS = [
+  {"cat": {"ko": "부탁", "en": "Asking"}, "t": {"ko": "부탁 한 문장", "en": "One-sentence ask"}, "b": {"ko": "부탁은 짧고 구체적으로. 무엇을, 언제까지, 왜 필요한지 한 문장에 담아 보세요.", "en": "Keep a request short and specific: what, by when, and why — in one sentence."}},
+  {"cat": {"ko": "회의", "en": "Meetings"}, "t": {"ko": "근거 하나 더", "en": "One more reason"}, "b": {"ko": "의견이 밀릴 때는 목소리를 높이기보다 근거를 하나 더 준비하세요.", "en": "When your idea is losing ground, add one more piece of evidence rather than raising your voice."}},
+  {"cat": {"ko": "관계", "en": "Relationships"}, "t": {"ko": "구체적인 감사", "en": "Specific thanks"}, "b": {"ko": "감사는 무엇이 도움이 됐는지 구체적으로 말할 때 오래 남습니다.", "en": "Thanks last longer when you name exactly what helped."}},
+  {"cat": {"ko": "선택", "en": "Choices"}, "t": {"ko": "추천 한 줄", "en": "A one-line recommendation"}, "b": {"ko": "선택지를 줄 때는 내 추천안과 이유를 한 줄 붙이세요. 결정이 빨라집니다.", "en": "When you offer options, add one line on your recommendation and why. Decisions come faster."}},
+  {"cat": {"ko": "설득", "en": "Persuasion"}, "t": {"ko": "함께 결정하기", "en": "Decide together"}, "b": {"ko": "설득은 이기는 대화가 아니라 함께 결정하는 대화입니다. 마지막에 '어떻게 생각하세요?'를 붙여 보세요.", "en": "Persuasion is not winning a conversation — it is deciding together. End with 'What do you think?'"}},
+  {"cat": {"ko": "첫마디", "en": "Openers"}, "t": {"ko": "용건은 첫 두 문장", "en": "Point in two sentences"}, "b": {"ko": "용건은 첫 두 문장 안에. 상대가 대화의 목적을 알면 훨씬 집중해서 들어줍니다.", "en": "Put the point in the first two sentences. People listen far more closely when they know why you are talking."}}
+];
+
 /* ---------- Home tips: 밝고 실용적인 팁만 순환 (경조사·거절·사과·지적 등 무거운 주제는 매뉴얼에 그대로 보관) ---------- */
 const HOME_TIPS = TIPS.filter(function(x){
   const cat = x.cat && x.cat.ko;
   if (cat === '경조사' || cat === '거절' || cat === '사과') return false;
   if (x.t && x.t.ko && x.t.ko.indexOf('지적') === 0) return false;
   return true;
-});
+}).concat(PERSUASION_TIPS);
 
-/* ---------- Quiz (20) ---------- */
+/* ---------- Quiz (20 + 설득 8 = 28) ---------- */
 const QUIZ = [
   { q: bi('기사(운전자)가 운전하는 승용차에서 손윗사람이 앉을 최상석은?', 'In a car driven by a chauffeur, which seat is the top seat?'),
     o: [bi('운전석 바로 뒤', 'Directly behind the driver'), bi('조수석', 'Front passenger seat'), bi('조수석 뒤 (운전사 대각선 뒤)', 'Behind the front passenger (diagonally behind the chauffeur)'), bi('뒷좌석 가운데', 'Rear middle seat')], a: 2,
@@ -1572,7 +1753,7 @@ const QUIZ = [
   { q: bi('최상급자 앞에서 공손한 표현은?', 'Which is the most respectful phrasing about a senior leader?'),
     o: [bi('"사장님이 말했어요"', '"The CEO said it."'), bi('"사장님께서 말씀하셨습니다"', '"The CEO was kind enough to say…"'), bi('"그분이 그랬어요"', '"That person said so."'), bi('"사장이 직접 왔어요"', '"The boss came."')], a: 1,
     e: bi('주체를 높이는 "께서"와 "말씀하셨습니다"를 씁니다. 다만 지나친 존칭은 어색하니 담백하게 합니다.', 'Use the honorific subject and verb forms — but keep it natural, not overdone.') }
-];
+].concat(PERSUASION_QUIZ.map(function(p){ return { q: p.q, o: p.opts, a: p.ans, e: p.exp }; }));
 
 /* ---------- 10 virtues ---------- */
 const VIRTUES = [
@@ -2649,6 +2830,7 @@ let seatId = 'carChauffeur';
 let elevVariant = 'one';
 let speechMode = 'fix';
 let speechCat = 'all';
+let persCat = 'all';
 let manCat = 'all';
 let searchQ = '';
 let openMan = {};
@@ -2704,8 +2886,8 @@ function legacyCopy(text){
 function selectCopyText(btn){
   try {
     if (!btn) return;
-    const box = btn.closest('.alt-row, .tpl-card'); if (!box) return;
-    const el = box.querySelector('.alt-tx, .tpl-body'); if (!el) return;
+    const box = btn.closest('.alt-row, .tpl-card, .ps-card'); if (!box) return;
+    const el = box.querySelector('.alt-tx, .tpl-body, .ps-after-tx'); if (!el) return;
     const range = document.createRange(); range.selectNodeContents(el);
     const sel = window.getSelection(); if (sel) { sel.removeAllRanges(); sel.addRange(range); }
   } catch(e){}
@@ -3752,6 +3934,8 @@ function buildIndex(){
   });
   VIRTUES.forEach(v => idx.push({ key: 'virtue:' + v.id, type: 'virtue', raw: v.id, typeLabel: t('searchTypeVirtue'), title: L(v.name), sub: L(v.desc),
     hay: [L(v.name), L(v.desc), L(v.act), v.name.ko, v.name.en].join(' ').toLowerCase() }));
+  PERSUASION_CARDS.forEach(c => idx.push({ key: 'pers:' + c.id, type: 'pers', raw: c.id, typeLabel: t('searchTypePersuade'), title: L(c.title), sub: L(c.after),
+    hay: ['설득 한 줄 persuasion', L(c.principle), L(c.title), L(c.before), L(c.after), L(c.why), L(c.caution), c.principle.ko, c.principle.en, c.title.ko, c.title.en, c.before.ko, c.before.en, c.after.ko, c.after.en].join(' ').toLowerCase() }));
   return idx;
 }
 function ensureIndex(){ if (!SEARCH_INDEX.length) SEARCH_INDEX = buildIndex(); }
@@ -3804,6 +3988,7 @@ function jumpToResult(key){
   else if (it.type === 'tpl') { speechMode = 'report'; renderSpeech(); switchTab('speech', { scroll: false }); flashScroll('#tpl-' + it.raw); }
   else if (it.type === 'seat') { seatId = it.raw; renderSeat(); switchTab('seat', { scroll: false }); flashScroll('#seatCard'); }
   else if (it.type === 'virtue') { switchTab('mind', { scroll: false }); flashScroll('#vt-' + it.raw); }
+  else if (it.type === 'pers') { speechMode = 'persuade'; persCat = 'all'; switchTab('speech', { scroll: false }); flashScroll('#ps-' + it.raw); }
   else if (it.type === 'ledger') { openLedger(); }
 }
 function renderTrackList(){
@@ -3921,6 +4106,7 @@ function renderSpeech(){
   $$('#speechSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.speech === speechMode));
   $('#speechFix').classList.toggle('hidden', speechMode !== 'fix');
   $('#speechReport').classList.toggle('hidden', speechMode !== 'report');
+  $('#speechPersuade').classList.toggle('hidden', speechMode !== 'persuade');
 
   const cats = ['all'].concat(FIX_CATS);
   $('#fixChips').innerHTML = cats.map(c => `<button type="button" class="chip sm${speechCat === c ? ' active' : ''}" data-fcat="${c}">${esc(c === 'all' ? t('fixAll') : t(FIX_UI_KEYS[c]))}</button>`).join('');
@@ -3961,6 +4147,34 @@ function renderSpeech(){
       <p class="tpl-when">${esc(t('tplWhen'))} · ${esc(L(p.when))}</p>
       <p class="tpl-body">${esc(L(p.body))}</p>
     </article>`).join('') + '</div>';
+  renderPersuasion();
+}
+
+/* ============================================================
+   SPEECH — 설득 한 줄 (persuasion pack, 18 cards)
+   ============================================================ */
+function renderPersuasion(){
+  const chips = [{ k: 'all', label: t('persAll') }].concat(PERSUASION_CATS.map(function(c){ return { k: c, label: t('pers_' + c) }; }));
+  const chipBox = $('#persChips'); if (!chipBox) return;
+  chipBox.innerHTML = chips.map(c => `<button type="button" class="chip sm${persCat === c.k ? ' active' : ''}" data-pcat="${c.k}" aria-pressed="${persCat === c.k}">${esc(c.label)}</button>`).join('');
+  const list = PERSUASION_CARDS.filter(c => persCat === 'all' || c.cat === persCat);
+  $('#persList').innerHTML = '<div class="ps-list-wide">' + list.map(c => `<article class="ps-card" id="ps-${c.id}">
+      <div class="ps-head"><span class="ps-pr">${esc(L(c.principle))}</span><h3 class="ps-title">${esc(L(c.title))}</h3></div>
+      <div class="ps-before"><span class="ps-tag">${esc(t('persBefore'))}</span><p class="ps-before-tx"><s>${esc(L(c.before))}</s></p></div>
+      <div class="ps-after">
+        <div class="ps-after-main"><span class="ps-tag ps-tag-on">${esc(t('persAfter'))}</span><p class="ps-after-tx">${esc(L(c.after))}</p></div>
+        <button type="button" class="copy-btn ps-copy" data-copy="${esc(L(c.after))}">${esc(t('copy'))}</button>
+      </div>
+      <div class="ps-why"><span class="ps-why-k">${esc(t('persWhy'))}</span><p class="ps-why-tx">${esc(L(c.why))}</p></div>
+      <p class="ps-caution"><b>${esc(t('persCaution'))}</b> · ${esc(L(c.caution))}</p>
+    </article>`).join('') + '</div>';
+}
+function goPersuadeCard(id){
+  if (!PERSUASION_CARDS.some(function(c){ return c.id === id; })) return;
+  speechMode = 'persuade'; persCat = 'all';
+  if (searchQ) { searchQ = ''; const si = $('#searchInput'); if (si) si.value = ''; renderSearch(); renderKwChips(); }
+  switchTab('speech', { scroll: false });
+  flashScroll('#ps-' + id);
 }
 
 /* ============================================================
@@ -4082,6 +4296,103 @@ function renderMind(){
     </article>`;
   }).join('');
   updateMind();
+  renderInfluence();
+}
+
+/* ============================================================
+   MIND — 나의 영향력 10문항 자가진단 (w365_influence)
+   ============================================================ */
+const INF_KEY = 'w365_influence';
+let infAnswers = {};
+let infEthics = [false, false, false];
+function infLoad(){
+  infAnswers = {}; infEthics = [false, false, false];
+  let o = null; try { o = JSON.parse(store.get(INF_KEY) || 'null'); } catch(e){ o = null; }
+  if (o && typeof o === 'object') {
+    if (o.a && typeof o.a === 'object') {
+      INFLUENCE_TEST.questions.forEach(function(q){ const v = parseInt(o.a[q.id], 10); if (v >= 1 && v <= 5) infAnswers[q.id] = v; });
+    }
+    if (Array.isArray(o.e)) infEthics = [0, 1, 2].map(function(i){ return !!o.e[i]; });
+  }
+}
+function infSave(){
+  store.set(INF_KEY, JSON.stringify({ a: infAnswers, e: infEthics, at: new Date().toISOString() }));
+}
+function infAnswered(){
+  let n = 0; INFLUENCE_TEST.questions.forEach(function(q){ if (infAnswers[q.id]) n++; }); return n;
+}
+function infDomainScores(){
+  const out = { relation: 0, decision: 0, action: 0 };
+  INFLUENCE_TEST.questions.forEach(function(q){ out[q.domain] += (infAnswers[q.id] || 0); });
+  return out;
+}
+function infLevel(dom, score){
+  const lv = INFLUENCE_TEST.domains[dom].levels;
+  return score <= lv.lowMax ? 'low' : (score <= lv.midMax ? 'mid' : 'high');
+}
+function infRecBtn(id){
+  const c = PERSUASION_CARDS.find(function(x){ return x.id === id; }); if (!c) return '';
+  return `<button type="button" class="inf-rec" data-pcard="${c.id}"><span class="inf-rec-main"><span class="inf-rec-pr">${esc(L(c.principle))}</span><span class="inf-rec-tx">${esc(L(c.title))}</span></span><span class="inf-rec-go" aria-hidden="true">›</span></button>`;
+}
+function renderInfluence(){
+  if (!$('#infCard')) return;
+  const T = INFLUENCE_TEST;
+  infLoad();
+  $('#infTitle').textContent = L(T.title);
+  $('#infIntro').textContent = L(T.intro);
+  $('#infLegend').textContent = T.scale.map(function(s){ return s.score + ' ' + L(s.label); }).join(' · ');
+  $('#infList').innerHTML = T.questions.map(function(q, i){
+    const dots = T.scale.map(function(s){ return `<button type="button" class="inf-dot" role="radio" aria-checked="false" data-inf="${q.id}" data-v="${s.score}" aria-label="${esc(s.score + ' · ' + L(s.label))}">${s.score}</button>`; }).join('');
+    return `<div class="inf-q" data-iq="${q.id}">
+      <div class="inf-q-head"><span class="inf-q-num">${pad2(i + 1)}</span><p class="inf-q-text">${esc(L(q.text))}</p></div>
+      <div class="inf-scale" role="radiogroup" aria-label="${esc(L(q.text))}">${dots}</div>
+    </div>`;
+  }).join('');
+  $('#infEth').innerHTML = `<h3 class="inf-eth-h">${esc(L(T.ethicsTitle))}</h3>` + T.ethicsCheck.map(function(c, i){
+    return `<label class="inf-eth-row"><input type="checkbox" data-eth="${i}"><span>${esc(L(c))}</span></label>`;
+  }).join('');
+  $('#infRedo').textContent = t('infRedo');
+  updateInfluence();
+}
+function updateInfluence(){
+  if (!$('#infCard')) return;
+  const T = INFLUENCE_TEST;
+  const n = infAnswered(), total = T.questions.length;
+  const fill = $('#infProgFill'); if (fill) fill.style.width = Math.round((n / total) * 100) + '%';
+  const bar = $('#infProgBar'); if (bar) bar.setAttribute('aria-valuenow', String(n));
+  const tx = $('#infProgTx'); if (tx) tx.textContent = t('infProgress', { n: n, t: total });
+  $$('.inf-dot').forEach(function(b){ const on = infAnswers[b.dataset.inf] === parseInt(b.dataset.v, 10); b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+  $$('#infEth input[data-eth]').forEach(function(cb){ cb.checked = !!infEthics[parseInt(cb.dataset.eth, 10)]; });
+  const res = $('#infResult'); if (!res) return;
+  if (n < total) { res.classList.add('hidden'); res.innerHTML = ''; return; }
+  res.classList.remove('hidden');
+  const ds = infDomainScores();
+  const totalScore = ds.relation + ds.decision + ds.action;
+  const r = T.results.find(function(x){ return totalScore >= x.min && totalScore <= x.max; }) || T.results[T.results.length - 1];
+  const domKeys = ['relation', 'decision', 'action'];
+  const domHtml = domKeys.map(function(d){
+    const meta = T.domains[d], sc = ds[d], lvl = infLevel(d, sc);
+    const diag = T.diagnostics[d][lvl];
+    const pctD = Math.round((sc / meta.max) * 100);
+    return `<div class="inf-dom lvl-${lvl}">
+      <div class="inf-dom-top"><span class="inf-dom-name">${esc(L(meta.label))}</span><span class="inf-dom-score">${sc}<small> / ${meta.max}</small></span></div>
+      <div class="inf-bar" role="img" aria-label="${esc(L(meta.label) + ' ' + sc + ' / ' + meta.max)}"><span style="width:${pctD}%"></span></div>
+      <p class="inf-diag"><span class="inf-lvl ${lvl}">${esc(t('infLvl_' + lvl))}</span>${esc(L(diag.text))}</p>
+    </div>`;
+  }).join('');
+  const weakDoms = domKeys.filter(function(d){ return infLevel(d, ds[d]) !== 'high'; })
+    .sort(function(a, b){ return (ds[a] / T.domains[a].max) - (ds[b] / T.domains[b].max); });
+  let recIds = [];
+  if (weakDoms.length) recIds = (T.diagnostics[weakDoms[0]][infLevel(weakDoms[0], ds[weakDoms[0]])].cards || []).slice(0, 4);
+  else recIds = (r.cards || []).slice(0, 4);
+  const recHtml = recIds.length ? `<div class="inf-recs"><div class="inf-recs-k">${esc(t('infRecs'))}</div><div class="inf-rec-list">${recIds.map(infRecBtn).join('')}</div></div>` : '';
+  res.innerHTML = `<div class="inf-total">
+      <div class="inf-total-top"><span class="inf-total-k">${esc(t('infTotal'))}</span><span class="inf-total-v">${totalScore}<small> / 50</small></span></div>
+      <h3 class="inf-tier">${esc(L(r.title))}</h3>
+      <p class="inf-sum">${esc(L(r.summary))}</p>
+      <p class="inf-adv">${esc(L(r.advice))}</p>
+    </div>
+    <div class="inf-doms">${domHtml}</div>${recHtml}`;
 }
 
 /* ---------- Guide, settings, backup ---------- */
@@ -4237,6 +4548,22 @@ function bindEvents(){
     const fc = tgt.closest('[data-fcat]');
     if (fc) { speechCat = fc.dataset.fcat; renderSpeech(); syncListenButtons(); return; }
 
+    const pc = tgt.closest('[data-pcat]');
+    if (pc) { persCat = pc.dataset.pcat; renderPersuasion(); return; }
+
+    const infDot = tgt.closest('.inf-dot[data-inf]');
+    if (infDot) { infAnswers[infDot.dataset.inf] = parseInt(infDot.dataset.v, 10); infSave(); updateInfluence(); return; }
+
+    const infRec = tgt.closest('[data-pcard]');
+    if (infRec) { goPersuadeCard(infRec.dataset.pcard); return; }
+
+    const infRedo = tgt.closest('#infRedo');
+    if (infRedo) {
+      infAnswers = {}; infSave(); updateInfluence(); toast(t('infRedoToast'));
+      try { $('#infCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(e){}
+      return;
+    }
+
     const fx = tgt.closest('.fx-toggle[data-fix]');
     if (fx) {
       const id = fx.dataset.fix; const card = fx.closest('.fx-card');
@@ -4293,6 +4620,8 @@ function bindEvents(){
   });
 
   document.addEventListener('change', function(e){
+    const eth = e.target.closest('input[data-eth]');
+    if (eth) { infEthics[parseInt(eth.dataset.eth, 10)] = !!eth.checked; infSave(); return; }
     const cb = e.target.closest('input[data-chk]');
     if (!cb) return;
     const parts = cb.dataset.chk.split(':');
