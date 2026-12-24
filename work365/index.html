@@ -1137,15 +1137,15 @@
     <!-- ================= SPEECH ================= -->
     <section id="view-speech" class="view hidden" role="tabpanel">
       <div class="seg seg-3col" id="speechSeg">
-        <button type="button" class="seg-btn active" data-speech="fix" data-i18n="segFix">말실수 교정</button>
-        <button type="button" class="seg-btn" data-speech="report" data-i18n="segReport">보고·화법 템플릿</button>
+        <button type="button" class="seg-btn active" data-speech="report" data-i18n="segReport">보고·화법 템플릿</button>
         <button type="button" class="seg-btn" data-speech="persuade" data-i18n="segPersuade">설득 한 줄</button>
+        <button type="button" class="seg-btn" data-speech="fix" data-i18n="segFix">말실수 교정</button>
       </div>
-      <div id="speechFix">
+      <div id="speechFix" class="hidden">
         <div class="chip-row fix-chips" id="fixChips"></div>
         <div id="fixList"></div>
       </div>
-      <div id="speechReport" class="hidden">
+      <div id="speechReport">
         <div class="card">
           <h2 class="card-h" data-i18n="formulaTitle">두괄식 보고 3단 공식</h2>
           <div class="formula" id="formula"></div>
@@ -2805,6 +2805,23 @@ const VIRTUE_AUDIO_TRACKS = (function(){
   });
 })();
 
+/* ---------- Reporting-template clips (10 on-demand MP3s; fetched only when a card is tapped) ---------- */
+const TPL_AUDIO_TRACKS = (function(){
+  const DUR = { tpl1: 41.11, tpl2: 31.57, tpl3: 42.54, tpl4: 34.25, tpl5: 26.33, tpl6: 27.71, tpl7: 24.46, tpl8: 33.1, tpl9: 22.73, tpl10: 41.16 };
+  let dir = 'audio/';
+  try { dir = /\/work365(\/|$)/.test(location.pathname) ? 'audio/' : ''; } catch(e){ dir = 'audio/'; }
+  return TPLS.map(function(p, i){
+    const file = 'tpl-' + ('0' + (i + 1)).slice(-2) + '.mp3';
+    const paths = dir ? [dir + file, file] : [file, 'audio/' + file];
+    return {
+      id: 'tpl-' + p.id, num: i + 1, dur: DUR[p.id] || 0,
+      title: bi('보고·화법 템플릿 ' + (i + 1) + ' · ' + p.title.ko, 'Reporting template ' + (i + 1) + ' · ' + p.title.en),
+      short: p.title,
+      sources: paths
+    };
+  });
+})();
+
 /* ============================================================
    WORK365 — app logic
    ============================================================ */
@@ -2845,7 +2862,7 @@ const FIX_UI_KEYS = { greet: 'fixGreet', report: 'fixReport', call: 'fixCall', d
 let activeTab = 'home';
 let seatId = 'carChauffeur';
 let elevVariant = 'one';
-let speechMode = 'fix';
+let speechMode = 'report';
 let speechCat = 'all';
 let persCat = 'all';
 let manCat = 'all';
@@ -3480,9 +3497,11 @@ const TTS = (function(){
   const hasManualTracks = !!(manualTracks.length && audio && typeof audio.play === 'function');
   const virtueTracks = (typeof VIRTUE_AUDIO_TRACKS !== 'undefined' && Array.isArray(VIRTUE_AUDIO_TRACKS)) ? VIRTUE_AUDIO_TRACKS : [];
   const hasVirtueTracks = !!(virtueTracks.length && audio && typeof audio.play === 'function');
+  const tplTracks = (typeof TPL_AUDIO_TRACKS !== 'undefined' && Array.isArray(TPL_AUDIO_TRACKS)) ? TPL_AUDIO_TRACKS : [];
+  const hasTplTracks = !!(tplTracks.length && audio && typeof audio.play === 'function');
   const st = { mode: '', kind: '', list: null, queue: [], idx: -1, playing: false, paused: false, rate: 1.0, gen: 0, commute: false, trigger: null, srcIdx: 0, attempt: 0 };
-  function isMp3Kind(k){ return k === 'fix' || k === 'manual' || k === 'virtue'; }
-  function hasKindTracks(k){ return k === 'manual' ? hasManualTracks : (k === 'fix' ? hasFixTracks : (k === 'virtue' ? hasVirtueTracks : hasTracks)); }
+  function isMp3Kind(k){ return k === 'fix' || k === 'manual' || k === 'virtue' || k === 'tpl'; }
+  function hasKindTracks(k){ return k === 'manual' ? hasManualTracks : (k === 'fix' ? hasFixTracks : (k === 'virtue' ? hasVirtueTracks : (k === 'tpl' ? hasTplTracks : hasTracks))); }
   let voices = [];
 
   function loadVoices(){ if (!canSpeak) return; try { voices = synth.getVoices() || []; } catch(e){ voices = []; } }
@@ -3786,6 +3805,23 @@ const TTS = (function(){
     playCurrentAudio();
   }
 
+  function tplTrackIndex(id){ return tplTracks.findIndex(function(tr){ return tr.id === id; }); }
+  function tplAudioWanted(id){
+    if (LANG !== 'ko' || !hasTplTracks || typeof id !== 'string' || id.indexOf('tpl-') !== 0) return false;
+    try { if (typeof navigator !== 'undefined' && navigator.onLine === false) return false; } catch(e){}
+    return tplTrackIndex(id) >= 0;
+  }
+  function playTplAudio(index, triggerId){
+    if (!hasTplTracks) { toast(t('ttsUnsupported')); return; }
+    st.gen++;
+    try { if (canSpeak) synth.cancel(); } catch(e){}
+    index = Math.max(0, Math.min((index | 0), tplTracks.length - 1));
+    st.mode = 'audio'; st.kind = 'tpl'; st.list = tplTracks; st.srcIdx = 0;
+    st.queue = tplTracks.map(tr => tr.id); st.idx = index;
+    st.commute = false; st.trigger = triggerId || st.queue[index];
+    playCurrentAudio();
+  }
+
   function onItemEnd(){
     if (st.idx < st.queue.length - 1) {
       st.idx++;
@@ -3825,6 +3861,7 @@ const TTS = (function(){
     if (fixAudioWanted(id)) { playFixAudio(fixTrackIndex(id), id); return; }
     if (manualAudioWanted(id)) { playManualAudio(manualTrackIndex(id), id); return; }
     if (virtueAudioWanted(id)) { playVirtueAudio(virtueTrackIndex(id), id); return; }
+    if (tplAudioWanted(id)) { playTplAudio(tplTrackIndex(id), id); return; }
     if (!canSpeak) {
       const ti = trackIndexForAudioId(id);
       if (ti >= 0 && hasTracks) { playAudioStart(ti, false, id); return; }
@@ -3935,6 +3972,7 @@ const TTS = (function(){
     hasFixTracks: function(){ return hasFixTracks; },
     hasManualTracks: function(){ return hasManualTracks; },
     hasVirtueTracks: function(){ return hasVirtueTracks; },
+    hasTplTracks: function(){ return hasTplTracks; },
     commuteUsesTracks: commuteUsesTracks,
     trackForAudioId: trackIndexForAudioId,
     state: function(){
