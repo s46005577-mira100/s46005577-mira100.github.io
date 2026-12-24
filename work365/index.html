@@ -4023,12 +4023,12 @@ function renderKwChips(){
 }
 function renderQuick(){
   const tiles = [
-    { tab: 'speech', name: 'quickSpeech', sub: 'quickSpeechSub' },
+    { tab: 'speech', mode: 'fix', name: 'quickSpeech', sub: 'quickSpeechSub' },
     { tab: 'manual', name: 'quickManual', sub: 'quickManualSub' },
     { tab: 'mind', name: 'quickMind', sub: 'quickMindSub' },
     { tab: 'seat', name: 'quickSeat', sub: 'quickSeatSub' }
   ];
-  let html = tiles.map(x => `<button type="button" class="quick-tile" data-goto="${x.tab}"><span class="quick-name">${esc(t(x.name))}</span><span class="quick-sub">${esc(t(x.sub))}</span></button>`).join('');
+  let html = tiles.map(x => `<button type="button" class="quick-tile" data-goto="${x.tab}"${x.mode ? ` data-smode="${x.mode}"` : ''}><span class="quick-name">${esc(t(x.name))}</span><span class="quick-sub">${esc(t(x.sub))}</span></button>`).join('');
   html += `<button type="button" class="quick-tile quick-wide" data-goto="ledger"><span class="quick-tile-txt"><span class="quick-name">📒 ${esc(t('quickLedger'))}</span><span class="quick-sub">${esc(t('quickLedgerSub'))}</span></span><span class="quick-go" aria-hidden="true">›</span></button>`;
   $('#quickGrid').innerHTML = html;
 }
@@ -4604,7 +4604,7 @@ function bindEvents(){
     if (cp) { copyText(cp.dataset.copy, cp); return; }
 
     const goto = tgt.closest('[data-goto]');
-    if (goto) { if (goto.dataset.goto === 'ledger') openLedger(); else switchTab(goto.dataset.goto); return; }
+    if (goto) { if (goto.dataset.goto === 'ledger') openLedger(); else { if (goto.dataset.smode) speechMode = goto.dataset.smode; switchTab(goto.dataset.goto); } return; }
 
     const res = tgt.closest('.res-card[data-res]');
     if (res) { jumpToResult(res.dataset.res); return; }
