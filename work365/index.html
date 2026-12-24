@@ -367,7 +367,7 @@
   .virtue-list{display:flex;flex-direction:column;gap:9px;margin-bottom:14px;}
   .vt-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:13px 14px;min-width:0;transition:border-color .15s ease-out;scroll-margin-top:120px;}
   .vt-head{display:flex;align-items:center;gap:8px;}
-  .vt-num{flex:none;font-family:'Bodoni Moda','Pretendard',Georgia,serif;font-size:20px;font-weight:700;color:var(--gold-deep);line-height:1;width:26px;}
+  .vt-num{flex:none;flex-shrink:0;white-space:nowrap;font-family:'Bodoni Moda','Pretendard',Georgia,serif;font-size:20px;font-weight:700;color:var(--gold-deep);line-height:1;width:auto;min-width:26px;}
   .vt-name-wrap{min-width:0;flex:1;}
   .vt-name{margin:0;font-size:16.5px;font-weight:900;letter-spacing:-0.01em;line-height:1.35;}
   .vt-desc{margin:8px 0 0;font-size:14.5px;line-height:1.62;color:var(--muted);font-weight:500;}
@@ -678,7 +678,7 @@
     .hero-title{font-size:20px;}
     .hero-body{font-size:15px;}
     .card{padding:14px;border-radius:18px;}
-    .vt-num{font-size:18px;width:22px;}
+    .vt-num{font-size:18px;width:auto;min-width:22px;}
     .lg-summary{padding:14px 14px 12px;border-radius:20px;}
     .lg-sum-v{font-size:16.5px;}
     .lg-sum-net .lg-sum-v{font-size:21px;}
@@ -911,7 +911,7 @@
   .adv-intro { font-size: 15.5px; }
   .adv-name { font-size: 17px; }
   .adv-tx { font-size: 16px; }
-  .vt-num { font-size: 22px; width: 28px; }
+  .vt-num { font-size: 22px; width: auto; min-width: 28px; }
   .vt-name { font-size: 18px; }
   .vt-desc { font-size: 16px; line-height: 1.68; }
   .vt-dot { font-size: 16px; }
@@ -2788,6 +2788,23 @@ const MANUAL_AUDIO_TRACKS = (function(){
   });
 })();
 
+/* ---------- Top-performer virtue clips (10 on-demand MP3s; fetched only when a card is tapped) ---------- */
+const VIRTUE_AUDIO_TRACKS = (function(){
+  const DUR = { v1: 39.32, v2: 32.41, v3: 35.9, v4: 33.43, v5: 32.72, v6: 33.07, v7: 34.61, v8: 31.79, v9: 36.11, v10: 36.45 };
+  let dir = 'audio/';
+  try { dir = /\/work365(\/|$)/.test(location.pathname) ? 'audio/' : ''; } catch(e){ dir = 'audio/'; }
+  return VIRTUES.map(function(v, i){
+    const file = 'virtue-' + ('0' + (i + 1)).slice(-2) + '.mp3';
+    const paths = dir ? [dir + file, file] : [file, 'audio/' + file];
+    return {
+      id: 'vt-' + v.id, num: i + 1, dur: DUR[v.id] || 0,
+      title: bi('일잘러 10대 덕목 ' + (i + 1) + ' · ' + v.name.ko, 'Top performer virtue ' + (i + 1) + ' · ' + v.name.en),
+      short: v.name,
+      sources: paths
+    };
+  });
+})();
+
 /* ============================================================
    WORK365 — app logic
    ============================================================ */
@@ -3461,9 +3478,11 @@ const TTS = (function(){
   const hasFixTracks = !!(fixTracks.length && audio && typeof audio.play === 'function');
   const manualTracks = (typeof MANUAL_AUDIO_TRACKS !== 'undefined' && Array.isArray(MANUAL_AUDIO_TRACKS)) ? MANUAL_AUDIO_TRACKS : [];
   const hasManualTracks = !!(manualTracks.length && audio && typeof audio.play === 'function');
+  const virtueTracks = (typeof VIRTUE_AUDIO_TRACKS !== 'undefined' && Array.isArray(VIRTUE_AUDIO_TRACKS)) ? VIRTUE_AUDIO_TRACKS : [];
+  const hasVirtueTracks = !!(virtueTracks.length && audio && typeof audio.play === 'function');
   const st = { mode: '', kind: '', list: null, queue: [], idx: -1, playing: false, paused: false, rate: 1.0, gen: 0, commute: false, trigger: null, srcIdx: 0, attempt: 0 };
-  function isMp3Kind(k){ return k === 'fix' || k === 'manual'; }
-  function hasKindTracks(k){ return k === 'manual' ? hasManualTracks : (k === 'fix' ? hasFixTracks : hasTracks); }
+  function isMp3Kind(k){ return k === 'fix' || k === 'manual' || k === 'virtue'; }
+  function hasKindTracks(k){ return k === 'manual' ? hasManualTracks : (k === 'fix' ? hasFixTracks : (k === 'virtue' ? hasVirtueTracks : hasTracks)); }
   let voices = [];
 
   function loadVoices(){ if (!canSpeak) return; try { voices = synth.getVoices() || []; } catch(e){ voices = []; } }
@@ -3750,6 +3769,23 @@ const TTS = (function(){
     playCurrentAudio();
   }
 
+  function virtueTrackIndex(id){ return virtueTracks.findIndex(function(tr){ return tr.id === id; }); }
+  function virtueAudioWanted(id){
+    if (LANG !== 'ko' || !hasVirtueTracks || typeof id !== 'string' || id.indexOf('vt-') !== 0) return false;
+    try { if (typeof navigator !== 'undefined' && navigator.onLine === false) return false; } catch(e){}
+    return virtueTrackIndex(id) >= 0;
+  }
+  function playVirtueAudio(index, triggerId){
+    if (!hasVirtueTracks) { toast(t('ttsUnsupported')); return; }
+    st.gen++;
+    try { if (canSpeak) synth.cancel(); } catch(e){}
+    index = Math.max(0, Math.min((index | 0), virtueTracks.length - 1));
+    st.mode = 'audio'; st.kind = 'virtue'; st.list = virtueTracks; st.srcIdx = 0;
+    st.queue = virtueTracks.map(tr => tr.id); st.idx = index;
+    st.commute = false; st.trigger = triggerId || st.queue[index];
+    playCurrentAudio();
+  }
+
   function onItemEnd(){
     if (st.idx < st.queue.length - 1) {
       st.idx++;
@@ -3788,6 +3824,7 @@ const TTS = (function(){
     if (st.mode === 'audio' && isMp3Kind(st.kind) && st.queue[st.idx] === id) { togglePause(); return; }
     if (fixAudioWanted(id)) { playFixAudio(fixTrackIndex(id), id); return; }
     if (manualAudioWanted(id)) { playManualAudio(manualTrackIndex(id), id); return; }
+    if (virtueAudioWanted(id)) { playVirtueAudio(virtueTrackIndex(id), id); return; }
     if (!canSpeak) {
       const ti = trackIndexForAudioId(id);
       if (ti >= 0 && hasTracks) { playAudioStart(ti, false, id); return; }
@@ -3897,6 +3934,7 @@ const TTS = (function(){
     hasTracks: function(){ return hasTracks; },
     hasFixTracks: function(){ return hasFixTracks; },
     hasManualTracks: function(){ return hasManualTracks; },
+    hasVirtueTracks: function(){ return hasVirtueTracks; },
     commuteUsesTracks: commuteUsesTracks,
     trackForAudioId: trackIndexForAudioId,
     state: function(){
