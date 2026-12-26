@@ -1978,7 +1978,7 @@ function modalHTML(a) {
 
   let liveCta = '';
   if (a.live) {
-    liveCta = `<a class="btn btn-accent" style="--accent:${a.accent}" href="${a.live}" target="_blank" rel="noopener">${esc(t('openLive'))} <span class="arrow" aria-hidden="true">↗</span></a>`;
+    liveCta = `<a class="btn btn-accent d-live-cta" style="--accent:${a.accent}" href="${a.live}" target="_blank" rel="noopener">${esc(t('openLive'))} <span class="arrow" aria-hidden="true">↗</span></a>`;
   }
   let actions = '';
   if (!a.live) {
@@ -2114,6 +2114,16 @@ function startVideo(box) {
 
 dialogClose.addEventListener('click', closeApp);
 dialog.addEventListener('click', (e) => { if (e.target === dialog) closeApp(); });
+/* [웹에서 바로 체험하기 ↗]: keep the link's default action (no preventDefault, so the
+   new tab opens reliably) and close the detail modal right after it. Modifier clicks
+   (Ctrl/Cmd/Shift/Alt) and the middle button stay as plain "open in a new tab" without
+   closing; the privacy link is not touched. */
+dialog.addEventListener('click', (e) => {
+  const live = e.target.closest('.d-live-cta');
+  if (!live) return;
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  setTimeout(closeApp, 0);
+});
 dialog.addEventListener('close', () => {
   root.classList.remove('modal-open');
   dialog.dataset.app = '';
