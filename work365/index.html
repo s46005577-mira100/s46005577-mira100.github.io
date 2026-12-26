@@ -117,7 +117,7 @@
   .hero-listen.on{background:linear-gradient(135deg,var(--gold-a),var(--gold-c));color:#2B1B06;border-color:transparent;}
   .is-playing{position:relative;}
   .hero.is-playing{box-shadow:var(--shadow-hero), 0 0 0 2px var(--gold-c);}
-  .card.is-playing, .fx-card.is-playing, .mn-card.is-playing, .vt-card.is-playing, .tpl-card.is-playing{box-shadow:0 0 0 2px var(--gold), var(--shadow);border-color:var(--gold-line);}
+  .card.is-playing, .fx-card.is-playing, .mn-card.is-playing, .vt-card.is-playing, .tpl-card.is-playing, .ps-card.is-playing{box-shadow:0 0 0 2px var(--gold), var(--shadow);border-color:var(--gold-line);}
 
   /* Search */
   .search-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:12px 12px 12px;box-shadow:var(--shadow);margin-bottom:12px;}
@@ -719,7 +719,7 @@
   .ps-after-main{min-width:0;flex:1 1 180px;}
   .ps-tag-on{color:var(--navy);}
   .ps-after-tx{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink);font-weight:700;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;}
-  .ps-copy{flex:none;margin-top:15px;}
+  .ps-copy{flex:none;margin-top:0;align-self:center;}
   .ps-why{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);}
   .ps-why-k{display:block;font-size:12px;font-weight:800;color:var(--gold-deep);margin-bottom:2px;}
   .ps-why-tx{margin:0;font-size:14px;line-height:1.6;color:var(--muted);font-weight:500;}
@@ -1530,7 +1530,7 @@ const UI = {
     radarAria: '10대 덕목 레이더 차트',
     guideTitle: '사용 안내', how1t: '3초 검색', how1d: "홈 검색창에 '상석, 조의금, 수고'처럼 상황을 입력하면 관련 카드가 바로 나옵니다.",
     how2t: '상석 배치도', how2d: '차량·회의실·엘리베이터·식당의 자리를 그림으로 확인합니다.',
-    how3t: '화법 · 보고 사전', how3d: '흔한 말실수와 대체 표현, 상황별 설득 한 줄을 복사해 바로 쓰고, 보고 템플릿도 꺼내 씁니다.',
+    how3t: '화법 · 보고 사전', how3d: '흔한 말실수와 대체 표현, 귀로 듣는 상황별 설득 한 줄, 보고 템플릿도 꺼내 씁니다.',
     how4t: '상황별 매뉴얼', how4d: '카테고리별 체크리스트로 그날의 예절을 점검하고, 자주 보는 항목은 ☆로 저장합니다.',
     how5t: '10대 덕목 자가진단', how5d: '1~5점으로 점검하면 레이더 차트와 맞춤 액션 팁을 보여 드리고, 영향력 10문항 자가진단으로 설득 습관도 살펴볼 수 있습니다.',
     how6t: '출퇴근 오디오', how6d: '출퇴근 이어듣기로 5개 핵심 오디오 트랙을 차례로 듣거나, 홈에서 원하는 트랙을 바로 고를 수 있습니다. 카드의 듣기 버튼은 음성 읽기를 지원하는 환경에서는 문장을 읽고, 피클 앱에서는 주제에 맞는 트랙을 재생합니다. 배속과 이전·다음도 지원합니다.',
@@ -1635,7 +1635,7 @@ const UI = {
     radarAria: 'Radar chart of 10 virtues',
     guideTitle: 'How to use', how1t: '3-second search', how1d: "Type a situation in the home search box, like 'seating', 'condolence' or 'phrases', and matching cards appear at once.",
     how2t: 'Seating map', how2d: 'See seat rankings for a car, meeting room, elevator and dining table as diagrams.',
-    how3t: 'Phrase & report guide', how3d: 'Copy a better phrasing or a one-line persuasion line for the situation, or pull up a ready reporting template.',
+    how3t: 'Phrase & report guide', how3d: 'Common phrasing slips and better alternatives, one-line persuasion you can hear for each situation, and ready reporting templates.',
     how4t: 'Situation manual', how4d: 'Tick through checklists by category and save the ones you use often with ☆.',
     how5t: '10 virtues self-check', how5d: 'Rate yourself 1 to 5 for a radar chart and tailored action tips, and take the 10-question influence self-check for your persuasion habits.',
     how6t: 'Commute audio', how6d: 'Play all runs the five core audio tracks in order, or pick any track on Home. A card\'s Listen button reads its sentence where speech is supported, and plays the matching track in the Pickle app. Previous/next and playback speed are supported.',
@@ -2893,6 +2893,23 @@ const TPL_AUDIO_TRACKS = (function(){
   });
 })();
 
+/* ---------- One-line persuasion clips (18 on-demand MP3s; fetched only when a card is tapped) ---------- */
+const PERS_AUDIO_TRACKS = (function(){
+  const DUR = { p1: 16.02, p2: 17.89, p3: 14.73, p4: 16.63, p5: 14.91, p6: 15.54, p7: 17.28, p8: 19.2, p9: 16.34, p10: 14.73, p11: 18.34, p12: 17.52, p13: 16.2, p14: 17.79, p15: 15.61, p16: 14.69, p17: 16.29, p18: 20.86 };
+  let dir = 'audio/';
+  try { dir = /\/work365(\/|$)/.test(location.pathname) ? 'audio/' : ''; } catch(e){ dir = 'audio/'; }
+  return PERSUASION_CARDS.map(function(c, i){
+    const file = 'pers-' + ('0' + (i + 1)).slice(-2) + '.mp3';
+    return {
+      id: 'pers-' + c.id, num: i + 1, dur: DUR[c.id] || 0,
+      title: bi('설득 한 줄 ' + (i + 1) + ' · ' + c.title.ko, 'One-line persuasion ' + (i + 1) + ' · ' + c.title.en),
+      short: c.title,
+      sources: dir ? [dir + file, file] : [],
+      persData: dir ? 0 : (i + 1)
+    };
+  });
+})();
+
 /* ---------- Today's workplace tip clips (36 on-demand MP3s; fetched only when the listen button is tapped) ---------- */
 const TIP_AUDIO_TRACKS = (function(){
   const DUR = { 1: 15.53, 2: 14.24, 3: 15.91, 4: 11.76, 5: 14.65, 6: 18.12, 7: 16.01, 8: 15.32, 9: 15.03, 10: 13.15, 11: 15.35, 12: 14.13, 13: 16.56, 14: 12.73, 15: 13.91, 16: 14.18, 17: 14.89, 18: 16.26, 19: 14.83, 20: 11.96, 21: 13.87, 22: 13.34, 23: 12.88, 24: 17.65, 25: 14.73, 26: 15.0, 27: 16.44, 28: 13.85, 29: 13.43, 30: 16.03, 31: 13.59, 32: 11.05, 33: 10.85, 34: 10.95, 35: 15.94, 36: 14.56 };
@@ -3591,9 +3608,11 @@ const TTS = (function(){
   const hasTplTracks = !!(tplTracks.length && audio && typeof audio.play === 'function');
   const tipTracks = (typeof TIP_AUDIO_TRACKS !== 'undefined' && Array.isArray(TIP_AUDIO_TRACKS)) ? TIP_AUDIO_TRACKS : [];
   const hasTipTracks = !!(tipTracks.length && audio && typeof audio.play === 'function');
+  const persTracks = (typeof PERS_AUDIO_TRACKS !== 'undefined' && Array.isArray(PERS_AUDIO_TRACKS)) ? PERS_AUDIO_TRACKS : [];
+  const hasPersTracks = !!(persTracks.length && audio && typeof audio.play === 'function');
   const st = { mode: '', kind: '', list: null, queue: [], idx: -1, playing: false, paused: false, rate: 1.0, gen: 0, commute: false, trigger: null, srcIdx: 0, attempt: 0 };
-  function isMp3Kind(k){ return k === 'fix' || k === 'manual' || k === 'virtue' || k === 'tpl' || k === 'tip'; }
-  function hasKindTracks(k){ return k === 'manual' ? hasManualTracks : (k === 'fix' ? hasFixTracks : (k === 'virtue' ? hasVirtueTracks : (k === 'tpl' ? hasTplTracks : (k === 'tip' ? hasTipTracks : hasTracks)))); }
+  function isMp3Kind(k){ return k === 'fix' || k === 'manual' || k === 'virtue' || k === 'tpl' || k === 'tip' || k === 'pers'; }
+  function hasKindTracks(k){ return k === 'manual' ? hasManualTracks : (k === 'fix' ? hasFixTracks : (k === 'virtue' ? hasVirtueTracks : (k === 'tpl' ? hasTplTracks : (k === 'tip' ? hasTipTracks : (k === 'pers' ? hasPersTracks : hasTracks))))); }
   let voices = [];
 
   function loadVoices(){ if (!canSpeak) return; try { voices = synth.getVoices() || []; } catch(e){ voices = []; } }
@@ -3754,6 +3773,11 @@ const TTS = (function(){
   function fallbackFixToTTS(myGen){
     if (myGen !== st.gen) return;
     try { if (audio) audio.pause(); } catch(e){}
+    if (st.kind === 'pers') {
+      st.playing = false; st.paused = true;
+      updateBar(); toast(t('audioError'));
+      return;
+    }
     if (!canSpeak) {
       st.playing = false; st.paused = true;
       updateBar(); toast(t('audioError'));
@@ -3766,6 +3790,7 @@ const TTS = (function(){
     if (myGen !== st.gen || st.mode !== 'audio' || !isMp3Kind(st.kind)) return;
     const tr = currentTrack(); const srcs = currentSources(tr);
     if (tr && tr.tipData && !(srcs && srcs.length)) { resolveTipDataSource(myGen, tr); return; }
+    if (tr && tr.persData && !(srcs && srcs.length)) { resolvePersDataSource(myGen, tr); return; }
     if (!tr || st.srcIdx < 0 || st.srcIdx >= srcs.length) { fallbackFixToTTS(myGen); return; }
     try {
       audio.src = srcs[st.srcIdx];
@@ -3968,6 +3993,50 @@ const TTS = (function(){
     });
   }
 
+  function persTrackIndex(id){ return persTracks.findIndex(function(tr){ return tr.id === id; }); }
+  function persAudioWanted(id){
+    if (!hasPersTracks || typeof id !== 'string' || id.indexOf('pers-') !== 0) return false;
+    return persTrackIndex(id) >= 0;
+  }
+  function playPersAudio(index, triggerId){
+    if (!hasPersTracks) { toast(t('audioError')); return; }
+    st.gen++;
+    try { if (canSpeak) synth.cancel(); } catch(e){}
+    index = Math.max(0, Math.min((index | 0), persTracks.length - 1));
+    st.mode = 'audio'; st.kind = 'pers'; st.list = persTracks; st.srcIdx = 0;
+    st.queue = persTracks.map(tr => tr.id); st.idx = index;
+    st.commute = false; st.trigger = triggerId || st.queue[index];
+    playCurrentAudio();
+  }
+
+  let persDataPromise = null, persDataFailed = false;
+  function loadPersData(){
+    if (typeof window !== 'undefined' && Array.isArray(window.__WORK365_PERS_B64)) return Promise.resolve(true);
+    if (persDataFailed) return Promise.resolve(false);
+    if (!persDataPromise) {
+      persDataPromise = new Promise(function(resolve){
+        try {
+          const sc = document.createElement('script');
+          sc.src = 'pers-data.js'; sc.async = true;
+          sc.onload = function(){ resolve(typeof window !== 'undefined' && Array.isArray(window.__WORK365_PERS_B64)); };
+          sc.onerror = function(){ persDataFailed = true; persDataPromise = null; resolve(false); };
+          document.head.appendChild(sc);
+        } catch(e){ persDataFailed = true; resolve(false); }
+      });
+    }
+    return persDataPromise;
+  }
+  function resolvePersDataSource(myGen, tr){
+    loadPersData().then(function(ok){
+      if (myGen !== st.gen || st.mode !== 'audio' || !isMp3Kind(st.kind)) return;
+      const item = ok ? window.__WORK365_PERS_B64[tr.persData - 1] : '';
+      if (!item) { fallbackFixToTTS(myGen); return; }
+      tr.sources = [String(item).indexOf('data:') === 0 ? item : 'data:audio/mpeg;base64,' + item];
+      st.srcIdx = 0;
+      playFixSource(myGen, st.attempt);
+    });
+  }
+
   function onItemEnd(){
     if (st.idx < st.queue.length - 1) {
       st.idx++;
@@ -4009,6 +4078,7 @@ const TTS = (function(){
     if (virtueAudioWanted(id)) { playVirtueAudio(virtueTrackIndex(id), id); return; }
     if (tplAudioWanted(id)) { playTplAudio(tplTrackIndex(id), id); return; }
     if (tipAudioWanted(id)) { playTipAudio(); return; }
+    if (persAudioWanted(id)) { playPersAudio(persTrackIndex(id), id); return; }
     if (!canSpeak) {
       const ti = trackIndexForAudioId(id);
       if (ti >= 0 && hasTracks) { playAudioStart(ti, false, id); return; }
@@ -4121,6 +4191,7 @@ const TTS = (function(){
     hasVirtueTracks: function(){ return hasVirtueTracks; },
     hasTplTracks: function(){ return hasTplTracks; },
     hasTipTracks: function(){ return hasTipTracks; },
+    hasPersTracks: function(){ return hasPersTracks; },
     commuteUsesTracks: commuteUsesTracks,
     trackForAudioId: trackIndexForAudioId,
     state: function(){
@@ -4382,12 +4453,12 @@ function renderPersuasion(){
   const chipBox = $('#persChips'); if (!chipBox) return;
   chipBox.innerHTML = chips.map(c => `<button type="button" class="chip sm${persCat === c.k ? ' active' : ''}" data-pcat="${c.k}" aria-pressed="${persCat === c.k}">${esc(c.label)}</button>`).join('');
   const list = PERSUASION_CARDS.filter(c => persCat === 'all' || c.cat === persCat);
-  $('#persList').innerHTML = '<div class="ps-list-wide">' + list.map(c => `<article class="ps-card" id="ps-${c.id}">
+  $('#persList').innerHTML = '<div class="ps-list-wide">' + list.map(c => `<article class="ps-card" id="ps-${c.id}" data-audio="pers-${c.id}">
       <div class="ps-head"><span class="ps-pr">${esc(L(c.principle))}</span><h3 class="ps-title">${esc(L(c.title))}</h3></div>
       <div class="ps-before"><span class="ps-tag">${esc(t('persBefore'))}</span><p class="ps-before-tx"><s>${esc(L(c.before))}</s></p></div>
       <div class="ps-after">
         <div class="ps-after-main"><span class="ps-tag ps-tag-on">${esc(t('persAfter'))}</span><p class="ps-after-tx">${esc(L(c.after))}</p></div>
-        <button type="button" class="copy-btn ps-copy" data-copy="${esc(L(c.after))}">${esc(t('copy'))}</button>
+        <button type="button" class="listen-btn ps-copy" data-listen="pers-${c.id}" aria-label="${esc(t('listen'))}: ${esc(L(c.title))}">🔊 <span class="lb-tx">${esc(t('listen'))}</span></button>
       </div>
       <div class="ps-why"><span class="ps-why-k">${esc(t('persWhy'))}</span><p class="ps-why-tx">${esc(L(c.why))}</p></div>
       <p class="ps-caution"><b>${esc(t('persCaution'))}</b> · ${esc(L(c.caution))}</p>
