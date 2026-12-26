@@ -2018,6 +2018,17 @@ function modalHTML(a) {
   </div>`;
 }
 
+/* Always return the modal to its very top (header + [웹에서 바로 체험하기 ↗] CTA).
+   A closed <dialog> is display:none, so setting scrollTop before showModal() is
+   ignored by the browser and the previous modal's scroll offset comes back once
+   the dialog is rendered again. Call this after showModal() and again on the next
+   frames, after the new content has been laid out. */
+function resetDialogScroll() {
+  dialogScroll.scrollTop = 0;
+  dialogScroll.scrollLeft = 0;
+  dialog.scrollTop = 0;
+}
+
 function renderModal(appId) {
   const app = appById(appId);
   if (!app) return;
@@ -2073,6 +2084,11 @@ function openApp(appId) {
   renderModal(appId);
   dialog.showModal();
   root.classList.add('modal-open');
+  resetDialogScroll();
+  requestAnimationFrame(() => {
+    resetDialogScroll();
+    requestAnimationFrame(resetDialogScroll);
+  });
   try { history.replaceState(null, '', '#app-' + appId); } catch (e) {}
 }
 
