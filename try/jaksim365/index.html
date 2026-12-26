@@ -515,7 +515,8 @@
   .h-name-wrap {
     display: flex;
     align-items: center;
-    gap: 4px;
+    flex-wrap: wrap;
+    gap: 3px 4px;
     min-width: 0;
     max-width: 100%;
     flex: 1 1 auto;
@@ -1053,6 +1054,10 @@
     background: var(--stamp-soft);
     color: var(--stamp);
     font-family: 'JetBrains Mono', monospace;
+    /* sits inline right beside the habit name (no extra row above the title) */
+    flex: 0 0 auto;
+    white-space: nowrap;
+    line-height: 1.35;
   }
   .h-card.skipped {
     opacity: 0.62;
@@ -1115,7 +1120,9 @@
   /* Narrow phones (320~380px): 28 + 8 + 50 + 22 padding + 2 border = 110px */
   @media (max-width: 380px) {
     .h-card { padding: 11px 12px; gap: 8px; min-height: 110px; }
-    .h-left { gap: 8px; }
+    .h-left { gap: 6px; }
+    .h-name-wrap { gap: 3px; }
+    .streak-tag { padding: 2px 5px; }
     .h-num { width: 20px; font-size: 12px; }
     .drag-handle.daily-handle { width: 22px; }
     .count-box { gap: 4px; }
@@ -2748,6 +2755,7 @@ function renderDaily() {
 
     const info = document.createElement("div");
     info.className = "h-info";
+    // streak badge goes inline right after the title so cards with and without it keep the same height
     const streakBadge = streak >= 2 ? `<span class="streak-tag">🔥 ${streak}일</span>` : "";
     const badgesHtml = streakBadge
       ? `<div class="h-badges">${streakBadge}</div>`
@@ -2793,9 +2801,9 @@ function renderDaily() {
       setTimeout(() => { nameInp.focus(); nameInp.setSelectionRange(nameInp.value.length, nameInp.value.length); }, 0);
     } else {
       info.innerHTML = `
-        ${badgesHtml}
         <div class="h-name-wrap">
           <div class="h-name ${h.prio === "high" ? "prio-high" : ""}" data-edit-habit="${h.id}" title="눌러서 이름 수정">${h.name}</div>
+          ${streakBadge}
           <button type="button" class="h-edit-btn" data-edit-habit="${h.id}" title="이름 수정">✎</button>
         </div>`;
       info.querySelectorAll("[data-edit-habit]").forEach(el => {
