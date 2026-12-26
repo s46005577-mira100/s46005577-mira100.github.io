@@ -2902,12 +2902,12 @@ const TIP_AUDIO_TRACKS = (function(){
   return ALL.map(function(tp, i){
     const num = ('0' + (i + 1)).slice(-2);
     const file = 'tip-' + num + '.mp3';
-    const paths = dir ? [dir + file, file] : [file, 'audio/' + file];
     return {
       id: 'tip-' + num, num: i + 1, dur: DUR[i + 1] || 0,
       title: bi('오늘의 직장생활 팁 ' + (i + 1) + ' · ' + tp.t.ko, 'Today\'s workplace tip ' + (i + 1) + ' · ' + tp.t.en),
       short: tp.t,
-      sources: paths
+      sources: dir ? [dir + file, file] : [],
+      tipData: dir ? 0 : (i + 1)
     };
   });
 })();
@@ -3765,6 +3765,7 @@ const TTS = (function(){
   function playFixSource(myGen, attempt){
     if (myGen !== st.gen || st.mode !== 'audio' || !isMp3Kind(st.kind)) return;
     const tr = currentTrack(); const srcs = currentSources(tr);
+    if (tr && tr.tipData && !(srcs && srcs.length)) { resolveTipDataSource(myGen, tr); return; }
     if (!tr || st.srcIdx < 0 || st.srcIdx >= srcs.length) { fallbackFixToTTS(myGen); return; }
     try {
       audio.src = srcs[st.srcIdx];
@@ -3937,6 +3938,34 @@ const TTS = (function(){
     st.queue = ['tip']; st.idx = 0;
     st.commute = false; st.trigger = 'tip';
     playCurrentAudio();
+  }
+
+  let tipDataPromise = null, tipDataFailed = false;
+  function loadTipData(){
+    if (typeof window !== 'undefined' && Array.isArray(window.__WORK365_TIP_B64)) return Promise.resolve(true);
+    if (tipDataFailed) return Promise.resolve(false);
+    if (!tipDataPromise) {
+      tipDataPromise = new Promise(function(resolve){
+        try {
+          const sc = document.createElement('script');
+          sc.src = 'tips-data.js'; sc.async = true;
+          sc.onload = function(){ resolve(typeof window !== 'undefined' && Array.isArray(window.__WORK365_TIP_B64)); };
+          sc.onerror = function(){ tipDataFailed = true; tipDataPromise = null; resolve(false); };
+          document.head.appendChild(sc);
+        } catch(e){ tipDataFailed = true; resolve(false); }
+      });
+    }
+    return tipDataPromise;
+  }
+  function resolveTipDataSource(myGen, tr){
+    loadTipData().then(function(ok){
+      if (myGen !== st.gen || st.mode !== 'audio' || !isMp3Kind(st.kind)) return;
+      const item = ok ? window.__WORK365_TIP_B64[tr.tipData - 1] : '';
+      if (!item) { fallbackFixToTTS(myGen); return; }
+      tr.sources = [String(item).indexOf('data:') === 0 ? item : 'data:audio/mpeg;base64,' + item];
+      st.srcIdx = 0;
+      playFixSource(myGen, st.attempt);
+    });
   }
 
   function onItemEnd(){
