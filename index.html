@@ -601,6 +601,28 @@ html[data-theme="dark"] .keeper-note { --note-gold: #E8C98C; }
   margin-right: clamp(8px, 1vw, 12px);
   background: currentColor; opacity: .8;
 }
+.vision-banner {
+  --vision-gold: #5F4412;
+  position: relative; max-width: 60rem;
+  margin: 0 0 clamp(32px, 5vw, 60px);
+  padding: clamp(20px, 2.8vw, 32px) 0 0;
+  border-top: 1px solid var(--line-strong);
+}
+html[data-theme="dark"] .vision-banner { --vision-gold: #E8C98C; }
+.vision-banner::before {
+  content: ""; position: absolute; left: 0; top: -1px; width: clamp(44px, 5vw, 64px); height: 3px;
+  border-radius: 0 0 2px 2px; background: var(--gold);
+}
+.vision-banner .vision-kicker {
+  display: block; margin: 0 0 clamp(8px, 1.2vw, 14px);
+  font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase;
+  color: var(--vision-gold);
+}
+.vision-banner .vision-statement {
+  margin: 0; font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(1.3rem, 2.6vw, 2.02rem); line-height: 1.62; letter-spacing: -0.015em;
+  color: var(--ink); word-break: keep-all; text-wrap: balance;
+}
 .story { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(26px, 4.6vw, 60px); align-items: start; }
 .story-body { border-left: 2px solid var(--gold); padding-left: clamp(18px, 2.4vw, 28px); min-width: 0; }
 .story-body p { margin: 0 0 18px; font-size: clamp(1rem, 1.25vw, 1.08rem); line-height: 1.95; color: var(--ink-2); }
@@ -994,6 +1016,7 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
   .keeper-note-sign { font-size: 1rem; }
 }
 @media (max-width: 400px) {
+  .vision-banner .vision-statement { font-size: 1.2rem; line-height: 1.58; }
   .keeper-note { padding: 22px 18px 20px 20px; border-radius: var(--r-sm); }
   .keeper-note-lead { font-size: 1.2rem; }
   .keeper-note-text p, .keeper-note-thanks { font-size: .97rem; line-height: 1.82; }
@@ -1130,6 +1153,11 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
         <span class="kicker" data-i18n="aboutKicker">OUR STORY</span>
         <h2 data-i18n="aboutTitle">왜, 여섯 개의<br>365인가.</h2>
         <p data-i18n="aboutLede">365 시리즈는 화려한 기능보다 매일 손이 가는 작은 루틴을 소중히 여깁니다.</p>
+      </div>
+
+      <div class="vision-banner reveal" role="note" data-i18n-aria="visionLabel" aria-label="VISION">
+        <span class="vision-kicker" data-i18n="visionLabel">VISION</span>
+        <p class="vision-statement" data-i18n="visionStatement">사람들의 작은 어려움을 살피고, 차근차근 풀어가며, 하루가 조금 더 행복해지는 길을 찾습니다.</p>
       </div>
 
       <div class="keeper-note reveal" role="note" data-i18n-aria="greetingAria" aria-label="지킴이 인사말">
@@ -1504,6 +1532,8 @@ const I18N = {
     aboutKicker: 'OUR STORY',
     aboutTitle: '왜, 여섯 개의<br>365인가.',
     aboutLede: '365 시리즈는 화려한 기능보다 매일 손이 가는 작은 루틴을 소중히 여깁니다.',
+    visionLabel: 'VISION',
+    visionStatement: '사람들의 작은 어려움을 살피고, 차근차근 풀어가며, 하루가 조금 더 행복해지는 길을 찾습니다.',
     greetingAria: '지킴이 인사말',
     greetingLead: 'mira365를 찾아주셔서 감사합니다.',
     greetingP1: 'mira365는 ‘미라클 365일(Miracle 365)’의 줄임말입니다.<br>우리가 살아가는 1년 365일, 그 하루하루가 모두 기적처럼 소중한 날들이라는 믿음에서 출발했습니다.',
@@ -1595,6 +1625,8 @@ const I18N = {
     aboutKicker: 'OUR STORY',
     aboutTitle: 'Why six<br>365 apps.',
     aboutLede: '365 Series values the small routines you return to daily over flashy features.',
+    visionLabel: 'VISION',
+    visionStatement: 'Seeing everyday struggles, solving them step by step, and finding a happier way forward.',
     greetingAria: 'A greeting from the keeper',
     greetingLead: 'Thank you for stopping by mira365.',
     greetingP1: 'mira365 is short for “Miracle 365.”<br>It began with the belief that every one of the 365 days in our year is as precious as a miracle.',
