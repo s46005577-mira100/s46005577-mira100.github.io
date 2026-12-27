@@ -641,6 +641,44 @@ html[data-theme="dark"] .vision-banner { --vision-gold: #E8C98C; }
 .pull-quote figcaption { margin-top: 16px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
 .pull-quote .note { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
 
+/* ---- Mira365 Essay preview ---- */
+.essay-card {
+  display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr) auto; align-items: center;
+  gap: clamp(16px, 2.4vw, 26px);
+  margin: 0 0 clamp(40px, 6vw, 72px);
+  padding: 16px; border-radius: var(--r-md); border: 1px solid var(--line);
+  background: var(--surface); box-shadow: var(--shadow-soft);
+  text-decoration: none; color: var(--ink);
+  transition: transform .25s var(--ease), border-color .25s ease, box-shadow .25s ease;
+}
+.essay-card:hover, .essay-card:focus-visible {
+  transform: translateY(-3px); border-color: var(--line-strong); box-shadow: var(--shadow);
+}
+.essay-thumb { display: block; overflow: hidden; border-radius: 16px; border: 1px solid var(--line); background: var(--surface-2); aspect-ratio: 16 / 9; }
+.essay-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.essay-card:hover .essay-thumb img { transform: scale(1.04); }
+.essay-body { display: flex; flex-direction: column; min-width: 0; }
+.essay-kicker { font-size: 11px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+.essay-title { margin-top: 8px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.35rem, 2.2vw, 1.7rem); line-height: 1.34; letter-spacing: -0.015em; word-break: keep-all; }
+.essay-sub { margin-top: 4px; font-family: var(--font-display); font-weight: 500; font-size: clamp(1rem, 1.35vw, 1.14rem); line-height: 1.5; color: var(--gold); word-break: keep-all; }
+.essay-meta { margin-top: 12px; font-size: 13.5px; font-weight: 600; line-height: 1.5; color: var(--muted); }
+.essay-go {
+  align-self: center; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-strong);
+  font-size: 18px; line-height: 1; color: var(--gold);
+  transition: background-color .2s ease, color .2s ease, transform .25s ease;
+}
+.essay-card:hover .essay-go { background: var(--gold); color: var(--bg); transform: translate(2px, -2px); }
+@media (max-width: 680px) {
+  .essay-card { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 12px; position: relative; }
+  .essay-body { padding: 0 4px 6px; }
+  .essay-go { position: absolute; right: 12px; bottom: 12px; width: 40px; height: 40px; }
+  .essay-meta { padding-right: 46px; }
+}
+@media (min-width: 1024px) {
+  .essay-meta { font-size: 14.5px; }
+}
+
 .principles-block { margin-top: clamp(40px, 6vw, 72px); }
 .sub-title { margin: 0 0 20px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.45rem, 2.4vw, 1.85rem); letter-spacing: -0.015em; }
 .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: clamp(22px, 4vw, 44px); }
@@ -1191,6 +1229,19 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
         </figure>
       </div>
 
+      <a class="essay-card reveal" href="https://mira365.kr/fortune365/?story=1" target="_blank" rel="noopener" data-i18n-aria="essayAria" aria-label="포춘365 짧은 에세이 「운명을 대하는 시선 — 출발선의 날씨, 그리고 다음 문장」 읽기 (새 창)">
+        <span class="essay-thumb" aria-hidden="true">
+          <img src="assets/story/story_05.webp" width="960" height="540" loading="lazy" decoding="async" alt="">
+        </span>
+        <span class="essay-body">
+          <span class="essay-kicker" data-i18n="essayKicker">MIRA365 ESSAY</span>
+          <span class="essay-title" data-i18n="essayTitle">운명을 대하는 시선</span>
+          <span class="essay-sub" data-i18n="essaySub">— 출발선의 날씨, 그리고 다음 문장</span>
+          <span class="essay-meta" data-i18n="essayMeta">5컷 카툰 · 2분 20초 낭독으로 읽기 ↗</span>
+        </span>
+        <span class="essay-go" aria-hidden="true">↗</span>
+      </a>
+
       <div class="principles-block">
         <h3 class="sub-title reveal" data-i18n="principlesTitle">세 가지 원칙</h3>
         <div class="principles" id="principles"></div>
@@ -1553,6 +1604,11 @@ const I18N = {
     storyP2: '30년 현장을 지킨 실무 기획의 시선으로, 화려한 기능을 덜어 내고 꼭 필요한 것만 남겼습니다. 계정도 서버도 광고도 없이 모든 기록은 사용자의 기기 안에만 머뭅니다. 여섯 개의 앱은 각자 하나의 목적에 집중하며, 같은 원칙 위에 서 있습니다.',
     pullQuote: '좋은 도구는 조용합니다. 매일 쓰게 될 뿐입니다.',
     pullNote: '30년 현장을 지킨 실무 기획의 시선',
+    essayKicker: 'MIRA365 ESSAY',
+    essayTitle: '운명을 대하는 시선',
+    essaySub: '— 출발선의 날씨, 그리고 다음 문장',
+    essayMeta: '5컷 카툰 · 2분 20초 낭독으로 읽기 ↗',
+    essayAria: '포춘365 짧은 에세이 「운명을 대하는 시선 — 출발선의 날씨, 그리고 다음 문장」 읽기 (새 창)',
     principlesTitle: '세 가지 원칙',
     principles: [
       { n: '01', title: '기기에만 저장', desc: '계정도, 서버도 없습니다. 모든 기록과 설정은 사용자의 기기 안에만 남습니다.' },
@@ -1646,6 +1702,11 @@ const I18N = {
     storyP2: 'Shaped by thirty years of hands-on planning in the field, we took away the flashy and kept only what matters. No account, no server, no ads — every record stays on your own device. Six apps, each focused on one purpose, standing on the same principles.',
     pullQuote: 'A good tool is quiet. You just find yourself using it every day.',
     pullNote: 'Thirty years of hands-on planning, seen from the field',
+    essayKicker: 'MIRA365 ESSAY',
+    essayTitle: 'How to Face Fate',
+    essaySub: '— the weather at the start, and the next sentence',
+    essayMeta: '5-panel comic · 2 min 20 sec narration — read now ↗',
+    essayAria: 'Read the Fortune365 short essay: How to Face Fate — the weather at the start, and the next sentence (new tab)',
     principlesTitle: 'Three principles',
     principles: [
       { n: '01', title: 'On your device only', desc: 'No account, no server. Every record and setting stays on your own device.' },
