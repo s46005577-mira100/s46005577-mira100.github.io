@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="2dB3AlDaJDXmhRZS8NpUssaIOwuQH2eXoiKCCUk3Zj4" />
 <meta name="naver-site-verification" content="7eece598db1dfe0567e07b65a14ff8acbf7309b1" />
-<title>365 시리즈 — 매일의 365, 여섯 가지 방식 | Mira100</title>
-<meta name="description" content="작심365, 아이케어365, 두뇌365, 포춘365, 스피치365, 직장365. 습관·눈 건강·두뇌·운세·스피치·직장 예절을 위한 여섯 앱. 여섯 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다.">
+<title>365 시리즈 — 매일의 365, 일곱 가지 방식 | Mira100</title>
+<meta name="description" content="작심365, 아이케어365, 두뇌365, 포춘365, 스피치365, 직장365, 건강365. 습관·눈 건강·두뇌·운세·스피치·직장 예절·식탁 정보를 위한 일곱 앱. 일곱 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다.">
 <meta name="theme-color" content="#FAF9F6">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://mira365.kr/">
@@ -20,14 +20,14 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://mira365.kr/">
-<meta property="og:title" content="365 시리즈 — 매일의 365, 여섯 가지 방식">
-<meta property="og:description" content="습관, 눈 건강, 두뇌, 운세, 스피치, 직장 예절. 매일 조금씩 더 나은 하루를 만드는 여섯 개의 앱을 한곳에 모았습니다.">
+<meta property="og:title" content="365 시리즈 — 매일의 365, 일곱 가지 방식">
+<meta property="og:description" content="습관, 눈 건강, 두뇌, 운세, 스피치, 직장 예절, 오늘의 식탁. 매일 조금씩 더 나은 하루를 만드는 일곱 개의 앱을 한곳에 모았습니다.">
 <meta property="og:image" content="https://mira365.kr/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="365 시리즈 — 매일의 365, 여섯 가지 방식">
-<meta name="twitter:description" content="습관, 눈 건강, 두뇌, 운세, 스피치, 직장 예절. 매일 조금씩 더 나은 하루를 만드는 여섯 개의 앱.">
+<meta name="twitter:title" content="365 시리즈 — 매일의 365, 일곱 가지 방식">
+<meta name="twitter:description" content="습관, 눈 건강, 두뇌, 운세, 스피치, 직장 예절, 오늘의 식탁. 매일 조금씩 더 나은 하루를 만드는 일곱 개의 앱.">
 <meta name="twitter:image" content="https://mira365.kr/assets/og.png">
 
 <script type="application/ld+json">
@@ -42,7 +42,8 @@
     { "@type": "ListItem", "position": 3, "name": "두뇌365", "url": "https://mira365.kr/try/brain365/" },
     { "@type": "ListItem", "position": 4, "name": "포춘365", "url": "https://mira365.kr/fortune365/" },
     { "@type": "ListItem", "position": 5, "name": "직장365", "url": "https://mira365.kr/work365/" },
-    { "@type": "ListItem", "position": 6, "name": "스피치365", "url": "https://mira365.kr/speech365/" }
+    { "@type": "ListItem", "position": 6, "name": "스피치365", "url": "https://mira365.kr/speech365/" },
+    { "@type": "ListItem", "position": 7, "name": "건강365", "alternateName": "Wellness365", "url": "https://mira365.kr/try/health365/" }
   ]
 }
 </script>
@@ -268,7 +269,7 @@ html[data-theme="dark"] .icon-moon { display: none; }
   font-size: clamp(1rem, 1.45vw, 1.13rem); line-height: 1.82; color: var(--muted);
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-.hero-try { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 8px; margin-top: 14px; }
+.hero-try { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: stretch; gap: 8px; margin-top: 14px; }
 .hero-try-label { grid-column: 1 / -1; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--muted); }
 .hero-try-link {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 40px; padding: 7px 8px; white-space: nowrap;
@@ -279,6 +280,8 @@ html[data-theme="dark"] .icon-moon { display: none; }
 .hero-try-link:hover, .hero-try-link:focus-visible { transform: translateY(-2px); border-color: var(--accent, var(--ink)); color: var(--accent, var(--ink)); background: var(--surface); }
 .hero-try-link .arrow { font-size: 12px; color: var(--accent, var(--ink)); }
 html[lang="en"] .hero-try-link { font-size: 12px; padding: 7px 10px; letter-spacing: -0.02em; }
+.hero-try-link { grid-column: span 2; }
+.hero-try-link:last-child { grid-column: 3 / span 2; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 48px; padding: 12px 24px; border-radius: 999px;
@@ -340,11 +343,13 @@ html[data-theme="dark"] .hero-stage::before {
   line-height: 1; letter-spacing: -0.06em; color: transparent;
   -webkit-text-stroke: 1.5px var(--line-strong); opacity: .5; pointer-events: none;
 }
-.stage-grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 22px) 8px; }
+.stage-grid { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 22px) 8px; }
 .stage-app {
   display: flex; flex-direction: column; align-items: center; gap: 9px;
+  grid-column: span 2;
   padding: 6px 2px; background: none; border: 0; cursor: pointer; border-radius: 18px; min-width: 0;
 }
+.stage-app:last-child:nth-child(odd) { grid-column: 3 / span 2; }
 .stage-icon {
   width: clamp(58px, 7.2vw, 76px); aspect-ratio: 1; border-radius: 23%; overflow: hidden; flex-shrink: 0;
   box-shadow: 0 16px 30px -14px rgba(15, 18, 25, .5), 0 0 0 1px var(--line);
@@ -357,6 +362,7 @@ html[data-theme="dark"] .hero-stage::before {
 .stage-app:nth-child(4) .stage-icon { animation-delay: -3.8s; }
 .stage-app:nth-child(5) .stage-icon { animation-delay: -4.7s; }
 .stage-app:nth-child(6) .stage-icon { animation-delay: -3.1s; }
+.stage-app:nth-child(7) .stage-icon { animation-delay: -2.2s; }
 @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
 .stage-icon img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease); }
 .stage-name { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink-2); white-space: nowrap; transition: color .2s ease; }
@@ -1035,6 +1041,11 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
   .contact-copy p { font-size: 16px; }
   .copy-value { font-size: 13.5px; }
 }
+@media (min-width: 1024px) {
+  /* 7 apps in a 3-column grid: keep the last card centred on its own row */
+  .app-grid .app-card:last-child:nth-child(3n + 1) { grid-column: 2; }
+  .roadmap-col[data-stage="web"] .roadmap-items .roadmap-item:last-child:nth-child(3n + 1) { grid-column: 2; }
+}
 
 /* ============ Responsive ============ */
 @media (max-width: 900px) {
@@ -1063,7 +1074,7 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
   .lang-btn { padding: 0 11px; }
   .hero-actions .btn { flex: 1 1 auto; text-align: center; }
   .hero-try { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-try-link { font-size: 12.5px; padding: 7px 6px; }
+  .hero-try-link, .hero-try-link:last-child { grid-column: auto; font-size: 12.5px; padding: 7px 6px; }
   .combo-card { flex-wrap: wrap; row-gap: 7px; padding: 13px 14px; }
   .combo-body { flex: 1 1 calc(100% - 66px); }
   .combo-go { width: 100%; padding-left: 66px; justify-content: flex-start; }
@@ -1175,17 +1186,17 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
   <section class="hero" id="hero">
     <div class="hero-copy">
       <div class="tri-rule" aria-hidden="true"><span></span><span></span><span></span></div>
-      <p class="eyebrow" data-i18n="heroEyebrow">365 SERIES · SIX EVERYDAY APPS</p>
-      <h1 data-i18n="heroTitle">매일의 365,<br>여섯 가지 방식.</h1>
-      <p class="lede" data-i18n="heroLede">습관, 눈 건강, 두뇌, 운세, 스피치, 그리고 직장 예절.
-30년 현장을 지킨 실무 기획의 시선으로, 매일 조금씩 더 나은 하루를 만드는 여섯 개의 앱을 한곳에 모았습니다.</p>
+      <p class="eyebrow" data-i18n="heroEyebrow">365 SERIES · SEVEN EVERYDAY APPS</p>
+      <h1 data-i18n="heroTitle">매일의 365,<br>일곱 가지 방식.</h1>
+      <p class="lede" data-i18n="heroLede">습관, 눈 건강, 두뇌, 운세, 직장 예절, 스피치, 그리고 오늘의 식탁.
+30년 현장을 지킨 실무 기획의 시선으로, 매일 조금씩 더 나은 하루를 만드는 일곱 개의 앱을 한곳에 모았습니다.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#apps"><span data-i18n="heroCta">여섯 앱 둘러보기</span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="#apps"><span data-i18n="heroCta">일곱 앱 둘러보기</span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <div class="hero-try" id="heroTry" role="group" aria-label="웹에서 바로 체험" data-i18n-aria="heroTryAria"></div>
       <ul class="metrics" id="metrics" aria-label="365 Series">
         <li class="metric">
-          <span class="metric-num"><span data-count="6">6</span></span>
+          <span class="metric-num"><span data-count="7">7</span></span>
           <span class="metric-label" data-i18n="m1">전용 앱</span>
         </li>
         <li class="metric">
@@ -1213,7 +1224,7 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
     <div class="wrap">
       <div class="section-head reveal">
         <span class="kicker" data-i18n="appsKicker">THE COLLECTION</span>
-        <h2 data-i18n="appsTitle">여섯 개의 앱</h2>
+        <h2 data-i18n="appsTitle">일곱 개의 앱</h2>
         <p data-i18n="appsLede">각 앱은 하나의 목적에 집중합니다. 광고도 추적도 없이, 기록은 오직 기기 안에만 남습니다.</p>
       </div>
       <div class="app-grid" id="appGrid"></div>
@@ -1238,7 +1249,7 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
     <div class="wrap section">
       <div class="section-head reveal">
         <span class="kicker" data-i18n="aboutKicker">OUR STORY</span>
-        <h2 data-i18n="aboutTitle">왜, 여섯 개의<br>365인가.</h2>
+        <h2 data-i18n="aboutTitle">왜, 일곱 개의<br>365인가.</h2>
         <p data-i18n="aboutLede">365 시리즈는 화려한 기능보다 매일 손이 가는 작은 루틴을 소중히 여깁니다.</p>
       </div>
 
@@ -1266,7 +1277,7 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
       <div class="story">
         <div class="story-body reveal">
           <p data-i18n="storyP1">365 시리즈는 거창한 변화가 아니라, 매일 손이 가는 작은 루틴에서 시작했습니다. 오늘의 습관에 체크 한 번, 3분의 눈 휴식, 1분의 두뇌 챌린지, 1분의 낭독. 그런 작은 일들이 하루의 질서를 만든다고 믿었습니다.</p>
-          <p data-i18n="storyP2">30년 현장을 지킨 실무 기획의 시선으로, 화려한 기능을 덜어 내고 꼭 필요한 것만 남겼습니다. 계정도 서버도 광고도 없이 모든 기록은 사용자의 기기 안에만 머뭅니다. 여섯 개의 앱은 각자 하나의 목적에 집중하며, 같은 원칙 위에 서 있습니다.</p>
+          <p data-i18n="storyP2">30년 현장을 지킨 실무 기획의 시선으로, 화려한 기능을 덜어 내고 꼭 필요한 것만 남겼습니다. 계정도 서버도 광고도 없이 모든 기록은 사용자의 기기 안에만 머뭅니다. 일곱 개의 앱은 각자 하나의 목적에 집중하며, 같은 원칙 위에 서 있습니다.</p>
         </div>
         <figure class="pull-quote reveal" style="--rd:.12s">
           <blockquote data-i18n="pullQuote">좋은 도구는 조용합니다. 매일 쓰게 될 뿐입니다.</blockquote>
@@ -1297,9 +1308,9 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
         <div class="roadmap-head reveal">
           <div>
             <span class="kicker" data-i18n="roadmapKicker">RELEASE ROADMAP</span>
-            <h3 data-i18n="roadmapTitle">여섯 앱의 지금</h3>
+            <h3 data-i18n="roadmapTitle">일곱 앱의 지금</h3>
           </div>
-          <p data-i18n="roadmapDesc">여섯 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다. 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트도 함께 진행 중입니다.</p>
+          <p data-i18n="roadmapDesc">일곱 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다. 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트도 함께 진행 중입니다.</p>
         </div>
         <div class="roadmap-grid" id="roadmap"></div>
       </div>
@@ -1370,7 +1381,7 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
             <span class="brand-text"><strong>Series</strong><small>by Mira100</small></span>
           </a>
         </div>
-        <p data-i18n="footerTagline">매일의 365, 여섯 가지 방식. 모든 기록은 사용하시는 기기에만 저장됩니다.</p>
+        <p data-i18n="footerTagline">매일의 365, 일곱 가지 방식. 모든 기록은 사용하시는 기기에만 저장됩니다.</p>
       </div>
       <div class="footer-privacy">
         <span class="footer-label" data-i18n="footerPrivacy">개인정보처리방침</span>
@@ -1520,6 +1531,29 @@ const APPS = [
       summary: 'When an interview, presentation or meeting report feels daunting, pick a situation, length and tone to assemble a ready three-part script. Practise with a large-type, auto-scrolling teleprompter and a one-minute breathing warm-up. Try it right now in your browser — no install needed.',
       features: ['Six one-minute daily readings, shuffle & recent scripts', 'Builder: 5 situations × 3 lengths × 3 tones', 'Large-type auto-scroll teleprompter & target timer', '32 real-world templates · 1-min breathing · script library']
     }
+  },
+  {
+    id: 'health365', num: '07', accent: '#2F5D50', status: 'web',
+    icon: 'assets/apps/health365/icon.png',
+    privacy: 'https://mira365.kr/try/health365/privacy.html',
+    live: 'https://mira365.kr/try/health365/',
+    shots: 6,
+    shotLabels: {
+      ko: ['오늘의 추천 식재료', '건강365의 약속', '사상체질 8문항 결과', '화타식 진창미 숭늉', '비타민 C · 메가도스 특집', '장보기 · 주의 필터'],
+      en: ['Today’s pick', 'The Wellness365 promise', 'Sasang check result', 'Hwata-style scorched-rice water', 'Vitamin C feature', 'Shopping list · caution filter']
+    },
+    ko: {
+      name: '건강365', latin: 'Wellness365', tagline: '팔지 않습니다. 부담 없이 매일 챙기는 진짜 식탁 정보 도감',
+      preview: '식재료 36종 · 동의보감 · 사상체질 · 비타민 C · 진창미 숭늉 · 주의 필터를 한곳에서.',
+      summary: '식재료 36종 · 부담 낮음 · 동의보감 · 사상체질 · 비타민 C · 진창미 숭늉 · 주의 필터. 매일의 식탁에 오르는 기본 식재료를 부위별·증상별로 찾아보고, 《동의보감》의 전통 시선과 현대 영양·안전 기준을 나란히 읽는 식탁 정보 도감입니다. 사상체질 8문항 체크, 비타민 C 특집, 화타식 진창미 숭늉, 나의 주의 필터와 장보기 메모까지 담았습니다. 설치 없이 지금 웹에서 바로 체험할 수 있습니다.',
+      features: ['식재료 36종 도감 — 부위별 · 증상별 · 《동의보감》 전통 시선', '부담 낮음 — 특허 없는 천연·기본 식재료와 합리적인 가격 중심', '사상체질 8문항 전통 성향 체크 · 궁합 식재료', '특집: 비타민 C · 화타식 진창미 숭늉', '나의 주의 필터 · 찜과 장보기 메모 (기기 안에만 저장)']
+    },
+    en: {
+      name: 'Wellness365', latin: 'Everyday table ingredient field guide', tagline: 'Nothing for sale — honest, everyday notes for your table',
+      preview: '36 ingredients, Donguibogam, sasang types, vitamin C, scorched-rice water and a caution filter in one place.',
+      summary: '36 ingredients · low burden · Donguibogam · sasang types · vitamin C · scorched-rice water · caution filter. An everyday table field guide to basic ingredients, browsable by body part or symptom, with the traditional view of the Donguibogam set beside modern nutrition and safety notes. It includes an 8-question sasang tendency check, a vitamin C feature, Hwata-style scorched-rice water, your own caution filter and shopping notes. No install — try it right now in your browser.',
+      features: ['36-ingredient guide — by body part, by symptom, with the Donguibogam view', 'Low burden — plain, unpatented staples at fair prices, first', '8-question sasang tendency check with paired foods', 'Features: vitamin C · Hwata-style scorched-rice water', 'Your caution filter, favorites and shopping notes — stored on your device only']
+    }
   }
 ];
 
@@ -1569,7 +1603,8 @@ const ROUTINES = [
     apps: [
       { id: 'fortune', reason: { ko: '만세력 사주·작명·택일·관상·손금·MBTI·주역 64괘를 웹에서 바로 체험해요.', en: 'Saju, name reading, auspicious dates, face and palm, MBTI and I Ching 64 hexagrams — try on the web.' } },
       { id: 'jaksim', reason: { ko: '주간 성적표를 보며 화분과 훈장을 돌아봐요.', en: 'Review your weekly scorecard, growing plant and medals.' } },
-      { id: 'work', reason: { ko: '경조사 매뉴얼과 경조사비 장부로 특별한 날을 차분히 준비해요.', en: 'Prepare for special days with etiquette manuals and a gift ledger.' } }
+      { id: 'work', reason: { ko: '경조사 매뉴얼과 경조사비 장부로 특별한 날을 차분히 준비해요.', en: 'Prepare for special days with etiquette manuals and a gift ledger.' } },
+      { id: 'health365', reason: { ko: '장 보기 전에 식재료 36종 도감과 나의 주의 필터로 오늘의 식탁을 살펴봐요.', en: 'Before the shop, look over the 36-ingredient guide and your caution filter for today’s table.' } }
     ]
   }
 ];
@@ -1577,15 +1612,15 @@ const ROUTINES = [
 const FAQ = [
   {
     q: { ko: '앱은 무료인가요? 광고나 추적은 없나요?', en: 'Are the apps free? Any ads or tracking?' },
-    a: { ko: '네, 여섯 앱 모두 무료입니다. 광고·인앱결제·분석 도구·추적 SDK를 넣지 않았고, 어떤 기록도 외부로 보내지 않습니다. (단, 안내 홈페이지의 전체 방문 수 집계에만 쿠키 없는 경량 통계 도구 GoatCounter를 사용합니다.)', en: 'Yes — all six apps are free. There are no ads, in-app purchases, analytics or tracking SDKs, and no record ever leaves your device. (Only this website uses GoatCounter, a cookie-free lightweight counter, for aggregate visit counts.)' }
+    a: { ko: '네, 일곱 앱 모두 무료입니다. 광고·인앱결제·분석 도구·추적 SDK를 넣지 않았고, 어떤 기록도 외부로 보내지 않습니다. (단, 안내 홈페이지의 전체 방문 수 집계에만 쿠키 없는 경량 통계 도구 GoatCounter를 사용합니다.)', en: 'Yes — all seven apps are free. There are no ads, in-app purchases, analytics or tracking SDKs, and no record ever leaves your device. (Only this website uses GoatCounter, a cookie-free lightweight counter, for aggregate visit counts.)' }
   },
   {
     q: { ko: '제 기록과 사진은 어디에 저장되나요?', en: 'Where are my records and photos stored?' },
-    a: { ko: '계정도 서버도 없습니다. 습관·운동·점수·운세 설정은 사용자의 기기 저장소에만 남고, 포춘365의 관상·손금 사진도 기기 안에서만 분석된 뒤 저장됩니다.', en: 'No account, no server. Habits, workout logs, scores and settings stay in your device\'s own storage, and Fortune365 analyses face and palm photos on the device itself.' }
+    a: { ko: '계정도 서버도 없습니다. 습관·운동·점수·운세 설정과 건강365의 주의 필터·장보기 메모는 사용자의 기기 저장소에만 남고, 포춘365의 관상·손금 사진도 기기 안에서만 분석된 뒤 저장됩니다.', en: 'No account, no server. Habits, workout logs, scores, settings, and Wellness365’s caution filter and shopping notes stay in your device\'s own storage, and Fortune365 analyses face and palm photos on the device itself.' }
   },
   {
     q: { ko: '기기를 바꾸면 기록이 사라지나요? 백업은 어떻게 하나요?', en: 'Will I lose my records if I change phones? How do I back up?' },
-    a: { ko: '기기 안에만 저장되므로 기기를 바꾸기 전에 꼭 백업해 주세요. 설정이나 기록 화면의 ‘JSON 백업’으로 파일을 내보내고, 새 기기에서 복원하면 그대로 이어 쓸 수 있습니다.', en: 'Because records live on your device, please back up before switching. Export a file with "JSON backup" in the app, then restore it on your new device to pick up where you left off.' }
+    a: { ko: '기기 안에만 저장되므로 기기를 바꾸기 전에 꼭 백업해 주세요. 백업(JSON 내보내기)을 제공하는 앱에서는 설정이나 기록 화면의 ‘JSON 백업’으로 파일을 내보내고, 새 기기에서 복원하면 그대로 이어 쓸 수 있습니다. 건강365는 계정이나 별도 백업 기능이 없으므로 기기를 바꾸기 전에 필요한 장보기 메모를 직접 옮겨 주세요.', en: 'Because records live on your device, please back up before switching. In apps that offer JSON backup, export a file from the settings or records screen and restore it on your new device to pick up where you left off. Wellness365 has no account and no separate backup feature, so copy any shopping notes you need before changing devices.' }
   },
   {
     q: { ko: '테스터로 참여하거나 출시 소식을 받으려면 어떻게 하나요?', en: 'How can I join as a tester or get release news?' },
@@ -1593,12 +1628,12 @@ const FAQ = [
   },
   {
     q: { ko: '정식 출시는 언제인가요? 지금 바로 체험할 수 있는 앱은 어떤 것인가요?', en: 'When do the apps launch? Which can I try right now?' },
-    a: { ko: '여섯 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다. 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트도 함께 진행 중입니다.', en: 'All six apps can be tried right now in your browser — no install needed. Jaksim365, EyeCare365 and Brain365 are also in closed beta on Google Play.' }
+    a: { ko: '일곱 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다. 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트도 함께 진행 중입니다.', en: 'All seven apps can be tried right now in your browser — no install needed. Jaksim365, EyeCare365 and Brain365 are also in closed beta on Google Play.' }
   }
 ];
 
 const ROADMAP = [
-  { stage: 'web', ids: ['jaksim', 'eyecare', 'brain', 'fortune', 'work', 'speech365'] }
+  { stage: 'web', ids: ['jaksim', 'eyecare', 'brain', 'fortune', 'work', 'speech365', 'health365'] }
 ];
 const STAGE_META = {
   testing: { key: 'statusTesting', descKey: 'rdTestingDesc', color: '#D79A2B' },
@@ -1610,15 +1645,15 @@ const CONTACT = { email: 's46005577@gmail.com', link: 'https://mira365.kr' };
 
 const I18N = {
   ko: {
-    metaTitle: '365 시리즈 — 매일의 365, 여섯 가지 방식 | Mira100',
-    metaDesc: '작심365, 아이케어365, 두뇌365, 포춘365, 스피치365, 직장365. 습관·눈 건강·두뇌·운세·스피치·직장 예절을 위한 여섯 앱. 여섯 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다.',
+    metaTitle: '365 시리즈 — 매일의 365, 일곱 가지 방식 | Mira100',
+    metaDesc: '작심365, 아이케어365, 두뇌365, 포춘365, 스피치365, 직장365, 건강365. 습관·눈 건강·두뇌·운세·스피치·직장 예절·식탁 정보를 위한 일곱 앱. 일곱 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다.',
     skip: '본문으로 건너뛰기',
     navApps: '앱', navRoutine: '루틴', navAbout: '스토리', navFaq: 'FAQ', navContact: '문의',
     mobileNavLabel: '섹션 바로가기',
-    heroEyebrow: '365 SERIES · SIX EVERYDAY APPS',
-    heroTitle: '매일의 365,<br>여섯 가지 방식.',
-    heroLede: '습관, 눈 건강, 두뇌, 운세, 스피치, 그리고 직장 예절.\n30년 현장을 지킨 실무 기획의 시선으로, 매일 조금씩 더 나은 하루를 만드는 여섯 개의 앱을 한곳에 모았습니다.',
-    heroCta: '여섯 앱 둘러보기',
+    heroEyebrow: '365 SERIES · SEVEN EVERYDAY APPS',
+    heroTitle: '매일의 365,<br>일곱 가지 방식.',
+    heroLede: '습관, 눈 건강, 두뇌, 운세, 직장 예절, 스피치, 그리고 오늘의 식탁.\n30년 현장을 지킨 실무 기획의 시선으로, 매일 조금씩 더 나은 하루를 만드는 일곱 개의 앱을 한곳에 모았습니다.',
+    heroCta: '일곱 앱 둘러보기',
     heroTryLabel: '설치 없이 웹에서 바로 체험', heroTryAria: '웹에서 바로 체험',
     m1: '전용 앱', m2: '기기 내 저장', m3: '광고·추적',
     stageLabel: '365 시리즈 앱 미리보기',
@@ -1626,7 +1661,7 @@ const I18N = {
     selectApp: (n) => `${n} 미리보기 선택`,
     spDetail: '자세히 보기', spTry: '바로 체험',
     appsKicker: 'THE COLLECTION',
-    appsTitle: '여섯 개의 앱',
+    appsTitle: '일곱 개의 앱',
     appsLede: '각 앱은 하나의 목적에 집중합니다. 광고도 추적도 없이, 기록은 오직 기기 안에만 남습니다.',
     cardMore: '자세히 보기',
     openApp: (n) => `${n} 자세히 보기`,
@@ -1640,7 +1675,7 @@ const I18N = {
     routineTabsLabel: '시간대별 365 루틴',
     comboDetail: '소개 보기', comboLive: '바로 체험',
     aboutKicker: 'OUR STORY',
-    aboutTitle: '왜, 여섯 개의<br>365인가.',
+    aboutTitle: '왜, 일곱 개의<br>365인가.',
     aboutLede: '365 시리즈는 화려한 기능보다 매일 손이 가는 작은 루틴을 소중히 여깁니다.',
     visionLabel: 'VISION',
     visionStatement: '사람들의 작은 어려움을 살피고, 차근차근 풀어가며, 하루가 조금 더 행복해지는 길을 찾습니다.',
@@ -1653,7 +1688,7 @@ const I18N = {
     greetingSign: 'Mira365 지킴이 Mira100 올림',
     keeperOwlAlt: 'Mira365 도자기 부엉이 지킴이 마스코트',
     storyP1: '365 시리즈는 거창한 변화가 아니라, 매일 손이 가는 작은 루틴에서 시작했습니다. 오늘의 습관에 체크 한 번, 3분의 눈 휴식, 1분의 두뇌 챌린지, 1분의 낭독. 그런 작은 일들이 하루의 질서를 만든다고 믿었습니다.',
-    storyP2: '30년 현장을 지킨 실무 기획의 시선으로, 화려한 기능을 덜어 내고 꼭 필요한 것만 남겼습니다. 계정도 서버도 광고도 없이 모든 기록은 사용자의 기기 안에만 머뭅니다. 여섯 개의 앱은 각자 하나의 목적에 집중하며, 같은 원칙 위에 서 있습니다.',
+    storyP2: '30년 현장을 지킨 실무 기획의 시선으로, 화려한 기능을 덜어 내고 꼭 필요한 것만 남겼습니다. 계정도 서버도 광고도 없이 모든 기록은 사용자의 기기 안에만 머뭅니다. 일곱 개의 앱은 각자 하나의 목적에 집중하며, 같은 원칙 위에 서 있습니다.',
     pullQuote: '좋은 도구는 조용합니다. 매일 쓰게 될 뿐입니다.',
     pullNote: '30년 현장을 지킨 실무 기획의 시선',
     essayKicker: 'MIRA365 ESSAY',
@@ -1668,8 +1703,8 @@ const I18N = {
       { n: '03', title: '매일의 작은 변화', desc: '하루 1분에서 3분, 부담 없는 분량으로 꾸준함을 쌓을 수 있도록 설계했습니다.' }
     ],
     roadmapKicker: 'RELEASE ROADMAP',
-    roadmapTitle: '여섯 앱의 지금',
-    roadmapDesc: '여섯 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다. 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트도 함께 진행 중입니다.',
+    roadmapTitle: '일곱 앱의 지금',
+    roadmapDesc: '일곱 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다. 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트도 함께 진행 중입니다.',
     rdTestingDesc: '테스터와 함께 완성도를 다듬고 있습니다.',
     rdWebDesc: '설치 없이 지금 바로 체험할 수 있습니다. 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트도 함께 진행 중입니다.',
     roadmapTry: '바로 체험', openLiveFor: (n) => `${n} 바로 체험 (새 창)`,
@@ -1687,7 +1722,7 @@ const I18N = {
     toastEmail: '이메일 주소를 복사했어요',
     toastLink: '홈페이지 링크를 복사했어요',
     toastFail: '복사하지 못했어요. 길게 눌러 복사해 주세요.',
-    footerTagline: '매일의 365, 여섯 가지 방식. 모든 기록은 사용하시는 기기에만 저장됩니다.',
+    footerTagline: '매일의 365, 일곱 가지 방식. 모든 기록은 사용하시는 기기에만 저장됩니다.',
     footerPrivacy: '개인정보처리방침',
     footerNote: '광고·추적 없음 · 오프라인 동작',
     privacyLabel: (n) => `${n} 개인정보처리방침`,
@@ -1709,15 +1744,15 @@ const I18N = {
     langSwitch: 'Switch to English'
   },
   en: {
-    metaTitle: '365 Series — Six everyday apps, one 365 series | Mira100',
-    metaDesc: 'Jaksim365, EyeCare365, Brain365, Fortune365, Speech365 and Work365 — six focused apps for habits, eye care, brain training, fortune, speech and workplace etiquette. Try all six right in your browser — no install needed.',
+    metaTitle: '365 Series — Seven everyday apps, one 365 series | Mira100',
+    metaDesc: 'Jaksim365, EyeCare365, Brain365, Fortune365, Speech365, Work365 and Wellness365 — seven focused apps for habits, eye care, brain training, fortune, speech, workplace etiquette and everyday table notes. Try all seven right in your browser — no install needed.',
     skip: 'Skip to content',
     navApps: 'Apps', navRoutine: 'Routine', navAbout: 'Story', navFaq: 'FAQ', navContact: 'Contact',
     mobileNavLabel: 'Section shortcuts',
-    heroEyebrow: '365 SERIES · SIX EVERYDAY APPS',
-    heroTitle: 'Every day,<br>six ways forward.',
-    heroLede: 'Habits, eye care, brain training, fortune, speech and workplace etiquette.\nSix focused apps in one place — shaped by thirty years of hands-on planning in the field — to make each day a little better.',
-    heroCta: 'Explore the six apps',
+    heroEyebrow: '365 SERIES · SEVEN EVERYDAY APPS',
+    heroTitle: 'Every day,<br>seven ways forward.',
+    heroLede: 'Habits, eye care, brain training, fortune, workplace etiquette, speech and the everyday table.\nSeven focused apps in one place — shaped by thirty years of hands-on planning in the field — to make each day a little better.',
+    heroCta: 'Explore the seven apps',
     heroTryLabel: 'Try them in your browser — no install', heroTryAria: 'Try in your browser',
     m1: 'Dedicated apps', m2: 'Stored on device', m3: 'Ads & tracking',
     stageLabel: 'Preview a 365 Series app',
@@ -1725,7 +1760,7 @@ const I18N = {
     selectApp: (n) => `Preview ${n}`,
     spDetail: 'View details', spTry: 'Try it now',
     appsKicker: 'THE COLLECTION',
-    appsTitle: 'Six apps',
+    appsTitle: 'Seven apps',
     appsLede: 'Each app focuses on one thing. No ads, no tracking — your records stay only on your device.',
     cardMore: 'Details',
     openApp: (n) => `View details for ${n}`,
@@ -1739,7 +1774,7 @@ const I18N = {
     routineTabsLabel: 'Routines by time of day',
     comboDetail: 'View story', comboLive: 'Try now',
     aboutKicker: 'OUR STORY',
-    aboutTitle: 'Why six<br>365 apps.',
+    aboutTitle: 'Why seven<br>365 apps.',
     aboutLede: '365 Series values the small routines you return to daily over flashy features.',
     visionLabel: 'VISION',
     visionStatement: 'Seeing everyday struggles, solving them step by step, and finding a happier way forward.',
@@ -1752,7 +1787,7 @@ const I18N = {
     greetingSign: 'Mira100, Keeper of Mira365',
     keeperOwlAlt: 'Mira365 ceramic owl keeper mascot',
     storyP1: '365 Series began not with a grand change, but with small routines that fit every day: a tap on today’s habit, three minutes of rest for tired eyes, one minute to wake up your brain, one minute of reading aloud. We believe little things, done daily, bring order to the day.',
-    storyP2: 'Shaped by thirty years of hands-on planning in the field, we took away the flashy and kept only what matters. No account, no server, no ads — every record stays on your own device. Six apps, each focused on one purpose, standing on the same principles.',
+    storyP2: 'Shaped by thirty years of hands-on planning in the field, we took away the flashy and kept only what matters. No account, no server, no ads — every record stays on your own device. Seven apps, each focused on one purpose, standing on the same principles.',
     pullQuote: 'A good tool is quiet. You just find yourself using it every day.',
     pullNote: 'Thirty years of hands-on planning, seen from the field',
     essayKicker: 'MIRA365 ESSAY',
@@ -1767,8 +1802,8 @@ const I18N = {
       { n: '03', title: 'Small daily change', desc: 'One to three minutes a day — light enough to build a lasting habit.' }
     ],
     roadmapKicker: 'RELEASE ROADMAP',
-    roadmapTitle: 'Where the six apps stand',
-    roadmapDesc: 'All six apps are live right now in your browser — no install needed. Jaksim365, EyeCare365 and Brain365 are also in closed beta on Google Play.',
+    roadmapTitle: 'Where the seven apps stand',
+    roadmapDesc: 'All seven apps are live right now in your browser — no install needed. Jaksim365, EyeCare365 and Brain365 are also in closed beta on Google Play.',
     rdTestingDesc: 'Being polished together with testers.',
     rdWebDesc: 'Try them right now — no install needed. Jaksim365, EyeCare365 and Brain365 are also in closed beta on Google Play.',
     roadmapTry: 'Try now', openLiveFor: (n) => `Try ${n} (opens in a new tab)`,
@@ -1786,7 +1821,7 @@ const I18N = {
     toastEmail: 'Email address copied',
     toastLink: 'Website link copied',
     toastFail: 'Could not copy. Please press and hold to copy.',
-    footerTagline: 'Six everyday apps, one 365 series. All records stay on your device.',
+    footerTagline: 'Seven everyday apps, one 365 series. All records stay on your device.',
     footerPrivacy: 'Privacy policies',
     footerNote: 'No ads · No tracking · Works offline',
     privacyLabel: (n) => `${n} privacy policy`,
