@@ -281,7 +281,6 @@ html[data-theme="dark"] .icon-moon { display: none; }
 .hero-try-link .arrow { font-size: 12px; color: var(--accent, var(--ink)); }
 html[lang="en"] .hero-try-link { font-size: 12px; padding: 7px 10px; letter-spacing: -0.02em; }
 .hero-try-link { grid-column: span 2; }
-.hero-try-link:last-child { grid-column: 3 / span 2; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 48px; padding: 12px 24px; border-radius: 999px;
@@ -349,7 +348,6 @@ html[data-theme="dark"] .hero-stage::before {
   grid-column: span 2;
   padding: 6px 2px; background: none; border: 0; cursor: pointer; border-radius: 18px; min-width: 0;
 }
-.stage-app:last-child:nth-child(odd) { grid-column: 3 / span 2; }
 .stage-icon {
   width: clamp(58px, 7.2vw, 76px); aspect-ratio: 1; border-radius: 23%; overflow: hidden; flex-shrink: 0;
   box-shadow: 0 16px 30px -14px rgba(15, 18, 25, .5), 0 0 0 1px var(--line);
@@ -1041,11 +1039,6 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
   .contact-copy p { font-size: 16px; }
   .copy-value { font-size: 13.5px; }
 }
-@media (min-width: 1024px) {
-  /* 7 apps in a 3-column grid: keep the last card centred on its own row */
-  .app-grid .app-card:last-child:nth-child(3n + 1) { grid-column: 2; }
-  .roadmap-col[data-stage="web"] .roadmap-items .roadmap-item:last-child:nth-child(3n + 1) { grid-column: 2; }
-}
 
 /* ============ Responsive ============ */
 @media (max-width: 900px) {
@@ -1074,7 +1067,7 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
   .lang-btn { padding: 0 11px; }
   .hero-actions .btn { flex: 1 1 auto; text-align: center; }
   .hero-try { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-try-link, .hero-try-link:last-child { grid-column: auto; font-size: 12.5px; padding: 7px 6px; }
+  .hero-try-link { grid-column: auto; font-size: 12.5px; padding: 7px 6px; }
   .combo-card { flex-wrap: wrap; row-gap: 7px; padding: 13px 14px; }
   .combo-body { flex: 1 1 calc(100% - 66px); }
   .combo-go { width: 100%; padding-left: 66px; justify-content: flex-start; }
