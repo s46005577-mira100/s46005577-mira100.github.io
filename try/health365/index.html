@@ -758,9 +758,7 @@ body.modal-open{overflow:hidden;}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){--hw-bar-past:#3F6153;--hw-bar-today:#8FC7B4;}
 }
-.hw-board{background:var(--surface);border:1px solid var(--sage-soft-2);border-radius:24px;box-shadow:var(--shadow);padding:20px 22px 18px;margin:0 0 18px;min-width:0;cursor:pointer;transition:border-color .18s, transform .18s var(--ease);}
-.hw-board:hover{border-color:var(--sage);}
-.hw-board:active{transform:scale(.998);}
+.hw-board{background:var(--surface);border:1px solid var(--sage-soft-2);border-radius:24px;box-shadow:var(--shadow);padding:20px 22px 18px;margin:0 0 18px;min-width:0;}
 .hw-head{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;}
 .hw-title{font-family:'Hahmlet','Pretendard',serif;font-size:clamp(21px,2.4vw,25px);font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--ink);}
 .hw-cta{flex:none;background:var(--sage-soft);border:1.5px solid var(--sage);color:var(--sage-strong);}
@@ -3317,7 +3315,7 @@ function ckWeekData(today, ids) {
 function ckEntryHtml() {
   const t = T(), today = ckTodayStr(), ids = ckValidIds();
   if (!ids.length) {
-    return '<section class="hw-board hw-empty" data-action="go-trends" aria-labelledby="hwTitle">' +
+    return '<section class="hw-board hw-empty" aria-labelledby="hwTitle">' +
       '<div class="hw-head"><h2 class="hw-title" id="hwTitle">' + esc(t.ckTitle) + '</h2></div>' +
       '<p class="hw-empty-lead">' + esc(t.ckEmptyLead) + '</p>' +
       '<div class="hw-foot"><button type="button" class="btn btn-small hw-cta" data-action="go-trends">' + esc(t.ckBrowse) + ' ' + ICON.arrow + '</button></div>' +
@@ -3351,7 +3349,7 @@ function ckEntryHtml() {
       '<span class="hw-dots" role="img" aria-label="' + esc(t.hwTodayDone(hits)) + '">' + dots + '</span>' +
     '</li>';
   });
-  return '<section class="hw-board" data-action="go-routine" aria-labelledby="hwTitle">' +
+  return '<section class="hw-board" aria-labelledby="hwTitle">' +
     '<div class="hw-head">' +
       '<h2 class="hw-title" id="hwTitle">' + esc(t.ckTitle) + '</h2>' +
       '<button type="button" class="btn btn-small hw-cta" data-action="go-routine">' + esc(t.ckOpenRoutine) + ' ' + ICON.arrow + '</button>' +
