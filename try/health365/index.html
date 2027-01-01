@@ -903,11 +903,13 @@ table.m7-table tbody td.m7-today{background:var(--wash-1);}
   .rt-card{padding-bottom:14px;}
   .m7-card .m7-head{padding:0 2px;}
 }
-/* ---------- v1.8: 분야·종류별 에디토리얼 카드 색 (건강법 3색 · 식재료 5색) ---------- */
+/* ---------- v1.8: 분야·종류별 에디토리얼 카드 색 (건강법 5색 · 식재료 5색) ---------- */
 /* 팔레트(라이트) — 카드·필터 칩에만 적용되는 지역 변수 */
 .tr-card[data-cat="diet"],.chip[data-cat="diet"],.body-group[data-group="bowel"],.focus-panel[data-group="bowel"]{--cat-bg:#FCF4E7;--cat-line:#E7D3B4;--cat-accent:#B45309;--cat-ink:#86400A;--cat-soft:#F6E3C8;--cat-soft-line:#E2C59B;--cat-chip-bg:#9A4708;--cat-chip-ink:#FDF3E6;}
 .tr-card[data-cat="move"],.chip[data-cat="move"],.body-group[data-group="organ"],.focus-panel[data-group="organ"]{--cat-bg:#EEF4EF;--cat-line:#C8DCCE;--cat-accent:#2F5D50;--cat-ink:#1F463B;--cat-soft:#DCEAE2;--cat-soft-line:#B7D2C4;--cat-chip-bg:#2F5D50;--cat-chip-ink:#F8F6F1;}
 .tr-card[data-cat="sleep"],.chip[data-cat="sleep"],.body-group[data-group="other"],.focus-panel[data-group="other"]{--cat-bg:#EEF1F7;--cat-line:#C6CFE0;--cat-accent:#465C8A;--cat-ink:#2C4066;--cat-soft:#DCE4F1;--cat-soft-line:#B6C4DC;--cat-chip-bg:#3F5682;--cat-chip-ink:#F6F8FC;}
+.tr-card[data-cat="avoid"],.chip[data-cat="avoid"]{--cat-bg:#FBF0F1;--cat-line:#E6C9CE;--cat-accent:#9F3A4B;--cat-ink:#7A2635;--cat-soft:#F3DCE0;--cat-soft-line:#E0BBC2;--cat-chip-bg:#8C2F40;--cat-chip-ink:#FDF2F4;}
+.tr-card[data-cat="mind"],.chip[data-cat="mind"]{--cat-bg:#F4F0F8;--cat-line:#DCCFE9;--cat-accent:#6D4E8C;--cat-ink:#543873;--cat-soft:#E7DEF0;--cat-soft-line:#D2C2E4;--cat-chip-bg:#64457F;--cat-chip-ink:#F8F4FC;}
 .ing-card[data-cat="veg"],.chip[data-cat="veg"]{--cat-bg:#EEF4EF;--cat-line:#C8DCCE;--cat-accent:#2F5D50;--cat-ink:#1F463B;--cat-soft:#DCEAE2;--cat-soft-line:#B7D2C4;--cat-chip-bg:#2F5D50;--cat-chip-ink:#F8F6F1;}
 .ing-card[data-cat="fruit"],.chip[data-cat="fruit"]{--cat-bg:#FAF0F2;--cat-line:#E6CCD3;--cat-accent:#A04A5F;--cat-ink:#7E3347;--cat-soft:#F4DEE4;--cat-soft-line:#E0BDC6;--cat-chip-bg:#8A3B50;--cat-chip-ink:#FDF3F5;}
 .ing-card[data-cat="protein"],.chip[data-cat="protein"]{--cat-bg:#FCF3E6;--cat-line:#E7D2B2;--cat-accent:#B45309;--cat-ink:#86400A;--cat-soft:#F6E2C6;--cat-soft-line:#E2C59B;--cat-chip-bg:#9A4708;--cat-chip-ink:#FDF3E6;}
@@ -917,6 +919,8 @@ table.m7-table tbody td.m7-today{background:var(--wash-1);}
 :root[data-theme="dark"] .tr-card[data-cat="diet"],:root[data-theme="dark"] .chip[data-cat="diet"],:root[data-theme="dark"] .body-group[data-group="bowel"],:root[data-theme="dark"] .focus-panel[data-group="bowel"]{--cat-bg:#261D14;--cat-line:#4B3824;--cat-accent:#E09A55;--cat-ink:#F2C28D;--cat-soft:#3A2A18;--cat-soft-line:#5C422A;--cat-chip-bg:#8C4208;--cat-chip-ink:#FDF3E6;}
 :root[data-theme="dark"] .tr-card[data-cat="move"],:root[data-theme="dark"] .chip[data-cat="move"],:root[data-theme="dark"] .body-group[data-group="organ"],:root[data-theme="dark"] .focus-panel[data-group="organ"]{--cat-bg:#17251F;--cat-line:#2E4A3E;--cat-accent:#7FBFAA;--cat-ink:#A8D9C7;--cat-soft:#1F302A;--cat-soft-line:#2A4138;--cat-chip-bg:#3D6E60;--cat-chip-ink:#F8F6F1;}
 :root[data-theme="dark"] .tr-card[data-cat="sleep"],:root[data-theme="dark"] .chip[data-cat="sleep"],:root[data-theme="dark"] .body-group[data-group="other"],:root[data-theme="dark"] .focus-panel[data-group="other"]{--cat-bg:#1A2233;--cat-line:#34425C;--cat-accent:#93A9D6;--cat-ink:#BAC9E8;--cat-soft:#232E45;--cat-soft-line:#384869;--cat-chip-bg:#3A4F7A;--cat-chip-ink:#F4F7FD;}
+:root[data-theme="dark"] .tr-card[data-cat="avoid"],:root[data-theme="dark"] .chip[data-cat="avoid"]{--cat-bg:#2A181B;--cat-line:#553138;--cat-accent:#E58B97;--cat-ink:#F2BBC3;--cat-soft:#3D2228;--cat-soft-line:#5C333B;--cat-chip-bg:#8E3A49;--cat-chip-ink:#FDF2F4;}
+:root[data-theme="dark"] .tr-card[data-cat="mind"],:root[data-theme="dark"] .chip[data-cat="mind"]{--cat-bg:#211B29;--cat-line:#46395A;--cat-accent:#B99AD9;--cat-ink:#D8C4EB;--cat-soft:#2E2439;--cat-soft-line:#46395A;--cat-chip-bg:#6A4A88;--cat-chip-ink:#F8F4FC;}
 :root[data-theme="dark"] .ing-card[data-cat="veg"],:root[data-theme="dark"] .chip[data-cat="veg"]{--cat-bg:#17251F;--cat-line:#2E4A3E;--cat-accent:#7FBFAA;--cat-ink:#A8D9C7;--cat-soft:#1F302A;--cat-soft-line:#2A4138;--cat-chip-bg:#3D6E60;--cat-chip-ink:#F8F6F1;}
 :root[data-theme="dark"] .ing-card[data-cat="fruit"],:root[data-theme="dark"] .chip[data-cat="fruit"]{--cat-bg:#271A21;--cat-line:#4E3240;--cat-accent:#E39AAE;--cat-ink:#F0C0CE;--cat-soft:#3A2530;--cat-soft-line:#5A3745;--cat-chip-bg:#7E3247;--cat-chip-ink:#FDF3F5;}
 :root[data-theme="dark"] .ing-card[data-cat="protein"],:root[data-theme="dark"] .chip[data-cat="protein"]{--cat-bg:#261D14;--cat-line:#4B3824;--cat-accent:#E09A55;--cat-ink:#F2C28D;--cat-soft:#3A2A18;--cat-soft-line:#5C422A;--cat-chip-bg:#8C4208;--cat-chip-ink:#FDF3E6;}
@@ -926,6 +930,8 @@ table.m7-table tbody td.m7-today{background:var(--wash-1);}
   :root:not([data-theme="light"]) .tr-card[data-cat="diet"],:root:not([data-theme="light"]) .chip[data-cat="diet"],:root:not([data-theme="light"]) .body-group[data-group="bowel"],:root:not([data-theme="light"]) .focus-panel[data-group="bowel"]{--cat-bg:#261D14;--cat-line:#4B3824;--cat-accent:#E09A55;--cat-ink:#F2C28D;--cat-soft:#3A2A18;--cat-soft-line:#5C422A;--cat-chip-bg:#8C4208;--cat-chip-ink:#FDF3E6;}
   :root:not([data-theme="light"]) .tr-card[data-cat="move"],:root:not([data-theme="light"]) .chip[data-cat="move"],:root:not([data-theme="light"]) .body-group[data-group="organ"],:root:not([data-theme="light"]) .focus-panel[data-group="organ"]{--cat-bg:#17251F;--cat-line:#2E4A3E;--cat-accent:#7FBFAA;--cat-ink:#A8D9C7;--cat-soft:#1F302A;--cat-soft-line:#2A4138;--cat-chip-bg:#3D6E60;--cat-chip-ink:#F8F6F1;}
   :root:not([data-theme="light"]) .tr-card[data-cat="sleep"],:root:not([data-theme="light"]) .chip[data-cat="sleep"],:root:not([data-theme="light"]) .body-group[data-group="other"],:root:not([data-theme="light"]) .focus-panel[data-group="other"]{--cat-bg:#1A2233;--cat-line:#34425C;--cat-accent:#93A9D6;--cat-ink:#BAC9E8;--cat-soft:#232E45;--cat-soft-line:#384869;--cat-chip-bg:#3A4F7A;--cat-chip-ink:#F4F7FD;}
+  :root:not([data-theme="light"]) .tr-card[data-cat="avoid"],:root:not([data-theme="light"]) .chip[data-cat="avoid"]{--cat-bg:#2A181B;--cat-line:#553138;--cat-accent:#E58B97;--cat-ink:#F2BBC3;--cat-soft:#3D2228;--cat-soft-line:#5C333B;--cat-chip-bg:#8E3A49;--cat-chip-ink:#FDF2F4;}
+  :root:not([data-theme="light"]) .tr-card[data-cat="mind"],:root:not([data-theme="light"]) .chip[data-cat="mind"]{--cat-bg:#211B29;--cat-line:#46395A;--cat-accent:#B99AD9;--cat-ink:#D8C4EB;--cat-soft:#2E2439;--cat-soft-line:#46395A;--cat-chip-bg:#6A4A88;--cat-chip-ink:#F8F4FC;}
   :root:not([data-theme="light"]) .ing-card[data-cat="veg"],:root:not([data-theme="light"]) .chip[data-cat="veg"]{--cat-bg:#17251F;--cat-line:#2E4A3E;--cat-accent:#7FBFAA;--cat-ink:#A8D9C7;--cat-soft:#1F302A;--cat-soft-line:#2A4138;--cat-chip-bg:#3D6E60;--cat-chip-ink:#F8F6F1;}
   :root:not([data-theme="light"]) .ing-card[data-cat="fruit"],:root:not([data-theme="light"]) .chip[data-cat="fruit"]{--cat-bg:#271A21;--cat-line:#4E3240;--cat-accent:#E39AAE;--cat-ink:#F0C0CE;--cat-soft:#3A2530;--cat-soft-line:#5A3745;--cat-chip-bg:#7E3247;--cat-chip-ink:#FDF3F5;}
   :root:not([data-theme="light"]) .ing-card[data-cat="protein"],:root:not([data-theme="light"]) .chip[data-cat="protein"]{--cat-bg:#261D14;--cat-line:#4B3824;--cat-accent:#E09A55;--cat-ink:#F2C28D;--cat-soft:#3A2A18;--cat-soft-line:#5C422A;--cat-chip-bg:#8C4208;--cat-chip-ink:#FDF3E6;}
@@ -959,10 +965,12 @@ table.m7-table tbody td.m7-today{background:var(--wash-1);}
 .ing-card[data-cat] .fav-btn.is-on{background:var(--cat-chip-bg);border-color:var(--cat-chip-bg);color:var(--cat-chip-ink);}
 
 /* 분야·종류 필터 칩: 색 점 + 선택 시 해당 톤으로 응답 */
-.chip[data-cat="diet"],.chip[data-cat="move"],.chip[data-cat="sleep"],.chip[data-cat="veg"],.chip[data-cat="fruit"],.chip[data-cat="protein"],.chip[data-cat="grain"],.chip[data-cat="sea"]{display:inline-flex;align-items:center;gap:7px;}
+.chip[data-cat="diet"],.chip[data-cat="move"],.chip[data-cat="sleep"],.chip[data-cat="avoid"],.chip[data-cat="mind"],.chip[data-cat="veg"],.chip[data-cat="fruit"],.chip[data-cat="protein"],.chip[data-cat="grain"],.chip[data-cat="sea"]{display:inline-flex;align-items:center;gap:7px;}
 .chip[data-cat="diet"]::before,
 .chip[data-cat="move"]::before,
 .chip[data-cat="sleep"]::before,
+.chip[data-cat="avoid"]::before,
+.chip[data-cat="mind"]::before,
 .chip[data-cat="veg"]::before,
 .chip[data-cat="fruit"]::before,
 .chip[data-cat="protein"]::before,
@@ -971,6 +979,8 @@ table.m7-table tbody td.m7-today{background:var(--wash-1);}
 .chip[data-cat="diet"]:not([aria-pressed="true"]):hover,
 .chip[data-cat="move"]:not([aria-pressed="true"]):hover,
 .chip[data-cat="sleep"]:not([aria-pressed="true"]):hover,
+.chip[data-cat="avoid"]:not([aria-pressed="true"]):hover,
+.chip[data-cat="mind"]:not([aria-pressed="true"]):hover,
 .chip[data-cat="veg"]:not([aria-pressed="true"]):hover,
 .chip[data-cat="fruit"]:not([aria-pressed="true"]):hover,
 .chip[data-cat="protein"]:not([aria-pressed="true"]):hover,
@@ -978,8 +988,8 @@ table.m7-table tbody td.m7-today{background:var(--wash-1);}
 .chip[data-cat="sea"]:not([aria-pressed="true"]):hover{
   border-color:var(--cat-accent);background:var(--cat-bg);color:var(--cat-ink);
 }
-.chip[data-cat="diet"][aria-pressed="true"],.chip[data-cat="move"][aria-pressed="true"],.chip[data-cat="sleep"][aria-pressed="true"],.chip[data-cat="veg"][aria-pressed="true"],.chip[data-cat="fruit"][aria-pressed="true"],.chip[data-cat="protein"][aria-pressed="true"],.chip[data-cat="grain"][aria-pressed="true"],.chip[data-cat="sea"][aria-pressed="true"]{background:var(--cat-chip-bg);border-color:var(--cat-chip-bg);color:var(--cat-chip-ink);}
-.chip[data-cat="diet"][aria-pressed="true"]::before,.chip[data-cat="move"][aria-pressed="true"]::before,.chip[data-cat="sleep"][aria-pressed="true"]::before,.chip[data-cat="veg"][aria-pressed="true"]::before,.chip[data-cat="fruit"][aria-pressed="true"]::before,.chip[data-cat="protein"][aria-pressed="true"]::before,.chip[data-cat="grain"][aria-pressed="true"]::before,.chip[data-cat="sea"][aria-pressed="true"]::before{background:var(--cat-chip-ink);}
+.chip[data-cat="diet"][aria-pressed="true"],.chip[data-cat="move"][aria-pressed="true"],.chip[data-cat="sleep"][aria-pressed="true"],.chip[data-cat="avoid"][aria-pressed="true"],.chip[data-cat="mind"][aria-pressed="true"],.chip[data-cat="veg"][aria-pressed="true"],.chip[data-cat="fruit"][aria-pressed="true"],.chip[data-cat="protein"][aria-pressed="true"],.chip[data-cat="grain"][aria-pressed="true"],.chip[data-cat="sea"][aria-pressed="true"]{background:var(--cat-chip-bg);border-color:var(--cat-chip-bg);color:var(--cat-chip-ink);}
+.chip[data-cat="diet"][aria-pressed="true"]::before,.chip[data-cat="move"][aria-pressed="true"]::before,.chip[data-cat="sleep"][aria-pressed="true"]::before,.chip[data-cat="avoid"][aria-pressed="true"]::before,.chip[data-cat="mind"][aria-pressed="true"]::before,.chip[data-cat="veg"][aria-pressed="true"]::before,.chip[data-cat="fruit"][aria-pressed="true"]::before,.chip[data-cat="protein"][aria-pressed="true"]::before,.chip[data-cat="grain"][aria-pressed="true"]::before,.chip[data-cat="sea"][aria-pressed="true"]::before{background:var(--cat-chip-ink);}
 
 /* 식재료 탭: 개수 줄 + 순서 변경 도구 · 편집 카드 */
 .foods-count-row{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;flex-wrap:wrap;margin:-4px 0 14px;}
@@ -1031,19 +1041,25 @@ table.m7-table tbody td.m7-today{background:var(--wash-1);}
   .hw-cat-fig{grid-area:fig;}
   .hw-cat-bar{grid-area:bar;height:8px;}
 }
-/* ---------- v1.9: 실천 탭 · 오늘 탭 현황표 — 분야별 3색(식사·음료 앰버 / 움직임·호흡 세이지 / 수면·생활 슬레이트) ---------- */
+/* ---------- v1.9: 실천 탭 · 오늘 탭 현황표 — 분야별 5색(식사·음료 앰버 / 움직임·호흡 세이지 / 수면·생활 슬레이트 / 피할 것 버건디 / 마음·정서 라벤더) ---------- */
 /* 팔레트(라이트) — 건강법 카드·필터 칩의 --cat-* 값을 체크리스트 행·매트릭스 행·현황표 행에서 재사용 */
 .ck-row[data-cat="diet"],.hw-habit[data-cat="diet"],.m7-row[data-cat="diet"],.hw-cat[data-cat="diet"]{--cat-bg:#FCF4E7;--cat-line:#E7D3B4;--cat-accent:#B45309;--cat-ink:#86400A;--cat-soft:#F6E3C8;--cat-soft-line:#E2C59B;--cat-chip-bg:#9A4708;--cat-chip-ink:#FDF3E6;}
 .ck-row[data-cat="move"],.hw-habit[data-cat="move"],.m7-row[data-cat="move"],.hw-cat[data-cat="move"]{--cat-bg:#EEF4EF;--cat-line:#C8DCCE;--cat-accent:#2F5D50;--cat-ink:#1F463B;--cat-soft:#DCEAE2;--cat-soft-line:#B7D2C4;--cat-chip-bg:#2F5D50;--cat-chip-ink:#F8F6F1;}
 .ck-row[data-cat="sleep"],.hw-habit[data-cat="sleep"],.m7-row[data-cat="sleep"],.hw-cat[data-cat="sleep"]{--cat-bg:#EEF1F7;--cat-line:#C6CFE0;--cat-accent:#465C8A;--cat-ink:#2C4066;--cat-soft:#DCE4F1;--cat-soft-line:#B6C4DC;--cat-chip-bg:#3F5682;--cat-chip-ink:#F6F8FC;}
+.ck-row[data-cat="avoid"],.hw-habit[data-cat="avoid"],.m7-row[data-cat="avoid"],.hw-cat[data-cat="avoid"]{--cat-bg:#FBF0F1;--cat-line:#E6C9CE;--cat-accent:#9F3A4B;--cat-ink:#7A2635;--cat-soft:#F3DCE0;--cat-soft-line:#E0BBC2;--cat-chip-bg:#8C2F40;--cat-chip-ink:#FDF2F4;}
+.ck-row[data-cat="mind"],.hw-habit[data-cat="mind"],.m7-row[data-cat="mind"],.hw-cat[data-cat="mind"]{--cat-bg:#F4F0F8;--cat-line:#DCCFE9;--cat-accent:#6D4E8C;--cat-ink:#543873;--cat-soft:#E7DEF0;--cat-soft-line:#D2C2E4;--cat-chip-bg:#64457F;--cat-chip-ink:#F8F4FC;}
 /* 팔레트(다크) */
 :root[data-theme="dark"] .ck-row[data-cat="diet"],:root[data-theme="dark"] .hw-habit[data-cat="diet"],:root[data-theme="dark"] .m7-row[data-cat="diet"],:root[data-theme="dark"] .hw-cat[data-cat="diet"]{--cat-bg:#261D14;--cat-line:#4B3824;--cat-accent:#E09A55;--cat-ink:#F2C28D;--cat-soft:#3A2A18;--cat-soft-line:#5C422A;--cat-chip-bg:#8C4208;--cat-chip-ink:#FDF3E6;}
 :root[data-theme="dark"] .ck-row[data-cat="move"],:root[data-theme="dark"] .hw-habit[data-cat="move"],:root[data-theme="dark"] .m7-row[data-cat="move"],:root[data-theme="dark"] .hw-cat[data-cat="move"]{--cat-bg:#17251F;--cat-line:#2E4A3E;--cat-accent:#7FBFAA;--cat-ink:#A8D9C7;--cat-soft:#1F302A;--cat-soft-line:#2A4138;--cat-chip-bg:#3D6E60;--cat-chip-ink:#F8F6F1;}
 :root[data-theme="dark"] .ck-row[data-cat="sleep"],:root[data-theme="dark"] .hw-habit[data-cat="sleep"],:root[data-theme="dark"] .m7-row[data-cat="sleep"],:root[data-theme="dark"] .hw-cat[data-cat="sleep"]{--cat-bg:#1A2233;--cat-line:#34425C;--cat-accent:#93A9D6;--cat-ink:#BAC9E8;--cat-soft:#232E45;--cat-soft-line:#384869;--cat-chip-bg:#3A4F7A;--cat-chip-ink:#F4F7FD;}
+:root[data-theme="dark"] .ck-row[data-cat="avoid"],:root[data-theme="dark"] .hw-habit[data-cat="avoid"],:root[data-theme="dark"] .m7-row[data-cat="avoid"],:root[data-theme="dark"] .hw-cat[data-cat="avoid"]{--cat-bg:#2A181B;--cat-line:#553138;--cat-accent:#E58B97;--cat-ink:#F2BBC3;--cat-soft:#3D2228;--cat-soft-line:#5C333B;--cat-chip-bg:#8E3A49;--cat-chip-ink:#FDF2F4;}
+:root[data-theme="dark"] .ck-row[data-cat="mind"],:root[data-theme="dark"] .hw-habit[data-cat="mind"],:root[data-theme="dark"] .m7-row[data-cat="mind"],:root[data-theme="dark"] .hw-cat[data-cat="mind"]{--cat-bg:#211B29;--cat-line:#46395A;--cat-accent:#B99AD9;--cat-ink:#D8C4EB;--cat-soft:#2E2439;--cat-soft-line:#46395A;--cat-chip-bg:#6A4A88;--cat-chip-ink:#F8F4FC;}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]) .ck-row[data-cat="diet"],:root:not([data-theme="light"]) .hw-habit[data-cat="diet"],:root:not([data-theme="light"]) .m7-row[data-cat="diet"],:root:not([data-theme="light"]) .hw-cat[data-cat="diet"]{--cat-bg:#261D14;--cat-line:#4B3824;--cat-accent:#E09A55;--cat-ink:#F2C28D;--cat-soft:#3A2A18;--cat-soft-line:#5C422A;--cat-chip-bg:#8C4208;--cat-chip-ink:#FDF3E6;}
   :root:not([data-theme="light"]) .ck-row[data-cat="move"],:root:not([data-theme="light"]) .hw-habit[data-cat="move"],:root:not([data-theme="light"]) .m7-row[data-cat="move"],:root:not([data-theme="light"]) .hw-cat[data-cat="move"]{--cat-bg:#17251F;--cat-line:#2E4A3E;--cat-accent:#7FBFAA;--cat-ink:#A8D9C7;--cat-soft:#1F302A;--cat-soft-line:#2A4138;--cat-chip-bg:#3D6E60;--cat-chip-ink:#F8F6F1;}
   :root:not([data-theme="light"]) .ck-row[data-cat="sleep"],:root:not([data-theme="light"]) .hw-habit[data-cat="sleep"],:root:not([data-theme="light"]) .m7-row[data-cat="sleep"],:root:not([data-theme="light"]) .hw-cat[data-cat="sleep"]{--cat-bg:#1A2233;--cat-line:#34425C;--cat-accent:#93A9D6;--cat-ink:#BAC9E8;--cat-soft:#232E45;--cat-soft-line:#384869;--cat-chip-bg:#3A4F7A;--cat-chip-ink:#F4F7FD;}
+  :root:not([data-theme="light"]) .ck-row[data-cat="avoid"],:root:not([data-theme="light"]) .hw-habit[data-cat="avoid"],:root:not([data-theme="light"]) .m7-row[data-cat="avoid"],:root:not([data-theme="light"]) .hw-cat[data-cat="avoid"]{--cat-bg:#2A181B;--cat-line:#553138;--cat-accent:#E58B97;--cat-ink:#F2BBC3;--cat-soft:#3D2228;--cat-soft-line:#5C333B;--cat-chip-bg:#8E3A49;--cat-chip-ink:#FDF2F4;}
+  :root:not([data-theme="light"]) .ck-row[data-cat="mind"],:root:not([data-theme="light"]) .hw-habit[data-cat="mind"],:root:not([data-theme="light"]) .m7-row[data-cat="mind"],:root:not([data-theme="light"]) .hw-cat[data-cat="mind"]{--cat-bg:#211B29;--cat-line:#46395A;--cat-accent:#B99AD9;--cat-ink:#D8C4EB;--cat-soft:#2E2439;--cat-soft-line:#46395A;--cat-chip-bg:#6A4A88;--cat-chip-ink:#F8F4FC;}
 }
 /* 실천 탭 오늘의 체크: 연한 분야 틴트 + 왼쪽 3px 포인트 바 + 분야 점 + 분야 색 체크박스 */
 .rt-card .ck-list{gap:8px;}
@@ -1645,7 +1661,9 @@ const TRENDS = {
     { id: 'all', ko: '전체', en: 'All' },
     { id: 'diet', ko: '식사·음료', en: 'Food & Drink' },
     { id: 'move', ko: '움직임·호흡', en: 'Movement & Breath' },
-    { id: 'sleep', ko: '수면·생활', en: 'Sleep & Living' }
+    { id: 'sleep', ko: '수면·생활', en: 'Sleep & Living' },
+    { id: 'avoid', ko: '피할 것', en: 'Avoid · Cut Back' },
+    { id: 'mind', ko: '마음·정서', en: 'Mind & Mood' }
   ],
   items: [
     {
@@ -2746,6 +2764,726 @@ const TRENDS = {
         ]
       }
     },
+    {
+      id: 'no_smoke', cat: 'avoid',
+      ko: {
+        name: '흡연 (일반·전자담배·간접흡연)',
+        badge: '끊기',
+        tag: '일반·전자담배·간접흡연 · 금연 상담 1544-9030',
+        short: '일반 담배·전자담배·간접흡연 모두 해로워요. 금연 상담과 니코틴 대체요법·치료를 함께 써 보세요.',
+        lead: '일반 담배뿐 아니라 전자담배(액상형·궐련형)와 간접흡연도 건강에 해롭다는 점은 여러 기관이 일관되게 밝힙니다. 혼자 참기보다 상담과 치료를 함께 쓰는 편이 성공률이 높아요.',
+        principle: '담배 연기에는 니코틴·타르 등 수천 종의 화학물질이 들어 있어 폐·심혈관·구강 등 여러 기관에 부담을 줍니다. 전자담배도 안전한 대체품이 아니라 흡연을 이어 가게 하는 경우가 많고, 간접흡연에는 안전한 노출 기준이 없어요.',
+        how: [
+          '금연 날짜를 정하고 담배·라이터·재떨이를 집과 차에서 치워요.',
+          '금연상담전화 1544-9030 또는 보건소 금연클리닉에 등록해 상담과 금연 툴킷을 받아요.',
+          '니코틴 패치·껌·사탕 같은 대체요법을 약사·의사와 상의해 금단 증상이 심한 2~4주를 함께 넘겨요.',
+          '흡연 충동이 올 때는 5분만 자리를 바꿔 걷거나 찬물 한 잔을 마시고, 실수로 피웠다면 바로 다시 시작해요.'
+        ],
+        cost: '추가 비용은 거의 없어요. 금연상담전화(1544-9030)·보건소 금연클리닉은 무료이고, 병·의원 금연치료 지원사업은 상담·약제비 일부를 지원해요.',
+        evidence: 'WHO와 질병관리청은 일반 담배와 전자담배 모두 건강에 해롭고 간접흡연에 안전한 수준은 없다고 안내합니다. 금연 상담과 니코틴 대체요법·금연 약물을 함께 쓰면 맨몸으로 끊는 것보다 성공률이 높다는 연구 결과가 반복 확인됩니다. 금연 후 수시간~수주 안에 혈압·호흡이 좋아지기 시작하지만, 장기 위험 감소는 몇 년에 걸쳐 이뤄져요.',
+        caution: [
+          '임신 중이거나 심혈관 질환·우울증이 있거나 다른 약을 복용 중이면 니코틴 대체요법·금연 약을 쓰기 전에 의사·약사와 상의하세요.',
+          '전자담배로 바꾸는 것만으로는 금연이 되지 않아요. 담배와 전자담배를 함께 쓰지 말고 금연 지원 기관의 도움을 받으세요.',
+          '재흡연은 실패가 아니라 흔한 과정이에요. 다시 시도하고, 흡연량이 줄지 않으면 상담을 이어 가세요.'
+        ]
+      },
+      en: {
+        name: 'Smoking (cigarettes, vaping, secondhand smoke)',
+        badge: 'Quit',
+        tag: 'Cigarettes · vaping · secondhand smoke · quitline 1544-9030',
+        short: 'Every form of smoking harms health. Combine a quitline, nicotine replacement and clinic care.',
+        lead: 'Cigarettes, e-cigarettes (vape and heated tobacco) and secondhand smoke are all consistently linked to harm by health agencies. Quitting works better with counselling and treatment than with willpower alone.',
+        principle: 'Tobacco smoke carries nicotine, tar and thousands of chemicals that burden the lungs, heart and blood vessels. E-cigarettes are not a harmless substitute and often keep smoking going, and there is no safe level of secondhand smoke.',
+        how: [
+          'Set a quit date and clear cigarettes, lighters and ashtrays from home and the car.',
+          'Call the Korean quitline 1544-9030 or register at a public health centre quit clinic for counselling and a quit kit.',
+          'Ask a pharmacist or doctor about nicotine replacement (patch, gum, lozenge) or quit medication to get through the first 2–4 weeks of withdrawal.',
+          'When a craving hits, change seats and walk for 5 minutes or drink a glass of cool water — and restart right away if you slip.'
+        ],
+        cost: 'Almost no extra cost. The quitline (1544-9030) and public health centre quit clinics are free, and clinic-based quit programmes in Korea partly cover counselling and medication.',
+        evidence: 'The WHO and the Korea Disease Control and Prevention Agency advise that both cigarettes and e-cigarettes are harmful and that no level of secondhand smoke is safe. Reviews repeatedly find that counselling plus nicotine replacement or quit medication raises success rates above quitting unaided. Blood pressure and breathing begin to improve within hours to weeks, while long-term risk falls over several years.',
+        caution: [
+          'If you are pregnant, have heart disease or depression, or take other medicines, check with a doctor or pharmacist before using nicotine replacement or quit medication.',
+          'Switching to e-cigarettes alone is not quitting. Do not use both, and ask a quit service for support.',
+          'A slip is not failure — it is a common part of quitting. Try again, and keep counselling going if your smoking does not drop.'
+        ]
+      }
+    },
+    {
+      id: 'no_alcohol', cat: 'avoid',
+      ko: {
+        name: '음주 (잦은 음주·폭음)',
+        badge: '줄이기',
+        tag: '잦은 음주·폭음 · 안전한 음주량은 없음',
+        short: 'WHO는 건강에 안전한 음주량은 없다고 밝혀요. 무알코올 음료와 휴간일로 한 잔씩 줄여 보세요.',
+        lead: '한두 잔이 편안해 보여도 술은 세계보건기구(WHO)가 1군 발암물질로 분류한 물질이에요. 잦은 음주와 폭음을 줄이면 잠·혈압·간 건강의 부담이 가벼워집니다.',
+        principle: '알코올은 간에서 분해되고, 얼굴이 붉어지는 체질은 중간 분해산물이 쌓여 부담이 더 커요. WHO는 2023년 “암과 건강에 대해 안전한 음주량은 설정할 수 없다”고 밝혔고 알코올은 1군 발암물질(식도·간·대장·유방암 등)입니다. 잦은 음주는 수면의 질을 떨어뜨리고 빈칼로리로 체중 관리에도 불리해요.',
+        how: [
+          '술 한 잔을 무알코올 맥주·스파클링수·무가당 차로 바꿔요.',
+          '마시는 양과 날짜를 메모해 일주일 패턴을 먼저 알아봐요(한 잔 = 맥주 200mL 또는 소주 반 잔 정도).',
+          '일주일에 2~3일은 연속으로 술을 쉬는 휴간일을 정하고, 한 자리에서 5잔 이상 마시는 폭음은 피해요.',
+          '빈속에 마시지 말고 물을 함께 마시며, 잠들기 3시간 전에는 술을 끊어요.'
+        ],
+        cost: '추가 비용은 들지 않아요. 무알코올 음료로 바꾸면 오히려 술값과 안주값이 줄어요.',
+        evidence: 'WHO 유럽사무소와 《Lancet Public Health》(2023)는 “암 위험을 포함해 건강에 안전한 음주량은 없다”고 밝혔어요. 알코올은 IARC 1군 발암물질로 식도·간·대장·유방 등 7개 암과 연관됩니다. 가벼운 음주와 심혈관질환의 관계는 일부 보호 효과 가능성이 보고되어 해석에 논란이 있고, 폭음이 있으면 그 효과도 사라져요. 그래서 위험을 줄이는 방향으로 조금씩 줄이는 것이 현실적인 목표입니다.',
+        caution: [
+          '임신·수유 중이거나 간 질환·통풍·고혈압·우울·불안 장애가 있거나 수면제·진통제·항생제·당뇨약을 복용 중이면 술을 피하고 담당 의사·약사와 상의하세요.',
+          '매일 많은 양을 마시던 사람이 갑자기 끊으면 손 떨림·불안·경련 같은 금단 증상이 생길 수 있어요. 이 경우 혼자 중단하지 말고 의료진의 도움을 받으세요.',
+          '도움이 필요하면 정신건강 상담전화 109 또는 보건복지상담센터 129로 상담하세요.'
+        ]
+      },
+      en: {
+        name: 'Alcohol (frequent or heavy drinking)',
+        badge: 'Cut back',
+        tag: 'Frequent drinking · binge drinking · no safe amount',
+        short: 'The WHO says no amount of alcohol is safe for health. Try alcohol-free drinks and alcohol-free days.',
+        lead: 'Even one or two drinks can feel relaxing, but alcohol is a Group 1 carcinogen classified by the WHO. Cutting back on frequent drinking and binges eases the load on sleep, blood pressure and the liver.',
+        principle: 'Alcohol is broken down in the liver, and people who flush after drinking build up a toxic intermediate that adds strain. In 2023 the WHO stated that no safe amount of alcohol for cancer and health can be established, and alcohol is a Group 1 carcinogen (linked to oesophagus, liver, colorectal and breast cancers). Frequent drinking also worsens sleep quality and adds empty calories.',
+        how: [
+          'Replace one drink with alcohol-free beer, sparkling water or unsweetened tea.',
+          'Keep a simple note of how much and when you drink to see your weekly pattern (one standard drink is roughly 200 mL beer or half a small bottle of soju).',
+          'Set 2–3 consecutive alcohol-free days each week and avoid binge drinking (5 or more drinks at one sitting).',
+          'Do not drink on an empty stomach, alternate with water, and stop at least 3 hours before bed.'
+        ],
+        cost: 'No extra cost — swapping to alcohol-free drinks usually saves money on drinks and snacks.',
+        evidence: 'The WHO Regional Office for Europe and a Lancet Public Health comment (2023) stated that no safe level of alcohol consumption for health, including cancer risk, can be established. Alcohol is an IARC Group 1 carcinogen linked to seven cancers including oesophagus, liver, colorectal and breast. Some studies report a possible cardiovascular benefit from light drinking, but it disappears with binge drinking and remains debated, so reducing risk step by step is the practical goal.',
+        caution: [
+          'Avoid alcohol and check with your doctor or pharmacist if you are pregnant or breastfeeding, have liver disease, gout, high blood pressure or depression, or take sleeping pills, painkillers, antibiotics or diabetes medicine.',
+          'If you have been drinking heavily every day, stopping suddenly can cause tremor, anxiety or seizures. Do not stop alone — seek medical help.',
+          'For support, call the Mental Health Counselling Line 109 or the Health and Welfare Counselling Centre 129.'
+        ]
+      }
+    },
+    {
+      id: 'no_sugar', cat: 'avoid',
+      ko: {
+        name: '액상과당·첨가당 (단 음료·설탕)',
+        badge: '줄이기',
+        tag: '단 음료·설탕 · WHO 하루 총열량의 10% 미만',
+        short: '단 음료 한 잔에 설탕이 10찻숟갈 넘게 들기도 해요. 물·무가당 차·통과일로 바꿔 보세요.',
+        lead: '탄산음료·과일주스·스포츠음료·믹스커피에는 액상과당이나 설탕이 넉넉히 들어 있어요. 마시는 당은 배고픔을 덜 느끼게 해 모르는 사이 많이 들기 쉬워요.',
+        principle: '첨가당과 액상과당은 단맛과 열량만 더하고 포만감은 적어 하루 총열량을 넘기기 쉬워요. WHO는 첨가당과 꿀·시럽·과일주스의 당을 ‘유리당’으로 묶어 하루 총열량의 10% 미만, 가능하면 5% 미만으로 줄이라고 권고해요. 2,000kcal 기준으로 10%는 약 50g(설탕 12찻숟갈), 5%는 약 25g이에요.',
+        how: [
+          '단 음료를 물·보리차·녹차·무가당 탄산수로 바꾸고, 처음에는 반만 덜 단맛으로 주문해요.',
+          '과일주스 대신 통과일을 먹어요. 통과일은 식이섬유와 포만감이 있어 한 잔 주스와 체감이 달라요.',
+          '설탕·액상과당·과당·시럽·농축과즙이 나오는 영양표시와 원재료표를 장보기 전에 확인해요.',
+          '커피·요거트·소스에 들어가는 설탕을 한 숟갈씩 줄이고, 단맛이 땡길 때는 물 한 잔을 먼저 마셔요.'
+        ],
+        cost: '추가 비용 없이 오히려 식비가 줄어요. 멸균 무가당 차·냉수병을 집에 두면 편해요.',
+        evidence: 'WHO는 2015년 설탕 섭취 지침에서 유리당을 하루 총열량의 10% 미만으로 줄이고 가능하면 5% 미만으로 낮추라고 권고했어요(2026년 ‘건강한 식단’ 안내에도 유지). 2025년 식약처가 국민건강영양조사(2019~2023)를 분석한 결과 전체 당류 섭취는 권고 기준 이내였지만 일부 어린이·청소년은 넘었고, 가공식품을 통한 당류가 큰 비중을 차지했어요. 단 음료는 대체로 체중·충치 위험과 연관된다고 알려져 있으나 개인차가 있어요.',
+        caution: [
+          '당뇨병·내당능장애가 있거나 혈당을 조절 중이면 단 음료·주스를 끊고 식사 계획을 담당 의사·영양사와 상의하세요.',
+          '무설탕 감미료 음료가 당 음료보다 낫지만 WHO는 체중 관리 목적으로 감미료를 쓰라고 권하지 않아요. 물과 무가당 차가 기본이에요.',
+          '‘저당·제로’ 표기라도 여러 잔 마시면 열량·첨가물이 쌓일 수 있어요. 유아·임신 중에는 특히 단맛 음료를 줄이세요.'
+        ]
+      },
+      en: {
+        name: 'Liquid fructose & added sugar (sweet drinks, sugar)',
+        badge: 'Cut back',
+        tag: 'Sweet drinks · sugar · WHO under 10% of daily energy',
+        short: 'One sweet drink can hold more than 10 teaspoons of sugar. Switch to water, unsweetened tea and whole fruit.',
+        lead: 'Soft drinks, fruit juice, sports drinks and sweetened coffee carry plenty of high-fructose syrup or sugar. Liquid sugar fills you less, so it is easy to take in far too much without noticing.',
+        principle: 'Added sugar and liquid fructose add sweetness and calories with little fullness, making it easy to exceed daily energy needs. The WHO groups added sugars and sugars naturally present in honey, syrups and fruit juice as free sugars and recommends under 10% of daily energy, ideally under 5%. On a 2,000 kcal diet that is about 50 g (12 teaspoons) and 25 g respectively.',
+        how: [
+          'Swap sweet drinks for water, barley tea, green tea or unsweetened sparkling water — start with half-sweet if you need time to adjust.',
+          'Eat whole fruit instead of fruit juice: whole fruit brings fibre and fullness that a glass of juice does not.',
+          'Check the nutrition and ingredient labels for sugar, high-fructose corn syrup, fructose, syrup and juice concentrate before buying.',
+          'Cut one spoon of sugar from coffee, yoghurt or sauces at a time, and drink a glass of water first when a sweet craving hits.'
+        ],
+        cost: 'No extra cost — it usually lowers the grocery bill. Keep a jug of cold unsweetened tea at home.',
+        evidence: 'The WHO 2015 sugars guideline recommends reducing free sugars to under 10% of daily energy and suggests a further cut below 5% (kept in the WHO healthy diet guidance). A 2025 MFDS analysis of the Korea National Health and Nutrition Examination Survey (2019–2023) found total sugar intake within the recommendation overall, but some children and adolescents went over, with processed foods a major source. Sweet drinks are generally linked to weight gain and tooth decay, though individual responses vary.',
+        caution: [
+          'With diabetes or prediabetes, cut out sweet drinks and juice and discuss your meal plan with your doctor or dietitian.',
+          'Sugar-free drinks are better than sugary ones, but the WHO does not recommend non-sugar sweeteners for weight control. Water and unsweetened tea stay the default.',
+          'Even “low sugar” or “zero” drinks add up over several glasses. Cut sweet drinks further during early childhood and pregnancy.'
+        ]
+      }
+    },
+    {
+      id: 'no_upf', cat: 'avoid',
+      ko: {
+        name: '초가공식품·가공육·튀김',
+        badge: '줄이기',
+        tag: '트랜스지방·나트륨·가공육 · 라벨 확인',
+        short: '가공육·튀김·과자·인스턴트는 소금·당·나쁜 지방이 많아요. 장보기 라벨을 먼저 보세요.',
+        lead: '햄·소시지·베이컨, 튀김, 과자, 인스턴트면처럼 여러 단계를 거쳐 공장에서 만든 초가공식품은 편리하지만 소금·당·포화지방·트랜스지방이 많이 들어요.',
+        principle: '초가공식품은 정제된 재료와 식품첨가물이 많고 식이섬유·단백질은 적어 적은 양으로 열량이 많이 들어요. 가공육은 IARC 1군 발암물질(대장암), 튀김·마가린·가공빵의 트랜스지방은 심혈관 위험과 연관됩니다.',
+        how: [
+          '장보기 라벨에서 나트륨·당류·포화지방·트랜스지방을 먼저 보고, 원재료가 짧고 알아보기 쉬운 제품을 골라요.',
+          '간식은 무염 견과류 한 줌, 삶은 달걀, 통과일, 무가당 요거트, 구운 고구마처럼 덜 가공된 것으로 바꿔요.',
+          '튀김·가공육은 일주일에 몇 번으로 정해 두고, 집에서 굽거나 데치는 조리로 대신해요.',
+          '초가공식품을 완전히 끊기보다 하루 한 끼·한 가지씩 줄여 나가요.'
+        ],
+        cost: '오히려 비용이 줄 수 있어요. 달걀·두부·통곡물·냉동 채소는 저렴하면서 가공이 적어요.',
+        evidence: '영국 《BMJ》(2024) 45개 메타분석 우산연구(약 990만 명)에서 초가공식품 노출이 많을수록 심혈관질환 사망·2형 당뇨·비만·우울 등 32개 건강 지표와 정(+)의 연관이 있었어요. 다만 대부분 관찰연구라 인과를 확정하기 어렵고 가공식품 전체를 해로운 것으로 단정할 수는 없어요(냉동 채소·통조림 콩·무가당 요거트는 유용한 선택). 가공육은 IARC 1군, 트랜스지방은 WHO가 줄이자고 권고하는 성분이에요.',
+        caution: [
+          '신장 질환으로 칼륨·나트륨을 제한 중이거나 당뇨·고혈압 약을 복용 중이면 라벨의 나트륨·당·칼륨을 특히 확인하세요.',
+          '‘트랜스지방 0’ 표기도 100g당 0.2g 미만이면 0으로 표시될 수 있어요. 부분경화유·마가린·쇼트닝이 원재료에 보이면 피하세요.',
+          '가공식품 알레르기(우유·견과·밀·대두·달걀 등)가 있으면 원재료표의 알레르기 유발 물질을 반드시 확인하세요.'
+        ]
+      },
+      en: {
+        name: 'Ultra-processed foods, processed meat & fried food',
+        badge: 'Cut back',
+        tag: 'Trans fat · sodium · processed meat · read the label',
+        short: 'Processed meat, fried food, snacks and instant meals are high in salt, sugar and bad fats. Read labels first.',
+        lead: 'Ham, sausage and bacon, fried food, snacks and instant noodles are made through many factory steps. They keep and taste convenient, but often carry a lot of salt, sugar, saturated fat and trans fat.',
+        principle: 'Ultra-processed foods tend to be dense in refined ingredients and additives and low in fibre and protein, so small portions bring many calories. Processed meat is an IARC Group 1 carcinogen (colorectal cancer), and trans fat in fried food, margarine and baked goods is linked to cardiovascular risk.',
+        how: [
+          'Read the label for sodium, sugars, saturated fat and trans fat first, and pick products with shorter, recognisable ingredient lists.',
+          'Switch snacks to a small handful of unsalted nuts, a boiled egg, whole fruit, plain yoghurt or a baked sweet potato.',
+          'Set fried food and processed meat to a few times a week and grill or steam instead at home.',
+          'Rather than quitting entirely, cut one ultra-processed item or one meal a day at a time.'
+        ],
+        cost: 'It can cost less — eggs, tofu, whole grains and frozen vegetables are cheap and less processed.',
+        evidence: 'A BMJ umbrella review (2024) of 45 meta-analyses (about 9.9 million participants) found that higher ultra-processed food exposure was associated with 32 adverse health outcomes, including cardiovascular death, type 2 diabetes, obesity and depression. Most were observational, so causality is not established, and not all processed food is harmful — frozen vegetables, canned beans and plain yoghurt are useful choices. Processed meat is IARC Group 1; the WHO recommends reducing trans fat.',
+        caution: [
+          'With kidney disease and a potassium or sodium limit, or on diabetes or blood pressure medicine, check sodium, sugar and potassium on the label especially carefully.',
+          'A “trans fat 0” label can hide up to 0.2 g per 100 g. Avoid products listing partly hydrogenated oil, margarine or shortening.',
+          'With food allergies (milk, nuts, wheat, soy, egg), always check the allergen list on the ingredient panel.'
+        ]
+      }
+    },
+    {
+      id: 'no_sodium', cat: 'avoid',
+      ko: {
+        name: '과도한 나트륨 (국물·짠 반찬·라면)',
+        badge: '줄이기',
+        tag: '국물·짠 반찬·라면 · WHO 하루 2,000mg 미만',
+        short: '한국인은 하루 평균 나트륨을 WHO 권고의 1.6배 먹어요. 국물은 남기고 건더기 위주로 드세요.',
+        lead: '우리 국민은 하루 평균 약 3,100mg의 나트륨을 먹어 WHO 권고(2,000mg 미만)의 1.6배 수준이에요. 절반 이상이 면·김치·국·탕·찌개에서 나와요.',
+        principle: '나트륨은 체액량을 늘려 혈압을 올리고, 오래 높은 혈압은 심장·뇌·신장에 부담이 돼요. 국물·김치·라면·가공식품에 많이 들어 있고, 국물을 남기기만 해도 한 끼 나트륨을 크게 줄일 수 있어요. WHO는 성인 하루 나트륨 2,000mg(소금 5g) 미만을 권고해요.',
+        how: [
+          '국·탕·찌개는 건더기 위주로 먹고 국물은 절반 이하로 남겨요.',
+          '라면은 스프를 절반만 넣고 국물을 마시지 않으며, 다음 끼니는 싱겁게 먹어요.',
+          '김치·젓갈·장아찌는 소량만 곁들이고, 간은 간장·소금 대신 마늘·파·후추·식초·레몬 같은 향신채로 맞춰요.',
+          '장보기 라벨의 나트륨을 비교하고 저염 간장·저염 김치를 골라요. 짠 음식이 당기면 물 한 잔으로 버텨요.'
+        ],
+        cost: '추가 비용 없이 오히려 줄어요. 향신채와 식초로 간을 맞추면 소금·간장 소비가 줄어요.',
+        evidence: 'WHO는 성인 하루 나트륨 2,000mg(소금 5g) 미만을 권고해요. 식약처가 2023년 국민건강영양조사를 분석한 결과 국민 하루 평균 나트륨은 3,136mg으로 WHO 권고의 1.6배였고, 54%가 면·만두류, 김치, 국·탕, 볶음, 찌개·전골에서 나왔어요. 나트륨을 줄이면 혈압이 내려간다는 연구 결과가 다수 있으며, 혈압 반응은 사람마다 차이가 있어요.',
+        caution: [
+          '고혈압·신장 질환·심부전·부종이 있거나 이뇨제·혈압약을 복용 중이면 목표 섭취량을 담당 의사와 상의하세요.',
+          '갑자기 싱겁게만 먹으면 식사량이 줄거나 어지럼을 느낄 수 있어요. 향신채·식초로 맛을 살리며 2~4주에 걸쳐 조금씩 줄이세요.',
+          '저염 소금·저염 간장도 칼륨이 늘어 있는 제품이 있어요. 신장 질환으로 칼륨을 제한 중이면 사용 전에 의사·영양사와 상의하세요.'
+        ]
+      },
+      en: {
+        name: 'Excess sodium (soup, salty sides, ramen)',
+        badge: 'Cut back',
+        tag: 'Soup · salty sides · ramen · WHO under 2,000 mg',
+        short: 'Koreans eat 1.6 times the WHO sodium limit. Leave the soup and eat the solids.',
+        lead: 'People in Korea take in about 3,100 mg of sodium a day — 1.6 times the WHO recommendation of under 2,000 mg. More than half comes from noodles, kimchi, soup, stew and braised dishes.',
+        principle: 'Sodium expands body fluid and raises blood pressure, and high blood pressure over time burdens the heart, brain and kidneys. Soup, kimchi, ramen and processed foods carry much of it, and simply leaving the broth can cut a meal’s sodium sharply. The WHO recommends under 2,000 mg of sodium (5 g of salt) a day for adults.',
+        how: [
+          'Eat the solids from soup and stew and leave at least half of the broth.',
+          'Use half a ramen seasoning packet, do not drink the broth, and keep the next meal lightly salted.',
+          'Serve only small amounts of kimchi, salted seafood and pickles, and season with garlic, green onion, pepper, vinegar or lemon instead of soy sauce and salt.',
+          'Compare sodium on labels and choose low-salt soy sauce or kimchi. When something salty appeals, drink a glass of water first.'
+        ],
+        cost: 'No extra cost — it usually saves money. Herbs, pepper and vinegar cut how much salt and soy sauce you use.',
+        evidence: 'The WHO recommends less than 2,000 mg of sodium (5 g salt) a day for adults. A 2025 MFDS analysis of the 2023 Korea National Health and Nutrition Examination Survey found a daily average of 3,136 mg — 1.6 times the WHO limit — with 54% coming from noodles and dumplings, kimchi, soup, braised dishes and stew. Many studies show blood pressure falls when sodium is reduced, though the response varies from person to person.',
+        caution: [
+          'With high blood pressure, kidney disease, heart failure or swelling, or on diuretics or blood pressure medicine, ask your doctor about your target intake.',
+          'Cutting sodium too abruptly can reduce appetite or cause dizziness. Lower it gradually over 2–4 weeks while adding flavour with herbs and vinegar.',
+          'Low-salt salt or soy sauce may be enriched with potassium. With kidney disease and a potassium limit, ask your doctor or dietitian before using it.'
+        ]
+      }
+    },
+    {
+      id: 'no_latenight', cat: 'avoid',
+      ko: {
+        name: '야식·취침 3시간 전 과식',
+        badge: '피하기',
+        tag: '수면의 질·야간 혈당·역류 · 취침 3시간 전',
+        short: '잠들기 3시간 안의 야식은 잠을 얕게 하고 속쓰림·혈당을 흔들어요. 저녁 시간을 당기세요.',
+        lead: '늦은 밤 야식과 잠들기 직전 과식은 수면의 질을 떨어뜨리고 속쓰림·역류나 다음 날 혈당·식욕 리듬을 흔들 수 있어요. 저녁 식사 시간을 조금만 당겨도 체감이 달라집니다.',
+        principle: '잠들기 직전 먹은 음식은 누운 자세에서 위산이 식도로 올라오기 쉬워 역류성 식도염 증상을 키워요. 밤늦게 먹은 열량은 소화·대사 리듬과 어긋나 혈당 변동과 체중 관리에 불리할 수 있어요. 수면의 질이 떨어지면 다음 날 식욕 조절 호르몬도 흔들려요.',
+        how: [
+          '저녁 식사를 잠들기 3시간 전에는 마치도록 시간을 30분~1시간 당겨요.',
+          '식사 후 양치를 해 ‘오늘 식사는 끝’ 신호를 만들고, 주방 불을 끄고 냉장고 문을 자주 열지 않아요.',
+          '배고플 때는 따뜻한 물·무가당 허브티(캐모마일·루이보스)를 먼저 마시고, 정 필요하면 우유 반 컵·무가당 요거트처럼 가벼운 것만 소량 먹어요.',
+          '야식·야간 음주·카페인은 잠들기 전 피하고, 저녁을 거른 날은 낮에 단백질·채소를 충분히 챙겨요.'
+        ],
+        cost: '추가 비용 없음. 저녁 시간을 당기고 허브티 한 잔이면 충분해요.',
+        evidence: '수면 전 2~3시간 이내 식사는 위식도역류 증상과 연관되고, 국내 소화기 진료 지침에서도 잠들기 2~3시간 전 식사를 권해요. 늦은 시간 열량 섭취가 비만·대사 지표와 연관된다는 관찰 연구도 있지만, 개인의 생활 리듬(교대근무 등)에 따라 차이가 커요. 야식을 완전히 금지하기보다 시간과 양을 조절하는 편이 오래 유지됩니다.',
+        caution: [
+          '당뇨병으로 인슐린·혈당강하제를 쓰는 분은 저녁을 거르면 저혈당 위험이 있어요. 식사 시간을 바꾸기 전에 의사·영양사와 상의하세요.',
+          '역류성 식도염·위염·소화성 궤양이 있으면 늦은 식사·야식·야간 음주를 특히 피하고, 증상이 반복되면 진료를 받으세요.',
+          '임신 중이거나 어지럼·체중 감소가 동반되면, 또는 자다 깨서 먹는 습관(야간식이증후군)이 이어지면 전문가 상담을 받으세요.'
+        ]
+      },
+      en: {
+        name: 'Late-night eating within 3 hours of bed',
+        badge: 'Skip',
+        tag: 'Sleep quality · night glucose · reflux · 3 hours before bed',
+        short: 'Eating within 3 hours of bed lightens sleep and stirs reflux and blood sugar. Move dinner earlier.',
+        lead: 'Late-night snacks and heavy meals right before bed can worsen sleep quality and stir heartburn, reflux or next-day blood sugar and appetite. Moving dinner a little earlier makes a noticeable difference.',
+        principle: 'Food eaten just before lying down makes it easier for stomach acid to move up into the oesophagus and worsen reflux symptoms. Calories eaten late at night can also clash with digestion and metabolic rhythms, affecting blood sugar and weight. Poor sleep in turn unsettles appetite hormones the next day.',
+        how: [
+          'Finish dinner at least 3 hours before bed — bring it 30–60 minutes earlier.',
+          'Brush your teeth after dinner as a “meals are done” signal, turn off the kitchen light and avoid opening the fridge.',
+          'If hungry, drink warm water or unsweetened herbal tea (chamomile, rooibos) first; if you still need something, take only a small portion such as half a glass of milk or plain yoghurt.',
+          'Avoid late snacks, late alcohol and caffeine before bed, and get enough protein and vegetables during the day if you skip dinner.'
+        ],
+        cost: 'No extra cost — an earlier dinner and a cup of herbal tea are enough.',
+        evidence: 'Eating within 2–3 hours of sleep is linked to gastro-oesophageal reflux, and Korean digestive clinical guidance also advises finishing meals 2–3 hours before bed. Observational studies link late calorie intake to obesity and metabolic markers, though the effect varies with individual rhythm (shift work, etc.). Adjusting timing and amount is easier to sustain than banning snacks altogether.',
+        caution: [
+          'With diabetes and insulin or sulfonylurea medicine, skipping dinner risks low blood sugar. Ask your doctor or dietitian before changing meal timing.',
+          'With reflux oesophagitis, gastritis or peptic ulcer, especially avoid late meals, snacks and alcohol, and see a doctor if symptoms recur.',
+          'If you are pregnant, feel dizzy, lose weight, or keep waking at night to eat (night eating pattern), talk with a professional.'
+        ]
+      }
+    },
+    {
+      id: 'no_sitting', cat: 'avoid',
+      ko: {
+        name: '장시간 연속 좌식 (1시간 이상 앉기)',
+        badge: '줄이기',
+        tag: '45~60분마다 2~3분 일어나기 · 걷기·계단과 연결',
+        short: '한 시간 넘게 앉아 있으면 혈당·혈압·허리 부담이 쌓여요. 45~60분마다 2~3분 일어나요.',
+        lead: '오래 앉아 있는 시간은 운동 시간과 별개로 건강에 영향을 줘요. 45~60분마다 2~3분만 일어나도 혈당·혈압·허리 부담이 가벼워집니다.',
+        principle: '한 시간 이상 앉아 있으면 다리 근육의 큰 움직임이 멈춰 혈당 흡수와 혈류가 줄고 혈압이 오르기 쉬워요. WHO 2020 신체활동 지침은 앉아 있는 시간을 줄이고 가벼운 활동으로 바꾸라고 권고해요. 잦은 짧은 휴식은 한 번의 긴 운동과 함께 챙길 때 효과가 좋아요.',
+        how: [
+          '휴대폰 알람을 45~60분마다 맞춰 두고, 울리면 2~3분 일어나 걷거나 물을 떠 와요.',
+          '앉은 자리에서 종아리 까치발 들기 10~15회, 어깨 돌리기, 허리 펴기를 해요.',
+          '전화 통화·TV 광고 시간에는 서서 하거나, 식후 10~15분 걷기·계단 오르기와 이어요.',
+          '컴퓨터·TV 화면을 조금 멀리 두고, 물컵을 작게 써 한 시간에 한 번은 일어나게 해요.'
+        ],
+        cost: '무료. 알람과 물컵만 있으면 돼요.',
+        evidence: 'WHO 2020 지침은 성인에게 주당 150~300분 중강도 신체활동과 함께 앉아 있는 시간을 줄이라고 강하게 권고해요. 여러 연구에서 한 시간 넘는 좌식이 사망·심혈관질환·2형 당뇨 위험과 연관되고, 좌식을 짧게 자주 끊는 것이 식후 혈당·혈압을 개선한다는 결과가 있어요. 다만 짧은 휴식만으로 운동을 대신할 수는 없어요.',
+        caution: [
+          '어지럼·낙상 위험·관절 통증·인공관절·골다공증이 있으면 일어설 때 천천히 주변을 잡고 움직이세요.',
+          '하지정맥류·부종이 있으면 오래 서 있거나 갑자기 많이 움직이지 말고, 다리 붓기·통증·붉어짐이 한쪽에 생기면 진료를 받으세요.',
+          '혈압약·당뇨약을 쓰거나 심혈관 질환이 있으면 갑작스러운 자세 변화를 피하고, 활동량을 늘리기 전에 주치의와 상의하세요.'
+        ]
+      },
+      en: {
+        name: 'Prolonged sitting (over 1 hour at a stretch)',
+        badge: 'Cut back',
+        tag: 'Stand 2–3 min every 45–60 min · link to walking & stairs',
+        short: 'Sitting over an hour builds blood sugar, blood pressure and back strain. Stand up for 2–3 minutes every 45–60 minutes.',
+        lead: 'Long stretches of sitting affect health independently of exercise time. Standing for just 2–3 minutes every 45–60 minutes eases the load on blood sugar, blood pressure and the lower back.',
+        principle: 'After an hour of sitting, large leg-muscle movement stops, so blood sugar uptake and circulation drop and blood pressure tends to rise. The WHO 2020 physical activity guideline says to limit sedentary time and replace it with activity of any intensity. Frequent short breaks work best alongside one longer bout of exercise.',
+        how: [
+          'Set a phone alarm every 45–60 minutes and, when it rings, stand and walk for 2–3 minutes or refill your water.',
+          'From your seat, do 10–15 calf raises, roll your shoulders and straighten your back.',
+          'Stand for phone calls and TV ads, and link the break to a 10–15 minute post-meal walk or taking the stairs.',
+          'Set the screen a little further away and use a smaller water glass so you get up at least once an hour.'
+        ],
+        cost: 'Free — you only need an alarm and a water glass.',
+        evidence: 'The WHO 2020 guidelines strongly recommend that adults limit sedentary time alongside 150–300 minutes of moderate activity a week. Studies link more than an hour of sitting to higher mortality, cardiovascular disease and type 2 diabetes, and frequent short breaks improve post-meal blood sugar and blood pressure. Short breaks alone cannot replace exercise, though.',
+        caution: [
+          'With dizziness, fall risk, joint pain, a joint replacement or osteoporosis, stand slowly and hold something nearby.',
+          'With varicose veins or swelling, avoid long standing or sudden heavy movement; see a doctor if one leg swells, hurts or turns red.',
+          'On blood pressure or diabetes medicine, or with heart disease, avoid sudden posture changes and ask your doctor before adding activity.'
+        ]
+      }
+    },
+    {
+      id: 'no_sleeploss', cat: 'avoid',
+      ko: {
+        name: '수면 부족·취침 전 스마트폰',
+        badge: '줄이기',
+        tag: '수면 부족·야간 각성 · 기상 시간 일정하게',
+        short: '잠을 7시간 못 자거나 밤에 화면을 오래 보면 다음 날이 무거워요. 기상 시간부터 맞춰 보세요.',
+        lead: '잠이 부족하거나 취침 전 스마트폰을 오래 보면 잠이 얕아지고 다음 날 피로·집중력·식욕 리듬이 흔들려요. 특히 야간의 자극적인 콘텐츠는 뇌를 깨워 잠을 늦춥니다.',
+        principle: '성인은 하루 7시간 이상 잠을 자는 것이 권장되고, 잠이 부족하면 혈압·혈당·체중·기분 조절에 부담이 돼요. 화면의 파란 빛 자체보다 재미있는 콘텐츠가 잠을 늦추고 각성 상태를 오래 유지시키는 쪽이 더 큰 문제로 보고돼요. 취침·기상 시간이 불규칙하면 생체 리듬이 흔들려요.',
+        how: [
+          '기상 시간을 평일·주말 모두 30분 안 차이로 일정하게 맞추고, 일어나 햇볕을 10~15분 쬐어요.',
+          '잠들기 30~60분 전에는 스마트폰을 충전 자리(침실 밖 또는 멀리)에 두고, 화면 대신 책·음악·호흡으로 바꿔요.',
+          '스크롤·숏폼·업무 메신저·뉴스는 밤 10시 이후에 끄고, 잠이 안 오면 침대에서 20분 넘게 뒤척이지 말고 일어나 조용히 쉬어요.',
+          '오후 늦은 카페인·야간 음주·낮잠 30분 초과·주말 늦잠을 줄여 밤잠을 지켜요.'
+        ],
+        cost: '무료. 스마트폰 충전 자리만 침실 밖으로 옮기면 돼요.',
+        evidence: '미국수면의학회(AASM)와 수면연구학회는 성인에게 하루 7시간 이상 규칙적인 수면을 권고하며, 7시간 미만은 비만·당뇨·고혈압·심혈관질환·우울·사고 위험과 연관된다고 밝혀요. 화면 사용은 빛 자체보다 각성과 취침 지연을 통해 수면을 방해한다는 연구가 많고, 기상 시간을 일정하게 유지하는 것이 불규칙한 수면을 고치는 기본이에요. 다만 연구별 측정 방식이 달라 효과 크기는 차이가 있어요.',
+        caution: [
+          '코골이가 심하거나 자다 숨을 멈추는 증상, 낮 졸림이 2주 이상 이어지면 수면무호흡증일 수 있어 반드시 수면클리닉·병원 진료를 받으세요.',
+          '불면이 주 3회 이상, 3개월 넘게 이어지면 술·수면제에 기대지 말고 불면증 인지행동치료(CBT-I)를 받을 수 있는 정신건강의학과·수면클리닉을 찾으세요.',
+          '교대근무·육아·질환으로 수면 시간을 지키기 어렵다면 7시간을 억지로 맞추기보다 낮잠·소등·근무 일정을 담당 의사와 상의해 조절하세요.'
+        ]
+      },
+      en: {
+        name: 'Short sleep & screens before bed',
+        badge: 'Cut back',
+        tag: 'Short sleep · night arousal · keep wake time steady',
+        short: 'Sleeping under 7 hours or scrolling late leaves the next day heavy. Fix your wake time first.',
+        lead: 'Short sleep and long smartphone use before bed make sleep shallow and leave next-day fatigue, focus and appetite unsettled. Arousing content at night especially keeps the brain alert and delays sleep.',
+        principle: 'Adults are advised to sleep 7 or more hours a night, and short sleep burdens blood pressure, blood sugar, weight and mood. With screens, the bigger issue reported is not blue light itself but exciting content that delays bedtime and keeps you aroused. Irregular bed and wake times unsettle the body clock.',
+        how: [
+          'Keep your wake time within 30 minutes on weekdays and weekends, and get 10–15 minutes of sunlight after waking.',
+          '30–60 minutes before bed, put the phone on its charger outside the bedroom or far away and switch to a book, music or breathing.',
+          'Stop scrolling, short videos, work messages and news after 10 pm; if you cannot sleep after 20 minutes, get up and rest quietly.',
+          'Cut late-afternoon caffeine, night alcohol, naps over 30 minutes and weekend lie-ins to protect night sleep.'
+        ],
+        cost: 'Free — just move the phone charger outside the bedroom.',
+        evidence: 'The American Academy of Sleep Medicine and Sleep Research Society recommend 7 or more hours of regular sleep for adults, noting that under 7 hours is linked to obesity, diabetes, hypertension, heart disease, depression and accidents. Studies often find screen use disrupts sleep through arousal and delayed bedtime more than through light alone, and a steady wake time is the foundation for fixing irregular sleep. Measures vary between studies, so effect sizes differ.',
+        caution: [
+          'Loud snoring, pauses in breathing or daytime sleepiness lasting more than 2 weeks can signal sleep apnea — see a sleep clinic or doctor.',
+          'If insomnia occurs 3 or more nights a week for over 3 months, do not lean on alcohol or sleeping pills; seek cognitive behavioural therapy for insomnia (CBT-I) at a sleep clinic or psychiatrist.',
+          'If shift work, caring or illness makes 7 hours hard, do not force it — discuss naps, dim light and schedules with your doctor.'
+        ]
+      }
+    },
+    {
+      id: 'mind_gratitude', cat: 'mind',
+      ko: {
+        name: '감사하기 (감사 일기·표현)',
+        badge: '무료',
+        tag: '감사 일기·표현 · 불안 -7.8%·우울 -6.9% 메타분석',
+        short: '하루 세 가지 감사한 일을 적거나 한 사람에게 감사를 표현해요.',
+        lead: '하루 세 가지 감사한 일을 짧게 적거나 고마운 사람에게 한마디 표현하는 습관이에요. 기분 전환에 가볍게 곁들이기 좋아요.',
+        principle: '감사 일기·감사 표현 같은 감사 개입은 주의를 좋은 경험에 다시 향하게 하고 부정적인 생각에 머무는 시간을 줄이는 방식으로 정서에 작용한다고 설명돼요. 효과는 크지 않지만 일상에서 부담 없이 시도할 수 있는 방법이에요.',
+        how: [
+          '잠들기 전이나 아침에 노트·메모장에 감사한 일 3가지를 한 줄씩 적어요.',
+          '좋은 일뿐 아니라 불편했지만 배운 점도 감사의 형태로 적어 봐요.',
+          '일주일에 한 번은 고마운 사람에게 문자·전화·얼굴로 감사를 직접 표현해요.',
+          '거창한 것보다 오늘의 작은 것(따뜻한 차, 괜찮았던 몸, 한마디)에 집중해요.'
+        ],
+        cost: '무료. 하루 2~3분, 노트나 휴대폰 메모면 충분해요.',
+        evidence: '64개 무작위 대조시험을 모은 체계적 문헌고찰·메타분석(Diniz et al., Einstein 2023, PMC10393216)에서 감사 개입은 불안(GAD-7) 약 7.8% 감소, 우울(PHQ-9) 약 6.9% 감소와 연관됐어요. 28개국 24,804명을 분석한 메타분석(Choi et al., PNAS 2025, PMC12280877)에서는 웰빙이 소폭 상승(Hedges’ g=0.19)했으나 연구별 편차가 커서 예측 구간이 0을 포함했어요. 감사하기는 치료를 대신하지 않는 보조 습관이에요.',
+        caution: [
+          '감사 일기가 오히려 부담스럽거나 감정이 상한다면 잠시 쉬고, 억지로 긍정적으로 바꾸려 하지 마세요.',
+          '우울·불안 증상이 2주 이상 이어지거나 일상생활이 힘들면 감사 일기만으로 버티지 말고 정신건강의학과·상담센터의 도움을 받으세요.',
+          '도움이 필요하면 자살예방상담전화 109(24시간)로 상담할 수 있어요.'
+        ]
+      },
+      en: {
+        name: 'Gratitude (journal & express it)',
+        badge: 'Free',
+        tag: 'Gratitude journal · anxiety −7.8% · depression −6.9% (meta-analysis)',
+        short: 'Write three things you are grateful for, or thank one person today.',
+        lead: 'A habit of writing three small things you are grateful for, or saying thanks to someone you appreciate. It is an easy practice to add to the day for a lift in mood.',
+        principle: 'Gratitude practices such as journals and expressing thanks are thought to work by steering attention back to good experiences and reducing time spent on negative thoughts. The effect is small but easy to try in everyday life.',
+        how: [
+          'Before bed or in the morning, write three grateful things, one line each, in a notebook or memo app.',
+          'Include not only good events but also uncomfortable things you learned from, in gratitude form.',
+          'Once a week, express thanks directly to someone you appreciate by text, call or in person.',
+          'Focus on small things today (a warm cup of tea, a body that is okay, a kind word) rather than big events.'
+        ],
+        cost: 'Free — 2–3 minutes a day, a notebook or phone memo is enough.',
+        evidence: 'A systematic review and meta-analysis of 64 randomised controlled trials (Diniz et al., Einstein 2023, PMC10393216) linked gratitude interventions to about 7.8% lower anxiety (GAD-7) and 6.9% lower depression (PHQ-9) scores. A meta-analysis of 24,804 people in 28 countries (Choi et al., PNAS 2025, PMC12280877) found a small rise in well-being (Hedges’ g = 0.19), with wide variation and a prediction interval that crossed zero. Gratitude is a supportive habit, not a treatment.',
+        caution: [
+          'If journaling feels like a burden or stirs up difficult feelings, pause it — do not force yourself to be positive.',
+          'If depression or anxiety lasts more than 2 weeks or makes daily life hard, do not rely on gratitude alone; see a psychiatrist or counselling centre.',
+          'For support, call the Suicide Prevention Counselling Line 109 (24 hours).'
+        ]
+      }
+    },
+    {
+      id: 'mind_kindness', cat: 'mind',
+      ko: {
+        name: '칭찬하기 · 작은 친절 베풀기',
+        badge: '무료',
+        tag: '칭찬·작은 친절 · 행복감 소~중간 상승(δ=0.28)',
+        short: '오늘 한 사람을 진심으로 칭찬하거나 작은 친절을 한 가지 베풀어요.',
+        lead: '가족·친구·이웃·낯선 사람에게 칭찬 한마디, 작은 친절 한 가지를 베푸는 습관이에요. 대가를 바라지 않고 진심으로 할 때 기분이 더 나아진다고 해요.',
+        principle: '친절·칭찬 같은 친사회적 행동은 사회적 유대감과 의미감을 높여 행복감에 영향을 준다고 설명돼요. 베푸는 사람 자신의 기분이 따라 올라가는 효과가 연구로 확인되지만 크기는 작에서 중간 정도예요.',
+        how: [
+          '하루에 한 명에게 진심 어린 칭찬·감사 한마디를 직접 전해요.',
+          '문 잡아 주기, 무거운 짐 돕기, 이웃에게 인사하기 같은 작은 친절을 하나 골라 실천해요.',
+          '온라인에서는 짧은 응원 댓글·좋은 소식 축하 메시지처럼 부담 없는 친절을 해요.',
+          '대가나 보답을 기대하지 말고, 오늘 내가 한 친절을 조용히 기억해요.'
+        ],
+        cost: '무료. 시간과 마음 한 조각이면 충분해요.',
+        evidence: '27개 연구(4,045명)를 모은 메타분석(Curry et al., J Exp Soc Psychol 2018)에서 친절 베풀기가 행하는 사람의 주관적 행복감을 소~중간(δ=0.28) 높였어요. 20만 명 규모 메타분석(Hui et al., Psychol Bull 2020)에서는 친사회성이 웰빙과 약한 정(+)의 연관(r=.13)을 보였고, 은퇴·중장년층에서는 건강감과의 연관이 더 두드러졌어요. 다만 대부분 단기·자기보고 연구이고, 보답이나 평판을 바라며 하면 효과가 줄어들 수 있어요.',
+        caution: [
+          '친절을 위해 내 시간·돈·건강을 무리하게 내주지 마세요. 거절도 건강한 선택이에요.',
+          '상대가 불편해하거나 경계하는 상황에서는 친절을 강요하지 말고 물러서세요.',
+          '기분이 가라앉아 아무것도 하기 어려운 날에는 억지로 베풀지 말고, 우울·불안이 오래가면 전문 상담(정신건강의학과·상담센터, 자살예방상담전화 109)을 받으세요.'
+        ]
+      },
+      en: {
+        name: 'Praise & small kindness',
+        badge: 'Free',
+        tag: 'Praise · small kindness · happiness +δ=0.28 (small–medium)',
+        short: 'Give one sincere compliment or do one small kindness today.',
+        lead: 'A habit of giving a sincere compliment or a small kindness to family, friends, neighbours or a stranger. Doing it genuinely, without expecting anything back, seems to lift the giver’s mood more.',
+        principle: 'Prosocial acts such as praise and kindness seem to affect happiness by strengthening social bonds and a sense of meaning. The rise in the giver’s own mood has been confirmed in research, though the size is small to medium.',
+        how: [
+          'Give one sincere compliment or word of thanks directly to one person a day.',
+          'Choose one small kindness — holding a door, helping with a heavy bag, greeting a neighbour.',
+          'Online, offer a short word of encouragement or congratulations on good news.',
+          'Do not expect anything in return; quietly remember the kindness you did today.'
+        ],
+        cost: 'Free — a little time and heart is enough.',
+        evidence: 'A meta-analysis of 27 studies (4,045 people; Curry et al., J Exp Soc Psychol 2018) found that performing acts of kindness raised the actor’s subjective happiness by a small-to-medium amount (δ = 0.28). A meta-analysis of about 200,000 people (Hui et al., Psychol Bull 2020) found a weak positive link between prosociality and well-being (r = .13), stronger for physical health among retired and older givers. Most studies are short-term and self-reported, and doing kindness for reward or reputation may reduce the effect.',
+        caution: [
+          'Do not overextend your time, money or health to be kind. Saying no is also a healthy choice.',
+          'If someone is uncomfortable or wary, do not push kindness — step back.',
+          'On days when your mood is very low, do not force it; if depression or anxiety persists, seek professional help (psychiatrist or counselling centre, Suicide Prevention Counselling Line 109).'
+        ]
+      }
+    },
+    {
+      id: 'mind_wood', cat: 'mind',
+      ko: {
+        name: '나무 만지기 · 숲/자연 접촉',
+        badge: '무료',
+        tag: '나무·숲 접촉 · 코르티솔 -13~16% 현장 실험',
+        short: '손바닥으로 무도장 나무를 90초 만지거나 공원·숲을 15분 걸어요.',
+        lead: '손바닥으로 코팅하지 않은 나무를 90초 정도 만지거나 공원·숲을 15분쯤 걷는 습관이에요. 거창한 산행이 아니어도 동네 나무 한 그루로 시도해 볼 수 있어요.',
+        principle: '나무·숲 같은 자연 접촉은 경치·바람·냄새·촉감 같은 감각 자극을 통해 긴장을 낮추는 쪽으로 작용한다고 연구돼요. 실내에서도 무도장 원목을 손바닥으로 만지면 전두엽 흥분과 자율신경 반응이 차분해졌다는 실험이 있어요.',
+        how: [
+          '가까운 공원·숲길을 15분 정도 천천히 걸으며 나무와 하늘을 봐요.',
+          '손바닥으로 코팅하지 않은 나무(참나무·소나무 등)를 90초쯤 가만히 만져요.',
+          '발바닥 자극이 불편하면 신발을 벗지 말고 안전한 길에서 걸어요.',
+          '자연 사진·소리도 좋지만 가능하면 직접 바깥 공기를 마시는 쪽을 우선해요.'
+        ],
+        cost: '무료 또는 교통비 정도. 동네 공원·가로수로도 충분해요.',
+        evidence: '무도장 참나무를 손바닥으로 90초 만졌을 때 전두엽 산소헤모글로빈이 낮아지고 부교감신경(HRV)이 올랐다는 소규모 실험(Ikei et al., IJERPH 2017, PMC5551239, 18명)이 있어요. 일본 24개 숲에서 280명을 대상으로 한 현장 실험(Park et al., Environ Health Prev Med 2009, PMC2793346)에서는 숲에서 보기·걷기 후 타액 코르티솔이 13.4~15.8%, 맥박·혈압이 소폭 낮아졌어요. 다만 대상이 주로 젊은 성인이고 코팅된 가구·인공 소재에서는 효과가 줄어요.',
+        caution: [
+          '숲·공원에서는 진드기·벌·뱀·독초에 주의하고 긴 소매·긴 바지와 신발을 착용하세요.',
+          '나무·꽃가루 알레르기나 천식이 있으면 시기와 장소를 살피고, 호흡이 불편해지면 바로 벗어나세요.',
+          '어지럼·낙상 위험이 있으면 비탈길·젖은 길을 피하고 혼자보다 가까운 동행과 천천히 걸으세요.'
+        ]
+      },
+      en: {
+        name: 'Touching wood & forest time',
+        badge: 'Free',
+        tag: 'Wood · forest contact · cortisol −13–16% in field trials',
+        short: 'Rest your palm on uncoated wood for 90 seconds, or walk in a park or forest for 15 minutes.',
+        lead: 'A habit of resting your palm on uncoated wood for about 90 seconds, or walking in a park or forest for around 15 minutes. You do not need a mountain hike — a tree in a neighbourhood park will do.',
+        principle: 'Contact with wood and forest is thought to ease tension through sensory input — view, air, scent and touch. An indoor experiment found that touching uncoated white oak with the palm calmed prefrontal activity and shifted autonomic balance toward relaxation.',
+        how: [
+          'Walk slowly for about 15 minutes in a nearby park or forest path, looking at trees and sky.',
+          'Rest your palm on uncoated wood (oak, pine, etc.) for about 90 seconds.',
+          'If barefoot contact is uncomfortable, keep your shoes on and walk on a safe path.',
+          'Nature photos and sounds help, but real outdoor air is better when you can get it.'
+        ],
+        cost: 'Free or a little transport cost — a neighbourhood park or street trees are enough.',
+        evidence: 'In a small experiment (Ikei et al., IJERPH 2017, PMC5551239, 18 people), touching uncoated white oak for 90 seconds lowered prefrontal oxyhaemoglobin and raised parasympathetic activity (HRV). In field experiments in 24 Japanese forests with 280 participants (Park et al., Environ Health Prev Med 2009, PMC2793346), forest viewing or walking lowered salivary cortisol by 13.4–15.8% and slightly reduced pulse and blood pressure. Participants were mostly young adults, and coated or synthetic surfaces reduce the effect.',
+        caution: [
+          'Watch for ticks, bees, snakes and poisonous plants in parks and forests; wear long sleeves, long trousers and shoes.',
+          'With tree or pollen allergy or asthma, choose the season and place carefully and move away if breathing becomes difficult.',
+          'With dizziness or fall risk, avoid slopes and wet paths and walk slowly with someone nearby.'
+        ]
+      }
+    },
+    {
+      id: 'mind_journal', cat: 'mind',
+      ko: {
+        name: '하루 3줄 감정 일기 (글쓰기)',
+        badge: '무료',
+        tag: '3줄 감정 일기 · 심리 척도 5% 개선 메타분석',
+        short: '오늘 느낀 감정과 그 이유를 세 줄로 적어요. 읽는 사람 없이 솔직하게 써요.',
+        lead: '하루 동안 느낀 감정과 그 이유를 세 줄 정도 솔직하게 적는 습관이에요. 머릿속 생각을 글로 꺼내면 정리가 되고 감정에 휩쓸리는 정도가 줄어듭니다.',
+        principle: '표현적 글쓰기·저널링은 감정을 언어로 정리하며 스트레스 반응을 조절하는 방식으로 작용한다고 설명돼요. 누가 읽지 않는다고 믿고 솔직하게 쓸 때 효과가 더 좋았다는 분석도 있어요.',
+        how: [
+          '하루 세 줄: 오늘 느낀 감정 / 그 이유 / 내일의 작은 한 가지로 적어요.',
+          '솔직하게, 남에게 보여 주지 않는다는 마음으로 쓰고 맞춤법·문장은 신경 쓰지 않아요.',
+          '힘든 장면을 떠올리기 어려우면 사건 나열 대신 감정 낱말만 적어도 괜찮아요.',
+          '일주일에 몇 번이면 충분하고, 쓰고 나서 기분이 나빠지면 멈추고 다른 이완 방법을 써요.'
+        ],
+        cost: '무료. 노트·메모장과 하루 3~5분이면 돼요.',
+        evidence: '20개 무작위 대조시험(31개 결과) 메타분석(Sohal et al., BMJ Family Medicine and Community Health 2022, PMC8935176)에서 저널링은 대조군보다 정신건강 척도가 약 5% 더 개선됐고(불안 9%·PTSD 6%·우울 2%), 보조 요법으로 B등급을 받았어요. 다만 연구 간 이질성이 높고 방법론적 한계가 있어 효과 크기를 단정하기는 어려워요. 30일 넘게 이어 쓸 때 우울 척도 개선이 더 컸어요.',
+        caution: [
+          '트라우마·큰 상실을 떠올리며 쓰다가 감정이 격해지면 즉시 멈추고 안전한 곳에서 호흡으로 가라앉히세요.',
+          '일기가 자책·반추(같은 생각 반복)로 흐르면 오늘 잘한 것 한 줄을 함께 적어 균형을 맞추세요.',
+          '우울·불안이 계속되거나 일상생활이 힘들면 일기만으로 버티지 말고 정신건강의학과·상담센터의 도움을 받으세요(자살예방상담전화 109).'
+        ]
+      },
+      en: {
+        name: 'Three-line mood journal (writing)',
+        badge: 'Free',
+        tag: '3-line mood journal · 5% better psychological scores (meta-analysis)',
+        short: 'Write three lines about what you felt today and why. Be honest — no one reads it.',
+        lead: 'A habit of writing three honest lines about the feelings of the day and why they came. Putting thoughts into words helps sort them out and takes some power out of being swept along by emotion.',
+        principle: 'Expressive writing and journaling are thought to work by naming and organising emotion in words and settling the stress response. Analysis found the effect was larger when people believed no one would read their entries and wrote openly.',
+        how: [
+          'Three lines a day: how I felt today / why / one small thing for tomorrow.',
+          'Write honestly, knowing no one else will see it — do not worry about spelling or sentences.',
+          'If a hard scene is too much to recall, write just emotion words instead of the event.',
+          'A few times a week is enough; if writing leaves you feeling worse, stop and use another calming method.'
+        ],
+        cost: 'Free — a notebook or memo app and 3–5 minutes a day.',
+        evidence: 'A meta-analysis of 20 randomised controlled trials (31 outcomes; Sohal et al., BMJ Family Medicine and Community Health 2022, PMC8935176) found journaling improved mental health scale scores by about 5% more than controls (anxiety 9%, PTSD 6%, depression 2%) and gave it a grade B recommendation as an adjunct. Heterogeneity was high and methods varied, so the effect size cannot be stated firmly. Depression scores improved more when journaling continued for more than 30 days.',
+        caution: [
+          'If writing about trauma or loss makes emotions overwhelming, stop at once and settle with slow breathing somewhere safe.',
+          'If the journal turns into self-blame or rumination, add one line on something you did okay today to balance it.',
+          'If depression or anxiety continues or daily life is hard, do not rely on journaling alone; see a psychiatrist or counselling centre (Suicide Prevention Counselling Line 109).'
+        ]
+      }
+    },
+    {
+      id: 'mind_connect', cat: 'mind',
+      ko: {
+        name: '하루 1명 안부·대화 (사회적 연결)',
+        badge: '무료',
+        tag: '안부 전화·인사 · 사회적 연결과 생존 연관(OR 1.50)',
+        short: '하루에 한 명에게 안부 문자·전화를 하거나 이웃과 한마디 나눠요.',
+        lead: '하루에 한 명(가족·친구·동료·이웃)에게 안부를 묻거나 짧게 대화를 나누는 습관이에요. 길게 하지 않아도 나를 기억하는 사람이 있다는 느낌이 정서 건강에 큰 보탬이 돼요.',
+        principle: '사회적 연결은 외로움·고립을 줄이고 스트레스 반응을 완화하는 쪽으로 정서·신체 건강을 함께 돕는다고 연구돼요. WHO는 2023년 사회적 연결 위원회를 만들 만큼 외로움을 공중보건 과제로 다룹니다. 특히 퇴직·자녀 독립 후에는 사회적 접촉이 줄기 쉬워 의식적으로 챙길 필요가 있어요.',
+        how: [
+          '하루에 한 명에게 잘 지내냐는 안부 문자나 짧은 전화를 해요.',
+          '집을 나설 때 이웃·상점·경비원에게 먼저 인사하고 한마디 나눠요.',
+          '일주일에 한 번은 친구·지인과 만나거나 동호회·복지관 프로그램에 참여해요.',
+          '대화가 부담스러우면 오늘 한 일 한 가지, 상대 안부 한 가지만 나눠도 충분해요.'
+        ],
+        cost: '무료 또는 교통비 정도. 전화·문자 한 통이면 돼요.',
+        evidence: '148개 연구(308,849명) 메타분석(Holt-Lunstad et al., PLoS Medicine 2010)에서 사회적 관계가 좋은 사람은 생존 확률이 50% 높았어요(OR 1.50). WHO는 2023년 사회적 연결 위원회를 출범하고 사회적 고립·외로움을 우선 공중보건 과제로 다루고 있어요. 다만 대부분 관찰연구라 인과를 확정하기 어렵고, 관계의 수보다 믿을 수 있는 관계의 질이 더 중요해요.',
+        caution: [
+          '관계에서 배려·존중이 없거나 불편함이 크다면 굳이 넓히지 말고 편안한 한두 사람과의 연결을 먼저 키우세요.',
+          '오랜 외로움·고립감으로 우울·불안이 심해지거나 자해·자살 생각이 들면 혼자 견디지 말고 정신건강의학과·상담센터에 연락하세요(자살예방상담전화 109).',
+          '시간·돈을 빌려 달라는 등 부담을 주는 관계라면 거절해도 괜찮아요. 경계를 지키는 것이 건강한 연결이에요.'
+        ]
+      },
+      en: {
+        name: 'Check in with one person a day (social connection)',
+        badge: 'Free',
+        tag: 'Check-in call · greeting · social ties and survival (OR 1.50)',
+        short: 'Send a check-in text or call one person a day, or share a word with a neighbour.',
+        lead: 'A habit of asking after one person — family, friend, colleague or neighbour — or having a short chat each day. Even a brief contact reminds you that someone remembers you, which gives real support to emotional health.',
+        principle: 'Social connection is thought to support both emotional and physical health by easing loneliness and isolation and softening the stress response. The WHO launched a Commission on Social Connection in 2023, treating loneliness as a public health issue. Contact tends to shrink after retirement or when children become independent, so it needs to be kept up on purpose.',
+        how: [
+          'Send a how-are-you text or make a short call to one person a day.',
+          'Greet a neighbour, shopkeeper or security guard first when you go out and share a few words.',
+          'Once a week, meet a friend or join a club or community centre programme.',
+          'If conversation feels like a lot, share just one thing you did today and one question about them.'
+        ],
+        cost: 'Free or a little transport cost — one call or text is enough.',
+        evidence: 'A meta-analysis of 148 studies (308,849 people; Holt-Lunstad et al., PLoS Medicine 2010) found that people with stronger social relationships had a 50% higher likelihood of survival (OR 1.50). The WHO launched its Commission on Social Connection in 2023 and treats social isolation and loneliness as a priority public health issue. Most evidence is observational, so causality is not settled, and the quality of trusting relationships matters more than the number of contacts.',
+        caution: [
+          'If a relationship lacks respect or feels uncomfortable, do not widen your circle for its own sake — build the one or two connections that feel safe first.',
+          'If long loneliness or isolation deepens depression or anxiety, or brings thoughts of self-harm, do not bear it alone; contact a psychiatrist or counselling centre (Suicide Prevention Counselling Line 109).',
+          'If a relationship pressures you for time or money, it is okay to say no. Boundaries are part of healthy connection.'
+        ]
+      }
+    },
+    {
+      id: 'mind_compassion', cat: 'mind',
+      ko: {
+        name: '자기 연민 (스스로에게 다정하게 말하기)',
+        badge: '무료',
+        tag: '자기 연민 · 자책·완벽주의 완화',
+        short: '실수한 나에게 친한 친구에게 하듯 다정한 말을 걸어요.',
+        lead: '실수하거나 못한 날, 자신을 몰아세우는 대신 친한 친구에게 말하듯 다정하게 말을 거는 습관이에요. 자책과 완벽주의를 누그러뜨리는 데 도움이 됩니다.',
+        principle: '자기 연민은 나약함을 용서하는 것이 아니라 힘든 순간에 스스로에게 관심과 이해를 보내는 태도예요. 자기 연민 개입은 자책·반추를 줄이고 스트레스 반응을 조절하는 쪽으로 작용한다고 연구돼요.',
+        how: [
+          '실수했을 때 누구나 실수한다, 지금 나에게 필요한 건 무엇일까를 스스로에게 물어요.',
+          '친한 친구가 같은 일을 겪었다면 해 줄 말을 나에게 그대로 해요.',
+          '한 손을 가슴에 얹고 괜찮아, 힘들었지라고 세 번 천천히 말해요.',
+          '하루 한 줄 오늘 나는 이것만으로도 수고했어 같은 다정한 문장을 적어요.'
+        ],
+        cost: '무료. 하루 1~2분이면 돼요.',
+        evidence: '27개 무작위 대조시험 메타분석(Ferrari et al., Mindfulness 2019)에서 자기 연민 개입은 자기 연민(g=0.75), 스트레스(0.67), 우울(0.66), 자기비판(0.56), 불안(0.57) 척도를 유의하게 개선했어요. 21개 RCT 메타분석(Kirby et al., Behavior Therapy 2017)에서도 우울·불안·심리적 고통이 줄었어요. 다만 대상과 중재 방식이 다양하고 소규모 연구가 많아 치료를 대신하지 않는 보조 습관으로 보아야 해요.',
+        caution: [
+          '자기 연민이 아무것도 안 해도 된다는 회피가 되지 않도록, 다정한 말 뒤에 작은 행동 한 가지를 곁들여요.',
+          '과거의 상처·학대 경험이 떠올라 힘들어지면 혼자 하지 말고 상담 전문가와 함께하세요.',
+          '우울·불안이 2주 이상 이어지거나 자해·자살 생각이 들면 즉시 정신건강의학과·상담센터에 연락하세요(자살예방상담전화 109).'
+        ]
+      },
+      en: {
+        name: 'Self-compassion (speak to yourself kindly)',
+        badge: 'Free',
+        tag: 'Self-compassion · eases self-blame & perfectionism',
+        short: 'When you slip up, speak to yourself as you would to a close friend.',
+        lead: 'On days you slip up or fall short, instead of driving yourself, speak to yourself kindly as you would to a close friend. It helps soften self-blame and perfectionism.',
+        principle: 'Self-compassion is not excusing weakness — it is offering yourself care and understanding in a hard moment. Self-compassion interventions are thought to work by reducing self-criticism and rumination and settling the stress response.',
+        how: [
+          'When you slip up, ask yourself: anyone can slip; what do I need right now?',
+          'Say to yourself the words you would say to a close friend in the same situation.',
+          'Rest one hand on your chest and slowly say it is okay, that was hard three times.',
+          'Write one kind line a day, such as just doing this today was enough.'
+        ],
+        cost: 'Free — 1–2 minutes a day.',
+        evidence: 'A meta-analysis of 27 randomised controlled trials (Ferrari et al., Mindfulness 2019) found self-compassion interventions significantly improved self-compassion (g = 0.75), stress (0.67), depression (0.66), self-criticism (0.56) and anxiety (0.57). A meta-analysis of 21 RCTs (Kirby et al., Behavior Therapy 2017) also found lower depression, anxiety and psychological distress. Participants and programmes varied and many studies were small, so it is a supportive habit, not a treatment.',
+        caution: [
+          'To keep self-compassion from becoming avoidance, pair the kind words with one small action.',
+          'If past wounds or abuse surface and feel overwhelming, do not do this alone — work with a counsellor.',
+          'If depression or anxiety lasts more than 2 weeks, or thoughts of self-harm arise, contact a psychiatrist or counselling centre at once (Suicide Prevention Counselling Line 109).'
+        ]
+      }
+    },
+    {
+      id: 'mind_meditation', cat: 'mind',
+      ko: {
+        name: '자애·호흡 명상 (5분 조용히 앉기)',
+        badge: '무료',
+        tag: '5분 앉기·자애·호흡 명상 · 우울 증상 완화 보조',
+        short: '5분 조용히 앉아 호흡을 세거나 나와 다른 사람에게 다정한 마음을 보내요.',
+        lead: '5분 정도 조용히 앉아 호흡에 주의를 두거나 나와 다른 사람에게 편안하길 바라는 자애 명상을 하는 습관이에요. 생각이 떠오르면 호흡으로 돌아오면 됩니다.',
+        principle: '명상·마음챙김·자애 명상은 주의를 현재의 호흡·감각에 두고 생각을 관찰하며 거리를 두는 훈련이에요. 스트레스 반응과 반추를 줄이는 쪽으로 작용해 우울·불안 증상 완화를 돕는다고 연구돼요. 짧게 자주 하는 편이 오래 유지됩니다.',
+        how: [
+          '의자에 편하게 앉아 어깨 힘을 빼고 5분 타이머를 맞춰요.',
+          '코로 들이쉬고 길게 내쉬며 하나, 둘… 하고 호흡을 세거나 나와 가족이 편안하길 같은 문장을 조용히 떠올려요.',
+          '생각이 떠오르면 판단하지 말고 생각이 왔네 하고 호흡으로 돌아와요.',
+          '처음에는 2~3분, 익숙해지면 5~10분으로 늘리고 하루 중 같은 시간에 해요.'
+        ],
+        cost: '무료. 의자와 5분이면 되고 앱·도구가 없어도 돼요.',
+        evidence: '35개 무작위 대조시험 메타분석(Alkan et al., Psychiatry Research 2025)에서 마음챙김 기반 개입(MBCT·ACT·DBT 등)이 여러 정신질환의 우울 증상을 능동 대조군보다 유의하게 줄였어요(효과 크기 중간~큼, 이질성 높음). 45개 RCT 메타분석(Linardon et al., Clin Psychol Rev 2024)에서도 마음챙김 앱의 우울(g=0.24)·불안(g=0.28) 증상 완화가 소폭 확인됐어요. 다만 임상군·일반인 대상이 섞여 있고 장기 추적 연구가 적어 치료를 대신하지 않는 보조 습관이에요.',
+        caution: [
+          '명상 중 어지럼·숨 가쁨·불안이 심해지면 즉시 멈추고 평소 호흡으로 돌아오세요.',
+          '트라우마·해리 경험이 있으면 눈을 뜨고 안내된 호흡만 짧게 하거나 전문가와 상의하세요.',
+          '우울·불안이 오래가거나 일상생활이 힘들면 명상만으로 버티지 말고 정신건강의학과·상담센터 진료를 받으세요(자살예방상담전화 109).'
+        ]
+      },
+      en: {
+        name: 'Loving-kindness & breathing meditation (5 quiet minutes)',
+        badge: 'Free',
+        tag: '5 minutes sitting · loving-kindness · breath · depression support',
+        short: 'Sit quietly for 5 minutes counting breaths, or send kind wishes to yourself and others.',
+        lead: 'A habit of sitting quietly for about 5 minutes, resting attention on the breath, or practising loving-kindness — wishing yourself and others ease. When thoughts wander, simply return to the breath.',
+        principle: 'Meditation, mindfulness and loving-kindness training practise resting attention on the breath or senses and observing thoughts with some distance. They are thought to work by reducing the stress response and rumination and helping ease depressive and anxious symptoms. Short and frequent works better than long and rare.',
+        how: [
+          'Sit comfortably in a chair, let your shoulders drop and set a 5-minute timer.',
+          'Breathe in through the nose and out long, counting breaths one, two…, or quietly repeat a phrase such as may I and my family be at ease.',
+          'When a thought arises, do not judge it — note that a thought came and return to the breath.',
+          'Start with 2–3 minutes and build to 5–10, at the same time each day.'
+        ],
+        cost: 'Free — a chair and 5 minutes, no app or equipment needed.',
+        evidence: 'A meta-analysis of 35 randomised controlled trials (Alkan et al., Psychiatry Research 2025) found mindfulness-based interventions (MBCT, ACT, DBT and others) reduced depressive symptoms across mental disorders more than active controls (medium-to-large effects, high heterogeneity). A meta-analysis of 45 RCTs (Linardon et al., Clin Psychol Rev 2024) found small improvements in depression (g = 0.24) and anxiety (g = 0.28) from mindfulness apps. Clinical and general samples are mixed and long-term follow-up is limited, so it is a supportive habit, not a treatment.',
+        caution: [
+          'Stop at once and return to normal breathing if meditation brings dizziness, breathlessness or strong anxiety.',
+          'With trauma or dissociation, keep your eyes open and do only brief guided breathing, or check with a professional.',
+          'If depression or anxiety continues or daily life is hard, do not rely on meditation alone; see a psychiatrist or counselling centre (Suicide Prevention Counselling Line 109).'
+        ]
+      }
+    },
+    {
+      id: 'mind_music', cat: 'mind',
+      ko: {
+        name: '웃음·음악·자연 소리 감상',
+        badge: '무료',
+        tag: '웃음·음악·자연 소리 · 스트레스 반응 완화 보조',
+        short: '좋아하는 노래를 10분 듣거나 웃긴 영상·자연 소리로 기분을 환기해요.',
+        lead: '좋아하는 음악을 10분쯤 듣거나 웃음이 나는 영상·자연 소리(빗소리·물소리)를 들으며 기분을 환기하는 습관이에요. 즉각적인 기분 전환과 이완을 돕는 가벼운 방법입니다.',
+        principle: '음악·웃음·자연 소리 같은 즐거운 감각 자극은 주의를 기분 좋은 쪽으로 돌리고 각성 수준을 낮춰 스트레스 반응을 완화하는 쪽으로 작용해요. 질병을 예방·치료한다는 뜻은 아니고 하루의 기분을 돌보는 보조 습관이에요.',
+        how: [
+          '기분이 가라앉을 때 좋아하는 노래를 10분쯤 들으며 호흡을 천천히 해요.',
+          '하루 한 번 웃음이 나는 영상·코미디·지인과의 유쾌한 대화를 즐겨요.',
+          '잠들기 전에는 가사 적고 잔잔한 음악이나 빗소리·물소리를 작게 틀어요.',
+          '소리가 부담되거나 조용해야 할 때는 자연 사진·영상으로 눈으로만 즐겨요.'
+        ],
+        cost: '무료. 휴대폰·TV·라디오로 충분하고 이어폰이 있으면 더 좋아요.',
+        evidence: '104개 무작위 대조시험(9,617명)을 분석한 두 메타분석(de Witte et al., Health Psychology Review 2020)에서 음악 중재는 생리적 스트레스(d=0.38)와 심리적 스트레스(d=0.55)를 모두 유의하게 낮췄어요. 자연 소리·웃음은 단기 기분 전환에 쓰이는 방법이지만 특정 질병 예방·치료 효과를 입증한 근거는 부족해요. 이완에 도움이 되는 취향의 음악을 고르는 것이 중요해요.',
+        caution: [
+          '잠들기 전 큰 소리·신나는 음악·각성 콘텐츠는 오히려 잠을 방해하니 잔잔한 것으로 골라요.',
+          '이어폰을 오래 큰 음량으로 듣지 말고(볼륨 60% 이하, 60분 이하), 귀가 먹먹하거나 이명이 생기면 사용을 줄이세요.',
+          '기분이 오래 가라앉거나 우울·불안이 일상생활을 방해하면 음악·웃음만으로 버티지 말고 정신건강의학과·상담센터의 도움을 받으세요(자살예방상담전화 109).'
+        ]
+      },
+      en: {
+        name: 'Laughter, music & nature sounds',
+        badge: 'Free',
+        tag: 'Laughter · music · nature sounds · stress relief support',
+        short: 'Listen to a favourite song for 10 minutes, or lift your mood with something funny or nature sounds.',
+        lead: 'A habit of listening to music you love for about 10 minutes, or lifting your mood with something funny or with nature sounds (rain, water). It is a light way to shift mood and ease tension right away.',
+        principle: 'Pleasant sensory input such as music, laughter and nature sounds is thought to work by steering attention toward good feelings and lowering arousal, easing the stress response. It is not a way to prevent or treat disease — it is a supportive habit for everyday mood.',
+        how: [
+          'When your mood dips, listen to a favourite song for about 10 minutes and slow your breathing.',
+          'Once a day, enjoy something funny — a video, comedy or a cheerful chat with a friend.',
+          'Before bed, play quiet, lyric-light music or rain or water sounds at low volume.',
+          'When sound is a burden or quiet is needed, enjoy nature photos or videos with your eyes instead.'
+        ],
+        cost: 'Free — a phone, TV or radio is enough; headphones are a bonus.',
+        evidence: 'Two meta-analyses of 104 randomised controlled trials (9,617 people; de Witte et al., Health Psychology Review 2020) found music interventions significantly reduced both physiological stress (d = 0.38) and psychological stress (d = 0.55). Nature sounds and laughter are used for short-term mood relief, but evidence that they prevent or treat specific diseases is lacking. Choosing music you find calming matters.',
+        caution: [
+          'Loud or upbeat music and arousing content before bed can disturb sleep — choose something calm.',
+          'Do not listen through earphones at high volume for long (under 60% volume and under 60 minutes); cut back if ears feel full or ringing starts.',
+          'If low mood persists or depression or anxiety interferes with daily life, do not rely on music or laughter alone; seek help from a psychiatrist or counselling centre (Suicide Prevention Counselling Line 109).'
+        ]
+      }
+    },
   ]
 };
 
@@ -2872,7 +3610,7 @@ const SUNG = {
   }
 };
 
-/* ---------- v1.5: 건강 실천 체크리스트 항목 (특집 2종 + 건강법 25종 = 27종) ---------- */
+/* ---------- v1.5: 건강 실천 체크리스트 항목 (특집 2종 + 건강법 41종 = 43종) ---------- */
 const CK_ITEMS = {};
 CK_ITEMS['vitc'] = { id: 'vitc', kind: 'vitc', ko: '비타민 C 메가도스', en: 'Vitamin C megadose' };
 CK_ITEMS['sung'] = { id: 'sung', kind: 'sung', ko: '화타식 숭늉', en: 'Hwata-style sungnyung' };
@@ -3643,8 +4381,8 @@ function ckDow(s) {
 function ckMinDate() { return ckAddDays(ckTodayStr(), -(CK_RETENTION_DAYS - 1)); }
 function ckInWindow(date) { const today = ckTodayStr(); return ckIsDateStr(date) && date >= ckMinDate() && date <= today; }
 function ckValidIds() { return state.checklist.filter(function (id) { return !!CK_ITEMS[id]; }); }
-/* ---------- v1.9: 3그룹 정렬(식사·음료 → 움직임·호흡 → 수면·생활) — 저장값은 그대로, 렌더링 순서만 정렬 ---------- */
-const CK_CAT_ORDER = ['diet', 'move', 'sleep'];
+/* ---------- v1.9: 5그룹 정렬(식사·음료 → 움직임·호흡 → 수면·생활 → 피할 것 → 마음·정서) — 저장값은 그대로, 렌더링 순서만 정렬 ---------- */
+const CK_CAT_ORDER = ['diet', 'move', 'sleep', 'avoid', 'mind'];
 const CK_CAT_FIXED = { vitc: 'diet', sung: 'diet' };
 function ckCatOf(id) {
   if (CK_CAT_FIXED[id]) return CK_CAT_FIXED[id];
@@ -4209,13 +4947,16 @@ function renderTrends() {
   const ltr = L(TRENDS);
   const cat = state.trendCat || 'all';
   const editing = !!state.trendsEdit;
+  const catCounts = {};
+  TRENDS.items.forEach(function (it) { catCounts[it.cat] = (catCounts[it.cat] || 0) + 1; });
   const chips = TRENDS.cats.map(function (c) {
-    return '<button type="button" class="chip" data-action="set-trend-cat" data-cat="' + c.id + '" aria-pressed="' + (c.id === cat ? 'true' : 'false') + '">' + esc(c[state.lang] || c.ko) + '</button>';
+    const n = c.id === 'all' ? TRENDS.items.length + 2 : (catCounts[c.id] || 0);
+    return '<button type="button" class="chip" data-action="set-trend-cat" data-cat="' + c.id + '" aria-pressed="' + (c.id === cat ? 'true' : 'false') + '">' + esc((c[state.lang] || c.ko) + ' ' + n) + '</button>';
   }).join('');
   const visible = trendsOrderedItems().filter(function (it) { return cat === 'all' || it.cat === cat; });
   let count = 0;
   let cards = '';
-  if (cat === 'all' || cat === 'diet') {
+  if (cat === 'all') {
     cards += vitcCard({ action: 'open-vitc' }) + sungCard({ action: 'open-sung' });
     count += 2;
   }
@@ -5233,7 +5974,7 @@ document.addEventListener('click', function (e) {
     if (action === 'food-move') { moveFood(el.dataset.id, parseInt(el.dataset.dir, 10)); return; }
     if (action === 'set-trend-cat') {
       const tc = el.dataset.cat;
-      if (tc === 'all' || tc === 'diet' || tc === 'move' || tc === 'sleep') {
+      if (TRENDS.cats.some(function (c) { return c.id === tc; })) {
         state.trendCat = tc;
         renderCurrent({ focusSelector: '[data-action="set-trend-cat"][data-cat="' + tc + '"]' });
       }
