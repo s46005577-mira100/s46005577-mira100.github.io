@@ -234,7 +234,7 @@ html[data-theme="dark"] .icon-moon { display: none; }
 /* ============ Hero ============ */
 .hero {
   max-width: var(--maxw); margin-inline: auto;
-  padding: clamp(36px, 6vw, 82px) var(--pad) clamp(40px, 6.4vw, 84px);
+  padding: clamp(30px, 3.6vw, 56px) var(--pad) clamp(34px, 4vw, 60px);
   display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
   gap: clamp(28px, 4.6vw, 60px); align-items: center;
 }
@@ -249,7 +249,7 @@ html[data-theme="dark"] .icon-moon { display: none; }
 .hero-copy > *:nth-child(7) { animation-delay: .42s; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
-.tri-rule { display: flex; gap: 5px; margin-bottom: 18px; }
+.tri-rule { display: flex; gap: 5px; margin-bottom: 12px; }
 .tri-rule span { width: 26px; height: 3px; border-radius: 2px; transform-origin: left; animation: barGrow .7s var(--ease) .2s backwards; }
 .tri-rule span:nth-child(1) { background: var(--c3); }
 .tri-rule span:nth-child(2) { background: var(--c6); animation-delay: .3s; }
@@ -257,7 +257,7 @@ html[data-theme="dark"] .icon-moon { display: none; }
 @keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .hero .eyebrow {
-  margin: 0 0 16px; font-size: 11.5px; font-weight: 700; letter-spacing: .25em;
+  margin: 0 0 10px; font-size: 11.5px; font-weight: 700; letter-spacing: .25em;
   text-transform: uppercase; color: var(--gold);
 }
 .hero h1 {
@@ -265,23 +265,11 @@ html[data-theme="dark"] .icon-moon { display: none; }
   font-size: clamp(2.55rem, 5.8vw, 4.7rem); line-height: 1.12; letter-spacing: -0.022em;
 }
 .hero .lede {
-  margin: 24px 0 0; max-width: 35em; white-space: pre-line;
+  margin: 18px 0 0; max-width: 35em; white-space: pre-line;
   font-size: clamp(1rem, 1.45vw, 1.13rem); line-height: 1.82; color: var(--muted);
 }
-.hero-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 30px; }
+.hero-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 24px; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.hero-try { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: stretch; gap: 8px; margin-top: 14px; }
-.hero-try-label { grid-column: 1 / -1; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--muted); }
-.hero-try-link {
-  display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 40px; padding: 7px 8px; white-space: nowrap;
-  border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
-  font-size: 13px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none;
-  transition: transform .2s ease, border-color .2s ease, color .2s ease, background-color .2s ease;
-}
-.hero-try-link:hover, .hero-try-link:focus-visible { transform: translateY(-2px); border-color: var(--accent, var(--ink)); color: var(--accent, var(--ink)); background: var(--surface); }
-.hero-try-link .arrow { font-size: 12px; color: var(--accent, var(--ink)); }
-html[lang="en"] .hero-try-link { font-size: 12px; padding: 7px 8px; letter-spacing: -0.02em; }
-.hero-try-link { grid-column: span 2; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 48px; padding: 12px 24px; border-radius: 999px;
@@ -715,38 +703,22 @@ html[data-theme="dark"] .vision-banner { --vision-gold: #E8C98C; }
 .principle h3 { margin: 10px 0 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.3; letter-spacing: -0.01em; }
 .principle p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.78; color: var(--muted); }
 
-/* ---- Roadmap ---- */
-.roadmap { margin-top: clamp(40px, 6vw, 72px); }
-.roadmap-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 32px; margin-bottom: 20px; }
-.roadmap-head h3 { margin: 8px 0 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -0.015em; line-height: 1.25; }
-.roadmap-head p { margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--muted); max-width: 44em; }
-.roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
-.roadmap-col {
-  display: flex; flex-direction: column; gap: 8px; min-width: 0;
-  padding: 20px 18px 16px; border-radius: var(--r-md);
-  background: var(--surface); border: 1px solid var(--line);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .3) inset;
+/* ---- Status strip (one-line app status banner) ---- */
+.status-strip {
+  margin-top: clamp(30px, 4.4vw, 54px);
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 20px; border-radius: var(--r-md);
+  background: linear-gradient(120deg, var(--surface) 0%, var(--surface-2) 100%);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 14px; font-weight: 600; line-height: 1.6; letter-spacing: -0.01em;
 }
-.roadmap-stage { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: var(--gold); line-height: 1.4; }
-.roadmap-stage i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--gold)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot, var(--gold)) 18%, transparent); flex-shrink: 0; }
-.roadmap-desc { margin: 0 0 4px; font-size: 13px; line-height: 1.55; color: var(--muted); }
-.roadmap-items { display: flex; flex-direction: column; gap: 4px; }
-.roadmap-col[data-stage="web"] .roadmap-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 6px 8px; }
-@media (min-width: 760px) { .roadmap-col[data-stage="web"] .roadmap-items { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.roadmap-go { margin-left: auto; display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 700; color: var(--accent, var(--gold)); white-space: nowrap; }
-.roadmap-item .roadmap-go .arrow { margin-left: 0; color: var(--accent, var(--gold)); }
-.roadmap-item:hover .roadmap-go .arrow { transform: translate(2px, -2px); color: var(--accent, var(--gold)); }
-.roadmap-item {
-  display: flex; align-items: center; gap: 11px; width: 100%;
-  padding: 8px 9px 8px 7px; border-radius: 14px; border: 1px solid transparent;
-  background: transparent; cursor: pointer; text-align: left; font: inherit; color: var(--ink); text-decoration: none;
-  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+.status-strip i {
+  width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto;
+  background: #1F9D6B; box-shadow: 0 0 0 4px color-mix(in srgb, #1F9D6B 16%, transparent);
 }
-.roadmap-item:hover { background: var(--surface-2); border-color: var(--line); transform: translateX(2px); }
-.roadmap-item img { width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0; box-shadow: 0 8px 16px -10px rgba(15, 18, 25, .5), 0 0 0 1px var(--line); }
-.roadmap-item strong { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; min-width: 0; }
-.roadmap-item .arrow { margin-left: auto; color: var(--muted); transition: transform .2s ease, color .2s ease; }
-.roadmap-item:hover .arrow { transform: translateX(3px); color: var(--ink); }
+html[data-theme="dark"] .status-strip i { background: #5FD3A6; box-shadow: 0 0 0 4px color-mix(in srgb, #5FD3A6 18%, transparent); }
+.status-strip p { margin: 0; min-width: 0; }
 
 /* ---- FAQ ---- */
 .faq-wrap { max-width: 860px; }
@@ -1002,10 +974,8 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
   body { font-size: 17.5px; font-weight: 460; line-height: 1.72; letter-spacing: -0.002em; }
   .site-nav a { font-size: 15.5px; font-weight: 600; }
   .brand-text small { font-size: 11.5px; font-weight: 500; }
-  .hero .eyebrow, .kicker, .card-num, .d-eyebrow, .d-block-title, .footer-label, .roadmap-stage { font-weight: 700; }
+  .hero .eyebrow, .kicker, .card-num, .d-eyebrow, .d-block-title, .footer-label { font-weight: 700; }
   .hero .lede { font-size: 1.2rem; line-height: 1.78; font-weight: 500; }
-  .hero-try-label { font-size: 13px; }
-  .hero-try-link { font-size: 14px; font-weight: 700; }
   .metric-label { font-size: 13.5px; font-weight: 600; }
   .stage-name { font-size: 14.5px; font-weight: 600; }
   .sp-name { font-size: 1.42rem; }
@@ -1028,9 +998,7 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
   .keeper-note-sign { font-size: 1.14rem; }
   .pull-quote .note { font-size: 15px; }
   .principle p { font-size: 15.5px; line-height: 1.74; font-weight: 500; }
-  .roadmap-head p, .roadmap-desc { font-size: 15px; }
-  .roadmap-item strong { font-size: 16px; }
-  .roadmap-go { font-size: 12.5px; }
+  .status-strip { font-size: 15px; padding: 15px 22px; }
   .faq-a p { font-size: 16.5px; line-height: 1.82; font-weight: 500; }
   .footer-brand p, #privacyLinks a { font-size: 14.5px; }
   .footer-bottom { font-size: 13.5px; }
@@ -1042,10 +1010,9 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
   .copy-value { font-size: 13.5px; }
 }
 
-/* ============ Hero 4-column (PC 1024px+): stage icons 4+3 · try links 4+3 ============ */
+/* ============ Hero 4-column (PC 1024px+): stage icons 4+3 ============ */
 @media (min-width: 1024px) {
-  .hero-try { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px 6px; }
-  .hero-try-link { padding-inline: 6px; }
+  html[lang="en"] .hero { padding-top: 20px; padding-bottom: 24px; }
   .hero-stage { align-self: start; padding: clamp(20px, 2vw, 26px); gap: 14px; }
   .stage-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 16px 6px; }
   .stage-app { gap: 8px; padding: 4px 2px; }
@@ -1068,7 +1035,8 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
 }
 @media (min-width: 1024px) and (max-height: 700px) {
   .hero { padding-top: 14px; padding-bottom: 32px; }
-  .hero-cta-row { margin-top: 26px; }
+  html[lang="en"] .hero { padding-top: 12px; padding-bottom: 16px; }
+  .hero-cta-row { margin-top: 22px; }
 }
 
 /* ============ Responsive ============ */
@@ -1084,7 +1052,6 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
   .routine-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 24px; }
   .routine-tab { border-radius: 18px; font-size: 13.5px; }
   .routine-panel { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .roadmap-grid { grid-template-columns: minmax(0, 1fr); }
   .contact-card { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
@@ -1098,8 +1065,8 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
   .lang-btn { padding: 0 11px; }
   .hero-cta-row > .hero-actions { flex: 1 1 100%; }
   .hero-actions .btn { flex: 1 1 auto; text-align: center; }
-  .hero-try { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-try-link { grid-column: auto; font-size: 12.5px; padding: 7px 6px; }
+  .status-strip { align-items: flex-start; padding: 13px 16px; border-radius: var(--r-sm); font-size: 13.5px; }
+  .status-strip i { margin-top: 8px; }
   .combo-card { flex-wrap: wrap; row-gap: 7px; padding: 13px 14px; }
   .combo-body { flex: 1 1 calc(100% - 66px); }
   .combo-go { width: 100%; padding-left: 66px; justify-content: flex-start; }
@@ -1234,7 +1201,6 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
           </li>
         </ul>
       </div>
-      <div class="hero-try" id="heroTry" role="group" aria-label="웹에서 바로 체험" data-i18n-aria="heroTryAria"></div>
     </div>
 
     <div class="hero-stage" id="stage" aria-label="365 시리즈 앱 미리보기" data-i18n-aria="stageLabel">
@@ -1303,8 +1269,7 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
 
       <div class="story">
         <div class="story-body reveal">
-          <p data-i18n="storyP1">365 시리즈는 거창한 변화가 아니라, 매일 손이 가는 작은 루틴에서 시작했습니다. 오늘의 습관에 체크 한 번, 3분의 눈 휴식, 1분의 두뇌 챌린지, 1분의 낭독. 그런 작은 일들이 하루의 질서를 만든다고 믿었습니다.</p>
-          <p data-i18n="storyP2">30년 현장을 지킨 실무 기획의 시선으로, 화려한 기능을 덜어 내고 꼭 필요한 것만 남겼습니다. 계정도 서버도 광고도 없이 모든 기록은 사용자의 기기 안에만 머뭅니다. 일곱 개의 앱은 각자 하나의 목적에 집중하며, 같은 원칙 위에 서 있습니다.</p>
+          <p data-i18n="storyP">365 시리즈는 매일 손이 가는 작은 루틴에서 시작했습니다. 오늘의 습관에 체크 한 번, 3분의 눈 휴식, 1분의 두뇌 챌린지, 1분의 낭독 — 화려한 기능을 덜어 내고 꼭 필요한 것만 남겼습니다.</p>
         </div>
         <figure class="pull-quote reveal" style="--rd:.12s">
           <blockquote data-i18n="pullQuote">좋은 도구는 조용합니다. 매일 쓰게 될 뿐입니다.</blockquote>
@@ -1331,15 +1296,9 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
         <div class="principles" id="principles"></div>
       </div>
 
-      <div class="roadmap">
-        <div class="roadmap-head reveal">
-          <div>
-            <span class="kicker" data-i18n="roadmapKicker">RELEASE ROADMAP</span>
-            <h3 data-i18n="roadmapTitle">일곱 앱의 지금</h3>
-          </div>
-          <p data-i18n="roadmapDesc">일곱 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다. 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트도 함께 진행 중입니다.</p>
-        </div>
-        <div class="roadmap-grid" id="roadmap"></div>
+      <div class="status-strip reveal" role="note">
+        <i aria-hidden="true"></i>
+        <p data-i18n="statusStrip">일곱 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다 · 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트 진행 중</p>
       </div>
     </div>
   </section>
@@ -1416,7 +1375,7 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 365 Series · Mira100</span>
+      <span>© 2026–2027 365 Series · Mira100</span>
       <span data-i18n="footerNote">광고·추적 없음 · 오프라인 동작</span>
     </div>
   </div>
@@ -1631,7 +1590,7 @@ const ROUTINES = [
       { id: 'fortune', reason: { ko: '만세력 사주·작명·택일·관상·손금·MBTI·주역 64괘를 웹에서 바로 체험해요.', en: 'Saju, name reading, auspicious dates, face and palm, MBTI and I Ching 64 hexagrams — try on the web.' } },
       { id: 'jaksim', reason: { ko: '주간 성적표를 보며 화분과 훈장을 돌아봐요.', en: 'Review your weekly scorecard, growing plant and medals.' } },
       { id: 'work', reason: { ko: '경조사 매뉴얼과 경조사비 장부로 특별한 날을 차분히 준비해요.', en: 'Prepare for special days with etiquette manuals and a gift ledger.' } },
-      { id: 'health365', reason: { ko: '장 보기 전에 식재료 36종 도감과 나의 주의 필터로 오늘의 식탁을 살펴봐요.', en: 'Before the shop, look over the 36-ingredient guide and your caution filter for today’s table.' } }
+      { id: 'health365', reason: { ko: '장 보기 전에 식재료 36종 도감과 나의 주의 필터로 오늘의 건강을 살펴봐요.', en: 'Before the shop, look over the 36-ingredient guide and your caution filter for today’s wellness.' } }
     ]
   }
 ];
@@ -1659,15 +1618,6 @@ const FAQ = [
   }
 ];
 
-const ROADMAP = [
-  { stage: 'web', ids: ['jaksim', 'eyecare', 'brain', 'fortune', 'work', 'speech365', 'health365'] }
-];
-const STAGE_META = {
-  testing: { key: 'statusTesting', descKey: 'rdTestingDesc', color: '#D79A2B' },
-  web: { key: 'statusWeb', descKey: 'rdWebDesc', color: '#1F9D6B' },
-  preparing: { key: 'statusPreparing', descKey: 'rdPreparingDesc', color: '#7C8896' }
-};
-
 const CONTACT = { email: 's46005577@gmail.com', link: 'https://mira365.kr' };
 
 const I18N = {
@@ -1681,7 +1631,6 @@ const I18N = {
     heroTitle: '매일의 365,<br>일곱 가지 방식.',
     heroLede: '습관, 눈 건강, 두뇌, 운세, 직장 예절, 스피치, 그리고 일상 건강.\n30년 현장을 지킨 실무 기획의 시선으로, 매일 조금씩 더 나은 하루를 만드는 일곱 개의 앱을 한곳에 모았습니다.',
     heroCta: '일곱 앱 둘러보기',
-    heroTryLabel: '설치 없이 웹에서 바로 체험', heroTryAria: '웹에서 바로 체험',
     m1: '전용 앱', m2: '기기 내 저장', m3: '광고·추적',
     stageLabel: '365 시리즈 앱 미리보기',
     stageFoot: '아이콘을 눌러 미리보기 · 자세히 보기에서 스크린샷까지',
@@ -1714,8 +1663,7 @@ const I18N = {
     greetingThanks: '감사합니다.',
     greetingSign: 'Mira365 지킴이 Mira100 올림',
     keeperOwlAlt: 'Mira365 도자기 부엉이 지킴이 마스코트',
-    storyP1: '365 시리즈는 거창한 변화가 아니라, 매일 손이 가는 작은 루틴에서 시작했습니다. 오늘의 습관에 체크 한 번, 3분의 눈 휴식, 1분의 두뇌 챌린지, 1분의 낭독. 그런 작은 일들이 하루의 질서를 만든다고 믿었습니다.',
-    storyP2: '30년 현장을 지킨 실무 기획의 시선으로, 화려한 기능을 덜어 내고 꼭 필요한 것만 남겼습니다. 계정도 서버도 광고도 없이 모든 기록은 사용자의 기기 안에만 머뭅니다. 일곱 개의 앱은 각자 하나의 목적에 집중하며, 같은 원칙 위에 서 있습니다.',
+    storyP: '365 시리즈는 매일 손이 가는 작은 루틴에서 시작했습니다. 오늘의 습관에 체크 한 번, 3분의 눈 휴식, 1분의 두뇌 챌린지, 1분의 낭독 — 화려한 기능을 덜어 내고 꼭 필요한 것만 남겼습니다.',
     pullQuote: '좋은 도구는 조용합니다. 매일 쓰게 될 뿐입니다.',
     pullNote: '30년 현장을 지킨 실무 기획의 시선',
     essayKicker: 'MIRA365 ESSAY',
@@ -1729,13 +1677,7 @@ const I18N = {
       { n: '02', title: '광고 없는 오프라인', desc: '인터넷 권한 없이 동작하며, 분석 도구나 광고 SDK를 넣지 않았습니다.' },
       { n: '03', title: '매일의 작은 변화', desc: '하루 1분에서 3분, 부담 없는 분량으로 꾸준함을 쌓을 수 있도록 설계했습니다.' }
     ],
-    roadmapKicker: 'RELEASE ROADMAP',
-    roadmapTitle: '일곱 앱의 지금',
-    roadmapDesc: '일곱 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다. 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트도 함께 진행 중입니다.',
-    rdTestingDesc: '테스터와 함께 완성도를 다듬고 있습니다.',
-    rdWebDesc: '설치 없이 지금 바로 체험할 수 있습니다. 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트도 함께 진행 중입니다.',
-    roadmapTry: '바로 체험', openLiveFor: (n) => `${n} 바로 체험 (새 창)`,
-    rdPreparingDesc: '출시를 앞두고 마지막 손질 중입니다.',
+    statusStrip: '일곱 앱 모두 설치 없이 지금 웹에서 바로 체험할 수 있습니다 · 작심365·아이케어365·두뇌365는 Google Play 비공개 테스트 진행 중',
     faqKicker: 'FAQ',
     faqTitle: '자주 묻는 질문',
     faqLede: '더 궁금한 점은 아래 문의로 편하게 남겨 주세요.',
@@ -1780,7 +1722,6 @@ const I18N = {
     heroTitle: 'Every day,<br>seven ways forward.',
     heroLede: 'Habits, eye care, brain training, fortune, workplace etiquette, speech and everyday wellness.\nSeven focused apps in one place — shaped by thirty years of hands-on planning in the field — to make each day a little better.',
     heroCta: 'Explore the seven apps',
-    heroTryLabel: 'Try them in your browser — no install', heroTryAria: 'Try in your browser',
     m1: 'Dedicated apps', m2: 'Stored on device', m3: 'Ads & tracking',
     stageLabel: 'Preview a 365 Series app',
     stageFoot: 'Click an icon to preview · Screenshots inside View details',
@@ -1813,8 +1754,7 @@ const I18N = {
     greetingThanks: 'Thank you.',
     greetingSign: 'Mira100, Keeper of Mira365',
     keeperOwlAlt: 'Mira365 ceramic owl keeper mascot',
-    storyP1: '365 Series began not with a grand change, but with small routines that fit every day: a tap on today’s habit, three minutes of rest for tired eyes, one minute to wake up your brain, one minute of reading aloud. We believe little things, done daily, bring order to the day.',
-    storyP2: 'Shaped by thirty years of hands-on planning in the field, we took away the flashy and kept only what matters. No account, no server, no ads — every record stays on your own device. Seven apps, each focused on one purpose, standing on the same principles.',
+    storyP: '365 Series began with small routines that fit every day: a tap on today’s habit, three minutes of rest for tired eyes, a one-minute brain challenge and a minute of reading aloud — only what matters, nothing flashy.',
     pullQuote: 'A good tool is quiet. You just find yourself using it every day.',
     pullNote: 'Thirty years of hands-on planning, seen from the field',
     essayKicker: 'MIRA365 ESSAY',
@@ -1828,13 +1768,7 @@ const I18N = {
       { n: '02', title: 'Offline, without ads', desc: 'Works without internet permission, with no analytics or advertising SDKs.' },
       { n: '03', title: 'Small daily change', desc: 'One to three minutes a day — light enough to build a lasting habit.' }
     ],
-    roadmapKicker: 'RELEASE ROADMAP',
-    roadmapTitle: 'Where the seven apps stand',
-    roadmapDesc: 'All seven apps are live right now in your browser — no install needed. Jaksim365, EyeCare365 and Brain365 are also in closed beta on Google Play.',
-    rdTestingDesc: 'Being polished together with testers.',
-    rdWebDesc: 'Try them right now — no install needed. Jaksim365, EyeCare365 and Brain365 are also in closed beta on Google Play.',
-    roadmapTry: 'Try now', openLiveFor: (n) => `Try ${n} (opens in a new tab)`,
-    rdPreparingDesc: 'In final touches before release.',
+    statusStrip: 'All seven apps can be tried right now in your browser — no install needed · Jaksim365, EyeCare365 and Brain365 are in Google Play closed beta',
     faqKicker: 'FAQ',
     faqTitle: 'Frequently asked questions',
     faqLede: 'For anything else, feel free to reach out below.',
@@ -1893,13 +1827,11 @@ const stagePreview = document.getElementById('stagePreview');
 const routineTabs = document.getElementById('routineTabs');
 const routinePanel = document.getElementById('routinePanel');
 const principlesEl = document.getElementById('principles');
-const roadmapEl = document.getElementById('roadmap');
 const faqList = document.getElementById('faqList');
 const privacyLinksEl = document.getElementById('privacyLinks');
 const langBtn = document.getElementById('langBtn');
 const themeBtn = document.getElementById('themeBtn');
 const toast = document.getElementById('toast');
-const heroTryEl = document.getElementById('heroTry');
 
 const t = (key) => I18N[lang][key];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1931,12 +1863,6 @@ function observeReveals() {
 /* =========================================================
    Renderers
    ========================================================= */
-function renderHeroTry() {
-  const liveApps = APPS.filter((a) => a.live);
-  heroTryEl.innerHTML = `<span class="hero-try-label">${esc(t('heroTryLabel'))}</span>` + liveApps.map((a) =>
-    `<a class="hero-try-link" href="${a.live}" target="_blank" rel="noopener" style="--accent:${a.accent}">${esc(a[lang].name)} <span class="arrow" aria-hidden="true">↗</span></a>`).join('');
-}
-
 function renderStage() {
   stageGrid.innerHTML = APPS.map((a) => {
     const name = a[lang].name;
@@ -2064,33 +1990,6 @@ function renderPrinciples() {
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.desc)}</p>
     </div>`).join('');
-}
-
-function renderRoadmap() {
-  roadmapEl.innerHTML = ROADMAP.map((g, gi) => {
-    const meta = STAGE_META[g.stage];
-    const items = g.ids.map((id) => {
-      const a = appById(id);
-      const c = a[lang];
-      if (a.live) {
-        return `<a class="roadmap-item" href="${a.live}" target="_blank" rel="noopener" style="--accent:${a.accent}" aria-label="${esc(t('openLiveFor')(c.name))}">
-          <img src="${a.icon}" alt="" width="40" height="40" loading="lazy" decoding="async">
-          <strong>${esc(c.name)}</strong>
-          <span class="roadmap-go">${esc(t('roadmapTry'))} <span class="arrow" aria-hidden="true">↗</span></span>
-        </a>`;
-      }
-      return `<button class="roadmap-item" type="button" data-detail="${a.id}" aria-haspopup="dialog" aria-label="${esc(t('openApp')(c.name))}">
-        <img src="${a.icon}" alt="" width="40" height="40" loading="lazy" decoding="async">
-        <strong>${esc(c.name)}</strong>
-        <span class="arrow" aria-hidden="true">→</span>
-      </button>`;
-    }).join('');
-    return `<div class="roadmap-col reveal" style="--rd:${(gi * 0.08).toFixed(2)}s" data-stage="${g.stage}">
-      <div class="roadmap-stage" style="--dot:${meta.color}"><i aria-hidden="true"></i>${esc(t(meta.key))}</div>
-      <p class="roadmap-desc">${esc(t(meta.descKey))}</p>
-      <div class="roadmap-items">${items}</div>
-    </div>`;
-  }).join('');
 }
 
 function renderFaq() {
@@ -2237,12 +2136,10 @@ function applyLang() {
   langBtn.setAttribute('aria-label', t('langSwitch'));
   dialogClose.setAttribute('aria-label', t('close'));
 
-  renderHeroTry();
   renderStage();
   renderCards();
   renderRoutine();
   renderPrinciples();
-  renderRoadmap();
   renderFaq();
   renderPrivacyLinks();
   if (dialog.open && dialog.dataset.app) renderModal(dialog.dataset.app);
