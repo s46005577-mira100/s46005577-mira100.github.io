@@ -21,6 +21,7 @@
   --bg:#F7F5EF; --surface:#FFFFFF; --surface-2:#F1EEE5; --surface-3:#E7E1D4;
   --ink:#15231E; --muted:#3D5149; --faint:#4B5E56; --placeholder:#55675F;
   --line:#D9D2C3; --line-strong:#B3A996;
+  --danger-fill:#B3261E; --danger-fill-2:#96170F; --danger-ink:#FFF8F6; --danger-soft:#FBEAE8; --danger-line:#D9A29D; --danger-text:#8C1D18;
   --sage:#2F5D50; --sage-strong:#1F463B; --sage-fill:#2F5D50; --sage-fill-2:#3D6E60;
   --sage-soft:#E7F0EB; --sage-soft-2:#D2E2DA; --sage-ink:#16372D; --on-fill:#F8F6F1;
   --focus:#2F5D50; --focus-ring:rgba(47,93,80,.32);
@@ -41,6 +42,7 @@
   --bg:#111715; --surface:#19221E; --surface-2:#202C27; --surface-3:#293832;
   --ink:#E8ECEA; --muted:#BDCBC5; --faint:#A4B7AF; --placeholder:#A2B4AC;
   --line:#2E3D37; --line-strong:#4B6057;
+  --danger-fill:#C0392F; --danger-fill-2:#B3342B; --danger-ink:#FFF8F6; --danger-soft:#3A1E1B; --danger-line:#7A4640; --danger-text:#FFD9D4;
   --sage:#8FC7B4; --sage-strong:#B8DFD0; --sage-fill:#3D6E60; --sage-fill-2:#457665;
   --sage-soft:#1F302A; --sage-soft-2:#2A4138; --sage-ink:#DCEEE7; --on-fill:#F8F6F1;
   --focus:#9BCFBD; --focus-ring:rgba(155,207,189,.38);
@@ -60,6 +62,7 @@
     --bg:#111715; --surface:#19221E; --surface-2:#202C27; --surface-3:#293832;
     --ink:#E8ECEA; --muted:#BDCBC5; --faint:#A4B7AF; --placeholder:#A2B4AC;
     --line:#2E3D37; --line-strong:#4B6057;
+    --danger-fill:#C0392F; --danger-fill-2:#B3342B; --danger-ink:#FFF8F6; --danger-soft:#3A1E1B; --danger-line:#7A4640; --danger-text:#FFD9D4;
     --sage:#8FC7B4; --sage-strong:#B8DFD0; --sage-fill:#3D6E60; --sage-fill-2:#457665;
     --sage-soft:#1F302A; --sage-soft-2:#2A4138; --sage-ink:#DCEEE7; --on-fill:#F8F6F1;
     --focus:#9BCFBD; --focus-ring:rgba(155,207,189,.38);
@@ -840,6 +843,27 @@ body.tr-dragging{user-select:none;-webkit-user-select:none;}
 .rt-note{margin-top:10px;font-size:13px;line-height:1.55;color:var(--muted);}
 .rt-empty{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;}
 .rt-empty .ck-empty-lead{margin-top:0;}
+/* ---------- v1.10: 실천 기록 초기화 버튼 · 2단 확인 시트 ---------- */
+.rt-foot{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;min-width:0;}
+.rt-foot .rt-note{margin-top:0;flex:1 1 180px;min-width:0;}
+.rt-reset{flex:none;margin-left:auto;min-width:44px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.2;letter-spacing:0;transition:border-color .18s, background-color .18s, color .18s;}
+.rt-reset:hover{border-color:var(--line-strong);background:var(--surface-2);color:var(--ink);}
+.rt-reset:active{background:var(--surface-3);}
+.rt-reset:disabled{color:var(--faint);border-color:var(--line);background:transparent;opacity:.55;cursor:not-allowed;}
+.rs-lead{margin:2px 0 14px;font-size:16px;font-weight:500;line-height:1.65;color:var(--ink);}
+.rs-list{display:flex;flex-direction:column;gap:10px;margin:0 0 4px;}
+.rs-opt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:56px;padding:14px 16px;border-radius:16px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);text-align:left;transition:border-color .18s, background-color .18s;}
+.rs-opt:hover{border-color:var(--sage);background:var(--sage-soft);}
+.rs-opt-title{display:block;font-size:16px;font-weight:700;line-height:1.45;color:var(--ink);overflow-wrap:anywhere;}
+.rs-opt-desc{display:block;margin:0;font-size:13.5px;font-weight:500;line-height:1.55;color:var(--muted);}
+.rs-opt.is-danger{border-color:var(--danger-line);background:var(--danger-soft);}
+.rs-opt.is-danger:hover{border-color:var(--danger-text);background:var(--danger-soft);}
+.rs-opt.is-danger .rs-opt-title{color:var(--danger-text);}
+.rs-confirm{margin:2px 0 12px;padding:14px 16px;border-radius:16px;border:1px solid var(--danger-line);background:var(--danger-soft);font-size:16px;font-weight:700;line-height:1.65;color:var(--danger-text);}
+.rs-note{margin:0;font-size:13.5px;line-height:1.6;color:var(--muted);}
+.btn-danger{background:var(--danger-fill);color:var(--danger-ink);border:1px solid var(--danger-fill);}
+.btn-danger:hover{background:var(--danger-fill-2);border-color:var(--danger-fill-2);}
+.rs-actions .btn{flex:1 1 0;min-width:0;padding:0 12px;white-space:normal;line-height:1.25;}
 
 .m7-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px 20px 12px;min-width:0;}
 .m7-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-bottom:10px;}
@@ -3041,7 +3065,22 @@ const I18N = {
     hwCatBarAria: function (name, done, total, pct) { return name + ' 오늘 ' + done + '/' + total + ' · ' + pct + '%'; },
     hwExpand: function (n) { return '전체 ' + n + '개 펼치기 ▾'; },
     hwCollapse: '접기 ▴',
-    hwDayAria: function (m, d, dow, done, total, pct) { return m + '월 ' + d + '일 (' + dow + ') · ' + done + '/' + total + ' · ' + pct + '%'; }
+    hwDayAria: function (m, d, dow, done, total, pct) { return m + '월 ' + d + '일 (' + dow + ') · ' + done + '/' + total + ' · ' + pct + '%'; },
+    rsBtn: '초기화',
+    rsKicker: '실천 탭 · 오늘의 체크',
+    rsTitle: '실천 기록 초기화',
+    rsLead: '되돌릴 수 없으니 원하시는 범위를 골라 주세요.',
+    rsTodayTitle: '오늘 체크만 비우기',
+    rsTodayDesc: '오늘 날짜의 체크만 해제해요. 담아 둔 실천 목록과 어제 이전 기록은 그대로 남아요.',
+    rsAllTitle: '실천 목록·기록 전체 초기화',
+    rsAllDesc: '담아 둔 실천 목록과 최근 90일 체크 기록을 모두 지워요.',
+    rsConfirmKicker: '한 번 더 확인',
+    rsConfirmLead: function (n) { return '담아 둔 습관 ' + n + '개와 최근 90일 체크 기록이 모두 사라집니다. 정말 초기화할까요?'; },
+    rsConfirmNote: '찜, 장보기 메모, 주의 설정 등 다른 내용은 그대로 남아요.',
+    rsCancel: '취소',
+    rsConfirmBtn: '전체 초기화',
+    rsToastToday: '오늘 체크를 비웠어요.',
+    rsToastAll: '실천 목록과 기록을 초기화했어요.'
   },
   en: {
     pageTitle: 'Wellness365',
@@ -3185,7 +3224,22 @@ const I18N = {
     hwCatBarAria: function (name, done, total, pct) { return name + ' today ' + done + '/' + total + ' · ' + pct + '%'; },
     hwExpand: function (n) { return 'Show all ' + n + ' ▾'; },
     hwCollapse: 'Collapse ▴',
-    hwDayAria: function (m, d, dow, done, total, pct) { return dow + ' ' + m + '/' + d + ' · ' + done + '/' + total + ' · ' + pct + '%'; }
+    hwDayAria: function (m, d, dow, done, total, pct) { return dow + ' ' + m + '/' + d + ' · ' + done + '/' + total + ' · ' + pct + '%'; },
+    rsBtn: 'Reset',
+    rsKicker: "Routine · Today's checks",
+    rsTitle: 'Reset routine data',
+    rsLead: "This can't be undone, so choose how much you'd like to reset.",
+    rsTodayTitle: 'Clear today’s checks only',
+    rsTodayDesc: "Unchecks only today's items. Your saved practices and earlier records stay.",
+    rsAllTitle: 'Reset all practices & history',
+    rsAllDesc: 'Removes every saved practice and all check records from the last 90 days.',
+    rsConfirmKicker: 'One more check',
+    rsConfirmLead: function (n) { return 'All ' + n + ' saved practice' + (n === 1 ? '' : 's') + ' and the last 90 days of check history will be gone. Reset everything?'; },
+    rsConfirmNote: 'Favorites, shopping notes, caution settings and other data stay as they are.',
+    rsCancel: 'Cancel',
+    rsConfirmBtn: 'Reset everything',
+    rsToastToday: "Cleared today's checks.",
+    rsToastAll: 'Cleared your practices and history.'
   }
 };
 
@@ -3219,7 +3273,8 @@ const state = {
   backToSasang: false,
   checklist: [],
   checklistLog: {},
-  hwExpanded: false
+  hwExpanded: false,
+  resetStep: 1
 };
 
 const main = document.getElementById('main');
@@ -3753,7 +3808,7 @@ function rtTodayCardHtml(today, ids) {
     '<div class="rt-head"><h2 class="rt-title" id="rtTodayTitle">' + esc(t.rtTodayTitle) + '</h2><span class="rt-count" data-ck-count>' + done + ' / ' + total + '</span></div>' +
     '<div class="ck-bar" role="progressbar" aria-label="' + esc(t.ckProgressAria) + '" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '" data-ck-bar><span data-ck-fill style="width:' + pct + '%"></span></div>' +
     '<ul class="ck-list">' + ids.map(ckRowHtml).join('') + '</ul>' +
-    '<p class="rt-note">' + esc(t.ckNote) + '</p>' +
+    rtFootHtml() +
   '</section>';
 }
 function ckMatrixHtml(today, ids) {
@@ -3802,7 +3857,7 @@ function renderRoutine() {
       '<h2 class="rt-title">' + esc(t.ckTitle) + '</h2>' +
       '<p class="ck-empty-lead">' + esc(t.rtEmptyLead) + '</p>' +
       '<button type="button" class="btn ck-browse" data-action="go-trends">' + esc(t.rtBrowse) + ' ' + ICON.arrow + '</button>' +
-    '</div></section>';
+    '</div>' + (ckHasAnyData() ? rtFootHtml() : '') + '</section>';
   } else {
     body = rtTodayCardHtml(today, ids) + ckMatrixHtml(today, ids);
   }
@@ -4802,6 +4857,88 @@ function modalSungHtml() {
   '</section>';
 }
 
+/* ---------- v1.10: 실천 기록 초기화 (A안 · 2단 확인) ---------- */
+function ckHasAnyData() {
+  return ckValidIds().length > 0 || Object.keys(state.checklistLog).length > 0;
+}
+function rtFootHtml() {
+  const t = T(), can = ckHasAnyData();
+  return '<div class="rt-foot">' +
+    '<p class="rt-note">' + esc(t.ckNote) + '</p>' +
+    '<button type="button" class="rt-reset" data-action="rt-reset-open" aria-haspopup="dialog"' + (can ? '' : ' disabled') + '>' + esc(t.rsBtn) + '</button>' +
+  '</div>';
+}
+function modalResetHtml() {
+  const t = T();
+  const head = '<div class="sheet-head">' +
+      '<div class="sheet-head-text"><p class="sheet-cat">' + esc(state.resetStep === 2 ? t.rsConfirmKicker : t.rsKicker) + '</p><h2 class="sheet-title" id="modalTitle">' + esc(t.rsTitle) + '</h2></div>' +
+      '<button type="button" class="modal-close" id="modalClose" data-action="close-modal" aria-label="' + esc(t.close) + '">' + ICON.x + '</button>' +
+    '</div>';
+  if (state.resetStep === 2) {
+    const n = ckValidIds().length;
+    return '<section class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">' + head +
+      '<div class="sheet-scroll" id="sheetScroll">' +
+        '<p class="rs-confirm">' + esc(t.rsConfirmLead(n)) + '</p>' +
+        '<p class="rs-note">' + esc(t.rsConfirmNote) + '</p>' +
+      '</div>' +
+      '<div class="sheet-actions rs-actions">' +
+        '<button type="button" class="btn btn-quiet" id="rsCancelBtn" data-action="close-modal">' + esc(t.rsCancel) + '</button>' +
+        '<button type="button" class="btn btn-danger" id="rsConfirmBtn" data-action="rt-reset-all-confirm">' + esc(t.rsConfirmBtn) + '</button>' +
+      '</div>' +
+    '</section>';
+  }
+  return '<section class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">' + head +
+    '<div class="sheet-scroll" id="sheetScroll">' +
+      '<p class="rs-lead">' + esc(t.rsLead) + '</p>' +
+      '<div class="rs-list">' +
+        '<button type="button" class="rs-opt" data-action="rt-reset-today">' +
+          '<span class="rs-opt-title">' + esc(t.rsTodayTitle) + '</span>' +
+          '<span class="rs-opt-desc">' + esc(t.rsTodayDesc) + '</span>' +
+        '</button>' +
+        '<button type="button" class="rs-opt is-danger" data-action="rt-reset-all">' +
+          '<span class="rs-opt-title">' + esc(t.rsAllTitle) + '</span>' +
+          '<span class="rs-opt-desc">' + esc(t.rsAllDesc) + '</span>' +
+        '</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="sheet-actions"><button type="button" class="btn btn-quiet btn-wide" data-action="close-modal">' + esc(t.rsCancel) + '</button></div>' +
+  '</section>';
+}
+function openResetModal() {
+  if (!ckHasAnyData()) return;
+  state.resetStep = 1;
+  openModal('reset');
+}
+function resetTodayChecks() {
+  const today = ckTodayStr();
+  delete state.checklistLog[today];
+  saveChecklistLog();
+  /* 이전 버전 키(fod365_checklist_done)가 오늘 기록을 담고 있으면 다시 병합되지 않도록 함께 비운다. */
+  try {
+    const legacy = readJSON(KEYS.checklistDoneLegacy, null);
+    if (legacy && legacy.date === today) localStorage.removeItem(KEYS.checklistDoneLegacy);
+  } catch (err) {}
+  if (state.tab === 'today' || state.tab === 'routine') renderCurrent();
+  closeModal();
+  showToast(T().rsToastToday);
+}
+function resetAllPractices() {
+  state.checklist = [];
+  state.checklistLog = {};
+  try { localStorage.removeItem(KEYS.checklist); } catch (err) {}
+  try { localStorage.removeItem(KEYS.checklistLog); } catch (err) {}
+  try { localStorage.removeItem(KEYS.checklistDoneLegacy); } catch (err) {}
+  if (state.tab === 'today' || state.tab === 'routine') renderCurrent();
+  closeModal();
+  showToast(T().rsToastAll);
+}
+function rsFocusCancel() {
+  window.requestAnimationFrame(function () {
+    const c = document.getElementById('rsCancelBtn');
+    if (c) c.focus({ preventScroll: true });
+  });
+}
+
 function renderModal() {
   if (!state.modalKind) { modalRoot.innerHTML = ''; return; }
   let html;
@@ -4809,6 +4946,7 @@ function renderModal() {
   else if (state.modalKind === 'promise') html = modalPromiseHtml();
   else if (state.modalKind === 'sasang') html = modalSasangHtml();
   else if (state.modalKind === 'sung') html = modalSungHtml();
+  else if (state.modalKind === 'reset') html = modalResetHtml();
   else if (state.modalKind === 'trend') html = modalTrendHtml(state.modalId);
   else html = modalIngHtml(ING_BY_ID[state.modalId]);
   modalRoot.innerHTML = '<div class="modal-backdrop" data-action="close-modal"></div>' + html;
@@ -5058,6 +5196,10 @@ document.addEventListener('click', function (e) {
     if (action === 'ck-open') { openChecklistItem(el.dataset.id); return; }
     if (action === 'ck-add') { toggleChecklistItem(el.dataset.id); return; }
     if (action === 'go-routine') { setTab('routine', { focusMain: true }); return; }
+    if (action === 'rt-reset-open') { openResetModal(); return; }
+    if (action === 'rt-reset-today') { resetTodayChecks(); return; }
+    if (action === 'rt-reset-all') { if (state.modalKind === 'reset') { state.resetStep = 2; renderModal(); resetSheetScroll(); rsFocusCancel(); } return; }
+    if (action === 'rt-reset-all-confirm') { if (state.modalKind === 'reset' && state.resetStep === 2) resetAllPractices(); return; }
     if (action === 'open-promise') { openModal('promise'); return; }
     if (action === 'open-sasang') { openSasang(); return; }
     if (action === 'go-sasang-test') { goSasangTest(); return; }
