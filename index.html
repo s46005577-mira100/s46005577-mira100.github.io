@@ -268,7 +268,8 @@ html[data-theme="dark"] .icon-moon { display: none; }
   margin: 24px 0 0; max-width: 35em; white-space: pre-line;
   font-size: clamp(1rem, 1.45vw, 1.13rem); line-height: 1.82; color: var(--muted);
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.hero-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 30px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .hero-try { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: stretch; gap: 8px; margin-top: 14px; }
 .hero-try-label { grid-column: 1 / -1; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--muted); }
 .hero-try-link {
@@ -300,9 +301,10 @@ html[lang="en"] .hero-try-link { font-size: 12px; padding: 7px 8px; letter-spaci
 
 /* Metrics */
 .metrics {
-  list-style: none; margin: 34px 0 0; padding: 22px 0 0;
+  list-style: none; margin: 0; padding: 18px 0 0;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--line);
+  flex: 1 1 100%; min-width: 0;
 }
 .metric { padding: 0 16px; border-left: 1px solid var(--line); min-width: 0; }
 .metric:first-child { padding-left: 0; border-left: 0; }
@@ -1052,8 +1054,21 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
   .stage-preview { padding: 14px 15px 15px; min-height: 0; gap: 10px; }
   .stage-foot { padding-top: 11px; }
 }
+/* ============ Hero CTA row (wide PC 1100px+): metrics sit beside the CTA ============ */
+@media (min-width: 1100px) {
+  .hero-cta-row { column-gap: 18px; row-gap: 10px; }
+  .metrics {
+    flex: 0 1 auto; display: flex; align-items: center;
+    margin: 0; padding: 0; border-top: 0;
+  }
+  .metric { display: flex; align-items: baseline; gap: 5px; padding: 0 12px; white-space: nowrap; }
+  .metric:first-child { padding-left: 0; }
+  .metric-num { font-size: 1.45rem; }
+  .metric-label { margin-top: 0; }
+}
 @media (min-width: 1024px) and (max-height: 700px) {
-  .hero { padding-top: 24px; padding-bottom: 32px; }
+  .hero { padding-top: 14px; padding-bottom: 32px; }
+  .hero-cta-row { margin-top: 26px; }
 }
 
 /* ============ Responsive ============ */
@@ -1081,6 +1096,7 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
   .icon-btn, .lang-btn { height: 38px; }
   .icon-btn { width: 38px; }
   .lang-btn { padding: 0 11px; }
+  .hero-cta-row > .hero-actions { flex: 1 1 100%; }
   .hero-actions .btn { flex: 1 1 auto; text-align: center; }
   .hero-try { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-try-link { grid-column: auto; font-size: 12.5px; padding: 7px 6px; }
@@ -1199,24 +1215,26 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
       <h1 data-i18n="heroTitle">매일의 365,<br>일곱 가지 방식.</h1>
       <p class="lede" data-i18n="heroLede">습관, 눈 건강, 두뇌, 운세, 직장 예절, 스피치, 그리고 일상 건강.
 30년 현장을 지킨 실무 기획의 시선으로, 매일 조금씩 더 나은 하루를 만드는 일곱 개의 앱을 한곳에 모았습니다.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#apps"><span data-i18n="heroCta">일곱 앱 둘러보기</span><span class="arrow" aria-hidden="true">→</span></a>
+      <div class="hero-cta-row">
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#apps"><span data-i18n="heroCta">일곱 앱 둘러보기</span><span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <ul class="metrics" id="metrics" aria-label="365 Series">
+          <li class="metric">
+            <span class="metric-num"><span data-count="7">7</span></span>
+            <span class="metric-label" data-i18n="m1">전용 앱</span>
+          </li>
+          <li class="metric">
+            <span class="metric-num"><span data-count="100">100</span><span class="suffix" aria-hidden="true">%</span></span>
+            <span class="metric-label" data-i18n="m2">기기 내 저장</span>
+          </li>
+          <li class="metric">
+            <span class="metric-num"><span data-count="0">0</span></span>
+            <span class="metric-label" data-i18n="m3">광고·추적</span>
+          </li>
+        </ul>
       </div>
       <div class="hero-try" id="heroTry" role="group" aria-label="웹에서 바로 체험" data-i18n-aria="heroTryAria"></div>
-      <ul class="metrics" id="metrics" aria-label="365 Series">
-        <li class="metric">
-          <span class="metric-num"><span data-count="7">7</span></span>
-          <span class="metric-label" data-i18n="m1">전용 앱</span>
-        </li>
-        <li class="metric">
-          <span class="metric-num"><span data-count="100">100</span><span class="suffix" aria-hidden="true">%</span></span>
-          <span class="metric-label" data-i18n="m2">기기 내 저장</span>
-        </li>
-        <li class="metric">
-          <span class="metric-num"><span data-count="0">0</span></span>
-          <span class="metric-label" data-i18n="m3">광고·추적</span>
-        </li>
-      </ul>
     </div>
 
     <div class="hero-stage" id="stage" aria-label="365 시리즈 앱 미리보기" data-i18n-aria="stageLabel">
@@ -1552,13 +1570,13 @@ const APPS = [
       en: ['Today’s pick', 'The Wellness365 promise', 'Sasang check result', 'Hwata-style sungnyung', 'Vitamin C feature', 'Shopping list · caution filter']
     },
     ko: {
-      name: '건강365', latin: 'Wellness365', tagline: '팔지 않습니다. 부담 없이 매일 챙기는 진짜 식탁 정보 도감',
+      name: '건강365', latin: 'Wellness365', tagline: '팔지 않습니다. 부담 없이 매일 챙기는 진짜 건강 정보 도감',
       preview: '식재료 36종 · 동의보감 · 사상체질 · 건강 관리법 27종 · 실천 기록 · 주의 필터를 한곳에서.',
       summary: '기본 식재료 36종을 《동의보감》·현대 영양 기준으로 나란히 읽고, 사상체질·건강 관리법 27종·매일 실천 체크까지 한곳에서 챙기는 생활 건강 도감입니다. 설치 없이 지금 웹에서 바로 체험할 수 있습니다.',
       features: ['식재료 36종 — 오장·육부·증상별 · 《동의보감》 · 주의 필터', '사상체질과 생활 — 4체질 · 8문항 체크 · 전통 균형 시선', '건강법 27종 — 비타민 C · 화타식 숭늉 · 인기 관리법', '실천 탭 · 현황표 — 매일 체크 · 최근 7일 기록과 추이', '부담 낮음 · 장보기 메모 (기기 안에만 저장)']
     },
     en: {
-      name: 'Wellness365', latin: 'Everyday wellness ingredient field guide', tagline: 'Nothing for sale — honest, everyday notes for your table',
+      name: 'Wellness365', latin: 'Everyday wellness ingredient field guide', tagline: 'Nothing for sale — honest, everyday health notes',
       preview: '36 ingredients, Donguibogam, sasang types, 27 wellness practices, a routine log and a caution filter in one place.',
       summary: 'An everyday wellness guide to 36 basic ingredients read beside the Donguibogam and modern nutrition, with sasang types, 27 daily practices, and a 7-day habit tracker. Try it right now in your browser — no install needed.',
       features: ['36 ingredients — by organ, symptom, Donguibogam & caution filter', 'Sasang & Living — four types, 8-question check & classic balance', '27 practices — vitamin C, Hwata-style sungnyung & daily habits', 'Routine tab & board — daily ticks & 7-day record and trend', 'Low-burden picks & shopping notes (stored on your device only)']
