@@ -751,6 +751,104 @@ body.modal-open{overflow:hidden;}
   .ck-card{padding:16px;border-radius:20px;}
   .ck-card.is-empty .ck-browse{width:100%;}
 }
+
+/* ---------- v1.6: 실천 탭 · 최근 7일 기록 + 오늘 탭 현황표 ---------- */
+:root{--hw-bar-past:#A9C7BB;--hw-bar-today:#2F5D50;}
+:root[data-theme="dark"]{--hw-bar-past:#3F6153;--hw-bar-today:#8FC7B4;}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--hw-bar-past:#3F6153;--hw-bar-today:#8FC7B4;}
+}
+.hw-board{background:var(--surface);border:1px solid var(--sage-soft-2);border-radius:24px;box-shadow:var(--shadow);padding:20px 22px 18px;margin:0 0 18px;min-width:0;cursor:pointer;transition:border-color .18s, transform .18s var(--ease);}
+.hw-board:hover{border-color:var(--sage);}
+.hw-board:active{transform:scale(.998);}
+.hw-head{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;}
+.hw-title{font-family:'Hahmlet','Pretendard',serif;font-size:clamp(21px,2.4vw,25px);font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--ink);}
+.hw-cta{flex:none;background:var(--sage-soft);border:1.5px solid var(--sage);color:var(--sage-strong);}
+.hw-cta:hover{background:var(--sage-soft-2);}
+.hw-cta svg{width:17px;height:17px;}
+.hw-empty-lead{margin-top:6px;font-size:15px;line-height:1.6;color:var(--muted);}
+.hw-foot{margin-top:12px;display:flex;}
+.hw-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px 28px;margin-top:14px;align-items:stretch;}
+.hw-today{display:flex;flex-direction:column;min-width:0;}
+.hw-today-line{display:flex;align-items:baseline;gap:8px;}
+.hw-label{font-size:13.5px;font-weight:700;line-height:1.45;color:var(--sage-strong);}
+.hw-count{font-family:'Hahmlet','Pretendard',serif;font-size:clamp(26px,3vw,32px);font-weight:700;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums;}
+.hw-today .ck-bar{margin-top:8px;}
+.hw-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0;}
+.hw-stat{padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);min-width:0;}
+.hw-stat dt{font-size:13px;font-weight:600;line-height:1.4;color:var(--muted);}
+.hw-stat dd{margin:3px 0 0;font-family:'Hahmlet','Pretendard',serif;font-size:22px;font-weight:700;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.hw-chart{display:flex;flex-direction:column;min-width:0;padding:4px 0 0;}
+.hw-chart-list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;flex:1;min-height:96px;}
+.hw-chart-col{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;}
+.hw-chart-track{position:relative;display:block;width:100%;max-width:34px;height:64px;border-radius:9px;background:var(--surface-3);overflow:hidden;}
+.hw-chart-fill{position:absolute;left:0;right:0;bottom:0;border-radius:9px 9px 0 0;background:var(--hw-bar-past);transition:height .3s var(--ease);}
+.hw-chart-col.is-today .hw-chart-track{box-shadow:inset 0 0 0 1.5px var(--sage);}
+.hw-chart-col.is-today .hw-chart-fill{background:var(--hw-bar-today);}
+.hw-chart-dow{font-size:12.5px;font-weight:600;line-height:1.2;color:var(--muted);}
+.hw-chart-num{font-size:12.5px;font-weight:700;line-height:1.2;color:var(--muted);font-variant-numeric:tabular-nums;}
+.hw-chart-col.is-today .hw-chart-dow,.hw-chart-col.is-today .hw-chart-num{color:var(--sage-strong);}
+.hw-habits{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);min-width:0;}
+.hw-habit-list{display:flex;flex-direction:column;margin-top:8px;}
+.hw-habit{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:6px 0;border-top:1px solid var(--line);min-width:0;}
+.hw-habit:first-child{border-top:0;}
+.hw-habit-name{min-width:0;font-size:15px;font-weight:600;line-height:1.45;color:var(--ink);overflow-wrap:anywhere;}
+.hw-dots{flex:none;display:flex;align-items:center;gap:5px;}
+.hw-dot{display:block;width:10px;height:10px;border-radius:50%;background:var(--surface-3);border:1px solid var(--line);}
+.hw-dot.is-on{background:var(--hw-bar-today);border-color:var(--hw-bar-today);}
+.hw-dot.is-today{border-color:var(--line-strong);}
+.hw-dot.is-on.is-today{border-color:var(--hw-bar-today);}
+
+.rt-wrap{display:flex;flex-direction:column;gap:16px;}
+.rt-wrap .view-head{margin-bottom:0;}
+.rt-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px 20px;min-width:0;}
+.rt-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-width:0;}
+.rt-title{font-family:'Hahmlet','Pretendard',serif;font-size:clamp(20px,2.3vw,23px);font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--ink);}
+.rt-count{flex:none;font-size:15px;font-weight:700;line-height:1.3;color:var(--sage-strong);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.rt-card .ck-bar{margin-top:9px;}
+.rt-card .ck-list{margin-top:12px;}
+.rt-note{margin-top:10px;font-size:13px;line-height:1.55;color:var(--muted);}
+.rt-empty{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;}
+.rt-empty .ck-empty-lead{margin-top:0;}
+
+.m7-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px 20px 12px;min-width:0;}
+.m7-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-bottom:10px;}
+.m7-title{font-family:'Hahmlet','Pretendard',serif;font-size:clamp(20px,2.3vw,23px);font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--ink);}
+.m7-sub{font-size:13.5px;line-height:1.55;color:var(--muted);}
+.m7-scroll{overflow-x:auto;overflow-y:hidden;min-width:0;border-radius:12px;border:1px solid var(--line);-webkit-overflow-scrolling:touch;}
+table.m7-table{width:100%;min-width:424px;border-collapse:separate;border-spacing:0;table-layout:fixed;}
+table.m7-table col.m7-c-day{width:44px;}
+table.m7-table th, table.m7-table td{padding:0;}
+table.m7-table thead th{height:58px;padding:5px 0 4px;background:var(--surface-2);border-bottom:1px solid var(--line);font-size:13px;font-weight:700;line-height:1.2;color:var(--muted);text-align:center;vertical-align:middle;}
+table.m7-table thead th.m7-name-col{text-align:left;padding-left:12px;padding-right:8px;position:sticky;left:0;z-index:2;background:var(--surface-2);border-right:1px solid var(--line);}
+table.m7-table thead th.m7-today{background:var(--sage-soft);color:var(--sage-ink);}
+.m7-dow{display:block;font-size:12.5px;font-weight:600;line-height:1.25;}
+.m7-num{display:block;font-size:15.5px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums;}
+.m7-today-tag{display:block;font-size:11px;font-weight:700;line-height:1.3;color:var(--sage-strong);}
+table.m7-table tbody th{position:sticky;left:0;z-index:1;background:var(--surface);border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 8px 6px 12px;text-align:left;font-size:14.5px;font-weight:600;line-height:1.4;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;vertical-align:middle;}
+table.m7-table tbody tr:last-child th, table.m7-table tbody tr:last-child td{border-bottom:0;}
+table.m7-table tbody td{height:48px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;background:var(--surface);}
+table.m7-table tbody td.m7-today{background:var(--wash-1);}
+.m7-cell{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:transparent;color:var(--muted);transition:background-color .18s, transform .12s var(--ease);}
+.m7-cell:hover{background:var(--surface-2);}
+.m7-cell:active{transform:scale(.94);}
+.m7-dot{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.8px solid var(--line-strong);background:var(--surface);color:transparent;transition:background-color .18s, border-color .18s, color .18s;}
+.m7-dot svg{width:15px;height:15px;}
+.m7-cell.is-done .m7-dot{background:var(--sage-fill);border-color:var(--sage-fill);color:var(--on-fill);}
+@media (max-width:760px){
+  .hw-body{grid-template-columns:minmax(0,1fr);gap:14px;}
+  .hw-chart-list{min-height:84px;}
+}
+@media (max-width:640px){
+  .hw-board{padding:16px 16px 14px;border-radius:20px;}
+  .hw-cta{width:100%;justify-content:center;}
+  .hw-stat dd{font-size:20px;}
+  .hw-dot{width:9px;height:9px;}
+  .hw-dots{gap:4px;}
+  .rt-card,.m7-card{padding:16px 14px 10px;border-radius:20px;}
+  .rt-card{padding-bottom:14px;}
+  .m7-card .m7-head{padding:0 2px;}
+}
 </style>
 <script data-goatcounter="https://mira365.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -792,6 +890,7 @@ body.modal-open{overflow:hidden;}
     <button type="button" class="tab" role="tab" id="tab-symptoms" data-tab="symptoms" aria-selected="false" aria-controls="main">증상별</button>
     <button type="button" class="tab" role="tab" id="tab-sasang" data-tab="sasang" aria-selected="false" aria-controls="main">사상체질</button>
     <button type="button" class="tab" role="tab" id="tab-trends" data-tab="trends" aria-selected="false" aria-controls="main">건강법</button>
+    <button type="button" class="tab" role="tab" id="tab-routine" data-tab="routine" aria-selected="false" aria-controls="main">실천</button>
     <button type="button" class="tab" role="tab" id="tab-shop" data-tab="shop" aria-selected="false" aria-controls="main">장보기</button>
   </nav>
 </header>
@@ -2545,8 +2644,10 @@ const KEYS = {
   cautions: 'fod365_cautions',
   sasang: 'fod365_sasang',
   checklist: 'fod365_checklist',
-  checklistDone: 'fod365_checklist_done'
+  checklistLog: 'fod365_checklist_log',
+  checklistDoneLegacy: 'fod365_checklist_done'
 };
+const CK_RETENTION_DAYS = 90;
 
 const I18N = {
   ko: {
@@ -2555,7 +2656,7 @@ const I18N = {
     brandSub: '오늘의 식탁을 위한 식재료 안내',
     skip: '본문으로 건너뛰기',
     tabsAria: '건강365 메뉴',
-    tabs: { today: '오늘', foods: '식재료', body: '부위별', symptoms: '증상별', sasang: '사상체질', trends: '건강법', shop: '장보기' },
+    tabs: { today: '오늘', foods: '식재료', body: '부위별', symptoms: '증상별', sasang: '사상체질', trends: '건강법', routine: '실천', shop: '장보기' },
     themeToDark: '다크 모드로 전환',
     themeToLight: '라이트 모드로 전환',
     disclaimer: '질병의 진단·치료를 대신하지 않으며 일반 식생활 참고용입니다.',
@@ -2642,13 +2743,31 @@ const I18N = {
     ckTitle: '오늘의 건강 실천',
     ckEmptyLead: '건강법 탭에서 마음에 드는 습관을 담아 보세요.',
     ckBrowse: '건강법 보기',
+    ckOpenRoutine: '실천 탭 열기',
     ckAdd: '+ 체크리스트에 담기',
     ckAdded: '✓ 체크리스트에 담김 · 빼기',
-    ckNote: '체크는 날짜가 바뀌면 새로 시작되며, 이 기기에만 저장됩니다.',
+    ckNote: '체크는 이 기기에만 저장되며, 최근 90일 기록까지 남아요.',
     ckDetailAria: '상세 보기',
     ckProgressAria: '오늘의 건강 실천 진행',
     toastCkAdd: '오늘의 건강 실천에 담았어요',
-    toastCkRemove: '체크리스트에서 뺐어요'
+    toastCkRemove: '체크리스트에서 뺐어요',
+    rtTitle: '오늘의 건강 실천',
+    rtSub: '건강법 탭에서 담은 습관을 매일 체크하고, 최근 7일 흐름을 한눈에 살펴보세요.',
+    rtTodayTitle: '오늘의 체크',
+    rtEmptyLead: '아직 담은 습관이 없어요. 건강법 탭에서 마음에 드는 습관을 담으면 여기에서 매일 체크하고 최근 7일 기록을 볼 수 있어요.',
+    rtBrowse: '건강법에서 담기',
+    m7Title: '최근 7일',
+    m7Sub: '날짜 칸을 눌러 지난 체크도 채울 수 있어요.',
+    m7NameCol: '건강법',
+    m7Today: '오늘',
+    m7CellAria: function (name, dateLabel) { return name + ' · ' + dateLabel + ' 체크'; },
+    m7DateLabel: function (m, d, dow) { return m + '월 ' + d + '일 (' + dow + ')'; },
+    hwWeekRate: '최근 7일 달성률',
+    hwTotal: '총 완료',
+    hwTotalVal: function (n) { return n + '회'; },
+    hwHabits: '습관별 7일 달성',
+    hwTodayDone: function (n) { return '최근 7일 중 ' + n + '일 완료'; },
+    hwDayAria: function (m, d, dow, done, total, pct) { return m + '월 ' + d + '일 (' + dow + ') · ' + done + '/' + total + ' · ' + pct + '%'; }
   },
   en: {
     pageTitle: 'Wellness365',
@@ -2656,7 +2775,7 @@ const I18N = {
     brandSub: 'A calm guide to everyday ingredients',
     skip: 'Skip to content',
     tabsAria: 'Wellness365 menu',
-    tabs: { today: 'Today', foods: 'Foods', body: 'Body', symptoms: 'Symptoms', sasang: 'Sasang', trends: 'Trends', shop: 'Shop' },
+    tabs: { today: 'Today', foods: 'Foods', body: 'Body', symptoms: 'Symptoms', sasang: 'Sasang', trends: 'Trends', routine: 'Routine', shop: 'Shop' },
     themeToDark: 'Switch to dark mode',
     themeToLight: 'Switch to light mode',
     disclaimer: 'This does not replace medical diagnosis or treatment; it is general everyday food guidance.',
@@ -2743,13 +2862,31 @@ const I18N = {
     ckTitle: "Today's Wellness Checklist",
     ckEmptyLead: 'Open Trends to add practices you want to keep daily.',
     ckBrowse: 'Browse Trends',
+    ckOpenRoutine: 'Open Routine',
     ckAdd: '+ Add to Checklist',
     ckAdded: '✓ In Checklist · Remove',
-    ckNote: 'Checks reset daily and stay on this device.',
+    ckNote: 'Checks stay on this device and keep the last 90 days.',
     ckDetailAria: 'details',
     ckProgressAria: "Today's wellness checklist progress",
     toastCkAdd: "Added to today's checklist",
-    toastCkRemove: 'Removed from the checklist'
+    toastCkRemove: 'Removed from the checklist',
+    rtTitle: 'Daily Wellness Routine',
+    rtSub: 'Tick off the practices you saved from Trends each day and look back over the last 7 days at a glance.',
+    rtTodayTitle: "Today's checks",
+    rtEmptyLead: 'No practices yet. Add the ones you like in the Trends tab, then tick them here each day and watch the last 7 days fill in.',
+    rtBrowse: 'Browse Trends',
+    m7Title: 'Last 7 days',
+    m7Sub: 'Tap a day cell to fill in or undo a past check.',
+    m7NameCol: 'Practice',
+    m7Today: 'Today',
+    m7CellAria: function (name, dateLabel) { return name + ' · check for ' + dateLabel; },
+    m7DateLabel: function (m, d, dow) { return dow + ', ' + m + '/' + d; },
+    hwWeekRate: 'Last 7 days',
+    hwTotal: 'Total done',
+    hwTotalVal: function (n) { return String(n); },
+    hwHabits: 'By practice · last 7 days',
+    hwTodayDone: function (n) { return n + ' of the last 7 days done'; },
+    hwDayAria: function (m, d, dow, done, total, pct) { return dow + ' ' + m + '/' + d + ' · ' + done + '/' + total + ' · ' + pct + '%'; }
   }
 };
 
@@ -2778,8 +2915,7 @@ const state = {
   trendCat: 'all',
   backToSasang: false,
   checklist: [],
-  checklistDate: '',
-  checklistDone: new Set()
+  checklistLog: {}
 };
 
 const main = document.getElementById('main');
@@ -2870,10 +3006,27 @@ const HERO_ART = '<svg class="hero-art" viewBox="0 0 240 240" aria-hidden="true"
         if (typeof id === 'string' && CK_ITEMS[id] && state.checklist.indexOf(id) === -1) state.checklist.push(id);
       });
     }
-    state.checklistDate = ckTodayStr();
-    const ckDone = readJSON(KEYS.checklistDone, null);
-    if (ckDone && typeof ckDone === 'object' && ckDone.date === state.checklistDate && Array.isArray(ckDone.ids)) {
-      ckDone.ids.forEach(function (id) { if (state.checklist.indexOf(id) !== -1) state.checklistDone.add(id); });
+    /* 날짜별 완료 기록: 읽기만으로 메모리 병합하고 첫 로드에서는 쓰지 않는다. */
+    const ckLog = readJSON(KEYS.checklistLog, null);
+    if (ckLog && typeof ckLog === 'object' && !Array.isArray(ckLog)) {
+      Object.keys(ckLog).forEach(function (date) {
+        const arr = ckLog[date];
+        if (!ckInWindow(date) || !Array.isArray(arr)) return;
+        const set = new Set();
+        arr.forEach(function (id) {
+          if (typeof id === 'string' && CK_ITEMS[id] && state.checklist.indexOf(id) !== -1) set.add(id);
+        });
+        if (set.size) state.checklistLog[date] = set;
+      });
+    }
+    /* 이전 버전(fod365_checklist_done)의 오늘 기록이 있으면 읽기 전용으로 병합한다. */
+    const ckLegacy = readJSON(KEYS.checklistDoneLegacy, null);
+    if (ckLegacy && typeof ckLegacy === 'object' && !Array.isArray(ckLegacy) && ckInWindow(ckLegacy.date) && Array.isArray(ckLegacy.ids) && !state.checklistLog[ckLegacy.date]) {
+      const set = new Set();
+      ckLegacy.ids.forEach(function (id) {
+        if (typeof id === 'string' && CK_ITEMS[id] && state.checklist.indexOf(id) !== -1) set.add(id);
+      });
+      if (set.size) state.checklistLog[ckLegacy.date] = set;
     }
   } catch (err) {}
 })();
@@ -3096,23 +3249,33 @@ function renderSearchResultsInner() {
   return head + '<div class="ing-grid">' + hits.map(ingCard).join('') + '</div>';
 }
 
-/* ---------- v1.5: 오늘의 건강 실천 체크리스트 ---------- */
-function ckTodayStr() {
-  const d = new Date();
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+/* ---------- v1.5: 오늘의 건강 실천 체크리스트 / v1.6: 실천 탭 · 최근 7일 기록 ---------- */
+function ckPad2(n) { return String(n).padStart(2, '0'); }
+function ckDateStr(d) { return d.getFullYear() + '-' + ckPad2(d.getMonth() + 1) + '-' + ckPad2(d.getDate()); }
+function ckTodayStr() { return ckDateStr(new Date()); }
+function ckIsDateStr(s) { return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+function ckParseDate(s) { const p = String(s).split('-').map(Number); return new Date(p[0], (p[1] || 1) - 1, p[2] || 1); }
+function ckAddDays(s, delta) { const d = ckParseDate(s); d.setDate(d.getDate() + delta); return ckDateStr(d); }
+function ckDow(s) {
+  const i = ckParseDate(s).getDay();
+  return state.lang === 'ko' ? ['일', '월', '화', '수', '목', '금', '토'][i] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][i];
 }
-function ckEnsureDay() {
-  const today = ckTodayStr();
-  if (state.checklistDate !== today) {
-    state.checklistDate = today;
-    state.checklistDone = new Set();
-  }
-}
+function ckMinDate() { return ckAddDays(ckTodayStr(), -(CK_RETENTION_DAYS - 1)); }
+function ckInWindow(date) { const today = ckTodayStr(); return ckIsDateStr(date) && date >= ckMinDate() && date <= today; }
+function ckValidIds() { return state.checklist.filter(function (id) { return !!CK_ITEMS[id]; }); }
+function ckIsDoneOn(date, id) { const set = state.checklistLog[date]; return !!(set && set.has(id)); }
+function ckCountDone(date, ids) { let n = 0; ids.forEach(function (id) { if (ckIsDoneOn(date, id)) n += 1; }); return n; }
 function isInChecklist(id) { return state.checklist.indexOf(id) !== -1; }
 function saveChecklist() { writeJSON(KEYS.checklist, state.checklist); }
-function saveChecklistDone() {
-  const ids = state.checklist.filter(function (id) { return state.checklistDone.has(id); });
-  writeJSON(KEYS.checklistDone, { date: state.checklistDate, ids: ids });
+function saveChecklistLog() {
+  const out = {};
+  Object.keys(state.checklistLog).sort().forEach(function (date) {
+    const set = state.checklistLog[date];
+    const ids = ckValidIds().filter(function (id) { return set && set.has(id); });
+    if (ckInWindow(date) && ids.length) out[date] = ids;
+    else delete state.checklistLog[date];
+  });
+  writeJSON(KEYS.checklistLog, out);
 }
 function ckMarkHtml(id) {
   return '<span class="ck-mark' + (isInChecklist(id) ? '' : ' hidden') + '" data-ck-mark="' + id + '" aria-hidden="true">✓</span>';
@@ -3125,7 +3288,7 @@ function ckRowHtml(id) {
   const t = T(), it = CK_ITEMS[id];
   if (!it) return '';
   const name = it[state.lang] || it.ko;
-  const on = state.checklistDone.has(id);
+  const on = ckIsDoneOn(ckTodayStr(), id);
   return '<li class="ck-row' + (on ? ' is-done' : '') + '" data-ck-id="' + id + '">' +
     '<button type="button" class="ck-toggle" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-action="ck-toggle" data-id="' + id + '">' +
       '<span class="ck-box" aria-hidden="true">' + ICON.check + '</span>' +
@@ -3134,50 +3297,166 @@ function ckRowHtml(id) {
     '<button type="button" class="ck-detail" data-action="ck-open" data-id="' + id + '" aria-label="' + esc(name + ' ' + t.ckDetailAria) + '">' + ICON.info + '</button>' +
   '</li>';
 }
-function ckTodayHtml() {
-  const t = T();
-  ckEnsureDay();
-  const ids = state.checklist.filter(function (id) { return !!CK_ITEMS[id]; });
+function ckMatrixName(id) {
+  const it = CK_ITEMS[id];
+  if (!it) return '';
+  const name = it[state.lang] || it.ko;
+  return name.replace(/\s*\([^()]*\)\s*$/, '');
+}
+function ckWeekData(today, ids) {
+  const days = [];
+  for (let i = 6; i >= 0; i--) days.push(ckAddDays(today, -i));
+  const perDay = days.map(function (d) {
+    const done = ckCountDone(d, ids), total = ids.length;
+    return { date: d, done: done, total: total, pct: total ? Math.round(done / total * 100) : 0 };
+  });
+  const totalDone = perDay.reduce(function (s, x) { return s + x.done; }, 0);
+  const slots = ids.length * 7;
+  return { days: days, perDay: perDay, totalDone: totalDone, weekPct: slots ? Math.round(totalDone / slots * 100) : 0 };
+}
+function ckEntryHtml() {
+  const t = T(), today = ckTodayStr(), ids = ckValidIds();
   if (!ids.length) {
-    return '<section class="ck-card is-empty" id="ckCard" aria-labelledby="ckTitle">' +
-      '<div class="ck-empty-text">' +
-        '<h2 class="ck-title" id="ckTitle">' + esc(t.ckTitle) + '</h2>' +
-        '<p class="ck-empty-lead">' + esc(t.ckEmptyLead) + '</p>' +
-      '</div>' +
-      '<button type="button" class="btn ck-browse" data-action="go-trends">' + esc(t.ckBrowse) + ' ' + ICON.arrow + '</button>' +
+    return '<section class="hw-board hw-empty" data-action="go-trends" aria-labelledby="hwTitle">' +
+      '<div class="hw-head"><h2 class="hw-title" id="hwTitle">' + esc(t.ckTitle) + '</h2></div>' +
+      '<p class="hw-empty-lead">' + esc(t.ckEmptyLead) + '</p>' +
+      '<div class="hw-foot"><button type="button" class="btn btn-small hw-cta" data-action="go-trends">' + esc(t.ckBrowse) + ' ' + ICON.arrow + '</button></div>' +
     '</section>';
   }
-  let done = 0;
-  ids.forEach(function (id) { if (state.checklistDone.has(id)) done += 1; });
-  const pct = Math.round(done / ids.length * 1000) / 10;
-  return '<section class="ck-card has-items" id="ckCard" aria-labelledby="ckTitle">' +
-    '<div class="ck-head">' +
-      '<div class="ck-head-row"><h2 class="ck-title" id="ckTitle">' + esc(t.ckTitle) + '</h2><span class="ck-count" data-ck-count>' + done + ' / ' + ids.length + '</span></div>' +
-      '<div class="ck-bar" role="progressbar" aria-label="' + esc(t.ckProgressAria) + '" aria-valuemin="0" aria-valuemax="' + ids.length + '" aria-valuenow="' + done + '" data-ck-bar><span data-ck-fill style="width:' + pct + '%"></span></div>' +
+  const todayDone = ckCountDone(today, ids), total = ids.length;
+  const pct = total ? Math.round(todayDone / total * 1000) / 10 : 0;
+  const wk = ckWeekData(today, ids);
+  const t2 = T();
+  let chart = '';
+  wk.perDay.forEach(function (pd) {
+    const p = pd.date.split('-').map(Number);
+    const label = t2.hwDayAria(p[1], p[2], ckDow(pd.date), pd.done, pd.total, pd.pct);
+    chart += '<li class="hw-chart-col' + (pd.date === today ? ' is-today' : '') + '" role="img" aria-label="' + esc(label) + '">' +
+      '<span class="hw-chart-track"><span class="hw-chart-fill" style="height:' + pd.pct + '%"></span></span>' +
+      '<span class="hw-chart-dow">' + esc(ckDow(pd.date)) + '</span>' +
+      '<span class="hw-chart-num">' + p[2] + '</span>' +
+    '</li>';
+  });
+  let habits = '';
+  ids.forEach(function (id) {
+    let hits = 0;
+    let dots = '';
+    wk.days.forEach(function (d) {
+      const on = ckIsDoneOn(d, id);
+      if (on) hits += 1;
+      dots += '<span class="hw-dot' + (on ? ' is-on' : '') + (d === today ? ' is-today' : '') + '"></span>';
+    });
+    habits += '<li class="hw-habit">' +
+      '<span class="hw-habit-name">' + esc(ckMatrixName(id)) + '</span>' +
+      '<span class="hw-dots" role="img" aria-label="' + esc(t.hwTodayDone(hits)) + '">' + dots + '</span>' +
+    '</li>';
+  });
+  return '<section class="hw-board" data-action="go-routine" aria-labelledby="hwTitle">' +
+    '<div class="hw-head">' +
+      '<h2 class="hw-title" id="hwTitle">' + esc(t.ckTitle) + '</h2>' +
+      '<button type="button" class="btn btn-small hw-cta" data-action="go-routine">' + esc(t.ckOpenRoutine) + ' ' + ICON.arrow + '</button>' +
     '</div>' +
-    '<ul class="ck-list">' + ids.map(ckRowHtml).join('') + '</ul>' +
-    '<p class="ck-note">' + esc(t.ckNote) + '</p>' +
+    '<div class="hw-body">' +
+      '<div class="hw-today">' +
+        '<p class="hw-today-line"><span class="hw-label">' + esc(t.m7Today) + '</span><span class="hw-count" data-ck-count>' + todayDone + ' / ' + total + '</span></p>' +
+        '<div class="ck-bar" role="progressbar" aria-label="' + esc(t.ckProgressAria) + '" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + todayDone + '" data-ck-bar><span data-ck-fill style="width:' + pct + '%"></span></div>' +
+        '<dl class="hw-stats">' +
+          '<div class="hw-stat"><dt>' + esc(t.hwWeekRate) + '</dt><dd>' + wk.weekPct + '%</dd></div>' +
+          '<div class="hw-stat"><dt>' + esc(t.hwTotal) + '</dt><dd>' + esc(t.hwTotalVal(wk.totalDone)) + '</dd></div>' +
+        '</dl>' +
+      '</div>' +
+      '<div class="hw-chart"><ol class="hw-chart-list">' + chart + '</ol></div>' +
+    '</div>' +
+    '<div class="hw-habits">' +
+      '<p class="hw-label">' + esc(t.hwHabits) + '</p>' +
+      '<ul class="hw-habit-list">' + habits + '</ul>' +
+    '</div>' +
   '</section>';
 }
+function rtTodayCardHtml(today, ids) {
+  const t = T(), done = ckCountDone(today, ids), total = ids.length;
+  const pct = total ? Math.round(done / total * 1000) / 10 : 0;
+  return '<section class="rt-card" aria-labelledby="rtTodayTitle">' +
+    '<div class="rt-head"><h2 class="rt-title" id="rtTodayTitle">' + esc(t.rtTodayTitle) + '</h2><span class="rt-count" data-ck-count>' + done + ' / ' + total + '</span></div>' +
+    '<div class="ck-bar" role="progressbar" aria-label="' + esc(t.ckProgressAria) + '" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '" data-ck-bar><span data-ck-fill style="width:' + pct + '%"></span></div>' +
+    '<ul class="ck-list">' + ids.map(ckRowHtml).join('') + '</ul>' +
+    '<p class="rt-note">' + esc(t.ckNote) + '</p>' +
+  '</section>';
+}
+function ckMatrixHtml(today, ids) {
+  const t = T();
+  const days = [];
+  for (let i = 6; i >= 0; i--) days.push(ckAddDays(today, -i));
+  const cols = '<colgroup><col class="m7-c-name">' + days.map(function () { return '<col class="m7-c-day">'; }).join('') + '</colgroup>';
+  let head = '<thead><tr><th class="m7-name-col" scope="col">' + esc(t.m7NameCol) + '</th>';
+  days.forEach(function (d) {
+    const isToday = d === today;
+    const p = d.split('-').map(Number);
+    head += '<th scope="col" class="m7-day' + (isToday ? ' m7-today' : '') + '">' +
+      '<span class="m7-dow">' + esc(ckDow(d)) + '</span>' +
+      '<span class="m7-num">' + p[2] + '</span>' +
+      (isToday ? '<span class="m7-today-tag">' + esc(t.m7Today) + '</span>' : '') +
+    '</th>';
+  });
+  head += '</tr></thead>';
+  let body = '<tbody>';
+  ids.forEach(function (id) {
+    const name = ckMatrixName(id);
+    body += '<tr><th scope="row" class="m7-name-col">' + esc(name) + '</th>';
+    days.forEach(function (d) {
+      const on = ckIsDoneOn(d, id);
+      const p = d.split('-').map(Number);
+      const dateLabel = t.m7DateLabel(p[1], p[2], ckDow(d));
+      body += '<td class="m7-day' + (d === today ? ' m7-today' : '') + '">' +
+        '<button type="button" class="m7-cell' + (on ? ' is-done' : '') + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-action="ck-day-toggle" data-id="' + id + '" data-date="' + d + '" aria-label="' + esc(t.m7CellAria(name, dateLabel)) + '">' +
+          '<span class="m7-dot" aria-hidden="true">' + ICON.check + '</span>' +
+        '</button>' +
+      '</td>';
+    });
+    body += '</tr>';
+  });
+  body += '</tbody>';
+  return '<section class="m7-card" aria-labelledby="m7Title">' +
+    '<div class="m7-head"><h2 class="m7-title" id="m7Title">' + esc(t.m7Title) + '</h2><p class="m7-sub">' + esc(t.m7Sub) + '</p></div>' +
+    '<div class="m7-scroll" id="m7Scroll"><table class="m7-table">' + cols + head + body + '</table></div>' +
+  '</section>';
+}
+function renderRoutine() {
+  const t = T(), today = ckTodayStr(), ids = ckValidIds();
+  let body;
+  if (!ids.length) {
+    body = '<section class="rt-card"><div class="rt-empty">' +
+      '<h2 class="rt-title">' + esc(t.ckTitle) + '</h2>' +
+      '<p class="ck-empty-lead">' + esc(t.rtEmptyLead) + '</p>' +
+      '<button type="button" class="btn ck-browse" data-action="go-trends">' + esc(t.rtBrowse) + ' ' + ICON.arrow + '</button>' +
+    '</div></section>';
+  } else {
+    body = rtTodayCardHtml(today, ids) + ckMatrixHtml(today, ids);
+  }
+  return '<div class="rt-wrap">' +
+    '<header class="view-head"><h1>' + esc(t.rtTitle) + '</h1><p>' + esc(t.rtSub) + '</p></header>' +
+    body +
+  '</div>';
+}
 function updateChecklistUI() {
-  let done = 0;
-  state.checklist.forEach(function (id) { if (state.checklistDone.has(id)) done += 1; });
-  const total = state.checklist.length;
+  const today = ckTodayStr(), ids = ckValidIds(), total = ids.length, done = ckCountDone(today, ids);
   main.querySelectorAll('[data-ck-count]').forEach(function (el) { el.textContent = done + ' / ' + total; });
-  const bar = main.querySelector('[data-ck-bar]');
-  if (bar) {
+  main.querySelectorAll('[data-ck-bar]').forEach(function (bar) {
     bar.setAttribute('aria-valuenow', String(done));
     bar.setAttribute('aria-valuemax', String(total));
     const fill = bar.querySelector('[data-ck-fill]');
     if (fill) fill.style.width = (total ? Math.round(done / total * 1000) / 10 : 0) + '%';
-  }
-  state.checklist.forEach(function (id) {
-    const row = main.querySelector('.ck-row[data-ck-id="' + id + '"]');
-    if (!row) return;
-    const on = state.checklistDone.has(id);
+  });
+  main.querySelectorAll('.ck-row[data-ck-id]').forEach(function (row) {
+    const id = row.getAttribute('data-ck-id'), on = ckIsDoneOn(today, id);
     row.classList.toggle('is-done', on);
     const btn = row.querySelector('.ck-toggle');
     if (btn) btn.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  main.querySelectorAll('.m7-cell[data-date][data-id]').forEach(function (cell) {
+    const on = ckIsDoneOn(cell.getAttribute('data-date'), cell.getAttribute('data-id'));
+    cell.classList.toggle('is-done', on);
+    cell.setAttribute('aria-checked', on ? 'true' : 'false');
   });
 }
 function updateCkMarks() {
@@ -3198,9 +3477,13 @@ function toggleChecklistItem(id) {
   const t = T();
   if (isInChecklist(id)) {
     state.checklist = state.checklist.filter(function (x) { return x !== id; });
-    state.checklistDone.delete(id);
+    let logTouched = false;
+    Object.keys(state.checklistLog).forEach(function (date) {
+      const set = state.checklistLog[date];
+      if (set && set.has(id)) { set.delete(id); logTouched = true; }
+    });
     saveChecklist();
-    saveChecklistDone();
+    if (logTouched) saveChecklistLog();
     showToast(t.toastCkRemove);
   } else {
     state.checklist.push(id);
@@ -3209,14 +3492,15 @@ function toggleChecklistItem(id) {
   }
   updateCkSheetButton(id);
   updateCkMarks();
-  if (state.tab === 'today') renderCurrent();
+  if (state.tab === 'today' || state.tab === 'routine') renderCurrent();
 }
-function toggleChecklistDone(id) {
+function toggleChecklistDone(id, date) {
   if (!isInChecklist(id)) return;
-  ckEnsureDay();
-  if (state.checklistDone.has(id)) state.checklistDone.delete(id);
-  else state.checklistDone.add(id);
-  saveChecklistDone();
+  date = date || ckTodayStr();
+  if (!ckInWindow(date)) return;
+  const set = state.checklistLog[date] || (state.checklistLog[date] = new Set());
+  if (set.has(id)) set.delete(id); else set.add(id);
+  saveChecklistLog();
   updateChecklistUI();
 }
 function openChecklistItem(id) {
@@ -3239,7 +3523,7 @@ function renderToday() {
   const quickS = ['rhinitis', 'eyestrain', 'bloodpressure'].filter(function (id) { return SYM_BY_ID[id]; });
   const resultsHtml = state.search.trim() ? renderSearchResultsInner() : '';
   return '<p class="top-disclaimer">' + esc(t.disclaimer) + '</p>' +
-  ckTodayHtml() +
+  ckEntryHtml() +
   '<div class="today-grid">' +
     '<article class="hero-card">' + HERO_ART +
       '<div class="hero-top">' +
@@ -3621,9 +3905,16 @@ function renderCurrent(opts) {
   else if (state.tab === 'symptoms') html = renderSymptoms();
   else if (state.tab === 'sasang') html = renderSasang();
   else if (state.tab === 'trends') html = renderTrends();
+  else if (state.tab === 'routine') html = renderRoutine();
   else if (state.tab === 'shop') html = renderShop();
   else html = renderToday();
   main.innerHTML = html + footerHtml();
+  if (state.tab === 'routine') {
+    window.requestAnimationFrame(function () {
+      const sc = document.getElementById('m7Scroll');
+      if (sc) sc.scrollLeft = sc.scrollWidth;
+    });
+  }
   if (opts.focusSelector) {
     const el = main.querySelector(opts.focusSelector);
     if (el && typeof el.focus === 'function') el.focus({ preventScroll: true });
@@ -4102,8 +4393,10 @@ document.addEventListener('click', function (e) {
     if (action === 'toggle-fav') { toggleFav(el.dataset.id); return; }
     if (action === 'go-trends') { setTab('trends', { focusMain: true }); return; }
     if (action === 'ck-toggle') { toggleChecklistDone(el.dataset.id); return; }
+    if (action === 'ck-day-toggle') { toggleChecklistDone(el.dataset.id, el.dataset.date); return; }
     if (action === 'ck-open') { openChecklistItem(el.dataset.id); return; }
     if (action === 'ck-add') { toggleChecklistItem(el.dataset.id); return; }
+    if (action === 'go-routine') { setTab('routine', { focusMain: true }); return; }
     if (action === 'open-vitc') { openVitc(); return; }
     if (action === 'open-promise') { openModal('promise'); return; }
     if (action === 'open-sasang') { openSasang(); return; }
