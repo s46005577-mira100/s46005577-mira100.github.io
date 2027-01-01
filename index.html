@@ -279,7 +279,7 @@ html[data-theme="dark"] .icon-moon { display: none; }
 }
 .hero-try-link:hover, .hero-try-link:focus-visible { transform: translateY(-2px); border-color: var(--accent, var(--ink)); color: var(--accent, var(--ink)); background: var(--surface); }
 .hero-try-link .arrow { font-size: 12px; color: var(--accent, var(--ink)); }
-html[lang="en"] .hero-try-link { font-size: 12px; padding: 7px 10px; letter-spacing: -0.02em; }
+html[lang="en"] .hero-try-link { font-size: 12px; padding: 7px 8px; letter-spacing: -0.02em; }
 .hero-try-link { grid-column: span 2; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -1038,6 +1038,22 @@ html[data-theme="dark"] .toast svg { color: #1F9D6B; }
   .d-shot { width: 210px; }
   .contact-copy p { font-size: 16px; }
   .copy-value { font-size: 13.5px; }
+}
+
+/* ============ Hero 4-column (PC 1024px+): stage icons 4+3 · try links 4+3 ============ */
+@media (min-width: 1024px) {
+  .hero-try { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px 6px; }
+  .hero-try-link { padding-inline: 6px; }
+  .hero-stage { align-self: start; padding: clamp(20px, 2vw, 26px); gap: 14px; }
+  .stage-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 16px 6px; }
+  .stage-app { gap: 8px; padding: 4px 2px; }
+  .stage-icon { width: clamp(56px, 5vw, 66px); }
+  html[lang="en"] .stage-name { font-size: 13.5px; }
+  .stage-preview { padding: 14px 15px 15px; min-height: 0; gap: 10px; }
+  .stage-foot { padding-top: 11px; }
+}
+@media (min-width: 1024px) and (max-height: 700px) {
+  .hero { padding-top: 24px; padding-bottom: 32px; }
 }
 
 /* ============ Responsive ============ */
