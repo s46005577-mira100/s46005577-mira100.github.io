@@ -705,6 +705,52 @@ body.modal-open{overflow:hidden;}
   .sl-bal-num{font-size:20px;}
 }
 
+/* ---------- v1.5: 오늘의 건강 실천 체크리스트 ---------- */
+.ck-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px 20px;margin:0 0 18px;min-width:0;}
+.ck-title{font-family:'Hahmlet','Pretendard',serif;font-size:clamp(20px,2.3vw,23px);font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--ink);}
+.ck-card.is-empty{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;}
+.ck-empty-text{flex:1 1 240px;min-width:0;}
+.ck-empty-lead{margin-top:3px;font-size:15px;line-height:1.6;color:var(--muted);}
+.ck-browse{flex:none;background:var(--sage-soft);border:1.5px solid var(--sage);color:var(--sage-strong);}
+.ck-browse:hover{background:var(--sage-soft-2);}
+.ck-browse svg{width:18px;height:18px;}
+.ck-head{min-width:0;}
+.ck-head-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+.ck-count{flex:none;font-size:15px;font-weight:700;line-height:1.3;color:var(--sage-strong);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.ck-bar{height:6px;margin-top:9px;border-radius:999px;background:var(--surface-3);overflow:hidden;}
+.ck-bar span{display:block;height:100%;border-radius:999px;background:var(--sage);transition:width .28s var(--ease);}
+.ck-list{margin-top:12px;display:flex;flex-direction:column;min-width:0;}
+.ck-row{display:flex;align-items:center;gap:2px;border-top:1px solid var(--line);min-width:0;}
+.ck-row:first-child{border-top:0;}
+.ck-toggle{flex:1 1 auto;min-width:0;min-height:52px;display:flex;align-items:center;gap:12px;padding:8px 4px 8px 2px;text-align:left;color:var(--ink);border-radius:12px;}
+.ck-box{flex:none;width:26px;height:26px;border-radius:8px;border:1.8px solid var(--line-strong);background:var(--surface);display:grid;place-items:center;color:transparent;transition:background-color .18s, border-color .18s, color .18s;}
+.ck-box svg{width:16px;height:16px;}
+.ck-toggle:hover .ck-box{border-color:var(--sage);}
+.ck-name{min-width:0;font-size:16px;font-weight:600;line-height:1.45;color:var(--ink);overflow-wrap:anywhere;transition:color .18s;}
+.ck-row.is-done .ck-box{background:var(--sage-fill);border-color:var(--sage-fill);color:var(--on-fill);}
+.ck-row.is-done .ck-name{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px;}
+.ck-detail{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--muted);transition:background-color .18s, color .18s;}
+.ck-detail:hover{background:var(--sage-soft);color:var(--sage-strong);}
+.ck-detail svg{width:22px;height:22px;}
+.ck-note{margin-top:10px;font-size:13px;line-height:1.55;color:var(--muted);}
+.ck-mark{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--sage-soft);border:1px solid var(--sage-soft-2);color:var(--sage-strong);font-family:'Pretendard',sans-serif;font-size:12px;font-weight:800;line-height:1;}
+.tr-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;}
+.feat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;}
+.sheet-actions.has-ck{flex-direction:column;gap:8px;}
+.ck-add{background:var(--sage-soft);border:1.5px solid var(--sage);color:var(--sage-strong);}
+.ck-add:hover{background:var(--sage-soft-2);}
+.ck-add.is-on{background:var(--surface);border:1px solid var(--line-strong);color:var(--sage-strong);}
+.ck-add.is-on:hover{background:var(--surface-2);}
+@media (min-width:860px){
+  .ck-card.has-items{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);column-gap:30px;align-items:start;}
+  .ck-card.has-items .ck-head{grid-column:1;grid-row:1;}
+  .ck-card.has-items .ck-list{grid-column:2;grid-row:1 / span 2;margin-top:0;align-self:start;}
+  .ck-card.has-items .ck-note{grid-column:1;grid-row:2;margin-top:14px;}
+}
+@media (max-width:640px){
+  .ck-card{padding:16px;border-radius:20px;}
+  .ck-card.is-empty .ck-browse{width:100%;}
+}
 </style>
 <script data-goatcounter="https://mira365.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -2383,6 +2429,11 @@ const SUNG = {
   }
 };
 
+/* ---------- v1.5: 건강 실천 체크리스트 항목 (특집 2종 + 건강법 23종 = 25종) ---------- */
+const CK_ITEMS = {};
+CK_ITEMS['vitc'] = { id: 'vitc', kind: 'vitc', ko: '비타민 C 메가도스', en: 'Vitamin C megadose' };
+CK_ITEMS['sung'] = { id: 'sung', kind: 'sung', ko: '화타식 진창미 숭늉', en: 'Hwata-style scorched-rice sungnyung' };
+TRENDS.items.forEach(function (it) { CK_ITEMS[it.id] = { id: it.id, kind: 'trend', ko: it.ko.name, en: it.en.name }; });
 
 const ING_BY_ID = {};
 INGREDIENTS.forEach(function (it) { ING_BY_ID[it.id] = it; });
@@ -2402,7 +2453,9 @@ const KEYS = {
   checks: 'fod365_shop_checks',
   custom: 'fod365_custom_items',
   cautions: 'fod365_cautions',
-  sasang: 'fod365_sasang'
+  sasang: 'fod365_sasang',
+  checklist: 'fod365_checklist',
+  checklistDone: 'fod365_checklist_done'
 };
 
 const I18N = {
@@ -2495,7 +2548,17 @@ const I18N = {
     pairBad: '피하면 좋은 조합',
     secWarn: '주의할 점 · 약물 상호작용',
     secSrc: '출처·근거',
-    sourceDefault: '식품의약품안전처 식품영양성분 DB · 농촌진흥청 국립농업과학원 · 질병관리청 국가건강정보포털 · 《동의보감》 탕액편(전통 참고)'
+    sourceDefault: '식품의약품안전처 식품영양성분 DB · 농촌진흥청 국립농업과학원 · 질병관리청 국가건강정보포털 · 《동의보감》 탕액편(전통 참고)',
+    ckTitle: '오늘의 건강 실천',
+    ckEmptyLead: '건강법 탭에서 마음에 드는 습관을 담아 보세요.',
+    ckBrowse: '건강법 보기',
+    ckAdd: '+ 체크리스트에 담기',
+    ckAdded: '✓ 체크리스트에 담김 · 빼기',
+    ckNote: '체크는 날짜가 바뀌면 새로 시작되며, 이 기기에만 저장됩니다.',
+    ckDetailAria: '상세 보기',
+    ckProgressAria: '오늘의 건강 실천 진행',
+    toastCkAdd: '오늘의 건강 실천에 담았어요',
+    toastCkRemove: '체크리스트에서 뺐어요'
   },
   en: {
     pageTitle: 'Wellness365',
@@ -2586,7 +2649,17 @@ const I18N = {
     pairBad: 'Better avoided together',
     secWarn: 'Cautions & drug interactions',
     secSrc: 'Sources & basis',
-    sourceDefault: 'MFDS Food Composition Database · RDA National Institute of Agricultural Sciences · KDCA National Health Portal · Donguibogam, Tangaek section (traditional reference)'
+    sourceDefault: 'MFDS Food Composition Database · RDA National Institute of Agricultural Sciences · KDCA National Health Portal · Donguibogam, Tangaek section (traditional reference)',
+    ckTitle: "Today's Wellness Checklist",
+    ckEmptyLead: 'Open Trends to add practices you want to keep daily.',
+    ckBrowse: 'Browse Trends',
+    ckAdd: '+ Add to Checklist',
+    ckAdded: '✓ In Checklist · Remove',
+    ckNote: 'Checks reset daily and stay on this device.',
+    ckDetailAria: 'details',
+    ckProgressAria: "Today's wellness checklist progress",
+    toastCkAdd: "Added to today's checklist",
+    toastCkRemove: 'Removed from the checklist'
   }
 };
 
@@ -2613,7 +2686,10 @@ const state = {
   sasangSaved: null,
   sasangFocus: 'taeeum',
   trendCat: 'all',
-  backToSasang: false
+  backToSasang: false,
+  checklist: [],
+  checklistDate: '',
+  checklistDone: new Set()
 };
 
 const main = document.getElementById('main');
@@ -2656,7 +2732,9 @@ const ICON = {
   x: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   lock: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
   trash: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7h14M9.5 7V5.2c0-.7.5-1.2 1.2-1.2h2.6c.7 0 1.2.5 1.2 1.2V7M7.2 7l.8 11.4c.1 1 .9 1.6 1.9 1.6h4.2c1 0 1.8-.7 1.9-1.6L16.8 7M10.2 10.5v5.5M13.8 10.5v5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  arrow: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  arrow: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  check: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.4 12.7l4.3 4.3 8.9-9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  info: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11.2v5.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="8.1" r="1.2" fill="currentColor"/></svg>'
 };
 function heartSvg(on) {
   return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.3s-7.3-4.4-9.3-9.1C1.3 7.6 3.3 4.5 6.6 4.5c2 0 3.8 1.1 5.4 3 1.6-1.9 3.4-3 5.4-3 3.3 0 5.3 3.1 3.9 6.7-2 4.7-9.3 9.1-9.3 9.1Z" ' + (on ? 'fill="currentColor" stroke="currentColor"' : 'fill="none" stroke="currentColor"') + ' stroke-width="1.8" stroke-linejoin="round"/></svg>';
@@ -2695,6 +2773,17 @@ const HERO_ART = '<svg class="hero-art" viewBox="0 0 240 240" aria-hidden="true"
       }
       state.sasangSaved = { type: savedSasang.type, scores: sc };
       state.sasangFocus = savedSasang.type;
+    }
+    const ckList = readJSON(KEYS.checklist, []);
+    if (Array.isArray(ckList)) {
+      ckList.forEach(function (id) {
+        if (typeof id === 'string' && CK_ITEMS[id] && state.checklist.indexOf(id) === -1) state.checklist.push(id);
+      });
+    }
+    state.checklistDate = ckTodayStr();
+    const ckDone = readJSON(KEYS.checklistDone, null);
+    if (ckDone && typeof ckDone === 'object' && ckDone.date === state.checklistDate && Array.isArray(ckDone.ids)) {
+      ckDone.ids.forEach(function (id) { if (state.checklist.indexOf(id) !== -1) state.checklistDone.add(id); });
     }
   } catch (err) {}
 })();
@@ -2870,7 +2959,7 @@ function linkCard(item) {
 function featCard(opts) {
   return '<button type="button" class="feat-card ' + opts.cls + '"' + (opts.id ? ' id="' + opts.id + '"' : '') + ' data-action="' + opts.action + '">' +
     '<span class="feat-inner">' +
-      '<span class="feat-kicker">' + esc(opts.kicker) + '</span>' +
+      '<span class="feat-top"><span class="feat-kicker">' + esc(opts.kicker) + '</span>' + (opts.ckId ? ckMarkHtml(opts.ckId) : '') + '</span>' +
       '<span class="feat-title">' + esc(opts.title) + '</span>' +
       '<span class="feat-sum">' + esc(opts.sum) + '</span>' +
       '<span class="feat-foot"><span class="feat-cta">' + esc(opts.cta) + ' ' + ICON.arrow + '</span>' + (opts.caution ? cautionBadge() : '') + '</span>' +
@@ -2880,7 +2969,7 @@ function featCard(opts) {
 }
 function vitcCard(opts) {
   const lv = L(VITC), cm = cautionMatch(VITC).length > 0;
-  return featCard({ cls: 'feat-vitc', action: (opts && opts.action) || 'go-trends-vitc', id: 'trend-vitc', kicker: lv.cardKicker, title: lv.cardTitle, sum: lv.cardSummary, cta: lv.cardCta, art: 'C', caution: cm });
+  return featCard({ cls: 'feat-vitc', ckId: 'vitc', action: (opts && opts.action) || 'go-trends-vitc', id: 'trend-vitc', kicker: lv.cardKicker, title: lv.cardTitle, sum: lv.cardSummary, cta: lv.cardCta, art: 'C', caution: cm });
 }
 function sasangCard() {
   const ls = L(SASANG), again = !!(state.sasangSaved && SASANG.types[state.sasangSaved.type]);
@@ -2888,7 +2977,7 @@ function sasangCard() {
 }
 function sungCard(opts) {
   const ls = L(SUNG);
-  return featCard({ cls: 'feat-sung', action: (opts && opts.action) || 'go-trends-sung', id: 'trend-sung', kicker: ls.cardKicker, title: ls.cardTitle, sum: ls.cardSummary, cta: ls.cardCta, art: '숭', caution: false });
+  return featCard({ cls: 'feat-sung', ckId: 'sung', action: (opts && opts.action) || 'go-trends-sung', id: 'trend-sung', kicker: ls.cardKicker, title: ls.cardTitle, sum: ls.cardSummary, cta: ls.cardCta, art: '숭', caution: false });
 }
 function promiseCard() {
   const lp = L(PROMISE);
@@ -2917,6 +3006,137 @@ function renderSearchResultsInner() {
   return head + '<div class="ing-grid">' + hits.map(ingCard).join('') + '</div>';
 }
 
+/* ---------- v1.5: 오늘의 건강 실천 체크리스트 ---------- */
+function ckTodayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function ckEnsureDay() {
+  const today = ckTodayStr();
+  if (state.checklistDate !== today) {
+    state.checklistDate = today;
+    state.checklistDone = new Set();
+  }
+}
+function isInChecklist(id) { return state.checklist.indexOf(id) !== -1; }
+function saveChecklist() { writeJSON(KEYS.checklist, state.checklist); }
+function saveChecklistDone() {
+  const ids = state.checklist.filter(function (id) { return state.checklistDone.has(id); });
+  writeJSON(KEYS.checklistDone, { date: state.checklistDate, ids: ids });
+}
+function ckMarkHtml(id) {
+  return '<span class="ck-mark' + (isInChecklist(id) ? '' : ' hidden') + '" data-ck-mark="' + id + '" aria-hidden="true">✓</span>';
+}
+function ckSheetBtnHtml(id) {
+  const t = T(), on = isInChecklist(id);
+  return '<button type="button" class="btn btn-wide ck-add' + (on ? ' is-on' : '') + '" data-action="ck-add" data-id="' + id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(on ? t.ckAdded : t.ckAdd) + '</button>';
+}
+function ckRowHtml(id) {
+  const t = T(), it = CK_ITEMS[id];
+  if (!it) return '';
+  const name = it[state.lang] || it.ko;
+  const on = state.checklistDone.has(id);
+  return '<li class="ck-row' + (on ? ' is-done' : '') + '" data-ck-id="' + id + '">' +
+    '<button type="button" class="ck-toggle" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-action="ck-toggle" data-id="' + id + '">' +
+      '<span class="ck-box" aria-hidden="true">' + ICON.check + '</span>' +
+      '<span class="ck-name">' + esc(name) + '</span>' +
+    '</button>' +
+    '<button type="button" class="ck-detail" data-action="ck-open" data-id="' + id + '" aria-label="' + esc(name + ' ' + t.ckDetailAria) + '">' + ICON.info + '</button>' +
+  '</li>';
+}
+function ckTodayHtml() {
+  const t = T();
+  ckEnsureDay();
+  const ids = state.checklist.filter(function (id) { return !!CK_ITEMS[id]; });
+  if (!ids.length) {
+    return '<section class="ck-card is-empty" id="ckCard" aria-labelledby="ckTitle">' +
+      '<div class="ck-empty-text">' +
+        '<h2 class="ck-title" id="ckTitle">' + esc(t.ckTitle) + '</h2>' +
+        '<p class="ck-empty-lead">' + esc(t.ckEmptyLead) + '</p>' +
+      '</div>' +
+      '<button type="button" class="btn ck-browse" data-action="go-trends">' + esc(t.ckBrowse) + ' ' + ICON.arrow + '</button>' +
+    '</section>';
+  }
+  let done = 0;
+  ids.forEach(function (id) { if (state.checklistDone.has(id)) done += 1; });
+  const pct = Math.round(done / ids.length * 1000) / 10;
+  return '<section class="ck-card has-items" id="ckCard" aria-labelledby="ckTitle">' +
+    '<div class="ck-head">' +
+      '<div class="ck-head-row"><h2 class="ck-title" id="ckTitle">' + esc(t.ckTitle) + '</h2><span class="ck-count" data-ck-count>' + done + ' / ' + ids.length + '</span></div>' +
+      '<div class="ck-bar" role="progressbar" aria-label="' + esc(t.ckProgressAria) + '" aria-valuemin="0" aria-valuemax="' + ids.length + '" aria-valuenow="' + done + '" data-ck-bar><span data-ck-fill style="width:' + pct + '%"></span></div>' +
+    '</div>' +
+    '<ul class="ck-list">' + ids.map(ckRowHtml).join('') + '</ul>' +
+    '<p class="ck-note">' + esc(t.ckNote) + '</p>' +
+  '</section>';
+}
+function updateChecklistUI() {
+  let done = 0;
+  state.checklist.forEach(function (id) { if (state.checklistDone.has(id)) done += 1; });
+  const total = state.checklist.length;
+  main.querySelectorAll('[data-ck-count]').forEach(function (el) { el.textContent = done + ' / ' + total; });
+  const bar = main.querySelector('[data-ck-bar]');
+  if (bar) {
+    bar.setAttribute('aria-valuenow', String(done));
+    bar.setAttribute('aria-valuemax', String(total));
+    const fill = bar.querySelector('[data-ck-fill]');
+    if (fill) fill.style.width = (total ? Math.round(done / total * 1000) / 10 : 0) + '%';
+  }
+  state.checklist.forEach(function (id) {
+    const row = main.querySelector('.ck-row[data-ck-id="' + id + '"]');
+    if (!row) return;
+    const on = state.checklistDone.has(id);
+    row.classList.toggle('is-done', on);
+    const btn = row.querySelector('.ck-toggle');
+    if (btn) btn.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+}
+function updateCkMarks() {
+  main.querySelectorAll('[data-ck-mark]').forEach(function (el) {
+    el.classList.toggle('hidden', !isInChecklist(el.getAttribute('data-ck-mark')));
+  });
+}
+function updateCkSheetButton(id) {
+  const btn = modalRoot.querySelector('[data-action="ck-add"]');
+  if (!btn || btn.getAttribute('data-id') !== id) return;
+  const on = isInChecklist(id), t = T();
+  btn.classList.toggle('is-on', on);
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  btn.textContent = on ? t.ckAdded : t.ckAdd;
+}
+function toggleChecklistItem(id) {
+  if (!CK_ITEMS[id]) return;
+  const t = T();
+  if (isInChecklist(id)) {
+    state.checklist = state.checklist.filter(function (x) { return x !== id; });
+    state.checklistDone.delete(id);
+    saveChecklist();
+    saveChecklistDone();
+    showToast(t.toastCkRemove);
+  } else {
+    state.checklist.push(id);
+    saveChecklist();
+    showToast(t.toastCkAdd);
+  }
+  updateCkSheetButton(id);
+  updateCkMarks();
+  if (state.tab === 'today') renderCurrent();
+}
+function toggleChecklistDone(id) {
+  if (!isInChecklist(id)) return;
+  ckEnsureDay();
+  if (state.checklistDone.has(id)) state.checklistDone.delete(id);
+  else state.checklistDone.add(id);
+  saveChecklistDone();
+  updateChecklistUI();
+}
+function openChecklistItem(id) {
+  const it = CK_ITEMS[id];
+  if (!it) return;
+  if (it.kind === 'vitc') openVitc();
+  else if (it.kind === 'sung') openModal('sung');
+  else openTrend(id);
+}
+
 /* ---------- Views ---------- */
 function renderToday() {
   const t = T();
@@ -2929,6 +3149,7 @@ function renderToday() {
   const quickS = ['rhinitis', 'eyestrain', 'bloodpressure'].filter(function (id) { return SYM_BY_ID[id]; });
   const resultsHtml = state.search.trim() ? renderSearchResultsInner() : '';
   return '<p class="top-disclaimer">' + esc(t.disclaimer) + '</p>' +
+  ckTodayHtml() +
   '<div class="today-grid">' +
     '<article class="hero-card">' + HERO_ART +
       '<div class="hero-top">' +
@@ -3110,7 +3331,7 @@ function trendCardHtml(it) {
   const ltr = L(TRENDS);
   const li = L(it);
   return '<button type="button" class="tr-card" data-action="open-trend" data-id="' + it.id + '" aria-label="' + esc(li.name + ' ' + ltr.readAria) + '">' +
-    '<span class="tr-cost">' + esc(li.badge) + '</span>' +
+    '<span class="tr-card-top"><span class="tr-cost">' + esc(li.badge) + '</span>' + ckMarkHtml(it.id) + '</span>' +
     '<span class="tr-card-name">' + esc(li.name) + '</span>' +
     '<span class="tr-card-tag">' + esc(li.tag) + '</span>' +
     '<span class="tr-card-short">' + esc(li.short) + '</span>' +
@@ -3164,7 +3385,7 @@ function modalTrendHtml(id) {
       '<div class="note-box caution-tone"><h3>' + esc(ltr.secCaution) + '</h3><ul class="clean-list">' + li.caution.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
       '<p class="vitc-disclaimer">' + esc(ltr.sheetNote) + '</p>' +
     '</div>' +
-    '<div class="sheet-actions"><button type="button" class="btn btn-sage btn-wide" data-action="close-modal">' + esc(t.close) + '</button></div>' +
+    '<div class="sheet-actions has-ck">' + ckSheetBtnHtml(id) + '<button type="button" class="btn btn-sage btn-wide" data-action="close-modal">' + esc(t.close) + '</button></div>' +
   '</section>';
 }
 function openTrend(id) {
@@ -3393,7 +3614,7 @@ function modalVitcHtml() {
         '<div class="vitc-sources"><h4>' + esc(lv.sourcesTitle) + '</h4><ul>' + lv.sources.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
       '</section>' +
     '</div>' +
-    '<div class="sheet-actions"><button type="button" class="btn btn-sage btn-wide" data-action="close-modal">' + esc(t.close) + '</button></div>' +
+    '<div class="sheet-actions has-ck">' + ckSheetBtnHtml('vitc') + '<button type="button" class="btn btn-sage btn-wide" data-action="close-modal">' + esc(t.close) + '</button></div>' +
   '</section>';
 }
 function modalPromiseHtml() {
@@ -3547,7 +3768,7 @@ function modalSungHtml() {
         '<div class="vitc-sources"><h4>' + esc(l.sourcesTitle) + '</h4><ul>' + l.sources.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
       '</section>' +
     '</div>' +
-    '<div class="sheet-actions"><button type="button" class="btn btn-sage btn-wide" data-action="close-modal">' + esc(t.close) + '</button></div>' +
+    '<div class="sheet-actions has-ck">' + ckSheetBtnHtml('sung') + '<button type="button" class="btn btn-sage btn-wide" data-action="close-modal">' + esc(t.close) + '</button></div>' +
   '</section>';
 }
 
@@ -3789,6 +4010,10 @@ document.addEventListener('click', function (e) {
     const action = el.dataset.action;
     if (action === 'open-ing') { openIngredient(el.dataset.id); return; }
     if (action === 'toggle-fav') { toggleFav(el.dataset.id); return; }
+    if (action === 'go-trends') { setTab('trends', { focusMain: true }); return; }
+    if (action === 'ck-toggle') { toggleChecklistDone(el.dataset.id); return; }
+    if (action === 'ck-open') { openChecklistItem(el.dataset.id); return; }
+    if (action === 'ck-add') { toggleChecklistItem(el.dataset.id); return; }
     if (action === 'open-vitc') { openVitc(); return; }
     if (action === 'open-promise') { openModal('promise'); return; }
     if (action === 'open-sasang') { openSasang(); return; }
