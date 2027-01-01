@@ -1041,7 +1041,7 @@ table.m7-table tbody td.m7-today{background:var(--wash-1);}
   .hw-cat-fig{grid-area:fig;}
   .hw-cat-bar{grid-area:bar;height:8px;}
 }
-/* ---------- v1.9: 실천 탭 · 오늘 탭 현황표 — 분야별 5색(식사·음료 앰버 / 움직임·호흡 세이지 / 수면·생활 슬레이트 / 피할 것 버건디 / 마음·정서 라벤더) ---------- */
+/* ---------- v1.9: 실천 탭 · 오늘 탭 현황표 — 분야별 5색(식사·음료 앰버 / 움직임·호흡 세이지 / 수면·생활 슬레이트 / 마음·정서 라벤더 / 피할 것 버건디) ---------- */
 /* 팔레트(라이트) — 건강법 카드·필터 칩의 --cat-* 값을 체크리스트 행·매트릭스 행·현황표 행에서 재사용 */
 .ck-row[data-cat="diet"],.hw-habit[data-cat="diet"],.m7-row[data-cat="diet"],.hw-cat[data-cat="diet"]{--cat-bg:#FCF4E7;--cat-line:#E7D3B4;--cat-accent:#B45309;--cat-ink:#86400A;--cat-soft:#F6E3C8;--cat-soft-line:#E2C59B;--cat-chip-bg:#9A4708;--cat-chip-ink:#FDF3E6;}
 .ck-row[data-cat="move"],.hw-habit[data-cat="move"],.m7-row[data-cat="move"],.hw-cat[data-cat="move"]{--cat-bg:#EEF4EF;--cat-line:#C8DCCE;--cat-accent:#2F5D50;--cat-ink:#1F463B;--cat-soft:#DCEAE2;--cat-soft-line:#B7D2C4;--cat-chip-bg:#2F5D50;--cat-chip-ink:#F8F6F1;}
@@ -1662,8 +1662,8 @@ const TRENDS = {
     { id: 'diet', ko: '식사·음료', en: 'Food & Drink' },
     { id: 'move', ko: '움직임·호흡', en: 'Movement & Breath' },
     { id: 'sleep', ko: '수면·생활', en: 'Sleep & Living' },
-    { id: 'avoid', ko: '피할 것', en: 'Avoid · Cut Back' },
-    { id: 'mind', ko: '마음·정서', en: 'Mind & Mood' }
+    { id: 'mind', ko: '마음·정서', en: 'Mind & Mood' },
+    { id: 'avoid', ko: '피할 것', en: 'Avoid · Cut Back' }
   ],
   items: [
     {
@@ -2765,366 +2765,6 @@ const TRENDS = {
       }
     },
     {
-      id: 'no_smoke', cat: 'avoid',
-      ko: {
-        name: '흡연 (일반·전자담배·간접흡연)',
-        badge: '끊기',
-        tag: '일반·전자담배·간접흡연 · 금연 상담 1544-9030',
-        short: '일반 담배·전자담배·간접흡연 모두 해로워요. 금연 상담과 니코틴 대체요법·치료를 함께 써 보세요.',
-        lead: '일반 담배뿐 아니라 전자담배(액상형·궐련형)와 간접흡연도 건강에 해롭다는 점은 여러 기관이 일관되게 밝힙니다. 혼자 참기보다 상담과 치료를 함께 쓰는 편이 성공률이 높아요.',
-        principle: '담배 연기에는 니코틴·타르 등 수천 종의 화학물질이 들어 있어 폐·심혈관·구강 등 여러 기관에 부담을 줍니다. 전자담배도 안전한 대체품이 아니라 흡연을 이어 가게 하는 경우가 많고, 간접흡연에는 안전한 노출 기준이 없어요.',
-        how: [
-          '금연 날짜를 정하고 담배·라이터·재떨이를 집과 차에서 치워요.',
-          '금연상담전화 1544-9030 또는 보건소 금연클리닉에 등록해 상담과 금연 툴킷을 받아요.',
-          '니코틴 패치·껌·사탕 같은 대체요법을 약사·의사와 상의해 금단 증상이 심한 2~4주를 함께 넘겨요.',
-          '흡연 충동이 올 때는 5분만 자리를 바꿔 걷거나 찬물 한 잔을 마시고, 실수로 피웠다면 바로 다시 시작해요.'
-        ],
-        cost: '추가 비용은 거의 없어요. 금연상담전화(1544-9030)·보건소 금연클리닉은 무료이고, 병·의원 금연치료 지원사업은 상담·약제비 일부를 지원해요.',
-        evidence: 'WHO와 질병관리청은 일반 담배와 전자담배 모두 건강에 해롭고 간접흡연에 안전한 수준은 없다고 안내합니다. 금연 상담과 니코틴 대체요법·금연 약물을 함께 쓰면 맨몸으로 끊는 것보다 성공률이 높다는 연구 결과가 반복 확인됩니다. 금연 후 수시간~수주 안에 혈압·호흡이 좋아지기 시작하지만, 장기 위험 감소는 몇 년에 걸쳐 이뤄져요.',
-        caution: [
-          '임신 중이거나 심혈관 질환·우울증이 있거나 다른 약을 복용 중이면 니코틴 대체요법·금연 약을 쓰기 전에 의사·약사와 상의하세요.',
-          '전자담배로 바꾸는 것만으로는 금연이 되지 않아요. 담배와 전자담배를 함께 쓰지 말고 금연 지원 기관의 도움을 받으세요.',
-          '재흡연은 실패가 아니라 흔한 과정이에요. 다시 시도하고, 흡연량이 줄지 않으면 상담을 이어 가세요.'
-        ]
-      },
-      en: {
-        name: 'Smoking (cigarettes, vaping, secondhand smoke)',
-        badge: 'Quit',
-        tag: 'Cigarettes · vaping · secondhand smoke · quitline 1544-9030',
-        short: 'Every form of smoking harms health. Combine a quitline, nicotine replacement and clinic care.',
-        lead: 'Cigarettes, e-cigarettes (vape and heated tobacco) and secondhand smoke are all consistently linked to harm by health agencies. Quitting works better with counselling and treatment than with willpower alone.',
-        principle: 'Tobacco smoke carries nicotine, tar and thousands of chemicals that burden the lungs, heart and blood vessels. E-cigarettes are not a harmless substitute and often keep smoking going, and there is no safe level of secondhand smoke.',
-        how: [
-          'Set a quit date and clear cigarettes, lighters and ashtrays from home and the car.',
-          'Call the Korean quitline 1544-9030 or register at a public health centre quit clinic for counselling and a quit kit.',
-          'Ask a pharmacist or doctor about nicotine replacement (patch, gum, lozenge) or quit medication to get through the first 2–4 weeks of withdrawal.',
-          'When a craving hits, change seats and walk for 5 minutes or drink a glass of cool water — and restart right away if you slip.'
-        ],
-        cost: 'Almost no extra cost. The quitline (1544-9030) and public health centre quit clinics are free, and clinic-based quit programmes in Korea partly cover counselling and medication.',
-        evidence: 'The WHO and the Korea Disease Control and Prevention Agency advise that both cigarettes and e-cigarettes are harmful and that no level of secondhand smoke is safe. Reviews repeatedly find that counselling plus nicotine replacement or quit medication raises success rates above quitting unaided. Blood pressure and breathing begin to improve within hours to weeks, while long-term risk falls over several years.',
-        caution: [
-          'If you are pregnant, have heart disease or depression, or take other medicines, check with a doctor or pharmacist before using nicotine replacement or quit medication.',
-          'Switching to e-cigarettes alone is not quitting. Do not use both, and ask a quit service for support.',
-          'A slip is not failure — it is a common part of quitting. Try again, and keep counselling going if your smoking does not drop.'
-        ]
-      }
-    },
-    {
-      id: 'no_alcohol', cat: 'avoid',
-      ko: {
-        name: '음주 (잦은 음주·폭음)',
-        badge: '줄이기',
-        tag: '잦은 음주·폭음 · 안전한 음주량은 없음',
-        short: 'WHO는 건강에 안전한 음주량은 없다고 밝혀요. 무알코올 음료와 휴간일로 한 잔씩 줄여 보세요.',
-        lead: '한두 잔이 편안해 보여도 술은 세계보건기구(WHO)가 1군 발암물질로 분류한 물질이에요. 잦은 음주와 폭음을 줄이면 잠·혈압·간 건강의 부담이 가벼워집니다.',
-        principle: '알코올은 간에서 분해되고, 얼굴이 붉어지는 체질은 중간 분해산물이 쌓여 부담이 더 커요. WHO는 2023년 “암과 건강에 대해 안전한 음주량은 설정할 수 없다”고 밝혔고 알코올은 1군 발암물질(식도·간·대장·유방암 등)입니다. 잦은 음주는 수면의 질을 떨어뜨리고 빈칼로리로 체중 관리에도 불리해요.',
-        how: [
-          '술 한 잔을 무알코올 맥주·스파클링수·무가당 차로 바꿔요.',
-          '마시는 양과 날짜를 메모해 일주일 패턴을 먼저 알아봐요(한 잔 = 맥주 200mL 또는 소주 반 잔 정도).',
-          '일주일에 2~3일은 연속으로 술을 쉬는 휴간일을 정하고, 한 자리에서 5잔 이상 마시는 폭음은 피해요.',
-          '빈속에 마시지 말고 물을 함께 마시며, 잠들기 3시간 전에는 술을 끊어요.'
-        ],
-        cost: '추가 비용은 들지 않아요. 무알코올 음료로 바꾸면 오히려 술값과 안주값이 줄어요.',
-        evidence: 'WHO 유럽사무소와 《Lancet Public Health》(2023)는 “암 위험을 포함해 건강에 안전한 음주량은 없다”고 밝혔어요. 알코올은 IARC 1군 발암물질로 식도·간·대장·유방 등 7개 암과 연관됩니다. 가벼운 음주와 심혈관질환의 관계는 일부 보호 효과 가능성이 보고되어 해석에 논란이 있고, 폭음이 있으면 그 효과도 사라져요. 그래서 위험을 줄이는 방향으로 조금씩 줄이는 것이 현실적인 목표입니다.',
-        caution: [
-          '임신·수유 중이거나 간 질환·통풍·고혈압·우울·불안 장애가 있거나 수면제·진통제·항생제·당뇨약을 복용 중이면 술을 피하고 담당 의사·약사와 상의하세요.',
-          '매일 많은 양을 마시던 사람이 갑자기 끊으면 손 떨림·불안·경련 같은 금단 증상이 생길 수 있어요. 이 경우 혼자 중단하지 말고 의료진의 도움을 받으세요.',
-          '도움이 필요하면 정신건강 상담전화 109 또는 보건복지상담센터 129로 상담하세요.'
-        ]
-      },
-      en: {
-        name: 'Alcohol (frequent or heavy drinking)',
-        badge: 'Cut back',
-        tag: 'Frequent drinking · binge drinking · no safe amount',
-        short: 'The WHO says no amount of alcohol is safe for health. Try alcohol-free drinks and alcohol-free days.',
-        lead: 'Even one or two drinks can feel relaxing, but alcohol is a Group 1 carcinogen classified by the WHO. Cutting back on frequent drinking and binges eases the load on sleep, blood pressure and the liver.',
-        principle: 'Alcohol is broken down in the liver, and people who flush after drinking build up a toxic intermediate that adds strain. In 2023 the WHO stated that no safe amount of alcohol for cancer and health can be established, and alcohol is a Group 1 carcinogen (linked to oesophagus, liver, colorectal and breast cancers). Frequent drinking also worsens sleep quality and adds empty calories.',
-        how: [
-          'Replace one drink with alcohol-free beer, sparkling water or unsweetened tea.',
-          'Keep a simple note of how much and when you drink to see your weekly pattern (one standard drink is roughly 200 mL beer or half a small bottle of soju).',
-          'Set 2–3 consecutive alcohol-free days each week and avoid binge drinking (5 or more drinks at one sitting).',
-          'Do not drink on an empty stomach, alternate with water, and stop at least 3 hours before bed.'
-        ],
-        cost: 'No extra cost — swapping to alcohol-free drinks usually saves money on drinks and snacks.',
-        evidence: 'The WHO Regional Office for Europe and a Lancet Public Health comment (2023) stated that no safe level of alcohol consumption for health, including cancer risk, can be established. Alcohol is an IARC Group 1 carcinogen linked to seven cancers including oesophagus, liver, colorectal and breast. Some studies report a possible cardiovascular benefit from light drinking, but it disappears with binge drinking and remains debated, so reducing risk step by step is the practical goal.',
-        caution: [
-          'Avoid alcohol and check with your doctor or pharmacist if you are pregnant or breastfeeding, have liver disease, gout, high blood pressure or depression, or take sleeping pills, painkillers, antibiotics or diabetes medicine.',
-          'If you have been drinking heavily every day, stopping suddenly can cause tremor, anxiety or seizures. Do not stop alone — seek medical help.',
-          'For support, call the Mental Health Counselling Line 109 or the Health and Welfare Counselling Centre 129.'
-        ]
-      }
-    },
-    {
-      id: 'no_sugar', cat: 'avoid',
-      ko: {
-        name: '액상과당·첨가당 (단 음료·설탕)',
-        badge: '줄이기',
-        tag: '단 음료·설탕 · WHO 하루 총열량의 10% 미만',
-        short: '단 음료 한 잔에 설탕이 10찻숟갈 넘게 들기도 해요. 물·무가당 차·통과일로 바꿔 보세요.',
-        lead: '탄산음료·과일주스·스포츠음료·믹스커피에는 액상과당이나 설탕이 넉넉히 들어 있어요. 마시는 당은 배고픔을 덜 느끼게 해 모르는 사이 많이 들기 쉬워요.',
-        principle: '첨가당과 액상과당은 단맛과 열량만 더하고 포만감은 적어 하루 총열량을 넘기기 쉬워요. WHO는 첨가당과 꿀·시럽·과일주스의 당을 ‘유리당’으로 묶어 하루 총열량의 10% 미만, 가능하면 5% 미만으로 줄이라고 권고해요. 2,000kcal 기준으로 10%는 약 50g(설탕 12찻숟갈), 5%는 약 25g이에요.',
-        how: [
-          '단 음료를 물·보리차·녹차·무가당 탄산수로 바꾸고, 처음에는 반만 덜 단맛으로 주문해요.',
-          '과일주스 대신 통과일을 먹어요. 통과일은 식이섬유와 포만감이 있어 한 잔 주스와 체감이 달라요.',
-          '설탕·액상과당·과당·시럽·농축과즙이 나오는 영양표시와 원재료표를 장보기 전에 확인해요.',
-          '커피·요거트·소스에 들어가는 설탕을 한 숟갈씩 줄이고, 단맛이 땡길 때는 물 한 잔을 먼저 마셔요.'
-        ],
-        cost: '추가 비용 없이 오히려 식비가 줄어요. 멸균 무가당 차·냉수병을 집에 두면 편해요.',
-        evidence: 'WHO는 2015년 설탕 섭취 지침에서 유리당을 하루 총열량의 10% 미만으로 줄이고 가능하면 5% 미만으로 낮추라고 권고했어요(2026년 ‘건강한 식단’ 안내에도 유지). 2025년 식약처가 국민건강영양조사(2019~2023)를 분석한 결과 전체 당류 섭취는 권고 기준 이내였지만 일부 어린이·청소년은 넘었고, 가공식품을 통한 당류가 큰 비중을 차지했어요. 단 음료는 대체로 체중·충치 위험과 연관된다고 알려져 있으나 개인차가 있어요.',
-        caution: [
-          '당뇨병·내당능장애가 있거나 혈당을 조절 중이면 단 음료·주스를 끊고 식사 계획을 담당 의사·영양사와 상의하세요.',
-          '무설탕 감미료 음료가 당 음료보다 낫지만 WHO는 체중 관리 목적으로 감미료를 쓰라고 권하지 않아요. 물과 무가당 차가 기본이에요.',
-          '‘저당·제로’ 표기라도 여러 잔 마시면 열량·첨가물이 쌓일 수 있어요. 유아·임신 중에는 특히 단맛 음료를 줄이세요.'
-        ]
-      },
-      en: {
-        name: 'Liquid fructose & added sugar (sweet drinks, sugar)',
-        badge: 'Cut back',
-        tag: 'Sweet drinks · sugar · WHO under 10% of daily energy',
-        short: 'One sweet drink can hold more than 10 teaspoons of sugar. Switch to water, unsweetened tea and whole fruit.',
-        lead: 'Soft drinks, fruit juice, sports drinks and sweetened coffee carry plenty of high-fructose syrup or sugar. Liquid sugar fills you less, so it is easy to take in far too much without noticing.',
-        principle: 'Added sugar and liquid fructose add sweetness and calories with little fullness, making it easy to exceed daily energy needs. The WHO groups added sugars and sugars naturally present in honey, syrups and fruit juice as free sugars and recommends under 10% of daily energy, ideally under 5%. On a 2,000 kcal diet that is about 50 g (12 teaspoons) and 25 g respectively.',
-        how: [
-          'Swap sweet drinks for water, barley tea, green tea or unsweetened sparkling water — start with half-sweet if you need time to adjust.',
-          'Eat whole fruit instead of fruit juice: whole fruit brings fibre and fullness that a glass of juice does not.',
-          'Check the nutrition and ingredient labels for sugar, high-fructose corn syrup, fructose, syrup and juice concentrate before buying.',
-          'Cut one spoon of sugar from coffee, yoghurt or sauces at a time, and drink a glass of water first when a sweet craving hits.'
-        ],
-        cost: 'No extra cost — it usually lowers the grocery bill. Keep a jug of cold unsweetened tea at home.',
-        evidence: 'The WHO 2015 sugars guideline recommends reducing free sugars to under 10% of daily energy and suggests a further cut below 5% (kept in the WHO healthy diet guidance). A 2025 MFDS analysis of the Korea National Health and Nutrition Examination Survey (2019–2023) found total sugar intake within the recommendation overall, but some children and adolescents went over, with processed foods a major source. Sweet drinks are generally linked to weight gain and tooth decay, though individual responses vary.',
-        caution: [
-          'With diabetes or prediabetes, cut out sweet drinks and juice and discuss your meal plan with your doctor or dietitian.',
-          'Sugar-free drinks are better than sugary ones, but the WHO does not recommend non-sugar sweeteners for weight control. Water and unsweetened tea stay the default.',
-          'Even “low sugar” or “zero” drinks add up over several glasses. Cut sweet drinks further during early childhood and pregnancy.'
-        ]
-      }
-    },
-    {
-      id: 'no_upf', cat: 'avoid',
-      ko: {
-        name: '초가공식품·가공육·튀김',
-        badge: '줄이기',
-        tag: '트랜스지방·나트륨·가공육 · 라벨 확인',
-        short: '가공육·튀김·과자·인스턴트는 소금·당·나쁜 지방이 많아요. 장보기 라벨을 먼저 보세요.',
-        lead: '햄·소시지·베이컨, 튀김, 과자, 인스턴트면처럼 여러 단계를 거쳐 공장에서 만든 초가공식품은 편리하지만 소금·당·포화지방·트랜스지방이 많이 들어요.',
-        principle: '초가공식품은 정제된 재료와 식품첨가물이 많고 식이섬유·단백질은 적어 적은 양으로 열량이 많이 들어요. 가공육은 IARC 1군 발암물질(대장암), 튀김·마가린·가공빵의 트랜스지방은 심혈관 위험과 연관됩니다.',
-        how: [
-          '장보기 라벨에서 나트륨·당류·포화지방·트랜스지방을 먼저 보고, 원재료가 짧고 알아보기 쉬운 제품을 골라요.',
-          '간식은 무염 견과류 한 줌, 삶은 달걀, 통과일, 무가당 요거트, 구운 고구마처럼 덜 가공된 것으로 바꿔요.',
-          '튀김·가공육은 일주일에 몇 번으로 정해 두고, 집에서 굽거나 데치는 조리로 대신해요.',
-          '초가공식품을 완전히 끊기보다 하루 한 끼·한 가지씩 줄여 나가요.'
-        ],
-        cost: '오히려 비용이 줄 수 있어요. 달걀·두부·통곡물·냉동 채소는 저렴하면서 가공이 적어요.',
-        evidence: '영국 《BMJ》(2024) 45개 메타분석 우산연구(약 990만 명)에서 초가공식품 노출이 많을수록 심혈관질환 사망·2형 당뇨·비만·우울 등 32개 건강 지표와 정(+)의 연관이 있었어요. 다만 대부분 관찰연구라 인과를 확정하기 어렵고 가공식품 전체를 해로운 것으로 단정할 수는 없어요(냉동 채소·통조림 콩·무가당 요거트는 유용한 선택). 가공육은 IARC 1군, 트랜스지방은 WHO가 줄이자고 권고하는 성분이에요.',
-        caution: [
-          '신장 질환으로 칼륨·나트륨을 제한 중이거나 당뇨·고혈압 약을 복용 중이면 라벨의 나트륨·당·칼륨을 특히 확인하세요.',
-          '‘트랜스지방 0’ 표기도 100g당 0.2g 미만이면 0으로 표시될 수 있어요. 부분경화유·마가린·쇼트닝이 원재료에 보이면 피하세요.',
-          '가공식품 알레르기(우유·견과·밀·대두·달걀 등)가 있으면 원재료표의 알레르기 유발 물질을 반드시 확인하세요.'
-        ]
-      },
-      en: {
-        name: 'Ultra-processed foods, processed meat & fried food',
-        badge: 'Cut back',
-        tag: 'Trans fat · sodium · processed meat · read the label',
-        short: 'Processed meat, fried food, snacks and instant meals are high in salt, sugar and bad fats. Read labels first.',
-        lead: 'Ham, sausage and bacon, fried food, snacks and instant noodles are made through many factory steps. They keep and taste convenient, but often carry a lot of salt, sugar, saturated fat and trans fat.',
-        principle: 'Ultra-processed foods tend to be dense in refined ingredients and additives and low in fibre and protein, so small portions bring many calories. Processed meat is an IARC Group 1 carcinogen (colorectal cancer), and trans fat in fried food, margarine and baked goods is linked to cardiovascular risk.',
-        how: [
-          'Read the label for sodium, sugars, saturated fat and trans fat first, and pick products with shorter, recognisable ingredient lists.',
-          'Switch snacks to a small handful of unsalted nuts, a boiled egg, whole fruit, plain yoghurt or a baked sweet potato.',
-          'Set fried food and processed meat to a few times a week and grill or steam instead at home.',
-          'Rather than quitting entirely, cut one ultra-processed item or one meal a day at a time.'
-        ],
-        cost: 'It can cost less — eggs, tofu, whole grains and frozen vegetables are cheap and less processed.',
-        evidence: 'A BMJ umbrella review (2024) of 45 meta-analyses (about 9.9 million participants) found that higher ultra-processed food exposure was associated with 32 adverse health outcomes, including cardiovascular death, type 2 diabetes, obesity and depression. Most were observational, so causality is not established, and not all processed food is harmful — frozen vegetables, canned beans and plain yoghurt are useful choices. Processed meat is IARC Group 1; the WHO recommends reducing trans fat.',
-        caution: [
-          'With kidney disease and a potassium or sodium limit, or on diabetes or blood pressure medicine, check sodium, sugar and potassium on the label especially carefully.',
-          'A “trans fat 0” label can hide up to 0.2 g per 100 g. Avoid products listing partly hydrogenated oil, margarine or shortening.',
-          'With food allergies (milk, nuts, wheat, soy, egg), always check the allergen list on the ingredient panel.'
-        ]
-      }
-    },
-    {
-      id: 'no_sodium', cat: 'avoid',
-      ko: {
-        name: '과도한 나트륨 (국물·짠 반찬·라면)',
-        badge: '줄이기',
-        tag: '국물·짠 반찬·라면 · WHO 하루 2,000mg 미만',
-        short: '한국인은 하루 평균 나트륨을 WHO 권고의 1.6배 먹어요. 국물은 남기고 건더기 위주로 드세요.',
-        lead: '우리 국민은 하루 평균 약 3,100mg의 나트륨을 먹어 WHO 권고(2,000mg 미만)의 1.6배 수준이에요. 절반 이상이 면·김치·국·탕·찌개에서 나와요.',
-        principle: '나트륨은 체액량을 늘려 혈압을 올리고, 오래 높은 혈압은 심장·뇌·신장에 부담이 돼요. 국물·김치·라면·가공식품에 많이 들어 있고, 국물을 남기기만 해도 한 끼 나트륨을 크게 줄일 수 있어요. WHO는 성인 하루 나트륨 2,000mg(소금 5g) 미만을 권고해요.',
-        how: [
-          '국·탕·찌개는 건더기 위주로 먹고 국물은 절반 이하로 남겨요.',
-          '라면은 스프를 절반만 넣고 국물을 마시지 않으며, 다음 끼니는 싱겁게 먹어요.',
-          '김치·젓갈·장아찌는 소량만 곁들이고, 간은 간장·소금 대신 마늘·파·후추·식초·레몬 같은 향신채로 맞춰요.',
-          '장보기 라벨의 나트륨을 비교하고 저염 간장·저염 김치를 골라요. 짠 음식이 당기면 물 한 잔으로 버텨요.'
-        ],
-        cost: '추가 비용 없이 오히려 줄어요. 향신채와 식초로 간을 맞추면 소금·간장 소비가 줄어요.',
-        evidence: 'WHO는 성인 하루 나트륨 2,000mg(소금 5g) 미만을 권고해요. 식약처가 2023년 국민건강영양조사를 분석한 결과 국민 하루 평균 나트륨은 3,136mg으로 WHO 권고의 1.6배였고, 54%가 면·만두류, 김치, 국·탕, 볶음, 찌개·전골에서 나왔어요. 나트륨을 줄이면 혈압이 내려간다는 연구 결과가 다수 있으며, 혈압 반응은 사람마다 차이가 있어요.',
-        caution: [
-          '고혈압·신장 질환·심부전·부종이 있거나 이뇨제·혈압약을 복용 중이면 목표 섭취량을 담당 의사와 상의하세요.',
-          '갑자기 싱겁게만 먹으면 식사량이 줄거나 어지럼을 느낄 수 있어요. 향신채·식초로 맛을 살리며 2~4주에 걸쳐 조금씩 줄이세요.',
-          '저염 소금·저염 간장도 칼륨이 늘어 있는 제품이 있어요. 신장 질환으로 칼륨을 제한 중이면 사용 전에 의사·영양사와 상의하세요.'
-        ]
-      },
-      en: {
-        name: 'Excess sodium (soup, salty sides, ramen)',
-        badge: 'Cut back',
-        tag: 'Soup · salty sides · ramen · WHO under 2,000 mg',
-        short: 'Koreans eat 1.6 times the WHO sodium limit. Leave the soup and eat the solids.',
-        lead: 'People in Korea take in about 3,100 mg of sodium a day — 1.6 times the WHO recommendation of under 2,000 mg. More than half comes from noodles, kimchi, soup, stew and braised dishes.',
-        principle: 'Sodium expands body fluid and raises blood pressure, and high blood pressure over time burdens the heart, brain and kidneys. Soup, kimchi, ramen and processed foods carry much of it, and simply leaving the broth can cut a meal’s sodium sharply. The WHO recommends under 2,000 mg of sodium (5 g of salt) a day for adults.',
-        how: [
-          'Eat the solids from soup and stew and leave at least half of the broth.',
-          'Use half a ramen seasoning packet, do not drink the broth, and keep the next meal lightly salted.',
-          'Serve only small amounts of kimchi, salted seafood and pickles, and season with garlic, green onion, pepper, vinegar or lemon instead of soy sauce and salt.',
-          'Compare sodium on labels and choose low-salt soy sauce or kimchi. When something salty appeals, drink a glass of water first.'
-        ],
-        cost: 'No extra cost — it usually saves money. Herbs, pepper and vinegar cut how much salt and soy sauce you use.',
-        evidence: 'The WHO recommends less than 2,000 mg of sodium (5 g salt) a day for adults. A 2025 MFDS analysis of the 2023 Korea National Health and Nutrition Examination Survey found a daily average of 3,136 mg — 1.6 times the WHO limit — with 54% coming from noodles and dumplings, kimchi, soup, braised dishes and stew. Many studies show blood pressure falls when sodium is reduced, though the response varies from person to person.',
-        caution: [
-          'With high blood pressure, kidney disease, heart failure or swelling, or on diuretics or blood pressure medicine, ask your doctor about your target intake.',
-          'Cutting sodium too abruptly can reduce appetite or cause dizziness. Lower it gradually over 2–4 weeks while adding flavour with herbs and vinegar.',
-          'Low-salt salt or soy sauce may be enriched with potassium. With kidney disease and a potassium limit, ask your doctor or dietitian before using it.'
-        ]
-      }
-    },
-    {
-      id: 'no_latenight', cat: 'avoid',
-      ko: {
-        name: '야식·취침 3시간 전 과식',
-        badge: '피하기',
-        tag: '수면의 질·야간 혈당·역류 · 취침 3시간 전',
-        short: '잠들기 3시간 안의 야식은 잠을 얕게 하고 속쓰림·혈당을 흔들어요. 저녁 시간을 당기세요.',
-        lead: '늦은 밤 야식과 잠들기 직전 과식은 수면의 질을 떨어뜨리고 속쓰림·역류나 다음 날 혈당·식욕 리듬을 흔들 수 있어요. 저녁 식사 시간을 조금만 당겨도 체감이 달라집니다.',
-        principle: '잠들기 직전 먹은 음식은 누운 자세에서 위산이 식도로 올라오기 쉬워 역류성 식도염 증상을 키워요. 밤늦게 먹은 열량은 소화·대사 리듬과 어긋나 혈당 변동과 체중 관리에 불리할 수 있어요. 수면의 질이 떨어지면 다음 날 식욕 조절 호르몬도 흔들려요.',
-        how: [
-          '저녁 식사를 잠들기 3시간 전에는 마치도록 시간을 30분~1시간 당겨요.',
-          '식사 후 양치를 해 ‘오늘 식사는 끝’ 신호를 만들고, 주방 불을 끄고 냉장고 문을 자주 열지 않아요.',
-          '배고플 때는 따뜻한 물·무가당 허브티(캐모마일·루이보스)를 먼저 마시고, 정 필요하면 우유 반 컵·무가당 요거트처럼 가벼운 것만 소량 먹어요.',
-          '야식·야간 음주·카페인은 잠들기 전 피하고, 저녁을 거른 날은 낮에 단백질·채소를 충분히 챙겨요.'
-        ],
-        cost: '추가 비용 없음. 저녁 시간을 당기고 허브티 한 잔이면 충분해요.',
-        evidence: '수면 전 2~3시간 이내 식사는 위식도역류 증상과 연관되고, 국내 소화기 진료 지침에서도 잠들기 2~3시간 전 식사를 권해요. 늦은 시간 열량 섭취가 비만·대사 지표와 연관된다는 관찰 연구도 있지만, 개인의 생활 리듬(교대근무 등)에 따라 차이가 커요. 야식을 완전히 금지하기보다 시간과 양을 조절하는 편이 오래 유지됩니다.',
-        caution: [
-          '당뇨병으로 인슐린·혈당강하제를 쓰는 분은 저녁을 거르면 저혈당 위험이 있어요. 식사 시간을 바꾸기 전에 의사·영양사와 상의하세요.',
-          '역류성 식도염·위염·소화성 궤양이 있으면 늦은 식사·야식·야간 음주를 특히 피하고, 증상이 반복되면 진료를 받으세요.',
-          '임신 중이거나 어지럼·체중 감소가 동반되면, 또는 자다 깨서 먹는 습관(야간식이증후군)이 이어지면 전문가 상담을 받으세요.'
-        ]
-      },
-      en: {
-        name: 'Late-night eating within 3 hours of bed',
-        badge: 'Skip',
-        tag: 'Sleep quality · night glucose · reflux · 3 hours before bed',
-        short: 'Eating within 3 hours of bed lightens sleep and stirs reflux and blood sugar. Move dinner earlier.',
-        lead: 'Late-night snacks and heavy meals right before bed can worsen sleep quality and stir heartburn, reflux or next-day blood sugar and appetite. Moving dinner a little earlier makes a noticeable difference.',
-        principle: 'Food eaten just before lying down makes it easier for stomach acid to move up into the oesophagus and worsen reflux symptoms. Calories eaten late at night can also clash with digestion and metabolic rhythms, affecting blood sugar and weight. Poor sleep in turn unsettles appetite hormones the next day.',
-        how: [
-          'Finish dinner at least 3 hours before bed — bring it 30–60 minutes earlier.',
-          'Brush your teeth after dinner as a “meals are done” signal, turn off the kitchen light and avoid opening the fridge.',
-          'If hungry, drink warm water or unsweetened herbal tea (chamomile, rooibos) first; if you still need something, take only a small portion such as half a glass of milk or plain yoghurt.',
-          'Avoid late snacks, late alcohol and caffeine before bed, and get enough protein and vegetables during the day if you skip dinner.'
-        ],
-        cost: 'No extra cost — an earlier dinner and a cup of herbal tea are enough.',
-        evidence: 'Eating within 2–3 hours of sleep is linked to gastro-oesophageal reflux, and Korean digestive clinical guidance also advises finishing meals 2–3 hours before bed. Observational studies link late calorie intake to obesity and metabolic markers, though the effect varies with individual rhythm (shift work, etc.). Adjusting timing and amount is easier to sustain than banning snacks altogether.',
-        caution: [
-          'With diabetes and insulin or sulfonylurea medicine, skipping dinner risks low blood sugar. Ask your doctor or dietitian before changing meal timing.',
-          'With reflux oesophagitis, gastritis or peptic ulcer, especially avoid late meals, snacks and alcohol, and see a doctor if symptoms recur.',
-          'If you are pregnant, feel dizzy, lose weight, or keep waking at night to eat (night eating pattern), talk with a professional.'
-        ]
-      }
-    },
-    {
-      id: 'no_sitting', cat: 'avoid',
-      ko: {
-        name: '장시간 연속 좌식 (1시간 이상 앉기)',
-        badge: '줄이기',
-        tag: '45~60분마다 2~3분 일어나기 · 걷기·계단과 연결',
-        short: '한 시간 넘게 앉아 있으면 혈당·혈압·허리 부담이 쌓여요. 45~60분마다 2~3분 일어나요.',
-        lead: '오래 앉아 있는 시간은 운동 시간과 별개로 건강에 영향을 줘요. 45~60분마다 2~3분만 일어나도 혈당·혈압·허리 부담이 가벼워집니다.',
-        principle: '한 시간 이상 앉아 있으면 다리 근육의 큰 움직임이 멈춰 혈당 흡수와 혈류가 줄고 혈압이 오르기 쉬워요. WHO 2020 신체활동 지침은 앉아 있는 시간을 줄이고 가벼운 활동으로 바꾸라고 권고해요. 잦은 짧은 휴식은 한 번의 긴 운동과 함께 챙길 때 효과가 좋아요.',
-        how: [
-          '휴대폰 알람을 45~60분마다 맞춰 두고, 울리면 2~3분 일어나 걷거나 물을 떠 와요.',
-          '앉은 자리에서 종아리 까치발 들기 10~15회, 어깨 돌리기, 허리 펴기를 해요.',
-          '전화 통화·TV 광고 시간에는 서서 하거나, 식후 10~15분 걷기·계단 오르기와 이어요.',
-          '컴퓨터·TV 화면을 조금 멀리 두고, 물컵을 작게 써 한 시간에 한 번은 일어나게 해요.'
-        ],
-        cost: '무료. 알람과 물컵만 있으면 돼요.',
-        evidence: 'WHO 2020 지침은 성인에게 주당 150~300분 중강도 신체활동과 함께 앉아 있는 시간을 줄이라고 강하게 권고해요. 여러 연구에서 한 시간 넘는 좌식이 사망·심혈관질환·2형 당뇨 위험과 연관되고, 좌식을 짧게 자주 끊는 것이 식후 혈당·혈압을 개선한다는 결과가 있어요. 다만 짧은 휴식만으로 운동을 대신할 수는 없어요.',
-        caution: [
-          '어지럼·낙상 위험·관절 통증·인공관절·골다공증이 있으면 일어설 때 천천히 주변을 잡고 움직이세요.',
-          '하지정맥류·부종이 있으면 오래 서 있거나 갑자기 많이 움직이지 말고, 다리 붓기·통증·붉어짐이 한쪽에 생기면 진료를 받으세요.',
-          '혈압약·당뇨약을 쓰거나 심혈관 질환이 있으면 갑작스러운 자세 변화를 피하고, 활동량을 늘리기 전에 주치의와 상의하세요.'
-        ]
-      },
-      en: {
-        name: 'Prolonged sitting (over 1 hour at a stretch)',
-        badge: 'Cut back',
-        tag: 'Stand 2–3 min every 45–60 min · link to walking & stairs',
-        short: 'Sitting over an hour builds blood sugar, blood pressure and back strain. Stand up for 2–3 minutes every 45–60 minutes.',
-        lead: 'Long stretches of sitting affect health independently of exercise time. Standing for just 2–3 minutes every 45–60 minutes eases the load on blood sugar, blood pressure and the lower back.',
-        principle: 'After an hour of sitting, large leg-muscle movement stops, so blood sugar uptake and circulation drop and blood pressure tends to rise. The WHO 2020 physical activity guideline says to limit sedentary time and replace it with activity of any intensity. Frequent short breaks work best alongside one longer bout of exercise.',
-        how: [
-          'Set a phone alarm every 45–60 minutes and, when it rings, stand and walk for 2–3 minutes or refill your water.',
-          'From your seat, do 10–15 calf raises, roll your shoulders and straighten your back.',
-          'Stand for phone calls and TV ads, and link the break to a 10–15 minute post-meal walk or taking the stairs.',
-          'Set the screen a little further away and use a smaller water glass so you get up at least once an hour.'
-        ],
-        cost: 'Free — you only need an alarm and a water glass.',
-        evidence: 'The WHO 2020 guidelines strongly recommend that adults limit sedentary time alongside 150–300 minutes of moderate activity a week. Studies link more than an hour of sitting to higher mortality, cardiovascular disease and type 2 diabetes, and frequent short breaks improve post-meal blood sugar and blood pressure. Short breaks alone cannot replace exercise, though.',
-        caution: [
-          'With dizziness, fall risk, joint pain, a joint replacement or osteoporosis, stand slowly and hold something nearby.',
-          'With varicose veins or swelling, avoid long standing or sudden heavy movement; see a doctor if one leg swells, hurts or turns red.',
-          'On blood pressure or diabetes medicine, or with heart disease, avoid sudden posture changes and ask your doctor before adding activity.'
-        ]
-      }
-    },
-    {
-      id: 'no_sleeploss', cat: 'avoid',
-      ko: {
-        name: '수면 부족·취침 전 스마트폰',
-        badge: '줄이기',
-        tag: '수면 부족·야간 각성 · 기상 시간 일정하게',
-        short: '잠을 7시간 못 자거나 밤에 화면을 오래 보면 다음 날이 무거워요. 기상 시간부터 맞춰 보세요.',
-        lead: '잠이 부족하거나 취침 전 스마트폰을 오래 보면 잠이 얕아지고 다음 날 피로·집중력·식욕 리듬이 흔들려요. 특히 야간의 자극적인 콘텐츠는 뇌를 깨워 잠을 늦춥니다.',
-        principle: '성인은 하루 7시간 이상 잠을 자는 것이 권장되고, 잠이 부족하면 혈압·혈당·체중·기분 조절에 부담이 돼요. 화면의 파란 빛 자체보다 재미있는 콘텐츠가 잠을 늦추고 각성 상태를 오래 유지시키는 쪽이 더 큰 문제로 보고돼요. 취침·기상 시간이 불규칙하면 생체 리듬이 흔들려요.',
-        how: [
-          '기상 시간을 평일·주말 모두 30분 안 차이로 일정하게 맞추고, 일어나 햇볕을 10~15분 쬐어요.',
-          '잠들기 30~60분 전에는 스마트폰을 충전 자리(침실 밖 또는 멀리)에 두고, 화면 대신 책·음악·호흡으로 바꿔요.',
-          '스크롤·숏폼·업무 메신저·뉴스는 밤 10시 이후에 끄고, 잠이 안 오면 침대에서 20분 넘게 뒤척이지 말고 일어나 조용히 쉬어요.',
-          '오후 늦은 카페인·야간 음주·낮잠 30분 초과·주말 늦잠을 줄여 밤잠을 지켜요.'
-        ],
-        cost: '무료. 스마트폰 충전 자리만 침실 밖으로 옮기면 돼요.',
-        evidence: '미국수면의학회(AASM)와 수면연구학회는 성인에게 하루 7시간 이상 규칙적인 수면을 권고하며, 7시간 미만은 비만·당뇨·고혈압·심혈관질환·우울·사고 위험과 연관된다고 밝혀요. 화면 사용은 빛 자체보다 각성과 취침 지연을 통해 수면을 방해한다는 연구가 많고, 기상 시간을 일정하게 유지하는 것이 불규칙한 수면을 고치는 기본이에요. 다만 연구별 측정 방식이 달라 효과 크기는 차이가 있어요.',
-        caution: [
-          '코골이가 심하거나 자다 숨을 멈추는 증상, 낮 졸림이 2주 이상 이어지면 수면무호흡증일 수 있어 반드시 수면클리닉·병원 진료를 받으세요.',
-          '불면이 주 3회 이상, 3개월 넘게 이어지면 술·수면제에 기대지 말고 불면증 인지행동치료(CBT-I)를 받을 수 있는 정신건강의학과·수면클리닉을 찾으세요.',
-          '교대근무·육아·질환으로 수면 시간을 지키기 어렵다면 7시간을 억지로 맞추기보다 낮잠·소등·근무 일정을 담당 의사와 상의해 조절하세요.'
-        ]
-      },
-      en: {
-        name: 'Short sleep & screens before bed',
-        badge: 'Cut back',
-        tag: 'Short sleep · night arousal · keep wake time steady',
-        short: 'Sleeping under 7 hours or scrolling late leaves the next day heavy. Fix your wake time first.',
-        lead: 'Short sleep and long smartphone use before bed make sleep shallow and leave next-day fatigue, focus and appetite unsettled. Arousing content at night especially keeps the brain alert and delays sleep.',
-        principle: 'Adults are advised to sleep 7 or more hours a night, and short sleep burdens blood pressure, blood sugar, weight and mood. With screens, the bigger issue reported is not blue light itself but exciting content that delays bedtime and keeps you aroused. Irregular bed and wake times unsettle the body clock.',
-        how: [
-          'Keep your wake time within 30 minutes on weekdays and weekends, and get 10–15 minutes of sunlight after waking.',
-          '30–60 minutes before bed, put the phone on its charger outside the bedroom or far away and switch to a book, music or breathing.',
-          'Stop scrolling, short videos, work messages and news after 10 pm; if you cannot sleep after 20 minutes, get up and rest quietly.',
-          'Cut late-afternoon caffeine, night alcohol, naps over 30 minutes and weekend lie-ins to protect night sleep.'
-        ],
-        cost: 'Free — just move the phone charger outside the bedroom.',
-        evidence: 'The American Academy of Sleep Medicine and Sleep Research Society recommend 7 or more hours of regular sleep for adults, noting that under 7 hours is linked to obesity, diabetes, hypertension, heart disease, depression and accidents. Studies often find screen use disrupts sleep through arousal and delayed bedtime more than through light alone, and a steady wake time is the foundation for fixing irregular sleep. Measures vary between studies, so effect sizes differ.',
-        caution: [
-          'Loud snoring, pauses in breathing or daytime sleepiness lasting more than 2 weeks can signal sleep apnea — see a sleep clinic or doctor.',
-          'If insomnia occurs 3 or more nights a week for over 3 months, do not lean on alcohol or sleeping pills; seek cognitive behavioural therapy for insomnia (CBT-I) at a sleep clinic or psychiatrist.',
-          'If shift work, caring or illness makes 7 hours hard, do not force it — discuss naps, dim light and schedules with your doctor.'
-        ]
-      }
-    },
-    {
       id: 'mind_gratitude', cat: 'mind',
       ko: {
         name: '감사하기 (감사 일기·표현)',
@@ -3481,6 +3121,366 @@ const TRENDS = {
           'Loud or upbeat music and arousing content before bed can disturb sleep — choose something calm.',
           'Do not listen through earphones at high volume for long (under 60% volume and under 60 minutes); cut back if ears feel full or ringing starts.',
           'If low mood persists or depression or anxiety interferes with daily life, do not rely on music or laughter alone; seek help from a psychiatrist or counselling centre (Suicide Prevention Counselling Line 109).'
+        ]
+      }
+    },
+    {
+      id: 'no_smoke', cat: 'avoid',
+      ko: {
+        name: '흡연 (일반·전자담배·간접흡연)',
+        badge: '끊기',
+        tag: '일반·전자담배·간접흡연 · 금연 상담 1544-9030',
+        short: '일반 담배·전자담배·간접흡연 모두 해로워요. 금연 상담과 니코틴 대체요법·치료를 함께 써 보세요.',
+        lead: '일반 담배뿐 아니라 전자담배(액상형·궐련형)와 간접흡연도 건강에 해롭다는 점은 여러 기관이 일관되게 밝힙니다. 혼자 참기보다 상담과 치료를 함께 쓰는 편이 성공률이 높아요.',
+        principle: '담배 연기에는 니코틴·타르 등 수천 종의 화학물질이 들어 있어 폐·심혈관·구강 등 여러 기관에 부담을 줍니다. 전자담배도 안전한 대체품이 아니라 흡연을 이어 가게 하는 경우가 많고, 간접흡연에는 안전한 노출 기준이 없어요.',
+        how: [
+          '금연 날짜를 정하고 담배·라이터·재떨이를 집과 차에서 치워요.',
+          '금연상담전화 1544-9030 또는 보건소 금연클리닉에 등록해 상담과 금연 툴킷을 받아요.',
+          '니코틴 패치·껌·사탕 같은 대체요법을 약사·의사와 상의해 금단 증상이 심한 2~4주를 함께 넘겨요.',
+          '흡연 충동이 올 때는 5분만 자리를 바꿔 걷거나 찬물 한 잔을 마시고, 실수로 피웠다면 바로 다시 시작해요.'
+        ],
+        cost: '추가 비용은 거의 없어요. 금연상담전화(1544-9030)·보건소 금연클리닉은 무료이고, 병·의원 금연치료 지원사업은 상담·약제비 일부를 지원해요.',
+        evidence: 'WHO와 질병관리청은 일반 담배와 전자담배 모두 건강에 해롭고 간접흡연에 안전한 수준은 없다고 안내합니다. 금연 상담과 니코틴 대체요법·금연 약물을 함께 쓰면 맨몸으로 끊는 것보다 성공률이 높다는 연구 결과가 반복 확인됩니다. 금연 후 수시간~수주 안에 혈압·호흡이 좋아지기 시작하지만, 장기 위험 감소는 몇 년에 걸쳐 이뤄져요.',
+        caution: [
+          '임신 중이거나 심혈관 질환·우울증이 있거나 다른 약을 복용 중이면 니코틴 대체요법·금연 약을 쓰기 전에 의사·약사와 상의하세요.',
+          '전자담배로 바꾸는 것만으로는 금연이 되지 않아요. 담배와 전자담배를 함께 쓰지 말고 금연 지원 기관의 도움을 받으세요.',
+          '재흡연은 실패가 아니라 흔한 과정이에요. 다시 시도하고, 흡연량이 줄지 않으면 상담을 이어 가세요.'
+        ]
+      },
+      en: {
+        name: 'Smoking (cigarettes, vaping, secondhand smoke)',
+        badge: 'Quit',
+        tag: 'Cigarettes · vaping · secondhand smoke · quitline 1544-9030',
+        short: 'Every form of smoking harms health. Combine a quitline, nicotine replacement and clinic care.',
+        lead: 'Cigarettes, e-cigarettes (vape and heated tobacco) and secondhand smoke are all consistently linked to harm by health agencies. Quitting works better with counselling and treatment than with willpower alone.',
+        principle: 'Tobacco smoke carries nicotine, tar and thousands of chemicals that burden the lungs, heart and blood vessels. E-cigarettes are not a harmless substitute and often keep smoking going, and there is no safe level of secondhand smoke.',
+        how: [
+          'Set a quit date and clear cigarettes, lighters and ashtrays from home and the car.',
+          'Call the Korean quitline 1544-9030 or register at a public health centre quit clinic for counselling and a quit kit.',
+          'Ask a pharmacist or doctor about nicotine replacement (patch, gum, lozenge) or quit medication to get through the first 2–4 weeks of withdrawal.',
+          'When a craving hits, change seats and walk for 5 minutes or drink a glass of cool water — and restart right away if you slip.'
+        ],
+        cost: 'Almost no extra cost. The quitline (1544-9030) and public health centre quit clinics are free, and clinic-based quit programmes in Korea partly cover counselling and medication.',
+        evidence: 'The WHO and the Korea Disease Control and Prevention Agency advise that both cigarettes and e-cigarettes are harmful and that no level of secondhand smoke is safe. Reviews repeatedly find that counselling plus nicotine replacement or quit medication raises success rates above quitting unaided. Blood pressure and breathing begin to improve within hours to weeks, while long-term risk falls over several years.',
+        caution: [
+          'If you are pregnant, have heart disease or depression, or take other medicines, check with a doctor or pharmacist before using nicotine replacement or quit medication.',
+          'Switching to e-cigarettes alone is not quitting. Do not use both, and ask a quit service for support.',
+          'A slip is not failure — it is a common part of quitting. Try again, and keep counselling going if your smoking does not drop.'
+        ]
+      }
+    },
+    {
+      id: 'no_alcohol', cat: 'avoid',
+      ko: {
+        name: '음주 (잦은 음주·폭음)',
+        badge: '줄이기',
+        tag: '잦은 음주·폭음 · 안전한 음주량은 없음',
+        short: 'WHO는 건강에 안전한 음주량은 없다고 밝혀요. 무알코올 음료와 휴간일로 한 잔씩 줄여 보세요.',
+        lead: '한두 잔이 편안해 보여도 술은 세계보건기구(WHO)가 1군 발암물질로 분류한 물질이에요. 잦은 음주와 폭음을 줄이면 잠·혈압·간 건강의 부담이 가벼워집니다.',
+        principle: '알코올은 간에서 분해되고, 얼굴이 붉어지는 체질은 중간 분해산물이 쌓여 부담이 더 커요. WHO는 2023년 “암과 건강에 대해 안전한 음주량은 설정할 수 없다”고 밝혔고 알코올은 1군 발암물질(식도·간·대장·유방암 등)입니다. 잦은 음주는 수면의 질을 떨어뜨리고 빈칼로리로 체중 관리에도 불리해요.',
+        how: [
+          '술 한 잔을 무알코올 맥주·스파클링수·무가당 차로 바꿔요.',
+          '마시는 양과 날짜를 메모해 일주일 패턴을 먼저 알아봐요(한 잔 = 맥주 200mL 또는 소주 반 잔 정도).',
+          '일주일에 2~3일은 연속으로 술을 쉬는 휴간일을 정하고, 한 자리에서 5잔 이상 마시는 폭음은 피해요.',
+          '빈속에 마시지 말고 물을 함께 마시며, 잠들기 3시간 전에는 술을 끊어요.'
+        ],
+        cost: '추가 비용은 들지 않아요. 무알코올 음료로 바꾸면 오히려 술값과 안주값이 줄어요.',
+        evidence: 'WHO 유럽사무소와 《Lancet Public Health》(2023)는 “암 위험을 포함해 건강에 안전한 음주량은 없다”고 밝혔어요. 알코올은 IARC 1군 발암물질로 식도·간·대장·유방 등 7개 암과 연관됩니다. 가벼운 음주와 심혈관질환의 관계는 일부 보호 효과 가능성이 보고되어 해석에 논란이 있고, 폭음이 있으면 그 효과도 사라져요. 그래서 위험을 줄이는 방향으로 조금씩 줄이는 것이 현실적인 목표입니다.',
+        caution: [
+          '임신·수유 중이거나 간 질환·통풍·고혈압·우울·불안 장애가 있거나 수면제·진통제·항생제·당뇨약을 복용 중이면 술을 피하고 담당 의사·약사와 상의하세요.',
+          '매일 많은 양을 마시던 사람이 갑자기 끊으면 손 떨림·불안·경련 같은 금단 증상이 생길 수 있어요. 이 경우 혼자 중단하지 말고 의료진의 도움을 받으세요.',
+          '도움이 필요하면 정신건강 상담전화 109 또는 보건복지상담센터 129로 상담하세요.'
+        ]
+      },
+      en: {
+        name: 'Alcohol (frequent or heavy drinking)',
+        badge: 'Cut back',
+        tag: 'Frequent drinking · binge drinking · no safe amount',
+        short: 'The WHO says no amount of alcohol is safe for health. Try alcohol-free drinks and alcohol-free days.',
+        lead: 'Even one or two drinks can feel relaxing, but alcohol is a Group 1 carcinogen classified by the WHO. Cutting back on frequent drinking and binges eases the load on sleep, blood pressure and the liver.',
+        principle: 'Alcohol is broken down in the liver, and people who flush after drinking build up a toxic intermediate that adds strain. In 2023 the WHO stated that no safe amount of alcohol for cancer and health can be established, and alcohol is a Group 1 carcinogen (linked to oesophagus, liver, colorectal and breast cancers). Frequent drinking also worsens sleep quality and adds empty calories.',
+        how: [
+          'Replace one drink with alcohol-free beer, sparkling water or unsweetened tea.',
+          'Keep a simple note of how much and when you drink to see your weekly pattern (one standard drink is roughly 200 mL beer or half a small bottle of soju).',
+          'Set 2–3 consecutive alcohol-free days each week and avoid binge drinking (5 or more drinks at one sitting).',
+          'Do not drink on an empty stomach, alternate with water, and stop at least 3 hours before bed.'
+        ],
+        cost: 'No extra cost — swapping to alcohol-free drinks usually saves money on drinks and snacks.',
+        evidence: 'The WHO Regional Office for Europe and a Lancet Public Health comment (2023) stated that no safe level of alcohol consumption for health, including cancer risk, can be established. Alcohol is an IARC Group 1 carcinogen linked to seven cancers including oesophagus, liver, colorectal and breast. Some studies report a possible cardiovascular benefit from light drinking, but it disappears with binge drinking and remains debated, so reducing risk step by step is the practical goal.',
+        caution: [
+          'Avoid alcohol and check with your doctor or pharmacist if you are pregnant or breastfeeding, have liver disease, gout, high blood pressure or depression, or take sleeping pills, painkillers, antibiotics or diabetes medicine.',
+          'If you have been drinking heavily every day, stopping suddenly can cause tremor, anxiety or seizures. Do not stop alone — seek medical help.',
+          'For support, call the Mental Health Counselling Line 109 or the Health and Welfare Counselling Centre 129.'
+        ]
+      }
+    },
+    {
+      id: 'no_sugar', cat: 'avoid',
+      ko: {
+        name: '액상과당·첨가당 (단 음료·설탕)',
+        badge: '줄이기',
+        tag: '단 음료·설탕 · WHO 하루 총열량의 10% 미만',
+        short: '단 음료 한 잔에 설탕이 10찻숟갈 넘게 들기도 해요. 물·무가당 차·통과일로 바꿔 보세요.',
+        lead: '탄산음료·과일주스·스포츠음료·믹스커피에는 액상과당이나 설탕이 넉넉히 들어 있어요. 마시는 당은 배고픔을 덜 느끼게 해 모르는 사이 많이 들기 쉬워요.',
+        principle: '첨가당과 액상과당은 단맛과 열량만 더하고 포만감은 적어 하루 총열량을 넘기기 쉬워요. WHO는 첨가당과 꿀·시럽·과일주스의 당을 ‘유리당’으로 묶어 하루 총열량의 10% 미만, 가능하면 5% 미만으로 줄이라고 권고해요. 2,000kcal 기준으로 10%는 약 50g(설탕 12찻숟갈), 5%는 약 25g이에요.',
+        how: [
+          '단 음료를 물·보리차·녹차·무가당 탄산수로 바꾸고, 처음에는 반만 덜 단맛으로 주문해요.',
+          '과일주스 대신 통과일을 먹어요. 통과일은 식이섬유와 포만감이 있어 한 잔 주스와 체감이 달라요.',
+          '설탕·액상과당·과당·시럽·농축과즙이 나오는 영양표시와 원재료표를 장보기 전에 확인해요.',
+          '커피·요거트·소스에 들어가는 설탕을 한 숟갈씩 줄이고, 단맛이 땡길 때는 물 한 잔을 먼저 마셔요.'
+        ],
+        cost: '추가 비용 없이 오히려 식비가 줄어요. 멸균 무가당 차·냉수병을 집에 두면 편해요.',
+        evidence: 'WHO는 2015년 설탕 섭취 지침에서 유리당을 하루 총열량의 10% 미만으로 줄이고 가능하면 5% 미만으로 낮추라고 권고했어요(2026년 ‘건강한 식단’ 안내에도 유지). 2025년 식약처가 국민건강영양조사(2019~2023)를 분석한 결과 전체 당류 섭취는 권고 기준 이내였지만 일부 어린이·청소년은 넘었고, 가공식품을 통한 당류가 큰 비중을 차지했어요. 단 음료는 대체로 체중·충치 위험과 연관된다고 알려져 있으나 개인차가 있어요.',
+        caution: [
+          '당뇨병·내당능장애가 있거나 혈당을 조절 중이면 단 음료·주스를 끊고 식사 계획을 담당 의사·영양사와 상의하세요.',
+          '무설탕 감미료 음료가 당 음료보다 낫지만 WHO는 체중 관리 목적으로 감미료를 쓰라고 권하지 않아요. 물과 무가당 차가 기본이에요.',
+          '‘저당·제로’ 표기라도 여러 잔 마시면 열량·첨가물이 쌓일 수 있어요. 유아·임신 중에는 특히 단맛 음료를 줄이세요.'
+        ]
+      },
+      en: {
+        name: 'Liquid fructose & added sugar (sweet drinks, sugar)',
+        badge: 'Cut back',
+        tag: 'Sweet drinks · sugar · WHO under 10% of daily energy',
+        short: 'One sweet drink can hold more than 10 teaspoons of sugar. Switch to water, unsweetened tea and whole fruit.',
+        lead: 'Soft drinks, fruit juice, sports drinks and sweetened coffee carry plenty of high-fructose syrup or sugar. Liquid sugar fills you less, so it is easy to take in far too much without noticing.',
+        principle: 'Added sugar and liquid fructose add sweetness and calories with little fullness, making it easy to exceed daily energy needs. The WHO groups added sugars and sugars naturally present in honey, syrups and fruit juice as free sugars and recommends under 10% of daily energy, ideally under 5%. On a 2,000 kcal diet that is about 50 g (12 teaspoons) and 25 g respectively.',
+        how: [
+          'Swap sweet drinks for water, barley tea, green tea or unsweetened sparkling water — start with half-sweet if you need time to adjust.',
+          'Eat whole fruit instead of fruit juice: whole fruit brings fibre and fullness that a glass of juice does not.',
+          'Check the nutrition and ingredient labels for sugar, high-fructose corn syrup, fructose, syrup and juice concentrate before buying.',
+          'Cut one spoon of sugar from coffee, yoghurt or sauces at a time, and drink a glass of water first when a sweet craving hits.'
+        ],
+        cost: 'No extra cost — it usually lowers the grocery bill. Keep a jug of cold unsweetened tea at home.',
+        evidence: 'The WHO 2015 sugars guideline recommends reducing free sugars to under 10% of daily energy and suggests a further cut below 5% (kept in the WHO healthy diet guidance). A 2025 MFDS analysis of the Korea National Health and Nutrition Examination Survey (2019–2023) found total sugar intake within the recommendation overall, but some children and adolescents went over, with processed foods a major source. Sweet drinks are generally linked to weight gain and tooth decay, though individual responses vary.',
+        caution: [
+          'With diabetes or prediabetes, cut out sweet drinks and juice and discuss your meal plan with your doctor or dietitian.',
+          'Sugar-free drinks are better than sugary ones, but the WHO does not recommend non-sugar sweeteners for weight control. Water and unsweetened tea stay the default.',
+          'Even “low sugar” or “zero” drinks add up over several glasses. Cut sweet drinks further during early childhood and pregnancy.'
+        ]
+      }
+    },
+    {
+      id: 'no_upf', cat: 'avoid',
+      ko: {
+        name: '초가공식품·가공육·튀김',
+        badge: '줄이기',
+        tag: '트랜스지방·나트륨·가공육 · 라벨 확인',
+        short: '가공육·튀김·과자·인스턴트는 소금·당·나쁜 지방이 많아요. 장보기 라벨을 먼저 보세요.',
+        lead: '햄·소시지·베이컨, 튀김, 과자, 인스턴트면처럼 여러 단계를 거쳐 공장에서 만든 초가공식품은 편리하지만 소금·당·포화지방·트랜스지방이 많이 들어요.',
+        principle: '초가공식품은 정제된 재료와 식품첨가물이 많고 식이섬유·단백질은 적어 적은 양으로 열량이 많이 들어요. 가공육은 IARC 1군 발암물질(대장암), 튀김·마가린·가공빵의 트랜스지방은 심혈관 위험과 연관됩니다.',
+        how: [
+          '장보기 라벨에서 나트륨·당류·포화지방·트랜스지방을 먼저 보고, 원재료가 짧고 알아보기 쉬운 제품을 골라요.',
+          '간식은 무염 견과류 한 줌, 삶은 달걀, 통과일, 무가당 요거트, 구운 고구마처럼 덜 가공된 것으로 바꿔요.',
+          '튀김·가공육은 일주일에 몇 번으로 정해 두고, 집에서 굽거나 데치는 조리로 대신해요.',
+          '초가공식품을 완전히 끊기보다 하루 한 끼·한 가지씩 줄여 나가요.'
+        ],
+        cost: '오히려 비용이 줄 수 있어요. 달걀·두부·통곡물·냉동 채소는 저렴하면서 가공이 적어요.',
+        evidence: '영국 《BMJ》(2024) 45개 메타분석 우산연구(약 990만 명)에서 초가공식품 노출이 많을수록 심혈관질환 사망·2형 당뇨·비만·우울 등 32개 건강 지표와 정(+)의 연관이 있었어요. 다만 대부분 관찰연구라 인과를 확정하기 어렵고 가공식품 전체를 해로운 것으로 단정할 수는 없어요(냉동 채소·통조림 콩·무가당 요거트는 유용한 선택). 가공육은 IARC 1군, 트랜스지방은 WHO가 줄이자고 권고하는 성분이에요.',
+        caution: [
+          '신장 질환으로 칼륨·나트륨을 제한 중이거나 당뇨·고혈압 약을 복용 중이면 라벨의 나트륨·당·칼륨을 특히 확인하세요.',
+          '‘트랜스지방 0’ 표기도 100g당 0.2g 미만이면 0으로 표시될 수 있어요. 부분경화유·마가린·쇼트닝이 원재료에 보이면 피하세요.',
+          '가공식품 알레르기(우유·견과·밀·대두·달걀 등)가 있으면 원재료표의 알레르기 유발 물질을 반드시 확인하세요.'
+        ]
+      },
+      en: {
+        name: 'Ultra-processed foods, processed meat & fried food',
+        badge: 'Cut back',
+        tag: 'Trans fat · sodium · processed meat · read the label',
+        short: 'Processed meat, fried food, snacks and instant meals are high in salt, sugar and bad fats. Read labels first.',
+        lead: 'Ham, sausage and bacon, fried food, snacks and instant noodles are made through many factory steps. They keep and taste convenient, but often carry a lot of salt, sugar, saturated fat and trans fat.',
+        principle: 'Ultra-processed foods tend to be dense in refined ingredients and additives and low in fibre and protein, so small portions bring many calories. Processed meat is an IARC Group 1 carcinogen (colorectal cancer), and trans fat in fried food, margarine and baked goods is linked to cardiovascular risk.',
+        how: [
+          'Read the label for sodium, sugars, saturated fat and trans fat first, and pick products with shorter, recognisable ingredient lists.',
+          'Switch snacks to a small handful of unsalted nuts, a boiled egg, whole fruit, plain yoghurt or a baked sweet potato.',
+          'Set fried food and processed meat to a few times a week and grill or steam instead at home.',
+          'Rather than quitting entirely, cut one ultra-processed item or one meal a day at a time.'
+        ],
+        cost: 'It can cost less — eggs, tofu, whole grains and frozen vegetables are cheap and less processed.',
+        evidence: 'A BMJ umbrella review (2024) of 45 meta-analyses (about 9.9 million participants) found that higher ultra-processed food exposure was associated with 32 adverse health outcomes, including cardiovascular death, type 2 diabetes, obesity and depression. Most were observational, so causality is not established, and not all processed food is harmful — frozen vegetables, canned beans and plain yoghurt are useful choices. Processed meat is IARC Group 1; the WHO recommends reducing trans fat.',
+        caution: [
+          'With kidney disease and a potassium or sodium limit, or on diabetes or blood pressure medicine, check sodium, sugar and potassium on the label especially carefully.',
+          'A “trans fat 0” label can hide up to 0.2 g per 100 g. Avoid products listing partly hydrogenated oil, margarine or shortening.',
+          'With food allergies (milk, nuts, wheat, soy, egg), always check the allergen list on the ingredient panel.'
+        ]
+      }
+    },
+    {
+      id: 'no_sodium', cat: 'avoid',
+      ko: {
+        name: '과도한 나트륨 (국물·짠 반찬·라면)',
+        badge: '줄이기',
+        tag: '국물·짠 반찬·라면 · WHO 하루 2,000mg 미만',
+        short: '한국인은 하루 평균 나트륨을 WHO 권고의 1.6배 먹어요. 국물은 남기고 건더기 위주로 드세요.',
+        lead: '우리 국민은 하루 평균 약 3,100mg의 나트륨을 먹어 WHO 권고(2,000mg 미만)의 1.6배 수준이에요. 절반 이상이 면·김치·국·탕·찌개에서 나와요.',
+        principle: '나트륨은 체액량을 늘려 혈압을 올리고, 오래 높은 혈압은 심장·뇌·신장에 부담이 돼요. 국물·김치·라면·가공식품에 많이 들어 있고, 국물을 남기기만 해도 한 끼 나트륨을 크게 줄일 수 있어요. WHO는 성인 하루 나트륨 2,000mg(소금 5g) 미만을 권고해요.',
+        how: [
+          '국·탕·찌개는 건더기 위주로 먹고 국물은 절반 이하로 남겨요.',
+          '라면은 스프를 절반만 넣고 국물을 마시지 않으며, 다음 끼니는 싱겁게 먹어요.',
+          '김치·젓갈·장아찌는 소량만 곁들이고, 간은 간장·소금 대신 마늘·파·후추·식초·레몬 같은 향신채로 맞춰요.',
+          '장보기 라벨의 나트륨을 비교하고 저염 간장·저염 김치를 골라요. 짠 음식이 당기면 물 한 잔으로 버텨요.'
+        ],
+        cost: '추가 비용 없이 오히려 줄어요. 향신채와 식초로 간을 맞추면 소금·간장 소비가 줄어요.',
+        evidence: 'WHO는 성인 하루 나트륨 2,000mg(소금 5g) 미만을 권고해요. 식약처가 2023년 국민건강영양조사를 분석한 결과 국민 하루 평균 나트륨은 3,136mg으로 WHO 권고의 1.6배였고, 54%가 면·만두류, 김치, 국·탕, 볶음, 찌개·전골에서 나왔어요. 나트륨을 줄이면 혈압이 내려간다는 연구 결과가 다수 있으며, 혈압 반응은 사람마다 차이가 있어요.',
+        caution: [
+          '고혈압·신장 질환·심부전·부종이 있거나 이뇨제·혈압약을 복용 중이면 목표 섭취량을 담당 의사와 상의하세요.',
+          '갑자기 싱겁게만 먹으면 식사량이 줄거나 어지럼을 느낄 수 있어요. 향신채·식초로 맛을 살리며 2~4주에 걸쳐 조금씩 줄이세요.',
+          '저염 소금·저염 간장도 칼륨이 늘어 있는 제품이 있어요. 신장 질환으로 칼륨을 제한 중이면 사용 전에 의사·영양사와 상의하세요.'
+        ]
+      },
+      en: {
+        name: 'Excess sodium (soup, salty sides, ramen)',
+        badge: 'Cut back',
+        tag: 'Soup · salty sides · ramen · WHO under 2,000 mg',
+        short: 'Koreans eat 1.6 times the WHO sodium limit. Leave the soup and eat the solids.',
+        lead: 'People in Korea take in about 3,100 mg of sodium a day — 1.6 times the WHO recommendation of under 2,000 mg. More than half comes from noodles, kimchi, soup, stew and braised dishes.',
+        principle: 'Sodium expands body fluid and raises blood pressure, and high blood pressure over time burdens the heart, brain and kidneys. Soup, kimchi, ramen and processed foods carry much of it, and simply leaving the broth can cut a meal’s sodium sharply. The WHO recommends under 2,000 mg of sodium (5 g of salt) a day for adults.',
+        how: [
+          'Eat the solids from soup and stew and leave at least half of the broth.',
+          'Use half a ramen seasoning packet, do not drink the broth, and keep the next meal lightly salted.',
+          'Serve only small amounts of kimchi, salted seafood and pickles, and season with garlic, green onion, pepper, vinegar or lemon instead of soy sauce and salt.',
+          'Compare sodium on labels and choose low-salt soy sauce or kimchi. When something salty appeals, drink a glass of water first.'
+        ],
+        cost: 'No extra cost — it usually saves money. Herbs, pepper and vinegar cut how much salt and soy sauce you use.',
+        evidence: 'The WHO recommends less than 2,000 mg of sodium (5 g salt) a day for adults. A 2025 MFDS analysis of the 2023 Korea National Health and Nutrition Examination Survey found a daily average of 3,136 mg — 1.6 times the WHO limit — with 54% coming from noodles and dumplings, kimchi, soup, braised dishes and stew. Many studies show blood pressure falls when sodium is reduced, though the response varies from person to person.',
+        caution: [
+          'With high blood pressure, kidney disease, heart failure or swelling, or on diuretics or blood pressure medicine, ask your doctor about your target intake.',
+          'Cutting sodium too abruptly can reduce appetite or cause dizziness. Lower it gradually over 2–4 weeks while adding flavour with herbs and vinegar.',
+          'Low-salt salt or soy sauce may be enriched with potassium. With kidney disease and a potassium limit, ask your doctor or dietitian before using it.'
+        ]
+      }
+    },
+    {
+      id: 'no_latenight', cat: 'avoid',
+      ko: {
+        name: '야식·취침 3시간 전 과식',
+        badge: '피하기',
+        tag: '수면의 질·야간 혈당·역류 · 취침 3시간 전',
+        short: '잠들기 3시간 안의 야식은 잠을 얕게 하고 속쓰림·혈당을 흔들어요. 저녁 시간을 당기세요.',
+        lead: '늦은 밤 야식과 잠들기 직전 과식은 수면의 질을 떨어뜨리고 속쓰림·역류나 다음 날 혈당·식욕 리듬을 흔들 수 있어요. 저녁 식사 시간을 조금만 당겨도 체감이 달라집니다.',
+        principle: '잠들기 직전 먹은 음식은 누운 자세에서 위산이 식도로 올라오기 쉬워 역류성 식도염 증상을 키워요. 밤늦게 먹은 열량은 소화·대사 리듬과 어긋나 혈당 변동과 체중 관리에 불리할 수 있어요. 수면의 질이 떨어지면 다음 날 식욕 조절 호르몬도 흔들려요.',
+        how: [
+          '저녁 식사를 잠들기 3시간 전에는 마치도록 시간을 30분~1시간 당겨요.',
+          '식사 후 양치를 해 ‘오늘 식사는 끝’ 신호를 만들고, 주방 불을 끄고 냉장고 문을 자주 열지 않아요.',
+          '배고플 때는 따뜻한 물·무가당 허브티(캐모마일·루이보스)를 먼저 마시고, 정 필요하면 우유 반 컵·무가당 요거트처럼 가벼운 것만 소량 먹어요.',
+          '야식·야간 음주·카페인은 잠들기 전 피하고, 저녁을 거른 날은 낮에 단백질·채소를 충분히 챙겨요.'
+        ],
+        cost: '추가 비용 없음. 저녁 시간을 당기고 허브티 한 잔이면 충분해요.',
+        evidence: '수면 전 2~3시간 이내 식사는 위식도역류 증상과 연관되고, 국내 소화기 진료 지침에서도 잠들기 2~3시간 전 식사를 권해요. 늦은 시간 열량 섭취가 비만·대사 지표와 연관된다는 관찰 연구도 있지만, 개인의 생활 리듬(교대근무 등)에 따라 차이가 커요. 야식을 완전히 금지하기보다 시간과 양을 조절하는 편이 오래 유지됩니다.',
+        caution: [
+          '당뇨병으로 인슐린·혈당강하제를 쓰는 분은 저녁을 거르면 저혈당 위험이 있어요. 식사 시간을 바꾸기 전에 의사·영양사와 상의하세요.',
+          '역류성 식도염·위염·소화성 궤양이 있으면 늦은 식사·야식·야간 음주를 특히 피하고, 증상이 반복되면 진료를 받으세요.',
+          '임신 중이거나 어지럼·체중 감소가 동반되면, 또는 자다 깨서 먹는 습관(야간식이증후군)이 이어지면 전문가 상담을 받으세요.'
+        ]
+      },
+      en: {
+        name: 'Late-night eating within 3 hours of bed',
+        badge: 'Skip',
+        tag: 'Sleep quality · night glucose · reflux · 3 hours before bed',
+        short: 'Eating within 3 hours of bed lightens sleep and stirs reflux and blood sugar. Move dinner earlier.',
+        lead: 'Late-night snacks and heavy meals right before bed can worsen sleep quality and stir heartburn, reflux or next-day blood sugar and appetite. Moving dinner a little earlier makes a noticeable difference.',
+        principle: 'Food eaten just before lying down makes it easier for stomach acid to move up into the oesophagus and worsen reflux symptoms. Calories eaten late at night can also clash with digestion and metabolic rhythms, affecting blood sugar and weight. Poor sleep in turn unsettles appetite hormones the next day.',
+        how: [
+          'Finish dinner at least 3 hours before bed — bring it 30–60 minutes earlier.',
+          'Brush your teeth after dinner as a “meals are done” signal, turn off the kitchen light and avoid opening the fridge.',
+          'If hungry, drink warm water or unsweetened herbal tea (chamomile, rooibos) first; if you still need something, take only a small portion such as half a glass of milk or plain yoghurt.',
+          'Avoid late snacks, late alcohol and caffeine before bed, and get enough protein and vegetables during the day if you skip dinner.'
+        ],
+        cost: 'No extra cost — an earlier dinner and a cup of herbal tea are enough.',
+        evidence: 'Eating within 2–3 hours of sleep is linked to gastro-oesophageal reflux, and Korean digestive clinical guidance also advises finishing meals 2–3 hours before bed. Observational studies link late calorie intake to obesity and metabolic markers, though the effect varies with individual rhythm (shift work, etc.). Adjusting timing and amount is easier to sustain than banning snacks altogether.',
+        caution: [
+          'With diabetes and insulin or sulfonylurea medicine, skipping dinner risks low blood sugar. Ask your doctor or dietitian before changing meal timing.',
+          'With reflux oesophagitis, gastritis or peptic ulcer, especially avoid late meals, snacks and alcohol, and see a doctor if symptoms recur.',
+          'If you are pregnant, feel dizzy, lose weight, or keep waking at night to eat (night eating pattern), talk with a professional.'
+        ]
+      }
+    },
+    {
+      id: 'no_sitting', cat: 'avoid',
+      ko: {
+        name: '장시간 연속 좌식 (1시간 이상 앉기)',
+        badge: '줄이기',
+        tag: '45~60분마다 2~3분 일어나기 · 걷기·계단과 연결',
+        short: '한 시간 넘게 앉아 있으면 혈당·혈압·허리 부담이 쌓여요. 45~60분마다 2~3분 일어나요.',
+        lead: '오래 앉아 있는 시간은 운동 시간과 별개로 건강에 영향을 줘요. 45~60분마다 2~3분만 일어나도 혈당·혈압·허리 부담이 가벼워집니다.',
+        principle: '한 시간 이상 앉아 있으면 다리 근육의 큰 움직임이 멈춰 혈당 흡수와 혈류가 줄고 혈압이 오르기 쉬워요. WHO 2020 신체활동 지침은 앉아 있는 시간을 줄이고 가벼운 활동으로 바꾸라고 권고해요. 잦은 짧은 휴식은 한 번의 긴 운동과 함께 챙길 때 효과가 좋아요.',
+        how: [
+          '휴대폰 알람을 45~60분마다 맞춰 두고, 울리면 2~3분 일어나 걷거나 물을 떠 와요.',
+          '앉은 자리에서 종아리 까치발 들기 10~15회, 어깨 돌리기, 허리 펴기를 해요.',
+          '전화 통화·TV 광고 시간에는 서서 하거나, 식후 10~15분 걷기·계단 오르기와 이어요.',
+          '컴퓨터·TV 화면을 조금 멀리 두고, 물컵을 작게 써 한 시간에 한 번은 일어나게 해요.'
+        ],
+        cost: '무료. 알람과 물컵만 있으면 돼요.',
+        evidence: 'WHO 2020 지침은 성인에게 주당 150~300분 중강도 신체활동과 함께 앉아 있는 시간을 줄이라고 강하게 권고해요. 여러 연구에서 한 시간 넘는 좌식이 사망·심혈관질환·2형 당뇨 위험과 연관되고, 좌식을 짧게 자주 끊는 것이 식후 혈당·혈압을 개선한다는 결과가 있어요. 다만 짧은 휴식만으로 운동을 대신할 수는 없어요.',
+        caution: [
+          '어지럼·낙상 위험·관절 통증·인공관절·골다공증이 있으면 일어설 때 천천히 주변을 잡고 움직이세요.',
+          '하지정맥류·부종이 있으면 오래 서 있거나 갑자기 많이 움직이지 말고, 다리 붓기·통증·붉어짐이 한쪽에 생기면 진료를 받으세요.',
+          '혈압약·당뇨약을 쓰거나 심혈관 질환이 있으면 갑작스러운 자세 변화를 피하고, 활동량을 늘리기 전에 주치의와 상의하세요.'
+        ]
+      },
+      en: {
+        name: 'Prolonged sitting (over 1 hour at a stretch)',
+        badge: 'Cut back',
+        tag: 'Stand 2–3 min every 45–60 min · link to walking & stairs',
+        short: 'Sitting over an hour builds blood sugar, blood pressure and back strain. Stand up for 2–3 minutes every 45–60 minutes.',
+        lead: 'Long stretches of sitting affect health independently of exercise time. Standing for just 2–3 minutes every 45–60 minutes eases the load on blood sugar, blood pressure and the lower back.',
+        principle: 'After an hour of sitting, large leg-muscle movement stops, so blood sugar uptake and circulation drop and blood pressure tends to rise. The WHO 2020 physical activity guideline says to limit sedentary time and replace it with activity of any intensity. Frequent short breaks work best alongside one longer bout of exercise.',
+        how: [
+          'Set a phone alarm every 45–60 minutes and, when it rings, stand and walk for 2–3 minutes or refill your water.',
+          'From your seat, do 10–15 calf raises, roll your shoulders and straighten your back.',
+          'Stand for phone calls and TV ads, and link the break to a 10–15 minute post-meal walk or taking the stairs.',
+          'Set the screen a little further away and use a smaller water glass so you get up at least once an hour.'
+        ],
+        cost: 'Free — you only need an alarm and a water glass.',
+        evidence: 'The WHO 2020 guidelines strongly recommend that adults limit sedentary time alongside 150–300 minutes of moderate activity a week. Studies link more than an hour of sitting to higher mortality, cardiovascular disease and type 2 diabetes, and frequent short breaks improve post-meal blood sugar and blood pressure. Short breaks alone cannot replace exercise, though.',
+        caution: [
+          'With dizziness, fall risk, joint pain, a joint replacement or osteoporosis, stand slowly and hold something nearby.',
+          'With varicose veins or swelling, avoid long standing or sudden heavy movement; see a doctor if one leg swells, hurts or turns red.',
+          'On blood pressure or diabetes medicine, or with heart disease, avoid sudden posture changes and ask your doctor before adding activity.'
+        ]
+      }
+    },
+    {
+      id: 'no_sleeploss', cat: 'avoid',
+      ko: {
+        name: '수면 부족·취침 전 스마트폰',
+        badge: '줄이기',
+        tag: '수면 부족·야간 각성 · 기상 시간 일정하게',
+        short: '잠을 7시간 못 자거나 밤에 화면을 오래 보면 다음 날이 무거워요. 기상 시간부터 맞춰 보세요.',
+        lead: '잠이 부족하거나 취침 전 스마트폰을 오래 보면 잠이 얕아지고 다음 날 피로·집중력·식욕 리듬이 흔들려요. 특히 야간의 자극적인 콘텐츠는 뇌를 깨워 잠을 늦춥니다.',
+        principle: '성인은 하루 7시간 이상 잠을 자는 것이 권장되고, 잠이 부족하면 혈압·혈당·체중·기분 조절에 부담이 돼요. 화면의 파란 빛 자체보다 재미있는 콘텐츠가 잠을 늦추고 각성 상태를 오래 유지시키는 쪽이 더 큰 문제로 보고돼요. 취침·기상 시간이 불규칙하면 생체 리듬이 흔들려요.',
+        how: [
+          '기상 시간을 평일·주말 모두 30분 안 차이로 일정하게 맞추고, 일어나 햇볕을 10~15분 쬐어요.',
+          '잠들기 30~60분 전에는 스마트폰을 충전 자리(침실 밖 또는 멀리)에 두고, 화면 대신 책·음악·호흡으로 바꿔요.',
+          '스크롤·숏폼·업무 메신저·뉴스는 밤 10시 이후에 끄고, 잠이 안 오면 침대에서 20분 넘게 뒤척이지 말고 일어나 조용히 쉬어요.',
+          '오후 늦은 카페인·야간 음주·낮잠 30분 초과·주말 늦잠을 줄여 밤잠을 지켜요.'
+        ],
+        cost: '무료. 스마트폰 충전 자리만 침실 밖으로 옮기면 돼요.',
+        evidence: '미국수면의학회(AASM)와 수면연구학회는 성인에게 하루 7시간 이상 규칙적인 수면을 권고하며, 7시간 미만은 비만·당뇨·고혈압·심혈관질환·우울·사고 위험과 연관된다고 밝혀요. 화면 사용은 빛 자체보다 각성과 취침 지연을 통해 수면을 방해한다는 연구가 많고, 기상 시간을 일정하게 유지하는 것이 불규칙한 수면을 고치는 기본이에요. 다만 연구별 측정 방식이 달라 효과 크기는 차이가 있어요.',
+        caution: [
+          '코골이가 심하거나 자다 숨을 멈추는 증상, 낮 졸림이 2주 이상 이어지면 수면무호흡증일 수 있어 반드시 수면클리닉·병원 진료를 받으세요.',
+          '불면이 주 3회 이상, 3개월 넘게 이어지면 술·수면제에 기대지 말고 불면증 인지행동치료(CBT-I)를 받을 수 있는 정신건강의학과·수면클리닉을 찾으세요.',
+          '교대근무·육아·질환으로 수면 시간을 지키기 어렵다면 7시간을 억지로 맞추기보다 낮잠·소등·근무 일정을 담당 의사와 상의해 조절하세요.'
+        ]
+      },
+      en: {
+        name: 'Short sleep & screens before bed',
+        badge: 'Cut back',
+        tag: 'Short sleep · night arousal · keep wake time steady',
+        short: 'Sleeping under 7 hours or scrolling late leaves the next day heavy. Fix your wake time first.',
+        lead: 'Short sleep and long smartphone use before bed make sleep shallow and leave next-day fatigue, focus and appetite unsettled. Arousing content at night especially keeps the brain alert and delays sleep.',
+        principle: 'Adults are advised to sleep 7 or more hours a night, and short sleep burdens blood pressure, blood sugar, weight and mood. With screens, the bigger issue reported is not blue light itself but exciting content that delays bedtime and keeps you aroused. Irregular bed and wake times unsettle the body clock.',
+        how: [
+          'Keep your wake time within 30 minutes on weekdays and weekends, and get 10–15 minutes of sunlight after waking.',
+          '30–60 minutes before bed, put the phone on its charger outside the bedroom or far away and switch to a book, music or breathing.',
+          'Stop scrolling, short videos, work messages and news after 10 pm; if you cannot sleep after 20 minutes, get up and rest quietly.',
+          'Cut late-afternoon caffeine, night alcohol, naps over 30 minutes and weekend lie-ins to protect night sleep.'
+        ],
+        cost: 'Free — just move the phone charger outside the bedroom.',
+        evidence: 'The American Academy of Sleep Medicine and Sleep Research Society recommend 7 or more hours of regular sleep for adults, noting that under 7 hours is linked to obesity, diabetes, hypertension, heart disease, depression and accidents. Studies often find screen use disrupts sleep through arousal and delayed bedtime more than through light alone, and a steady wake time is the foundation for fixing irregular sleep. Measures vary between studies, so effect sizes differ.',
+        caution: [
+          'Loud snoring, pauses in breathing or daytime sleepiness lasting more than 2 weeks can signal sleep apnea — see a sleep clinic or doctor.',
+          'If insomnia occurs 3 or more nights a week for over 3 months, do not lean on alcohol or sleeping pills; seek cognitive behavioural therapy for insomnia (CBT-I) at a sleep clinic or psychiatrist.',
+          'If shift work, caring or illness makes 7 hours hard, do not force it — discuss naps, dim light and schedules with your doctor.'
         ]
       }
     },
@@ -4381,8 +4381,8 @@ function ckDow(s) {
 function ckMinDate() { return ckAddDays(ckTodayStr(), -(CK_RETENTION_DAYS - 1)); }
 function ckInWindow(date) { const today = ckTodayStr(); return ckIsDateStr(date) && date >= ckMinDate() && date <= today; }
 function ckValidIds() { return state.checklist.filter(function (id) { return !!CK_ITEMS[id]; }); }
-/* ---------- v1.9: 5그룹 정렬(식사·음료 → 움직임·호흡 → 수면·생활 → 피할 것 → 마음·정서) — 저장값은 그대로, 렌더링 순서만 정렬 ---------- */
-const CK_CAT_ORDER = ['diet', 'move', 'sleep', 'avoid', 'mind'];
+/* ---------- v1.9: 5그룹 정렬(식사·음료 → 움직임·호흡 → 수면·생활 → 마음·정서 → 피할 것) — 저장값은 그대로, 렌더링 순서만 정렬 ---------- */
+const CK_CAT_ORDER = ['diet', 'move', 'sleep', 'mind', 'avoid'];
 const CK_CAT_FIXED = { vitc: 'diet', sung: 'diet' };
 function ckCatOf(id) {
   if (CK_CAT_FIXED[id]) return CK_CAT_FIXED[id];
