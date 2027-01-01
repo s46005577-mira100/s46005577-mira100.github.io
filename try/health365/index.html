@@ -970,6 +970,41 @@ table.m7-table tbody td.m7-today{background:var(--wash-1);}
   .ing-card-edit .ing-open{padding:14px 14px 10px 18px;}
   .ing-card-edit .tr-move{margin-left:12px;margin-right:12px;padding:10px 0 12px;}
 }
+/* ---------- v1.9: 실천 탭 · 오늘 탭 현황표 — 분야별 3색(식사·음료 앰버 / 움직임·호흡 세이지 / 수면·생활 슬레이트) ---------- */
+/* 팔레트(라이트) — 건강법 카드·필터 칩의 --cat-* 값을 체크리스트 행·매트릭스 행·현황표 행에서 재사용 */
+.ck-row[data-cat="diet"],.hw-habit[data-cat="diet"],.m7-row[data-cat="diet"]{--cat-bg:#FCF4E7;--cat-line:#E7D3B4;--cat-accent:#B45309;--cat-ink:#86400A;--cat-soft:#F6E3C8;--cat-soft-line:#E2C59B;--cat-chip-bg:#9A4708;--cat-chip-ink:#FDF3E6;}
+.ck-row[data-cat="move"],.hw-habit[data-cat="move"],.m7-row[data-cat="move"]{--cat-bg:#EEF4EF;--cat-line:#C8DCCE;--cat-accent:#2F5D50;--cat-ink:#1F463B;--cat-soft:#DCEAE2;--cat-soft-line:#B7D2C4;--cat-chip-bg:#2F5D50;--cat-chip-ink:#F8F6F1;}
+.ck-row[data-cat="sleep"],.hw-habit[data-cat="sleep"],.m7-row[data-cat="sleep"]{--cat-bg:#EEF1F7;--cat-line:#C6CFE0;--cat-accent:#465C8A;--cat-ink:#2C4066;--cat-soft:#DCE4F1;--cat-soft-line:#B6C4DC;--cat-chip-bg:#3F5682;--cat-chip-ink:#F6F8FC;}
+/* 팔레트(다크) */
+:root[data-theme="dark"] .ck-row[data-cat="diet"],:root[data-theme="dark"] .hw-habit[data-cat="diet"],:root[data-theme="dark"] .m7-row[data-cat="diet"]{--cat-bg:#261D14;--cat-line:#4B3824;--cat-accent:#E09A55;--cat-ink:#F2C28D;--cat-soft:#3A2A18;--cat-soft-line:#5C422A;--cat-chip-bg:#8C4208;--cat-chip-ink:#FDF3E6;}
+:root[data-theme="dark"] .ck-row[data-cat="move"],:root[data-theme="dark"] .hw-habit[data-cat="move"],:root[data-theme="dark"] .m7-row[data-cat="move"]{--cat-bg:#17251F;--cat-line:#2E4A3E;--cat-accent:#7FBFAA;--cat-ink:#A8D9C7;--cat-soft:#1F302A;--cat-soft-line:#2A4138;--cat-chip-bg:#3D6E60;--cat-chip-ink:#F8F6F1;}
+:root[data-theme="dark"] .ck-row[data-cat="sleep"],:root[data-theme="dark"] .hw-habit[data-cat="sleep"],:root[data-theme="dark"] .m7-row[data-cat="sleep"]{--cat-bg:#1A2233;--cat-line:#34425C;--cat-accent:#93A9D6;--cat-ink:#BAC9E8;--cat-soft:#232E45;--cat-soft-line:#384869;--cat-chip-bg:#3A4F7A;--cat-chip-ink:#F4F7FD;}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .ck-row[data-cat="diet"],:root:not([data-theme="light"]) .hw-habit[data-cat="diet"],:root:not([data-theme="light"]) .m7-row[data-cat="diet"]{--cat-bg:#261D14;--cat-line:#4B3824;--cat-accent:#E09A55;--cat-ink:#F2C28D;--cat-soft:#3A2A18;--cat-soft-line:#5C422A;--cat-chip-bg:#8C4208;--cat-chip-ink:#FDF3E6;}
+  :root:not([data-theme="light"]) .ck-row[data-cat="move"],:root:not([data-theme="light"]) .hw-habit[data-cat="move"],:root:not([data-theme="light"]) .m7-row[data-cat="move"]{--cat-bg:#17251F;--cat-line:#2E4A3E;--cat-accent:#7FBFAA;--cat-ink:#A8D9C7;--cat-soft:#1F302A;--cat-soft-line:#2A4138;--cat-chip-bg:#3D6E60;--cat-chip-ink:#F8F6F1;}
+  :root:not([data-theme="light"]) .ck-row[data-cat="sleep"],:root:not([data-theme="light"]) .hw-habit[data-cat="sleep"],:root:not([data-theme="light"]) .m7-row[data-cat="sleep"]{--cat-bg:#1A2233;--cat-line:#34425C;--cat-accent:#93A9D6;--cat-ink:#BAC9E8;--cat-soft:#232E45;--cat-soft-line:#384869;--cat-chip-bg:#3A4F7A;--cat-chip-ink:#F4F7FD;}
+}
+/* 실천 탭 오늘의 체크: 연한 분야 틴트 + 왼쪽 3px 포인트 바 + 분야 점 + 분야 색 체크박스 */
+.rt-card .ck-list{gap:8px;}
+.ck-row[data-cat]{background:var(--cat-bg);border:1px solid var(--cat-line);border-top:1px solid var(--cat-line);border-radius:14px;box-shadow:inset 3px 0 0 var(--cat-accent);overflow:hidden;}
+.ck-row[data-cat]:first-child{border-top:1px solid var(--cat-line);}
+.ck-row[data-cat] .ck-toggle{gap:10px;padding:8px 4px 8px 14px;}
+.ck-row[data-cat] .ck-cat-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--cat-accent);}
+.ck-row[data-cat] .ck-box{border-color:var(--cat-accent);background:var(--surface);}
+.ck-row[data-cat] .ck-toggle:hover .ck-box{border-color:var(--cat-accent);background:var(--cat-soft);}
+.ck-row[data-cat].is-done .ck-box{background:var(--cat-chip-bg);border-color:var(--cat-chip-bg);color:var(--cat-chip-ink);}
+.ck-row[data-cat].is-done .ck-name{color:var(--cat-ink);}
+.ck-row[data-cat] .ck-detail{color:var(--cat-ink);}
+.ck-row[data-cat] .ck-detail:hover{background:var(--cat-soft);color:var(--cat-ink);}
+/* 최근 7일 매트릭스: 이름 칸 틴트 + 왼쪽 3px 바 + 분야 점, 완료 점은 분야 색 채움 */
+.m7-table tbody tr.m7-row[data-cat] th.m7-name-col{background:var(--cat-bg);box-shadow:inset 3px 0 0 var(--cat-accent);}
+.m7-row-dot{display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:var(--cat-accent);vertical-align:middle;transform:translateY(-1px);}
+.m7-row[data-cat] .m7-cell.is-done .m7-dot{background:var(--cat-chip-bg);border-color:var(--cat-chip-bg);color:var(--cat-chip-ink);}
+/* 오늘 탭 현황표: 습관별 7일 점 행 — 왼쪽 3px 바 + 분야 점 + 분야 색 완료 점 */
+.hw-habit[data-cat]{padding-left:11px;box-shadow:inset 3px 0 0 var(--cat-accent);}
+.hw-habit[data-cat] .hw-habit-name{display:inline-flex;align-items:center;gap:7px;}
+.hw-habit[data-cat] .hw-habit-name::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--cat-accent);}
+.hw-habit[data-cat] .hw-dot.is-on{background:var(--cat-accent);border-color:var(--cat-accent);}
 </style>
 <script data-goatcounter="https://mira365.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -3453,6 +3488,29 @@ function ckDow(s) {
 function ckMinDate() { return ckAddDays(ckTodayStr(), -(CK_RETENTION_DAYS - 1)); }
 function ckInWindow(date) { const today = ckTodayStr(); return ckIsDateStr(date) && date >= ckMinDate() && date <= today; }
 function ckValidIds() { return state.checklist.filter(function (id) { return !!CK_ITEMS[id]; }); }
+/* ---------- v1.9: 3그룹 정렬(식사·음료 → 움직임·호흡 → 수면·생활) — 저장값은 그대로, 렌더링 순서만 정렬 ---------- */
+const CK_CAT_ORDER = ['diet', 'move', 'sleep'];
+const CK_CAT_FIXED = { vitc: 'diet', sung: 'diet' };
+function ckCatOf(id) {
+  if (CK_CAT_FIXED[id]) return CK_CAT_FIXED[id];
+  const it = TREND_BY_ID[id];
+  return it && CK_CAT_ORDER.indexOf(it.cat) !== -1 ? it.cat : 'sleep';
+}
+function ckSortIds(ids) {
+  const pos = {};
+  trendsMergeOrder(state.trendsOrder).forEach(function (id, i) { pos[id] = i; });
+  const rank = function (id) {
+    if (id === 'vitc') return -2;
+    if (id === 'sung') return -1;
+    return pos[id] === undefined ? 9999 : pos[id];
+  };
+  return ids.slice().sort(function (a, b) {
+    const ca = CK_CAT_ORDER.indexOf(ckCatOf(a)), cb = CK_CAT_ORDER.indexOf(ckCatOf(b));
+    if (ca !== cb) return ca - cb;
+    return rank(a) - rank(b) || ids.indexOf(a) - ids.indexOf(b);
+  });
+}
+function ckRenderIds() { return ckSortIds(ckValidIds()); }
 function ckIsDoneOn(date, id) { const set = state.checklistLog[date]; return !!(set && set.has(id)); }
 function ckCountDone(date, ids) { let n = 0; ids.forEach(function (id) { if (ckIsDoneOn(date, id)) n += 1; }); return n; }
 function isInChecklist(id) { return state.checklist.indexOf(id) !== -1; }
@@ -3479,9 +3537,10 @@ function ckRowHtml(id) {
   if (!it) return '';
   const name = it[state.lang] || it.ko;
   const on = ckIsDoneOn(ckTodayStr(), id);
-  return '<li class="ck-row' + (on ? ' is-done' : '') + '" data-ck-id="' + id + '">' +
+  return '<li class="ck-row' + (on ? ' is-done' : '') + '" data-ck-id="' + id + '" data-cat="' + ckCatOf(id) + '">' +
     '<button type="button" class="ck-toggle" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-action="ck-toggle" data-id="' + id + '">' +
       '<span class="ck-box" aria-hidden="true">' + ICON.check + '</span>' +
+      '<span class="ck-cat-dot" aria-hidden="true"></span>' +
       '<span class="ck-name">' + esc(name) + '</span>' +
     '</button>' +
     '<button type="button" class="ck-detail" data-action="ck-open" data-id="' + id + '" aria-label="' + esc(name + ' ' + t.ckDetailAria) + '">' + ICON.info + '</button>' +
@@ -3505,7 +3564,7 @@ function ckWeekData(today, ids) {
   return { days: days, perDay: perDay, totalDone: totalDone, weekPct: slots ? Math.round(totalDone / slots * 100) : 0 };
 }
 function ckEntryHtml() {
-  const t = T(), today = ckTodayStr(), ids = ckValidIds();
+  const t = T(), today = ckTodayStr(), ids = ckRenderIds();
   if (!ids.length) {
     return '<section class="hw-board hw-empty" aria-labelledby="hwTitle">' +
       '<div class="hw-head"><h2 class="hw-title" id="hwTitle">' + esc(t.ckTitle) + '</h2></div>' +
@@ -3536,7 +3595,7 @@ function ckEntryHtml() {
       if (on) hits += 1;
       dots += '<span class="hw-dot' + (on ? ' is-on' : '') + (d === today ? ' is-today' : '') + '"></span>';
     });
-    habits += '<li class="hw-habit">' +
+    habits += '<li class="hw-habit" data-cat="' + ckCatOf(id) + '">' +
       '<span class="hw-habit-name">' + esc(ckMatrixName(id)) + '</span>' +
       '<span class="hw-dots" role="img" aria-label="' + esc(t.hwTodayDone(hits)) + '">' + dots + '</span>' +
     '</li>';
@@ -3592,7 +3651,7 @@ function ckMatrixHtml(today, ids) {
   let body = '<tbody>';
   ids.forEach(function (id) {
     const name = ckMatrixName(id);
-    body += '<tr><th scope="row" class="m7-name-col">' + esc(name) + '</th>';
+    body += '<tr class="m7-row" data-cat="' + ckCatOf(id) + '"><th scope="row" class="m7-name-col"><span class="m7-row-dot" aria-hidden="true"></span>' + esc(name) + '</th>';
     days.forEach(function (d) {
       const on = ckIsDoneOn(d, id);
       const p = d.split('-').map(Number);
@@ -3612,7 +3671,7 @@ function ckMatrixHtml(today, ids) {
   '</section>';
 }
 function renderRoutine() {
-  const t = T(), today = ckTodayStr(), ids = ckValidIds();
+  const t = T(), today = ckTodayStr(), ids = ckRenderIds();
   let body;
   if (!ids.length) {
     body = '<section class="rt-card"><div class="rt-empty">' +
