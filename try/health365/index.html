@@ -385,6 +385,16 @@ body.modal-open{overflow:hidden;}
 .src-sec h3{margin-bottom:4px;font-size:14px;color:var(--muted);}
 .src-sec p{font-size:13.5px;line-height:1.65;color:var(--muted);}
 .sheet-actions{flex:none;display:flex;gap:10px;padding:12px 22px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface);}
+/* ---------- v1.8: 상세 시트 스크롤 이동 버튼 ---------- */
+.sheet-scroll-nav{flex:none;display:none;align-items:center;justify-content:flex-end;gap:8px;padding:8px 22px 6px;background:var(--surface);}
+.sheet-scroll-nav.is-on{display:flex;}
+.sheet-scroll-btn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--sage-strong);font-size:15px;font-weight:800;line-height:1;box-shadow:var(--shadow);touch-action:manipulation;transition:background-color .18s, border-color .18s, opacity .18s;}
+.sheet-scroll-btn:hover:not([disabled]){background:var(--sage-soft);border-color:var(--sage);}
+.sheet-scroll-btn[disabled]{opacity:.32;cursor:default;box-shadow:none;}
+.sheet-scroll:focus-visible{outline:2px solid var(--sage);outline-offset:-3px;}
+@media (max-width:640px){
+  .sheet-scroll-nav{padding:8px 18px 6px;}
+}
 .btn-wide{width:100%;}
 #modalFavBtn svg{width:19px;height:19px;}
 #modalFavBtn.is-on{background:var(--sage-soft);color:var(--sage-ink);border:1px solid var(--sage);}
@@ -686,6 +696,28 @@ body.modal-open{overflow:hidden;}
   .tr-grid .feat-card{grid-column:auto;}
   .tr-card{padding:16px 16px 14px;border-radius:18px;}
 }
+/* ---------- v1.7: 건강법 카드 순서 변경 (버튼·드래그) ---------- */
+.tr-count-row{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;flex-wrap:wrap;margin:-4px 0 0;}
+.tr-count-row .tr-count{margin:0;}
+.tr-order-tools{display:flex;align-items:center;gap:8px;flex:none;flex-wrap:wrap;}
+.tr-order-btn{min-height:44px;}
+.tr-edit-hint{margin:0;font-size:13.5px;font-weight:600;line-height:1.55;color:var(--muted);}
+.tr-card-edit{cursor:default;}
+.tr-card-edit:hover{border-color:var(--line);transform:none;}
+.tr-card-edit:active{transform:none;}
+.tr-card-edit .tr-card-foot{display:none;}
+.tr-card-edit.is-dragging{z-index:60;box-shadow:0 18px 40px rgba(31,58,49,.22);border-color:var(--sage);transform:scale(1.02);}
+.tr-drop-placeholder{border-radius:20px;border:2px dashed var(--sage);background:var(--sage-soft);min-height:96px;}
+body.tr-dragging{user-select:none;-webkit-user-select:none;}
+.tr-move{margin-top:auto;padding-top:10px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px dashed var(--line);}
+.tr-move-arrows{display:flex;align-items:center;gap:8px;}
+.tr-drag-handle,.tr-move-btn{min-width:48px;min-height:48px;display:grid;place-items:center;border-radius:14px;line-height:1;font-weight:800;}
+.tr-drag-handle{border:1.5px dashed var(--line-strong);background:var(--surface);color:var(--muted);font-size:15px;letter-spacing:-1px;cursor:grab;touch-action:none;}
+.tr-drag-handle:hover{border-color:var(--sage);color:var(--sage-strong);background:var(--sage-soft);}
+.tr-drag-handle:active{cursor:grabbing;}
+.tr-move-btn{border:1.5px solid var(--line-strong);background:var(--surface-2);color:var(--sage-strong);font-size:15px;touch-action:manipulation;}
+.tr-move-btn:hover:not([disabled]){background:var(--sage-soft);border-color:var(--sage);}
+.tr-move-btn[disabled]{opacity:.35;cursor:default;}
 /* ---------- v1.4: 전통 의학으로 읽는 균형 (통속 한의학 원론) ---------- */
 .sl-balance{border-radius:24px;border:1px dashed var(--line-strong);background:var(--gold-soft);padding:24px;box-shadow:var(--shadow);min-width:0;}
 .sl-bal-kicker{margin:0;font-size:13.5px;font-weight:700;line-height:1.45;letter-spacing:.01em;color:var(--gold-ink);}
@@ -1368,7 +1400,15 @@ const TRENDS = {
     secCost: '비용·접근성',
     secEvidence: '근거와 한계',
     secCaution: '주의사항',
-    sheetNote: '이 내용은 일반적인 생활 참고 정보이며, 질병의 예방·치료를 위한 의학적 조언이 아닙니다.'
+    sheetNote: '이 내용은 일반적인 생활 참고 정보이며, 질병의 예방·치료를 위한 의학적 조언이 아닙니다.',
+    reorder: '순서 변경',
+    reorderDone: '완료',
+    resetOrder: '기본 순서로',
+    reorderHint: '드래그 핸들(⋮⋮)로 끌거나 ▲ ▼ 버튼으로 카드 순서를 바꿔요. 바꾼 순서는 이 기기에 저장돼요.',
+    dragAria: '드래그해 순서 변경',
+    moveUpAria: function (name) { return name + ' 앞으로 이동'; },
+    moveDownAria: function (name) { return name + ' 뒤로 이동'; },
+    toastOrderReset: '기본 순서로 되돌렸어요'
   },
   en: {
     title: 'Popular Wellness Practices',
@@ -1383,7 +1423,15 @@ const TRENDS = {
     secCost: 'Cost & access',
     secEvidence: 'Evidence and limits',
     secCaution: 'Cautions',
-    sheetNote: 'This is general everyday reference information, not medical advice for preventing or treating disease.'
+    sheetNote: 'This is general everyday reference information, not medical advice for preventing or treating disease.',
+    reorder: 'Reorder',
+    reorderDone: 'Done',
+    resetOrder: 'Reset order',
+    reorderHint: 'Drag the handle (⋮⋮) or use the ▲ ▼ buttons to change the card order. Your order is saved on this device.',
+    dragAria: 'Drag to reorder',
+    moveUpAria: function (name) { return 'Move ' + name + ' earlier'; },
+    moveDownAria: function (name) { return 'Move ' + name + ' later'; },
+    toastOrderReset: 'Order reset to default'
   },
   cats: [
     { id: 'all', ko: '전체', en: 'All' },
@@ -2621,6 +2669,8 @@ const CK_ITEMS = {};
 CK_ITEMS['vitc'] = { id: 'vitc', kind: 'vitc', ko: '비타민 C 메가도스', en: 'Vitamin C megadose' };
 CK_ITEMS['sung'] = { id: 'sung', kind: 'sung', ko: '화타식 진창미 숭늉', en: 'Hwata-style scorched-rice sungnyung' };
 TRENDS.items.forEach(function (it) { CK_ITEMS[it.id] = { id: it.id, kind: 'trend', ko: it.ko.name, en: it.en.name }; });
+const TREND_BY_ID = {};
+TRENDS.items.forEach(function (it) { TREND_BY_ID[it.id] = it; });
 
 const ING_BY_ID = {};
 INGREDIENTS.forEach(function (it) { ING_BY_ID[it.id] = it; });
@@ -2643,7 +2693,8 @@ const KEYS = {
   sasang: 'fod365_sasang',
   checklist: 'fod365_checklist',
   checklistLog: 'fod365_checklist_log',
-  checklistDoneLegacy: 'fod365_checklist_done'
+  checklistDoneLegacy: 'fod365_checklist_done',
+  trendsOrder: 'fod365_trends_order'
 };
 const CK_RETENTION_DAYS = 90;
 
@@ -2722,6 +2773,9 @@ const I18N = {
     toastDeleted: '품목을 삭제했어요.',
     toastCleared: function (n) { return '완료한 ' + n + '개 항목을 정리했어요.'; },
     close: '닫기',
+    scrollNavAria: '본문 스크롤',
+    scrollUpAria: '본문 위로 스크롤',
+    scrollDownAria: '본문 아래로 스크롤',
     favAdd: '찜하기 · 장보기 담기',
     favDone: '찜함 · 장보기에서 빼기',
     detailAria: '상세 보기',
@@ -2841,6 +2895,9 @@ const I18N = {
     toastDeleted: 'Item removed.',
     toastCleared: function (n) { return 'Cleared ' + n + ' completed ' + (n === 1 ? 'item' : 'items') + '.'; },
     close: 'Close',
+    scrollNavAria: 'Scroll content',
+    scrollUpAria: 'Scroll content up',
+    scrollDownAria: 'Scroll content down',
     favAdd: 'Save to shopping list',
     favDone: 'Saved · remove from list',
     detailAria: 'view details',
@@ -2911,6 +2968,8 @@ const state = {
   sasangSaved: null,
   sasangFocus: 'taeeum',
   trendCat: 'all',
+  trendsEdit: false,
+  trendsOrder: [],
   backToSasang: false,
   checklist: [],
   checklistLog: {}
@@ -3026,6 +3085,9 @@ const HERO_ART = '<svg class="hero-art" viewBox="0 0 240 240" aria-hidden="true"
       });
       if (set.size) state.checklistLog[ckLegacy.date] = set;
     }
+    /* 건강법 카드 순서: 저장된 배열이 있으면 읽기만 하고, 없는 ID는 끝에 붙여 병합한다. */
+    const trOrder = readJSON(KEYS.trendsOrder, null);
+    if (Array.isArray(trOrder)) state.trendsOrder = trendsMergeOrder(trOrder);
   } catch (err) {}
 })();
 
@@ -3098,6 +3160,7 @@ function scrollToTop() {
 function setTab(tab, opts) {
   opts = opts || {};
   if (!T().tabs[tab]) return;
+  if (tab !== 'trends') state.trendsEdit = false;
   state.tab = tab;
   syncTabs();
   renderCurrent();
@@ -3699,9 +3762,74 @@ function goSasangTest() {
 }
 
 /* ---------- v1.3: 건강법 (요즘 뜨는 건강 관리법) tab ---------- */
-function trendCardHtml(it) {
+/* ---------- v1.7: 건강법 카드 순서 (fod365_trends_order) ---------- */
+function trendsBaseIds() { return TRENDS.items.map(function (it) { return it.id; }); }
+function trendsMergeOrder(saved) {
+  const base = trendsBaseIds(), out = [];
+  if (Array.isArray(saved)) saved.forEach(function (id) {
+    if (typeof id === 'string' && TREND_BY_ID[id] && out.indexOf(id) === -1) out.push(id);
+  });
+  base.forEach(function (id) { if (out.indexOf(id) === -1) out.push(id); });
+  return out;
+}
+function trendsOrderedItems() {
+  return trendsMergeOrder(state.trendsOrder).map(function (id) { return TREND_BY_ID[id]; });
+}
+function saveTrendsOrder(order) {
+  state.trendsOrder = order;
+  writeJSON(KEYS.trendsOrder, order);
+}
+/* 보이는 카드들의 새 순서를 전체 순서 배열에 반영한다(분야 필터 중에도 숨은 카드 자리는 유지). */
+function applyTrendsVisibleOrder(visibleIds) {
+  const full = trendsMergeOrder(state.trendsOrder);
+  const vis = {};
+  visibleIds.forEach(function (id) { vis[id] = true; });
+  let k = 0;
+  const next = full.map(function (id) { return vis[id] ? visibleIds[k++] : id; });
+  saveTrendsOrder(next);
+}
+function resetTrendsOrder() {
+  try { localStorage.removeItem(KEYS.trendsOrder); } catch (err) {}
+  state.trendsOrder = trendsBaseIds();
+  renderCurrent({ focusSelector: '[data-action="trends-reset"]' });
+  showToast(L(TRENDS).toastOrderReset);
+}
+function moveTrend(id, dir) {
+  const order = trendsMergeOrder(state.trendsOrder);
+  const cat = state.trendCat || 'all';
+  const visible = order.filter(function (x) { const it = TREND_BY_ID[x]; return it && (cat === 'all' || it.cat === cat); });
+  const i = visible.indexOf(id), j = i + dir;
+  if (i === -1 || j < 0 || j >= visible.length) return;
+  const other = visible[j];
+  const a = order.indexOf(id), b = order.indexOf(other);
+  order[a] = other; order[b] = id;
+  saveTrendsOrder(order);
+  renderCurrent();
+  let f = main.querySelector('[data-action="trend-move"][data-id="' + id + '"][data-dir="' + dir + '"]');
+  if (f && f.disabled) f = main.querySelector('[data-action="trend-move"][data-id="' + id + '"][data-dir="' + (-dir) + '"]');
+  if (f && !f.disabled) f.focus({ preventScroll: true });
+  const card = main.querySelector('.tr-card-edit[data-id="' + id + '"]');
+  if (card) card.scrollIntoView({ block: 'nearest' });
+}
+function trendCardHtml(it, opts) {
+  opts = opts || {};
   const ltr = L(TRENDS);
   const li = L(it);
+  if (opts.editing) {
+    return '<div class="tr-card tr-card-edit" data-id="' + it.id + '">' +
+      '<span class="tr-card-top"><span class="tr-cost">' + esc(li.badge) + '</span>' + ckMarkHtml(it.id) + '</span>' +
+      '<span class="tr-card-name">' + esc(li.name) + '</span>' +
+      '<span class="tr-card-tag">' + esc(li.tag) + '</span>' +
+      '<span class="tr-card-short">' + esc(li.short) + '</span>' +
+      '<div class="tr-move">' +
+        '<button type="button" class="tr-drag-handle" data-drag-handle data-id="' + it.id + '" aria-label="' + esc(ltr.dragAria) + '" title="' + esc(ltr.dragAria) + '"><span aria-hidden="true">⋮⋮</span></button>' +
+        '<span class="tr-move-arrows">' +
+          '<button type="button" class="tr-move-btn" data-action="trend-move" data-id="' + it.id + '" data-dir="-1" aria-label="' + esc(ltr.moveUpAria(li.name)) + '"' + (opts.first ? ' disabled' : '') + '><span aria-hidden="true">▲</span></button>' +
+          '<button type="button" class="tr-move-btn" data-action="trend-move" data-id="' + it.id + '" data-dir="1" aria-label="' + esc(ltr.moveDownAria(li.name)) + '"' + (opts.last ? ' disabled' : '') + '><span aria-hidden="true">▼</span></button>' +
+        '</span>' +
+      '</div>' +
+    '</div>';
+  }
   return '<button type="button" class="tr-card" data-action="open-trend" data-id="' + it.id + '" aria-label="' + esc(li.name + ' ' + ltr.readAria) + '">' +
     '<span class="tr-card-top"><span class="tr-cost">' + esc(li.badge) + '</span>' + ckMarkHtml(it.id) + '</span>' +
     '<span class="tr-card-name">' + esc(li.name) + '</span>' +
@@ -3713,27 +3841,123 @@ function trendCardHtml(it) {
 function renderTrends() {
   const ltr = L(TRENDS);
   const cat = state.trendCat || 'all';
+  const editing = !!state.trendsEdit;
   const chips = TRENDS.cats.map(function (c) {
     return '<button type="button" class="chip" data-action="set-trend-cat" data-cat="' + c.id + '" aria-pressed="' + (c.id === cat ? 'true' : 'false') + '">' + esc(c[state.lang] || c.ko) + '</button>';
   }).join('');
+  const visible = trendsOrderedItems().filter(function (it) { return cat === 'all' || it.cat === cat; });
   let count = 0;
   let cards = '';
   if (cat === 'all' || cat === 'diet') {
     cards += vitcCard({ action: 'open-vitc' }) + sungCard({ action: 'open-sung' });
     count += 2;
   }
-  TRENDS.items.forEach(function (it) {
-    if (cat !== 'all' && it.cat !== cat) return;
-    cards += trendCardHtml(it);
+  visible.forEach(function (it, idx) {
+    cards += trendCardHtml(it, { editing: editing, first: idx === 0, last: idx === visible.length - 1 });
     count += 1;
   });
-  return '<div class="tr-wrap">' +
+  const tools = editing
+    ? '<button type="button" class="btn btn-sage btn-small tr-order-btn" data-action="trends-edit" aria-pressed="true">' + esc(ltr.reorderDone) + '</button>' +
+      '<button type="button" class="btn btn-quiet btn-small tr-order-btn" data-action="trends-reset">' + esc(ltr.resetOrder) + '</button>'
+    : '<button type="button" class="btn btn-quiet btn-small tr-order-btn" data-action="trends-edit" aria-pressed="false">' + esc(ltr.reorder) + '</button>';
+  return '<div class="tr-wrap' + (editing ? ' is-editing' : '') + '">' +
     '<header class="view-head"><h1>' + esc(ltr.title) + '</h1><p>' + esc(ltr.intro) + '</p></header>' +
     '<p class="tr-disclaimer" role="note">' + esc(ltr.disclaimer) + '</p>' +
     '<div class="chip-row tr-chips" role="group" aria-label="' + esc(ltr.chipsAria) + '">' + chips + '</div>' +
-    '<p class="tr-count">' + esc(ltr.count(count)) + '</p>' +
-    '<div class="tr-grid">' + cards + '</div>' +
+    '<div class="tr-count-row"><p class="tr-count">' + esc(ltr.count(count)) + '</p><div class="tr-order-tools">' + tools + '</div></div>' +
+    (editing ? '<p class="tr-edit-hint" role="note">' + esc(ltr.reorderHint) + '</p>' : '') +
+    '<div class="tr-grid' + (editing ? ' is-editing' : '') + '">' + cards + '</div>' +
   '</div>';
+}
+/* ---------- v1.7: 건강법 카드 드래그 순서 변경 (Pointer Events: 마우스·터치 공통) ---------- */
+const trendDrag = { active: false, pointerId: null, id: null, card: null, handle: null, placeholder: null, grid: null, startX: 0, startY: 0, origTop: 0, origLeft: 0, before: [] };
+function trDragStart(e, handle) {
+  if (trendDrag.active) return;
+  if (e.button !== undefined && e.button !== 0) return;
+  const card = handle.closest('.tr-card-edit');
+  const grid = handle.closest('.tr-grid');
+  if (!card || !grid) return;
+  e.preventDefault();
+  const rect = card.getBoundingClientRect();
+  trendDrag.active = true;
+  trendDrag.pointerId = e.pointerId;
+  trendDrag.id = card.dataset.id;
+  trendDrag.card = card;
+  trendDrag.handle = handle;
+  trendDrag.grid = grid;
+  trendDrag.before = Array.prototype.map.call(grid.querySelectorAll('.tr-card-edit'), function (el) { return el.dataset.id; });
+  trendDrag.startX = e.clientX; trendDrag.startY = e.clientY;
+  trendDrag.origTop = rect.top; trendDrag.origLeft = rect.left;
+  try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+  const ph = document.createElement('div');
+  ph.className = 'tr-drop-placeholder';
+  ph.style.height = rect.height + 'px';
+  ph.setAttribute('aria-hidden', 'true');
+  grid.insertBefore(ph, card);
+  trendDrag.placeholder = ph;
+  card.style.position = 'fixed';
+  card.style.left = rect.left + 'px';
+  card.style.top = rect.top + 'px';
+  card.style.width = rect.width + 'px';
+  card.style.height = rect.height + 'px';
+  card.style.margin = '0';
+  card.style.pointerEvents = 'none';
+  card.classList.add('is-dragging');
+  document.body.classList.add('tr-dragging');
+}
+function trDragMove(e) {
+  if (!trendDrag.active || e.pointerId !== trendDrag.pointerId) return;
+  e.preventDefault();
+  const card = trendDrag.card, ph = trendDrag.placeholder, grid = trendDrag.grid;
+  card.style.top = (trendDrag.origTop + (e.clientY - trendDrag.startY)) + 'px';
+  card.style.left = (trendDrag.origLeft + (e.clientX - trendDrag.startX) * 0.12) + 'px';
+  const others = Array.prototype.filter.call(grid.querySelectorAll('.tr-card-edit'), function (el) { return el !== card; });
+  if (!others.length) return;
+  const px = e.clientX, py = e.clientY;
+  let target = null, after = false, bestD = Infinity;
+  others.forEach(function (el) {
+    const r = el.getBoundingClientRect();
+    if (px >= r.left && px <= r.right && py >= r.top && py <= r.bottom) {
+      if (bestD !== -1) {
+        target = el;
+        const ndx = (px - (r.left + r.width / 2)) / (r.width / 2 || 1);
+        const ndy = (py - (r.top + r.height / 2)) / (r.height / 2 || 1);
+        after = (Math.abs(ndx) > Math.abs(ndy)) ? (ndx > 0) : (ndy > 0);
+        bestD = -1;
+      }
+    } else if (bestD > 0) {
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const d = (px - cx) * (px - cx) + (py - cy) * (py - cy);
+      if (d < bestD) { bestD = d; target = el; after = (py > cy) || (py === cy && px > cx); }
+    }
+  });
+  if (!target) return;
+  const pos = after ? target.nextSibling : target;
+  if (pos !== ph) grid.insertBefore(ph, pos);
+  others.forEach(function (el) { el.classList.toggle('is-drop-near', el === target); });
+}
+function trDragEnd(e, cancelled) {
+  if (!trendDrag.active) return;
+  if (e && e.pointerId !== undefined && e.pointerId !== trendDrag.pointerId) return;
+  const d = trendDrag;
+  try { if (d.handle && d.handle.hasPointerCapture && d.handle.hasPointerCapture(d.pointerId)) d.handle.releasePointerCapture(d.pointerId); } catch (err) {}
+  const ids = [];
+  Array.prototype.forEach.call(d.grid.querySelectorAll('.tr-card-edit, .tr-drop-placeholder'), function (el) {
+    if (el === d.placeholder) ids.push(d.id);
+    else if (el !== d.card) ids.push(el.dataset.id);
+  });
+  d.card.classList.remove('is-dragging');
+  d.card.removeAttribute('style');
+  if (d.placeholder && d.placeholder.parentNode) d.placeholder.parentNode.removeChild(d.placeholder);
+  document.body.classList.remove('tr-dragging');
+  Array.prototype.forEach.call(d.grid.querySelectorAll('.is-drop-near'), function (el) { el.classList.remove('is-drop-near'); });
+  const changed = ids.join(',') !== d.before.join(',');
+  const movedId = d.id;
+  d.active = false; d.pointerId = null; d.id = null; d.card = null; d.handle = null; d.placeholder = null; d.grid = null; d.before = [];
+  if (!cancelled && changed) applyTrendsVisibleOrder(ids);
+  renderCurrent();
+  const h = main.querySelector('.tr-drag-handle[data-id="' + movedId + '"]');
+  if (h) h.focus({ preventScroll: true });
 }
 function modalTrendHtml(id) {
   const t = T(), ltr = L(TRENDS);
@@ -3782,6 +4006,7 @@ function centerTab(tab) {
   tabsEl.scrollLeft = Math.max(0, Math.min(max, target));
 }
 function goTrendsFeature(kind) {
+  state.trendsEdit = false;
   state.tab = 'trends';
   syncTabs();
   renderCurrent();
@@ -4037,6 +4262,45 @@ function sasangPickType(scores) {
 function resetSheetScroll() {
   const sc = document.getElementById('sheetScroll');
   if (sc) sc.scrollTop = 0;
+  updateSheetScrollNav();
+}
+/* ---------- v1.8: 상세 시트 스크롤 버튼 · 키보드 화살표 ---------- */
+function updateSheetScrollNav() {
+  const sc = document.getElementById('sheetScroll');
+  const nav = document.getElementById('sheetScrollNav');
+  if (!sc || !nav) return;
+  const max = sc.scrollHeight - sc.clientHeight;
+  const scrollable = max > 2;
+  nav.classList.toggle('is-on', scrollable);
+  const up = nav.querySelector('[data-dir="-1"]'), dn = nav.querySelector('[data-dir="1"]');
+  if (up) up.disabled = !scrollable || sc.scrollTop <= 1;
+  if (dn) dn.disabled = !scrollable || sc.scrollTop >= max - 1;
+}
+function setupSheetScroll() {
+  const sheet = modalRoot.querySelector('.sheet');
+  const sc = document.getElementById('sheetScroll');
+  if (!sheet || !sc) return;
+  const actions = sheet.querySelector('.sheet-actions');
+  sc.setAttribute('tabindex', '-1');
+  const t = T();
+  const nav = document.createElement('div');
+  nav.className = 'sheet-scroll-nav';
+  nav.id = 'sheetScrollNav';
+  nav.setAttribute('role', 'group');
+  nav.setAttribute('aria-label', t.scrollNavAria);
+  nav.innerHTML = '<button type="button" class="sheet-scroll-btn" data-action="sheet-scroll" data-dir="-1" aria-label="' + esc(t.scrollUpAria) + '" disabled><span aria-hidden="true">▲</span></button>' +
+    '<button type="button" class="sheet-scroll-btn" data-action="sheet-scroll" data-dir="1" aria-label="' + esc(t.scrollDownAria) + '" disabled><span aria-hidden="true">▼</span></button>';
+  if (actions) sheet.insertBefore(nav, actions); else sheet.appendChild(nav);
+  sc.addEventListener('scroll', updateSheetScrollNav, { passive: true });
+  updateSheetScrollNav();
+  window.requestAnimationFrame(updateSheetScrollNav);
+}
+function sheetScrollBy(dir) {
+  const sc = document.getElementById('sheetScroll');
+  if (!sc) return;
+  const step = Math.max(120, Math.round(sc.clientHeight * 0.78));
+  sc.scrollBy({ top: dir * step, behavior: 'smooth' });
+  window.setTimeout(updateSheetScrollNav, 420);
 }
 function focusFirstOption() {
   window.requestAnimationFrame(function () {
@@ -4161,6 +4425,7 @@ function renderModal() {
   else if (state.modalKind === 'trend') html = modalTrendHtml(state.modalId);
   else html = modalIngHtml(ING_BY_ID[state.modalId]);
   modalRoot.innerHTML = '<div class="modal-backdrop" data-action="close-modal"></div>' + html;
+  setupSheetScroll();
 }
 function openModal(kind) {
   state.lastFocus = document.activeElement;
@@ -4245,8 +4510,9 @@ function showModal() {
   modalRoot.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
   window.requestAnimationFrame(function () {
-    const c = document.getElementById('modalClose');
-    if (c) c.focus({ preventScroll: true });
+    const sc = document.getElementById('sheetScroll');
+    const target = sc || document.getElementById('modalClose');
+    if (target) target.focus({ preventScroll: true });
   });
 }
 function closeModal() {
@@ -4381,6 +4647,16 @@ function clearDone() {
 }
 
 /* ---------- Event delegation ---------- */
+/* ---------- v1.7: 건강법 카드 드래그 (Pointer Events) ---------- */
+document.addEventListener('pointerdown', function (e) {
+  const t = (e.target instanceof Element) ? e.target : null;
+  const handle = t ? t.closest('[data-drag-handle]') : null;
+  if (handle) trDragStart(e, handle);
+});
+document.addEventListener('pointermove', function (e) { if (trendDrag.active) trDragMove(e); });
+document.addEventListener('pointerup', function (e) { if (trendDrag.active) trDragEnd(e, false); });
+document.addEventListener('pointercancel', function (e) { if (trendDrag.active) trDragEnd(e, true); });
+
 document.addEventListener('click', function (e) {
   const target = (e.target instanceof Element) ? e.target : null;
   if (!target) return;
@@ -4395,7 +4671,6 @@ document.addEventListener('click', function (e) {
     if (action === 'ck-open') { openChecklistItem(el.dataset.id); return; }
     if (action === 'ck-add') { toggleChecklistItem(el.dataset.id); return; }
     if (action === 'go-routine') { setTab('routine', { focusMain: true }); return; }
-    if (action === 'open-vitc') { openVitc(); return; }
     if (action === 'open-promise') { openModal('promise'); return; }
     if (action === 'open-sasang') { openSasang(); return; }
     if (action === 'go-sasang-test') { goSasangTest(); return; }
@@ -4408,9 +4683,18 @@ document.addEventListener('click', function (e) {
       return;
     }
     if (action === 'sasang-restart') { resetSasang(); openSasang(); return; }
-    if (action === 'open-trend') { openTrend(el.dataset.id); return; }
-    if (action === 'go-trends-vitc') { goTrendsFeature('vitc'); return; }
-    if (action === 'go-trends-sung') { goTrendsFeature('sung'); return; }
+    if (action === 'open-trend') { if (state.trendsEdit) return; openTrend(el.dataset.id); return; }
+    if (action === 'go-trends-vitc') { if (state.trendsEdit && state.tab === 'trends') return; goTrendsFeature('vitc'); return; }
+    if (action === 'go-trends-sung') { if (state.trendsEdit && state.tab === 'trends') return; goTrendsFeature('sung'); return; }
+    if (action === 'open-vitc') { if (state.trendsEdit && state.tab === 'trends') return; openVitc(); return; }
+    if (action === 'open-sung') { if (state.trendsEdit && state.tab === 'trends') return; openModal('sung'); return; }
+    if (action === 'trends-edit') {
+      state.trendsEdit = !state.trendsEdit;
+      renderCurrent({ focusSelector: '[data-action="trends-edit"]' });
+      return;
+    }
+    if (action === 'trends-reset') { resetTrendsOrder(); return; }
+    if (action === 'trend-move') { moveTrend(el.dataset.id, parseInt(el.dataset.dir, 10)); return; }
     if (action === 'set-trend-cat') {
       const tc = el.dataset.cat;
       if (tc === 'all' || tc === 'diet' || tc === 'move' || tc === 'sleep') {
@@ -4419,12 +4703,12 @@ document.addEventListener('click', function (e) {
       }
       return;
     }
-    if (action === 'open-sung') { openModal('sung'); return; }
     if (action === 'sasang-answer') { sasangAnswer(parseInt(el.dataset.choice, 10)); return; }
     if (action === 'sasang-prev') { sasangPrev(); return; }
     if (action === 'sasang-retry') { resetSasang(); return; }
     if (action === 'toggle-budget') { state.budgetOnly = !state.budgetOnly; renderCurrent({ focusSelector: '[data-action="toggle-budget"]' }); return; }
     if (action === 'close-modal') { closeModal(); return; }
+    if (action === 'sheet-scroll') { sheetScrollBy(parseInt(el.dataset.dir, 10)); return; }
     if (action === 'set-cat') { state.cat = el.dataset.cat; renderCurrent({ focusSelector: '[data-action="set-cat"][data-cat="' + state.cat + '"]' }); return; }
     if (action === 'set-body') { state.bodyId = el.dataset.id; renderCurrent({ focusSelector: '[data-action="set-body"][data-id="' + state.bodyId + '"]' }); return; }
     if (action === 'set-sym') { state.symId = el.dataset.id; renderCurrent({ focusSelector: '[data-action="set-sym"][data-id="' + state.symId + '"]' }); return; }
@@ -4487,20 +4771,39 @@ document.addEventListener('change', function (e) {
 document.addEventListener('keydown', function (e) {
   if (!state.modalKind) return;
   if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
-  if (e.key !== 'Tab') return;
-  const sheet = modalRoot.querySelector('.sheet');
-  if (!sheet) return;
-  const focusables = Array.prototype.slice.call(sheet.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function (el) {
-    return el.offsetParent !== null || el === document.activeElement;
-  });
-  if (!focusables.length) return;
-  const first = focusables[0], last = focusables[focusables.length - 1];
-  if (e.shiftKey && (document.activeElement === first || document.activeElement === sheet)) {
-    e.preventDefault(); last.focus();
-  } else if (!e.shiftKey && document.activeElement === last) {
-    e.preventDefault(); first.focus();
+  if (e.key === 'Tab') {
+    const sheet = modalRoot.querySelector('.sheet');
+    if (!sheet) return;
+    const focusables = Array.prototype.slice.call(sheet.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function (el) {
+      return el.offsetParent !== null || el === document.activeElement;
+    });
+    if (!focusables.length) return;
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === sheet)) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); first.focus();
+    }
+    return;
   }
+  /* v1.8: 시트 열림 중 화살표·페이지 키로 본문 스크롤 (입력 필드에서는 간섭 금지) */
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const tgt = e.target;
+  if (tgt && tgt.closest && tgt.closest('input, textarea, select, [contenteditable="true"]')) return;
+  const sc = document.getElementById('sheetScroll');
+  if (!sc) return;
+  const lineStep = Math.max(56, Math.round(sc.clientHeight * 0.14));
+  const pageStep = Math.max(120, Math.round(sc.clientHeight * 0.8));
+  if (e.key === 'ArrowDown') { e.preventDefault(); sc.scrollBy({ top: lineStep, behavior: 'smooth' }); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); sc.scrollBy({ top: -lineStep, behavior: 'smooth' }); }
+  else if (e.key === 'PageDown') { e.preventDefault(); sc.scrollBy({ top: pageStep, behavior: 'smooth' }); }
+  else if (e.key === 'PageUp') { e.preventDefault(); sc.scrollBy({ top: -pageStep, behavior: 'smooth' }); }
+  else if (e.key === 'Home') { e.preventDefault(); sc.scrollTo({ top: 0, behavior: 'smooth' }); }
+  else if (e.key === 'End') { e.preventDefault(); sc.scrollTo({ top: sc.scrollHeight, behavior: 'smooth' }); }
+  else return;
+  window.setTimeout(updateSheetScrollNav, 420);
 });
+window.addEventListener('resize', updateSheetScrollNav);
 document.querySelectorAll('.tab').forEach(function (btn) {
   btn.addEventListener('click', function () { setTab(btn.dataset.tab); });
 });
