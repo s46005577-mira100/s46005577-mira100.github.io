@@ -879,6 +879,97 @@ table.m7-table tbody td.m7-today{background:var(--wash-1);}
   .rt-card{padding-bottom:14px;}
   .m7-card .m7-head{padding:0 2px;}
 }
+/* ---------- v1.8: 분야·종류별 에디토리얼 카드 색 (건강법 3색 · 식재료 5색) ---------- */
+/* 팔레트(라이트) — 카드·필터 칩에만 적용되는 지역 변수 */
+.tr-card[data-cat="diet"],.chip[data-cat="diet"]{--cat-bg:#FCF4E7;--cat-line:#E7D3B4;--cat-accent:#B45309;--cat-ink:#86400A;--cat-soft:#F6E3C8;--cat-soft-line:#E2C59B;--cat-chip-bg:#9A4708;--cat-chip-ink:#FDF3E6;}
+.tr-card[data-cat="move"],.chip[data-cat="move"]{--cat-bg:#EEF4EF;--cat-line:#C8DCCE;--cat-accent:#2F5D50;--cat-ink:#1F463B;--cat-soft:#DCEAE2;--cat-soft-line:#B7D2C4;--cat-chip-bg:#2F5D50;--cat-chip-ink:#F8F6F1;}
+.tr-card[data-cat="sleep"],.chip[data-cat="sleep"]{--cat-bg:#EEF1F7;--cat-line:#C6CFE0;--cat-accent:#465C8A;--cat-ink:#2C4066;--cat-soft:#DCE4F1;--cat-soft-line:#B6C4DC;--cat-chip-bg:#3F5682;--cat-chip-ink:#F6F8FC;}
+.ing-card[data-cat="veg"],.chip[data-cat="veg"]{--cat-bg:#EEF4EF;--cat-line:#C8DCCE;--cat-accent:#2F5D50;--cat-ink:#1F463B;--cat-soft:#DCEAE2;--cat-soft-line:#B7D2C4;--cat-chip-bg:#2F5D50;--cat-chip-ink:#F8F6F1;}
+.ing-card[data-cat="fruit"],.chip[data-cat="fruit"]{--cat-bg:#FAF0F2;--cat-line:#E6CCD3;--cat-accent:#A04A5F;--cat-ink:#7E3347;--cat-soft:#F4DEE4;--cat-soft-line:#E0BDC6;--cat-chip-bg:#8A3B50;--cat-chip-ink:#FDF3F5;}
+.ing-card[data-cat="protein"],.chip[data-cat="protein"]{--cat-bg:#FCF3E6;--cat-line:#E7D2B2;--cat-accent:#B45309;--cat-ink:#86400A;--cat-soft:#F6E2C6;--cat-soft-line:#E2C59B;--cat-chip-bg:#9A4708;--cat-chip-ink:#FDF3E6;}
+.ing-card[data-cat="grain"],.chip[data-cat="grain"]{--cat-bg:#F5F3DE;--cat-line:#D9D0A4;--cat-accent:#6F6519;--cat-ink:#55490F;--cat-soft:#EBE6C0;--cat-soft-line:#D4CB95;--cat-chip-bg:#5E5313;--cat-chip-ink:#FBF7E8;}
+.ing-card[data-cat="sea"],.chip[data-cat="sea"]{--cat-bg:#EDF2F6;--cat-line:#C4D2DE;--cat-accent:#3F6382;--cat-ink:#294A66;--cat-soft:#DAE5EE;--cat-soft-line:#B4C8D8;--cat-chip-bg:#35566F;--cat-chip-ink:#F4F8FB;}
+/* 팔레트(다크) */
+:root[data-theme="dark"] .tr-card[data-cat="diet"],:root[data-theme="dark"] .chip[data-cat="diet"]{--cat-bg:#261D14;--cat-line:#4B3824;--cat-accent:#E09A55;--cat-ink:#F2C28D;--cat-soft:#3A2A18;--cat-soft-line:#5C422A;--cat-chip-bg:#8C4208;--cat-chip-ink:#FDF3E6;}
+:root[data-theme="dark"] .tr-card[data-cat="move"],:root[data-theme="dark"] .chip[data-cat="move"]{--cat-bg:#17251F;--cat-line:#2E4A3E;--cat-accent:#7FBFAA;--cat-ink:#A8D9C7;--cat-soft:#1F302A;--cat-soft-line:#2A4138;--cat-chip-bg:#3D6E60;--cat-chip-ink:#F8F6F1;}
+:root[data-theme="dark"] .tr-card[data-cat="sleep"],:root[data-theme="dark"] .chip[data-cat="sleep"]{--cat-bg:#1A2233;--cat-line:#34425C;--cat-accent:#93A9D6;--cat-ink:#BAC9E8;--cat-soft:#232E45;--cat-soft-line:#384869;--cat-chip-bg:#3A4F7A;--cat-chip-ink:#F4F7FD;}
+:root[data-theme="dark"] .ing-card[data-cat="veg"],:root[data-theme="dark"] .chip[data-cat="veg"]{--cat-bg:#17251F;--cat-line:#2E4A3E;--cat-accent:#7FBFAA;--cat-ink:#A8D9C7;--cat-soft:#1F302A;--cat-soft-line:#2A4138;--cat-chip-bg:#3D6E60;--cat-chip-ink:#F8F6F1;}
+:root[data-theme="dark"] .ing-card[data-cat="fruit"],:root[data-theme="dark"] .chip[data-cat="fruit"]{--cat-bg:#271A21;--cat-line:#4E3240;--cat-accent:#E39AAE;--cat-ink:#F0C0CE;--cat-soft:#3A2530;--cat-soft-line:#5A3745;--cat-chip-bg:#7E3247;--cat-chip-ink:#FDF3F5;}
+:root[data-theme="dark"] .ing-card[data-cat="protein"],:root[data-theme="dark"] .chip[data-cat="protein"]{--cat-bg:#261D14;--cat-line:#4B3824;--cat-accent:#E09A55;--cat-ink:#F2C28D;--cat-soft:#3A2A18;--cat-soft-line:#5C422A;--cat-chip-bg:#8C4208;--cat-chip-ink:#FDF3E6;}
+:root[data-theme="dark"] .ing-card[data-cat="grain"],:root[data-theme="dark"] .chip[data-cat="grain"]{--cat-bg:#262314;--cat-line:#4A4426;--cat-accent:#D6C078;--cat-ink:#EAD89E;--cat-soft:#38331C;--cat-soft-line:#554D2C;--cat-chip-bg:#5F5114;--cat-chip-ink:#FBF7E8;}
+:root[data-theme="dark"] .ing-card[data-cat="sea"],:root[data-theme="dark"] .chip[data-cat="sea"]{--cat-bg:#18242E;--cat-line:#2F4353;--cat-accent:#8FB6D2;--cat-ink:#B4D0E4;--cat-soft:#1F303C;--cat-soft-line:#2C4454;--cat-chip-bg:#2F5068;--cat-chip-ink:#F2F8FC;}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .tr-card[data-cat="diet"],:root:not([data-theme="light"]) .chip[data-cat="diet"]{--cat-bg:#261D14;--cat-line:#4B3824;--cat-accent:#E09A55;--cat-ink:#F2C28D;--cat-soft:#3A2A18;--cat-soft-line:#5C422A;--cat-chip-bg:#8C4208;--cat-chip-ink:#FDF3E6;}
+  :root:not([data-theme="light"]) .tr-card[data-cat="move"],:root:not([data-theme="light"]) .chip[data-cat="move"]{--cat-bg:#17251F;--cat-line:#2E4A3E;--cat-accent:#7FBFAA;--cat-ink:#A8D9C7;--cat-soft:#1F302A;--cat-soft-line:#2A4138;--cat-chip-bg:#3D6E60;--cat-chip-ink:#F8F6F1;}
+  :root:not([data-theme="light"]) .tr-card[data-cat="sleep"],:root:not([data-theme="light"]) .chip[data-cat="sleep"]{--cat-bg:#1A2233;--cat-line:#34425C;--cat-accent:#93A9D6;--cat-ink:#BAC9E8;--cat-soft:#232E45;--cat-soft-line:#384869;--cat-chip-bg:#3A4F7A;--cat-chip-ink:#F4F7FD;}
+  :root:not([data-theme="light"]) .ing-card[data-cat="veg"],:root:not([data-theme="light"]) .chip[data-cat="veg"]{--cat-bg:#17251F;--cat-line:#2E4A3E;--cat-accent:#7FBFAA;--cat-ink:#A8D9C7;--cat-soft:#1F302A;--cat-soft-line:#2A4138;--cat-chip-bg:#3D6E60;--cat-chip-ink:#F8F6F1;}
+  :root:not([data-theme="light"]) .ing-card[data-cat="fruit"],:root:not([data-theme="light"]) .chip[data-cat="fruit"]{--cat-bg:#271A21;--cat-line:#4E3240;--cat-accent:#E39AAE;--cat-ink:#F0C0CE;--cat-soft:#3A2530;--cat-soft-line:#5A3745;--cat-chip-bg:#7E3247;--cat-chip-ink:#FDF3F5;}
+  :root:not([data-theme="light"]) .ing-card[data-cat="protein"],:root:not([data-theme="light"]) .chip[data-cat="protein"]{--cat-bg:#261D14;--cat-line:#4B3824;--cat-accent:#E09A55;--cat-ink:#F2C28D;--cat-soft:#3A2A18;--cat-soft-line:#5C422A;--cat-chip-bg:#8C4208;--cat-chip-ink:#FDF3E6;}
+  :root:not([data-theme="light"]) .ing-card[data-cat="grain"],:root:not([data-theme="light"]) .chip[data-cat="grain"]{--cat-bg:#262314;--cat-line:#4A4426;--cat-accent:#D6C078;--cat-ink:#EAD89E;--cat-soft:#38331C;--cat-soft-line:#554D2C;--cat-chip-bg:#5F5114;--cat-chip-ink:#FBF7E8;}
+  :root:not([data-theme="light"]) .ing-card[data-cat="sea"],:root:not([data-theme="light"]) .chip[data-cat="sea"]{--cat-bg:#18242E;--cat-line:#2F4353;--cat-accent:#8FB6D2;--cat-ink:#B4D0E4;--cat-soft:#1F303C;--cat-soft-line:#2C4454;--cat-chip-bg:#2F5068;--cat-chip-ink:#F2F8FC;}
+}
+
+/* 건강법 카드: 연한 틴트 배경 + 왼쪽 3px 포인트 바 + 분야 점/색 태그 */
+.tr-card[data-cat]{background:var(--cat-bg);border-color:var(--cat-line);box-shadow:inset 3px 0 0 var(--cat-accent), var(--shadow);}
+.tr-card[data-cat]:hover{border-color:var(--cat-accent);}
+.tr-card[data-cat] .tr-card-tag{display:inline-flex;align-items:flex-start;gap:7px;color:var(--cat-ink);}
+.tr-card[data-cat] .tr-card-tag::before{content:"";flex:none;width:7px;height:7px;margin-top:7px;border-radius:50%;background:var(--cat-accent);}
+.tr-card[data-cat] .tr-card-foot{color:var(--cat-accent);}
+.tr-card[data-cat] .tr-cost,.tr-card[data-cat] .ck-mark{background:var(--cat-soft);border-color:var(--cat-soft-line);color:var(--cat-ink);}
+.tr-card-edit[data-cat]:hover{border-color:var(--cat-line);}
+.tr-card[data-cat].is-dragging{box-shadow:inset 3px 0 0 var(--cat-accent), 0 18px 40px rgba(31,58,49,.22);border-color:var(--cat-accent);}
+
+/* 식재료 카드: 연한 틴트 배경 + 왼쪽 3px 포인트 바 + 종류 점/색 라벨 */
+.ing-card[data-cat]{background:var(--cat-bg);border-color:var(--cat-line);box-shadow:inset 3px 0 0 var(--cat-accent), var(--shadow);}
+@media (hover:hover){
+  .ing-card[data-cat]:hover{border-color:var(--cat-accent);}
+  .ing-card-edit[data-cat]:hover{border-color:var(--cat-line);transform:none;}
+}
+.ing-card[data-cat].has-caution{border-color:var(--caution-line);}
+.ing-card[data-cat] .ing-cat{display:inline-flex;align-items:center;gap:6px;color:var(--cat-ink);}
+.ing-card[data-cat] .ing-cat::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--cat-accent);}
+.ing-card[data-cat] .nut-tag{background:var(--cat-soft);border-color:var(--cat-soft-line);}
+.ing-card[data-cat] .budget-badge{background:var(--cat-soft);border-color:var(--cat-soft-line);color:var(--cat-ink);}
+.ing-card[data-cat] .fav-btn{background:var(--cat-soft);border-color:var(--cat-soft-line);color:var(--cat-ink);}
+.ing-card[data-cat] .fav-btn:hover{border-color:var(--cat-accent);}
+.ing-card[data-cat] .fav-btn.is-on{background:var(--cat-chip-bg);border-color:var(--cat-chip-bg);color:var(--cat-chip-ink);}
+
+/* 분야·종류 필터 칩: 색 점 + 선택 시 해당 톤으로 응답 */
+.chip[data-cat="diet"],.chip[data-cat="move"],.chip[data-cat="sleep"],.chip[data-cat="veg"],.chip[data-cat="fruit"],.chip[data-cat="protein"],.chip[data-cat="grain"],.chip[data-cat="sea"]{display:inline-flex;align-items:center;gap:7px;}
+.chip[data-cat="diet"]::before,
+.chip[data-cat="move"]::before,
+.chip[data-cat="sleep"]::before,
+.chip[data-cat="veg"]::before,
+.chip[data-cat="fruit"]::before,
+.chip[data-cat="protein"]::before,
+.chip[data-cat="grain"]::before,
+.chip[data-cat="sea"]::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--cat-accent);}
+.chip[data-cat="diet"]:not([aria-pressed="true"]):hover,
+.chip[data-cat="move"]:not([aria-pressed="true"]):hover,
+.chip[data-cat="sleep"]:not([aria-pressed="true"]):hover,
+.chip[data-cat="veg"]:not([aria-pressed="true"]):hover,
+.chip[data-cat="fruit"]:not([aria-pressed="true"]):hover,
+.chip[data-cat="protein"]:not([aria-pressed="true"]):hover,
+.chip[data-cat="grain"]:not([aria-pressed="true"]):hover,
+.chip[data-cat="sea"]:not([aria-pressed="true"]):hover{
+  border-color:var(--cat-accent);background:var(--cat-bg);color:var(--cat-ink);
+}
+.chip[data-cat="diet"][aria-pressed="true"],.chip[data-cat="move"][aria-pressed="true"],.chip[data-cat="sleep"][aria-pressed="true"],.chip[data-cat="veg"][aria-pressed="true"],.chip[data-cat="fruit"][aria-pressed="true"],.chip[data-cat="protein"][aria-pressed="true"],.chip[data-cat="grain"][aria-pressed="true"],.chip[data-cat="sea"][aria-pressed="true"]{background:var(--cat-chip-bg);border-color:var(--cat-chip-bg);color:var(--cat-chip-ink);}
+.chip[data-cat="diet"][aria-pressed="true"]::before,.chip[data-cat="move"][aria-pressed="true"]::before,.chip[data-cat="sleep"][aria-pressed="true"]::before,.chip[data-cat="veg"][aria-pressed="true"]::before,.chip[data-cat="fruit"][aria-pressed="true"]::before,.chip[data-cat="protein"][aria-pressed="true"]::before,.chip[data-cat="grain"][aria-pressed="true"]::before,.chip[data-cat="sea"][aria-pressed="true"]::before{background:var(--cat-chip-ink);}
+
+/* 식재료 탭: 개수 줄 + 순서 변경 도구 · 편집 카드 */
+.foods-count-row{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;flex-wrap:wrap;margin:-4px 0 14px;}
+.foods-count{margin:0;font-size:13.5px;font-weight:700;line-height:1.4;color:var(--muted);}
+.foods-edit-hint{margin:-4px 0 14px;font-size:13.5px;font-weight:600;line-height:1.55;color:var(--muted);}
+.ing-card-edit{display:flex;flex-direction:column;cursor:default;}
+.ing-card-edit .ing-open{flex:1 1 auto;padding:16px 16px 12px 20px;min-height:0;cursor:default;}
+.ing-card-edit .tr-move{width:auto;margin:auto 14px 0;padding:10px 0 12px;border-top:1px dashed var(--line);}
+.ing-grid .tr-drop-placeholder{border-radius:18px;}
+.ing-card-edit[data-cat].is-dragging{z-index:60;box-shadow:inset 3px 0 0 var(--cat-accent), 0 18px 40px rgba(31,58,49,.22);border-color:var(--cat-accent);transform:scale(1.01);}
+@media (max-width:640px){
+  .ing-card-edit .ing-open{padding:14px 14px 10px 18px;}
+  .ing-card-edit .tr-move{margin-left:12px;margin-right:12px;padding:10px 0 12px;}
+}
 </style>
 <script data-goatcounter="https://mira365.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -2694,7 +2785,8 @@ const KEYS = {
   checklist: 'fod365_checklist',
   checklistLog: 'fod365_checklist_log',
   checklistDoneLegacy: 'fod365_checklist_done',
-  trendsOrder: 'fod365_trends_order'
+  trendsOrder: 'fod365_trends_order',
+  foodsOrder: 'fod365_foods_order'
 };
 const CK_RETENTION_DAYS = 90;
 
@@ -2735,6 +2827,15 @@ const I18N = {
     foodsTitle: '식재료',
     foodsSub: '한국인의 식탁에서 자주 만나는 36가지 식재료를 골라 담았어요. 카드를 누르면 효능, 손질법, 적정량, 주의할 점을 볼 수 있습니다.',
     catAria: '식재료 분류',
+    foodsCount: function (n) { return n + '가지 식재료'; },
+    foodsReorder: '순서 변경',
+    foodsReorderDone: '완료',
+    foodsResetOrder: '기본 순서로',
+    foodsReorderHint: '드래그 핸들(⋮⋮)로 끌거나 ▲ ▼ 버튼으로 카드 순서를 바꿔요. 바꾼 순서는 이 기기에 저장돼요.',
+    foodsDragAria: '드래그해 순서 변경',
+    foodsMoveUpAria: function (name) { return name + ' 앞으로 이동'; },
+    foodsMoveDownAria: function (name) { return name + ' 뒤로 이동'; },
+    foodsToastOrderReset: '기본 순서로 되돌렸어요',
     bodyTitle: '부위별로 보기',
     bodySub: '궁금한 부위를 고르면 관련 식재료와 줄여 볼 식습관을 보여 드려요.',
     bodyAria: '신체 부위 선택',
@@ -2857,6 +2958,15 @@ const I18N = {
     foodsTitle: 'Ingredients',
     foodsSub: '36 everyday ingredients from Korean tables. Tap a card for benefits, prep tips, portions and cautions.',
     catAria: 'Food categories',
+    foodsCount: function (n) { return n + (n === 1 ? ' ingredient' : ' ingredients'); },
+    foodsReorder: 'Reorder',
+    foodsReorderDone: 'Done',
+    foodsResetOrder: 'Reset order',
+    foodsReorderHint: 'Drag the handle (⋮⋮) or use the ▲ ▼ buttons to change the card order. Your order is saved on this device.',
+    foodsDragAria: 'Drag to reorder',
+    foodsMoveUpAria: function (name) { return 'Move ' + name + ' earlier'; },
+    foodsMoveDownAria: function (name) { return 'Move ' + name + ' later'; },
+    foodsToastOrderReset: 'Order reset to default',
     bodyTitle: 'By body part',
     bodySub: 'Choose a body part to see related foods and habits to ease off.',
     bodyAria: 'Choose a body part',
@@ -2970,6 +3080,8 @@ const state = {
   trendCat: 'all',
   trendsEdit: false,
   trendsOrder: [],
+  foodsEdit: false,
+  foodsOrder: [],
   backToSasang: false,
   checklist: [],
   checklistLog: {}
@@ -3088,6 +3200,9 @@ const HERO_ART = '<svg class="hero-art" viewBox="0 0 240 240" aria-hidden="true"
     /* 건강법 카드 순서: 저장된 배열이 있으면 읽기만 하고, 없는 ID는 끝에 붙여 병합한다. */
     const trOrder = readJSON(KEYS.trendsOrder, null);
     if (Array.isArray(trOrder)) state.trendsOrder = trendsMergeOrder(trOrder);
+    /* 식재료 카드 순서: 저장된 배열이 있으면 읽기만 하고, 없는 ID는 끝에 붙여 병합한다. */
+    const fdOrder = readJSON(KEYS.foodsOrder, null);
+    if (Array.isArray(fdOrder)) state.foodsOrder = foodsMergeOrder(fdOrder);
   } catch (err) {}
 })();
 
@@ -3161,6 +3276,7 @@ function setTab(tab, opts) {
   opts = opts || {};
   if (!T().tabs[tab]) return;
   if (tab !== 'trends') state.trendsEdit = false;
+  if (tab !== 'foods') state.foodsEdit = false;
   state.tab = tab;
   syncTabs();
   renderCurrent();
@@ -3236,17 +3352,30 @@ function tradBlockHtml(item) {
     '<p class="trad-foot">' + esc(t.tradFoot) + '</p>' +
   '</section>';
 }
-function ingCard(item) {
+function ingCard(item, opts) {
+  opts = opts || {};
   const t = T(), l = L(item), alt = otherName(item);
   const fav = state.favs.has(item.id);
   const cm = cautionMatch(item).length > 0;
-  return '<article class="ing-card' + (cm ? ' has-caution' : '') + '">' +
-    '<button type="button" class="ing-open" data-action="open-ing" data-id="' + item.id + '" aria-label="' + esc(l.name + ' ' + t.detailAria) + '">' +
-      '<span class="ing-cat">' + esc(textOf(CAT_BY_ID[item.cat])) + '</span>' +
-      '<span class="ing-name">' + esc(l.name) + '<span class="ing-alt">' + esc(alt) + '</span></span>' +
-      '<span class="ing-sum">' + esc(l.sum) + '</span>' +
-      '<span class="ing-foot"><span class="nut-list">' + l.nut.slice(0, 2).map(function (n) { return '<span class="nut-tag">' + esc(n) + '</span>'; }).join('') + '</span>' + (item.budget ? budgetBadge() : '') + (cm ? cautionBadge() : '') + '</span>' +
-    '</button>' +
+  const catAttr = ' data-cat="' + item.cat + '"';
+  const inner = '<span class="ing-cat">' + esc(textOf(CAT_BY_ID[item.cat])) + '</span>' +
+    '<span class="ing-name">' + esc(l.name) + '<span class="ing-alt">' + esc(alt) + '</span></span>' +
+    '<span class="ing-sum">' + esc(l.sum) + '</span>' +
+    '<span class="ing-foot"><span class="nut-list">' + l.nut.slice(0, 2).map(function (n) { return '<span class="nut-tag">' + esc(n) + '</span>'; }).join('') + '</span>' + (item.budget ? budgetBadge() : '') + (cm ? cautionBadge() : '') + '</span>';
+  if (opts.editing) {
+    return '<article class="ing-card ing-card-edit' + (cm ? ' has-caution' : '') + '" data-id="' + item.id + '"' + catAttr + '>' +
+      '<div class="ing-open">' + inner + '</div>' +
+      '<div class="tr-move">' +
+        '<button type="button" class="tr-drag-handle" data-drag-handle data-id="' + item.id + '" aria-label="' + esc(t.foodsDragAria) + '" title="' + esc(t.foodsDragAria) + '"><span aria-hidden="true">⋮⋮</span></button>' +
+        '<span class="tr-move-arrows">' +
+          '<button type="button" class="tr-move-btn" data-action="food-move" data-id="' + item.id + '" data-dir="-1" aria-label="' + esc(t.foodsMoveUpAria(l.name)) + '"' + (opts.first ? ' disabled' : '') + '><span aria-hidden="true">▲</span></button>' +
+          '<button type="button" class="tr-move-btn" data-action="food-move" data-id="' + item.id + '" data-dir="1" aria-label="' + esc(t.foodsMoveDownAria(l.name)) + '"' + (opts.last ? ' disabled' : '') + '><span aria-hidden="true">▼</span></button>' +
+        '</span>' +
+      '</div>' +
+    '</article>';
+  }
+  return '<article class="ing-card' + (cm ? ' has-caution' : '') + '"' + catAttr + '>' +
+    '<button type="button" class="ing-open" data-action="open-ing" data-id="' + item.id + '" aria-label="' + esc(l.name + ' ' + t.detailAria) + '">' + inner + '</button>' +
     '<button type="button" class="fav-btn' + (fav ? ' is-on' : '') + '" data-action="toggle-fav" data-id="' + item.id + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + esc(l.name + ' ' + (fav ? t.favRemoveAria : t.favAddAria)) + '">' + heartSvg(fav) + '</button>' +
   '</article>';
 }
@@ -3816,7 +3945,7 @@ function trendCardHtml(it, opts) {
   const ltr = L(TRENDS);
   const li = L(it);
   if (opts.editing) {
-    return '<div class="tr-card tr-card-edit" data-id="' + it.id + '">' +
+    return '<div class="tr-card tr-card-edit" data-id="' + it.id + '" data-cat="' + it.cat + '">' +
       '<span class="tr-card-top"><span class="tr-cost">' + esc(li.badge) + '</span>' + ckMarkHtml(it.id) + '</span>' +
       '<span class="tr-card-name">' + esc(li.name) + '</span>' +
       '<span class="tr-card-tag">' + esc(li.tag) + '</span>' +
@@ -3830,7 +3959,7 @@ function trendCardHtml(it, opts) {
       '</div>' +
     '</div>';
   }
-  return '<button type="button" class="tr-card" data-action="open-trend" data-id="' + it.id + '" aria-label="' + esc(li.name + ' ' + ltr.readAria) + '">' +
+  return '<button type="button" class="tr-card" data-action="open-trend" data-id="' + it.id + '" data-cat="' + it.cat + '" aria-label="' + esc(li.name + ' ' + ltr.readAria) + '">' +
     '<span class="tr-card-top"><span class="tr-cost">' + esc(li.badge) + '</span>' + ckMarkHtml(it.id) + '</span>' +
     '<span class="tr-card-name">' + esc(li.name) + '</span>' +
     '<span class="tr-card-tag">' + esc(li.tag) + '</span>' +
@@ -3870,12 +3999,14 @@ function renderTrends() {
   '</div>';
 }
 /* ---------- v1.7: 건강법 카드 드래그 순서 변경 (Pointer Events: 마우스·터치 공통) ---------- */
-const trendDrag = { active: false, pointerId: null, id: null, card: null, handle: null, placeholder: null, grid: null, startX: 0, startY: 0, origTop: 0, origLeft: 0, before: [] };
+const trendDrag = { active: false, pointerId: null, id: null, card: null, handle: null, placeholder: null, grid: null, cardSel: '.tr-card-edit', isFood: false, startX: 0, startY: 0, origTop: 0, origLeft: 0, before: [] };
 function trDragStart(e, handle) {
   if (trendDrag.active) return;
   if (e.button !== undefined && e.button !== 0) return;
-  const card = handle.closest('.tr-card-edit');
-  const grid = handle.closest('.tr-grid');
+  const isFood = !!handle.closest('.ing-grid');
+  const cardSel = isFood ? '.ing-card-edit' : '.tr-card-edit';
+  const card = handle.closest(cardSel);
+  const grid = handle.closest(isFood ? '.ing-grid' : '.tr-grid');
   if (!card || !grid) return;
   e.preventDefault();
   const rect = card.getBoundingClientRect();
@@ -3885,7 +4016,9 @@ function trDragStart(e, handle) {
   trendDrag.card = card;
   trendDrag.handle = handle;
   trendDrag.grid = grid;
-  trendDrag.before = Array.prototype.map.call(grid.querySelectorAll('.tr-card-edit'), function (el) { return el.dataset.id; });
+  trendDrag.cardSel = cardSel;
+  trendDrag.isFood = isFood;
+  trendDrag.before = Array.prototype.map.call(grid.querySelectorAll(cardSel), function (el) { return el.dataset.id; });
   trendDrag.startX = e.clientX; trendDrag.startY = e.clientY;
   trendDrag.origTop = rect.top; trendDrag.origLeft = rect.left;
   try { handle.setPointerCapture(e.pointerId); } catch (err) {}
@@ -3911,7 +4044,7 @@ function trDragMove(e) {
   const card = trendDrag.card, ph = trendDrag.placeholder, grid = trendDrag.grid;
   card.style.top = (trendDrag.origTop + (e.clientY - trendDrag.startY)) + 'px';
   card.style.left = (trendDrag.origLeft + (e.clientX - trendDrag.startX) * 0.12) + 'px';
-  const others = Array.prototype.filter.call(grid.querySelectorAll('.tr-card-edit'), function (el) { return el !== card; });
+  const others = Array.prototype.filter.call(grid.querySelectorAll(trendDrag.cardSel), function (el) { return el !== card; });
   if (!others.length) return;
   const px = e.clientX, py = e.clientY;
   let target = null, after = false, bestD = Infinity;
@@ -3942,7 +4075,7 @@ function trDragEnd(e, cancelled) {
   const d = trendDrag;
   try { if (d.handle && d.handle.hasPointerCapture && d.handle.hasPointerCapture(d.pointerId)) d.handle.releasePointerCapture(d.pointerId); } catch (err) {}
   const ids = [];
-  Array.prototype.forEach.call(d.grid.querySelectorAll('.tr-card-edit, .tr-drop-placeholder'), function (el) {
+  Array.prototype.forEach.call(d.grid.querySelectorAll(d.cardSel + ', .tr-drop-placeholder'), function (el) {
     if (el === d.placeholder) ids.push(d.id);
     else if (el !== d.card) ids.push(el.dataset.id);
   });
@@ -3952,9 +4085,9 @@ function trDragEnd(e, cancelled) {
   document.body.classList.remove('tr-dragging');
   Array.prototype.forEach.call(d.grid.querySelectorAll('.is-drop-near'), function (el) { el.classList.remove('is-drop-near'); });
   const changed = ids.join(',') !== d.before.join(',');
-  const movedId = d.id;
-  d.active = false; d.pointerId = null; d.id = null; d.card = null; d.handle = null; d.placeholder = null; d.grid = null; d.before = [];
-  if (!cancelled && changed) applyTrendsVisibleOrder(ids);
+  const movedId = d.id, isFood = d.isFood;
+  d.active = false; d.pointerId = null; d.id = null; d.card = null; d.handle = null; d.placeholder = null; d.grid = null; d.before = []; d.cardSel = '.tr-card-edit'; d.isFood = false;
+  if (!cancelled && changed) { if (isFood) applyFoodsVisibleOrder(ids); else applyTrendsVisibleOrder(ids); }
   renderCurrent();
   const h = main.querySelector('.tr-drag-handle[data-id="' + movedId + '"]');
   if (h) h.focus({ preventScroll: true });
@@ -4020,13 +4153,71 @@ function goTrendsFeature(kind) {
   else if (kind === 'sung') openModal('sung');
 }
 
+/* ---------- v1.8: 식재료 카드 순서 (fod365_foods_order) · 종류별 색 ---------- */
+function foodsBaseIds() { return INGREDIENTS.map(function (it) { return it.id; }); }
+function foodsMergeOrder(saved) {
+  const base = foodsBaseIds(), out = [];
+  if (Array.isArray(saved)) saved.forEach(function (id) {
+    if (typeof id === 'string' && ING_BY_ID[id] && out.indexOf(id) === -1) out.push(id);
+  });
+  base.forEach(function (id) { if (out.indexOf(id) === -1) out.push(id); });
+  return out;
+}
+function foodsOrderedItems() {
+  return foodsMergeOrder(state.foodsOrder).map(function (id) { return ING_BY_ID[id]; });
+}
+function saveFoodsOrder(order) {
+  state.foodsOrder = order;
+  writeJSON(KEYS.foodsOrder, order);
+}
+function foodsMatchesFilter(it) {
+  if (!it) return false;
+  if (state.cat !== 'all' && it.cat !== state.cat) return false;
+  if (state.budgetOnly && !it.budget) return false;
+  return true;
+}
+/* 보이는 카드들의 새 순서를 전체 36종 ID 배열에 반영한다(종류·부담 낮음 필터 중에도 숨은 카드 자리는 유지). */
+function applyFoodsVisibleOrder(visibleIds) {
+  const full = foodsMergeOrder(state.foodsOrder);
+  const vis = {};
+  visibleIds.forEach(function (id) { vis[id] = true; });
+  let k = 0;
+  const next = full.map(function (id) { return vis[id] ? visibleIds[k++] : id; });
+  saveFoodsOrder(next);
+}
+function resetFoodsOrder() {
+  try { localStorage.removeItem(KEYS.foodsOrder); } catch (err) {}
+  state.foodsOrder = foodsBaseIds();
+  renderCurrent({ focusSelector: '[data-action="foods-reset"]' });
+  showToast(T().foodsToastOrderReset);
+}
+function moveFood(id, dir) {
+  const order = foodsMergeOrder(state.foodsOrder);
+  const visible = order.filter(function (x) { return foodsMatchesFilter(ING_BY_ID[x]); });
+  const i = visible.indexOf(id), j = i + dir;
+  if (i === -1 || j < 0 || j >= visible.length) return;
+  const other = visible[j];
+  const a = order.indexOf(id), b = order.indexOf(other);
+  order[a] = other; order[b] = id;
+  saveFoodsOrder(order);
+  renderCurrent();
+  let f = main.querySelector('[data-action="food-move"][data-id="' + id + '"][data-dir="' + dir + '"]');
+  if (f && f.disabled) f = main.querySelector('[data-action="food-move"][data-id="' + id + '"][data-dir="' + (-dir) + '"]');
+  if (f && !f.disabled) f.focus({ preventScroll: true });
+  const card = main.querySelector('.ing-card-edit[data-id="' + id + '"]');
+  if (card) card.scrollIntoView({ block: 'nearest' });
+}
 function renderFoods() {
   const t = T();
-  const list = INGREDIENTS.filter(function (it) {
-    if (state.cat !== 'all' && it.cat !== state.cat) return false;
-    if (state.budgetOnly && !it.budget) return false;
-    return true;
-  });
+  const editing = !!state.foodsEdit;
+  const list = foodsOrderedItems().filter(foodsMatchesFilter);
+  const tools = editing
+    ? '<button type="button" class="btn btn-sage btn-small tr-order-btn" data-action="foods-edit" aria-pressed="true">' + esc(t.foodsReorderDone) + '</button>' +
+      '<button type="button" class="btn btn-quiet btn-small tr-order-btn" data-action="foods-reset">' + esc(t.foodsResetOrder) + '</button>'
+    : '<button type="button" class="btn btn-quiet btn-small tr-order-btn" data-action="foods-edit" aria-pressed="false">' + esc(t.foodsReorder) + '</button>';
+  const cards = list.map(function (it, idx) {
+    return ingCard(it, { editing: editing, first: idx === 0, last: idx === list.length - 1 });
+  }).join('');
   return '<header class="view-head"><h1>' + esc(t.foodsTitle) + '</h1><p>' + esc(t.foodsSub) + '</p></header>' +
     '<div class="chip-row" role="group" aria-label="' + esc(t.catAria) + '">' +
       CATEGORIES.map(function (c) {
@@ -4034,7 +4225,9 @@ function renderFoods() {
       }).join('') +
       '<button type="button" class="chip chip-budget" data-action="toggle-budget" aria-pressed="' + (state.budgetOnly ? 'true' : 'false') + '" aria-label="' + esc(t.budgetFilterAria) + '">' + esc(t.budgetBadge) + '</button>' +
     '</div>' +
-    '<div class="ing-grid">' + list.map(ingCard).join('') + '</div>';
+    '<div class="foods-count-row"><p class="foods-count">' + esc(t.foodsCount(list.length)) + '</p><div class="tr-order-tools">' + tools + '</div></div>' +
+    (editing ? '<p class="foods-edit-hint" role="note">' + esc(t.foodsReorderHint) + '</p>' : '') +
+    '<div class="ing-grid' + (editing ? ' is-editing' : '') + '">' + cards + '</div>';
 }
 function renderBody() {
   const t = T();
@@ -4663,7 +4856,7 @@ document.addEventListener('click', function (e) {
   const el = target.closest('[data-action]');
   if (el) {
     const action = el.dataset.action;
-    if (action === 'open-ing') { openIngredient(el.dataset.id); return; }
+    if (action === 'open-ing') { if (state.foodsEdit && state.tab === 'foods') return; openIngredient(el.dataset.id); return; }
     if (action === 'toggle-fav') { toggleFav(el.dataset.id); return; }
     if (action === 'go-trends') { setTab('trends', { focusMain: true }); return; }
     if (action === 'ck-toggle') { toggleChecklistDone(el.dataset.id); return; }
@@ -4695,6 +4888,13 @@ document.addEventListener('click', function (e) {
     }
     if (action === 'trends-reset') { resetTrendsOrder(); return; }
     if (action === 'trend-move') { moveTrend(el.dataset.id, parseInt(el.dataset.dir, 10)); return; }
+    if (action === 'foods-edit') {
+      state.foodsEdit = !state.foodsEdit;
+      renderCurrent({ focusSelector: '[data-action="foods-edit"]' });
+      return;
+    }
+    if (action === 'foods-reset') { resetFoodsOrder(); return; }
+    if (action === 'food-move') { moveFood(el.dataset.id, parseInt(el.dataset.dir, 10)); return; }
     if (action === 'set-trend-cat') {
       const tc = el.dataset.cat;
       if (tc === 'all' || tc === 'diet' || tc === 'move' || tc === 'sleep') {
