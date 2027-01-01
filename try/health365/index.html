@@ -41,7 +41,7 @@
   --bg:#111715; --surface:#19221E; --surface-2:#202C27; --surface-3:#293832;
   --ink:#E8ECEA; --muted:#BDCBC5; --faint:#A4B7AF; --placeholder:#A2B4AC;
   --line:#2E3D37; --line-strong:#4B6057;
-  --sage:#8FC7B4; --sage-strong:#B8DFD0; --sage-fill:#3D6E60; --sage-fill-2:#4B7E6F;
+  --sage:#8FC7B4; --sage-strong:#B8DFD0; --sage-fill:#3D6E60; --sage-fill-2:#457665;
   --sage-soft:#1F302A; --sage-soft-2:#2A4138; --sage-ink:#DCEEE7; --on-fill:#F8F6F1;
   --focus:#9BCFBD; --focus-ring:rgba(155,207,189,.38);
   --gold:#D8B36F; --gold-soft:#302818; --gold-ink:#F0D9B0;
@@ -60,7 +60,7 @@
     --bg:#111715; --surface:#19221E; --surface-2:#202C27; --surface-3:#293832;
     --ink:#E8ECEA; --muted:#BDCBC5; --faint:#A4B7AF; --placeholder:#A2B4AC;
     --line:#2E3D37; --line-strong:#4B6057;
-    --sage:#8FC7B4; --sage-strong:#B8DFD0; --sage-fill:#3D6E60; --sage-fill-2:#4B7E6F;
+    --sage:#8FC7B4; --sage-strong:#B8DFD0; --sage-fill:#3D6E60; --sage-fill-2:#457665;
     --sage-soft:#1F302A; --sage-soft-2:#2A4138; --sage-ink:#DCEEE7; --on-fill:#F8F6F1;
     --focus:#9BCFBD; --focus-ring:rgba(155,207,189,.38);
     --gold:#D8B36F; --gold-soft:#302818; --gold-ink:#F0D9B0;
@@ -123,11 +123,13 @@ a{color:var(--sage-strong);}
 .icon-btn .icon-sun{display:none;}
 .icon-btn[data-mode="dark"] .icon-sun{display:block;}
 .icon-btn[data-mode="dark"] .icon-moon{display:none;}
-.tabs{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));}
-.tab{position:relative;min-height:46px;padding:0 2px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--muted);display:flex;align-items:center;justify-content:center;white-space:nowrap;transition:color .18s;}
+.tabs{max-width:1120px;margin:0 auto;padding:2px 20px 0;display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{position:relative;flex:1 1 0;min-width:44px;min-height:46px;padding:0 4px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--muted);display:flex;align-items:center;justify-content:center;white-space:nowrap;transition:color .18s;}
+.tab:focus-visible{outline-offset:-3px;border-radius:8px;}
 .tab:hover{color:var(--ink);}
 .tab[aria-selected="true"]{color:var(--sage-strong);font-weight:700;}
-.tab[aria-selected="true"]::after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--sage-fill);}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:22%;right:22%;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--sage-fill);}
 
 /* ---------- Main / shared ---------- */
 main{max-width:1120px;margin:0 auto;padding:20px 20px 0;min-height:60vh;}
@@ -463,12 +465,16 @@ body.modal-open{overflow:hidden;}
 }
 @media (max-width:600px){
   .topbar-inner{padding:8px 12px 2px;}
-  .tabs{padding:0 8px;}
+  .tabs{padding:2px 8px 0;}
   .brand-sub{display:none;}
   .brand-name{font-size:22px;}
   .brand-mark{width:28px;height:28px;}
   main{padding:16px 14px 0;}
-  .tab{font-size:14px;min-height:46px;}
+  .tab{flex:1 0 auto;min-height:46px;padding:0 12px;font-size:14px;}
+}
+@media (max-width:480px){
+  .tabs{padding:2px 4px 0;}
+  .tab{padding:0 7px;font-size:13.5px;letter-spacing:-.02em;}
 }
 @media (max-width:520px){
   .feat-card{padding:20px 18px;}
@@ -480,7 +486,8 @@ body.modal-open{overflow:hidden;}
   .dr-num{font-size:21px;}
 }
 @media (max-width:360px){
-  .tab{font-size:13px;}
+  .tabs{padding:2px 2px 0;}
+  .tab{padding:0 8px;font-size:13px;}
   .tab[aria-selected="true"]::after{left:14%;right:14%;}
   .topbar-inner{gap:8px;}
   .lang-btn{min-width:44px;width:44px;}
@@ -569,6 +576,135 @@ body.modal-open{overflow:hidden;}
   .feature-grid{grid-template-columns:minmax(0,1fr);gap:14px;}
 }
 
+/* ---------- v1.2: 사상체질과 생활 tab ---------- */
+.sl-wrap{display:flex;flex-direction:column;gap:16px;}
+.sl-top{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "disc" "test";gap:12px;}
+.sl-hero{grid-area:hero;position:relative;overflow:hidden;border-radius:26px;background-color:var(--hero-bg);background-image:linear-gradient(150deg,var(--hero-bg) 0%,var(--hero-bg-2) 100%);color:var(--hero-ink);padding:26px 26px 24px;box-shadow:var(--shadow);min-width:0;}
+.sl-hero-art{position:absolute;right:-18px;bottom:-52px;font-family:'Hahmlet',serif;font-size:210px;line-height:1;font-weight:700;color:var(--hero-art);pointer-events:none;user-select:none;z-index:0;}
+.sl-hero-kicker,.sl-hero-title,.sl-hero-body{position:relative;z-index:1;}
+.sl-hero-kicker{font-size:13.5px;font-weight:700;line-height:1.45;letter-spacing:.01em;color:var(--hero-muted);}
+.sl-hero-title{margin-top:6px;font-family:'Hahmlet','Pretendard',serif;font-size:clamp(25px,3.2vw,33px);font-weight:700;line-height:1.34;letter-spacing:-.01em;color:var(--hero-ink);max-width:28ch;}
+.sl-hero-body{margin-top:12px;font-size:15.5px;line-height:1.78;color:var(--hero-ink);max-width:74ch;}
+.sl-disclaimer{grid-area:disc;margin:0;padding:12px 15px;border-radius:16px;border:1px solid var(--caution-line);background:var(--caution-soft);color:var(--caution-ink);font-size:14.5px;font-weight:700;line-height:1.6;}
+.sl-test{grid-area:test;display:flex;flex-direction:column;min-width:0;border-radius:24px;border:1px solid var(--sage-soft-2);background:var(--surface);padding:22px 24px;box-shadow:var(--shadow);scroll-margin-top:100px;}
+.sl-test:focus{outline:none;}
+.sl-test.is-result{background:var(--sage-soft);border-color:var(--sage-soft-2);}
+.sl-kicker{font-size:13.5px;font-weight:700;line-height:1.45;color:var(--sage-strong);}
+.sl-test.is-result .sl-kicker{color:var(--sage-ink);}
+.sl-test-title{margin-top:4px;font-family:'Hahmlet','Pretendard',serif;font-size:clamp(23px,2.8vw,29px);font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--ink);}
+.sl-test-sum{margin-top:8px;font-size:15px;line-height:1.68;color:var(--muted);max-width:56ch;}
+.sl-test-actions{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+.sl-res-name{margin-top:4px;font-family:'Hahmlet','Pretendard',serif;font-size:clamp(30px,4.4vw,40px);font-weight:700;line-height:1.2;letter-spacing:-.01em;color:var(--sage-ink);}
+.sl-alt{font-family:'Pretendard',sans-serif;font-size:15px;font-weight:500;line-height:1.4;letter-spacing:0;color:var(--muted);margin-left:8px;}
+.sl-test .sasang-traits{margin-top:8px;}
+.sl-test .sasang-scores{margin-top:12px;}
+.sl-test.is-result .sasang-score{color:var(--muted);}
+.sl-test.is-result .sasang-score.is-top{color:var(--sage-ink);}
+
+.sl-pick{min-width:0;}
+.sl-sec-title{font-family:'Hahmlet','Pretendard',serif;font-size:clamp(23px,2.9vw,29px);font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--ink);}
+.sl-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;}
+.sl-type{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:64px;padding:8px 6px;border-radius:16px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);text-align:center;transition:border-color .18s, background-color .18s, color .18s, transform .12s var(--ease);}
+.sl-type:hover{border-color:var(--sage);background:var(--sage-soft);}
+.sl-type:active{transform:scale(.98);}
+.sl-type[aria-pressed="true"]{border-color:var(--sage-fill);background:var(--sage-fill);color:var(--on-fill);}
+.sl-type-name{font-size:16px;font-weight:700;line-height:1.3;letter-spacing:-.01em;white-space:nowrap;}
+.sl-type-key{font-size:12.5px;font-weight:600;line-height:1.35;letter-spacing:.01em;color:var(--muted);white-space:nowrap;}
+.sl-type[aria-pressed="true"] .sl-type-key{color:var(--on-fill);}
+
+.sl-detail{position:relative;overflow:hidden;margin-top:14px;border-radius:24px;border:1px solid var(--line);background:var(--surface);padding:24px;box-shadow:var(--shadow);animation:slIn .26s var(--ease);}
+@keyframes slIn{from{opacity:.35;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.sl-watermark{position:absolute;right:-8px;bottom:-42px;font-family:'Hahmlet',serif;font-size:168px;line-height:1;font-weight:700;color:var(--sage-soft);pointer-events:none;user-select:none;z-index:0;}
+.sl-detail-head,.sl-facts,.sl-picks{position:relative;z-index:1;}
+.sl-key{margin:0;font-size:14px;font-weight:700;line-height:1.45;color:var(--sage-strong);}
+.sl-detail-name{margin-top:4px;font-family:'Hahmlet','Pretendard',serif;font-size:clamp(30px,4vw,40px);font-weight:700;line-height:1.22;letter-spacing:-.01em;color:var(--ink);}
+.sl-ratio{display:inline-flex;align-items:center;min-height:30px;margin:10px 0 0;padding:4px 12px;border-radius:999px;border:1px solid var(--sage-soft-2);background:var(--sage-soft);color:var(--sage-ink);font-size:13.5px;font-weight:700;line-height:1.35;}
+.sl-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 0;}
+.sl-fact{min-width:0;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--surface-2);}
+.sl-fact dt{font-size:13.5px;font-weight:700;line-height:1.4;color:var(--sage-strong);}
+.sl-fact dd{margin:4px 0 0;font-size:15.5px;font-weight:600;line-height:1.62;color:var(--ink);}
+.sl-fact.is-good{background:var(--sage-soft);border-color:var(--sage-soft-2);}
+.sl-fact.is-good dt{color:var(--sage-ink);}
+.sl-fact.is-avoid{background:var(--caution-soft);border-color:var(--caution-line);}
+.sl-fact.is-avoid dt{color:var(--caution-ink);}
+.sl-picks{margin-top:16px;}
+.sl-picks-title{font-size:16px;font-weight:800;line-height:1.45;color:var(--ink);}
+.sl-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.sl-chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--sage-soft-2);background:var(--sage-soft);color:var(--sage-ink);font-size:14.5px;font-weight:700;line-height:1.2;white-space:nowrap;transition:border-color .18s, transform .12s var(--ease);}
+.sl-chip:hover{border-color:var(--sage);}
+.sl-chip:active{transform:scale(.97);}
+.sl-picks-note{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--muted);}
+
+.sl-uses{border-radius:24px;border:1px solid var(--line);background:var(--surface);padding:24px;box-shadow:var(--shadow);min-width:0;}
+.sl-uses-lead{margin-top:8px;font-size:15px;line-height:1.68;color:var(--muted);max-width:64ch;}
+.sl-uses .dr-points{margin-top:16px;gap:14px;}
+.sl-uses .dr-point{border-top-color:var(--line);}
+.sl-uses .dr-point:first-child{border-top:0;padding-top:0;}
+.sl-uses .dr-point-title{font-size:16.5px;}
+.sl-foot{margin:0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);font-size:13.5px;font-weight:600;line-height:1.6;color:var(--muted);}
+
+@media (min-width:900px){
+  .sl-top{grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);grid-template-areas:"hero test" "disc test";gap:14px 16px;align-items:stretch;}
+  .sl-test{justify-content:center;}
+}
+@media (max-width:640px){
+  .sl-hero{padding:22px 18px 20px;border-radius:22px;}
+  .sl-hero-art{font-size:170px;bottom:-44px;right:-16px;}
+  .sl-test{padding:18px 16px;border-radius:20px;}
+  .sl-detail{padding:18px 16px;border-radius:20px;}
+  .sl-uses{padding:18px 16px;border-radius:20px;}
+  .sl-facts{grid-template-columns:minmax(0,1fr);}
+}
+@media (max-width:420px){
+  .sl-picker{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+/* ---------- v1.3: 건강법 (요즘 뜨는 건강 관리법) tab ---------- */
+.tr-wrap{display:flex;flex-direction:column;gap:14px;}
+.tr-wrap .view-head{margin-bottom:0;}
+.tr-disclaimer{margin:0;padding:12px 15px;border-radius:16px;border:1px solid var(--caution-line);background:var(--caution-soft);color:var(--caution-ink);font-size:14.5px;font-weight:700;line-height:1.6;}
+.tr-chips{margin:2px 0 0;}
+.tr-count{margin:-4px 0 0;font-size:13.5px;font-weight:700;line-height:1.4;color:var(--muted);}
+.tr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:2px;align-items:stretch;}
+.tr-grid .feat-card{grid-column:span 2;}
+.tr-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;height:100%;min-width:0;padding:18px 18px 16px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;box-shadow:var(--shadow);transition:border-color .18s, transform .18s var(--ease);}
+.tr-card:hover{border-color:var(--sage);transform:translateY(-2px);}
+.tr-card:active{transform:scale(.995);}
+.tr-cost{display:inline-flex;align-items:center;min-height:30px;padding:4px 12px;border-radius:999px;border:1px solid var(--sage-soft-2);background:var(--sage-soft);color:var(--sage-ink);font-size:13px;font-weight:700;line-height:1.35;white-space:nowrap;}
+.tr-card-name{font-family:'Hahmlet','Pretendard',serif;font-size:20px;font-weight:700;line-height:1.34;letter-spacing:-.01em;color:var(--ink);overflow-wrap:anywhere;}
+.tr-card-tag{font-size:13.5px;font-weight:700;line-height:1.5;color:var(--sage-strong);}
+.tr-card-short{font-size:14px;line-height:1.62;color:var(--muted);}
+.tr-card-foot{margin-top:auto;padding-top:8px;color:var(--sage-strong);}
+.tr-card-foot svg{width:19px;height:19px;}
+.tr-sheet-lead{margin:2px 0 12px;font-size:16px;font-weight:600;line-height:1.7;color:var(--ink);}
+.tr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 4px;}
+.tr-tag{font-size:14.5px;font-weight:700;line-height:1.5;color:var(--sage-strong);}
+@media (max-width:1000px){
+  .tr-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:640px){
+  .tr-grid{grid-template-columns:minmax(0,1fr);}
+  .tr-grid .feat-card{grid-column:auto;}
+  .tr-card{padding:16px 16px 14px;border-radius:18px;}
+}
+/* ---------- v1.4: 전통 의학으로 읽는 균형 (통속 한의학 원론) ---------- */
+.sl-balance{border-radius:24px;border:1px dashed var(--line-strong);background:var(--gold-soft);padding:24px;box-shadow:var(--shadow);min-width:0;}
+.sl-bal-kicker{margin:0;font-size:13.5px;font-weight:700;line-height:1.45;letter-spacing:.01em;color:var(--gold-ink);}
+.sl-bal-title{margin-top:4px;font-family:'Hahmlet','Pretendard',serif;font-size:clamp(23px,2.9vw,29px);font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--ink);}
+.sl-bal-lead{margin-top:8px;font-size:15px;line-height:1.68;color:var(--ink);max-width:66ch;}
+.sl-bal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px;}
+.sl-bal-item{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:start;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surface);min-width:0;}
+.sl-bal-num{font-family:'Hahmlet',serif;font-size:22px;font-weight:700;line-height:1.25;color:var(--gold);}
+.sl-bal-item-title{margin:0 0 5px;font-size:16px;font-weight:800;line-height:1.45;color:var(--ink);}
+.sl-bal-body{margin:0;font-size:14.5px;line-height:1.7;color:var(--ink);}
+.sl-bal-note{margin:14px 0 0;font-size:13.5px;font-weight:600;line-height:1.6;color:var(--muted);}
+.promise-ref{margin:10px 0 0;font-size:13.5px;line-height:1.65;color:var(--muted);}
+@media (max-width:640px){
+  .sl-balance{padding:18px 16px;border-radius:20px;}
+  .sl-bal-grid{grid-template-columns:minmax(0,1fr);gap:10px;}
+  .sl-bal-item{padding:12px 14px;}
+  .sl-bal-num{font-size:20px;}
+}
+
 </style>
 <script data-goatcounter="https://mira365.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -608,6 +744,8 @@ body.modal-open{overflow:hidden;}
     <button type="button" class="tab" role="tab" id="tab-foods" data-tab="foods" aria-selected="false" aria-controls="main">식재료</button>
     <button type="button" class="tab" role="tab" id="tab-body" data-tab="body" aria-selected="false" aria-controls="main">부위별</button>
     <button type="button" class="tab" role="tab" id="tab-symptoms" data-tab="symptoms" aria-selected="false" aria-controls="main">증상별</button>
+    <button type="button" class="tab" role="tab" id="tab-sasang" data-tab="sasang" aria-selected="false" aria-controls="main">사상체질</button>
+    <button type="button" class="tab" role="tab" id="tab-trends" data-tab="trends" aria-selected="false" aria-controls="main">건강법</button>
     <button type="button" class="tab" role="tab" id="tab-shop" data-tab="shop" aria-selected="false" aria-controls="main">장보기</button>
   </nav>
 </header>
@@ -642,7 +780,8 @@ const PROMISE = {
       { num: '02', title: '부담 없는 기본 식재료 중심', body: '특허가 없는 천연·기본 식품과 합리적인 가격의 실생활 먹거리를 먼저 다룹니다. 특허 없는 성분은 대규모 임상 연구가 적은 대신 가격이 합리적이에요. 그래서 건강365는 과장 없이 근거와 한계를 함께 적습니다.' },
       { num: '03', title: '양쪽 시선과 안전 우선', body: '전통 시선(동의보감·사상체질·양생법)과 현대 영양·안전 기준(식약처·학회지)을 섞지 않고 나란히 구분해 표기합니다. 어느 한쪽을 정답처럼 말하지 않습니다.' }
     ],
-    note: '이 앱은 질병의 진단·치료를 대신하지 않으며, 일반 식생활 참고용입니다.'
+    note: '이 앱은 질병의 진단·치료를 대신하지 않으며, 일반 식생활 참고용입니다.',
+    ref: '조헌영 저·윤구병 주해 《통속 한의학 원론》의 ‘전통과 현대 의학은 서로 대립이 아니라 균형을 이루며, 소화·동화와 절제가 먼저’라는 시각을 참고했습니다.'
   },
   en: {
     kicker: 'The Wellness365 promise',
@@ -657,7 +796,8 @@ const PROMISE = {
       { num: '02', title: 'Everyday staples that stay affordable', body: 'We start with plain, natural foods and affordable everyday groceries without patents. Unpatented ingredients tend to have fewer large clinical trials yet cost less — so we write the evidence and its limits side by side, with no exaggeration.' },
       { num: '03', title: 'Two views kept apart, safety first', body: 'Traditional views (Donguibogam, sasang constitution, yangsaeng practices) and modern nutrition and safety standards (MFDS, journal studies) are labelled separately and never blended. Neither is presented as the only answer.' }
     ],
-    note: 'This app does not replace medical diagnosis or treatment; it is general everyday food guidance.'
+    note: 'This app does not replace medical diagnosis or treatment; it is general everyday food guidance.',
+    ref: 'This app also draws on the view in Cho Heon-yeong’s Tongsok Hanuihak Wonron, annotated by Yun Gu-byeong: traditional and modern medicine are not opposites but a balance, and digestion, assimilation and moderation come first.'
   }
 };
 
@@ -710,7 +850,7 @@ const SASANG = {
           '추진력이 강하고 기개가 있으며, 한번 결정하면 밀고 나가는 힘이 있어요.',
           '상체(목덜미)가 발달하고 하체가 약한 편이라, 무리한 승부와 과음·자극적인 음식을 경계합니다.'
         ],
-        foods: ['oyster', 'tomato', 'broccoli', 'watercelery', 'walnut'],
+        foods: ['oyster', 'seaweed', 'tofu', 'chickenbreast'],
         caution: ['과한 술과 자극적인 매운 음식', '기름진 육류·튀김', '한 번에 몰아먹는 큰 식사']
       },
       en: {
@@ -719,7 +859,7 @@ const SASANG = {
           'Strong-willed and decisive: once you set your mind, you push it through.',
           'Traditionally broad in the neck and upper body with a weaker lower body — go easy on overexertion, heavy drinking and fiery foods.'
         ],
-        foods: ['oyster', 'tomato', 'broccoli', 'watercelery', 'walnut'],
+        foods: ['oyster', 'seaweed', 'tofu', 'chickenbreast'],
         caution: ['Excess alcohol and very spicy food', 'Greasy meats and fried food', 'Large meals eaten all at once']
       }
     },
@@ -730,7 +870,7 @@ const SASANG = {
           '덕이 두텁고 참을성이 있으며, 든든한 체격으로 꾸준히 해내는 힘이 있어요.',
           '땀이 많고 살이 잘 찌는 편이라, 기름진 음식과 과식을 줄이고 꾸준히 움직이는 것이 좋아요.'
         ],
-        foods: ['tofu', 'walnut', 'blackbean', 'seaweed', 'pear'],
+        foods: ['blackbean', 'tofu', 'doenjang', 'brownrice', 'lotus'],
         caution: ['기름진 육류·튀김·과한 탄수화물', '단 음료와 늦은 밤 야식', '술과 짠 국물']
       },
       en: {
@@ -739,7 +879,7 @@ const SASANG = {
           'Generous and patient, with a sturdy build and the staying power to keep going.',
           'You tend to sweat easily and gain weight, so trim greasy food and large portions and keep moving steadily.'
         ],
-        foods: ['tofu', 'walnut', 'blackbean', 'seaweed', 'pear'],
+        foods: ['blackbean', 'tofu', 'doenjang', 'brownrice', 'lotus'],
         caution: ['Greasy meats, fried food and excess carbs', 'Sweet drinks and late-night snacks', 'Alcohol and salty soups']
       }
     },
@@ -750,7 +890,7 @@ const SASANG = {
           '영리하고 재빠르며, 추진력과 활동성이 뛰어나요.',
           '가슴 부위에 열이 모이고 하체가 약한 편이라, 뜨겁고 매운 음식을 줄이고 시원한 식사를 권해요.'
         ],
-        foods: ['watercelery', 'cabbage', 'pear', 'tangerine', 'kiwi'],
+        foods: ['watercelery', 'cabbage', 'pear', 'kiwi', 'greentea'],
         caution: ['매운 음식·뜨거운 국물', '기름진 육류와 과한 양념', '늦은 오후의 카페인']
       },
       en: {
@@ -759,7 +899,7 @@ const SASANG = {
           'Quick-witted and lively, with plenty of drive and energy.',
           'Heat gathers in the chest while the lower body tends to be weaker — cut back on hot, spicy food and lean toward cooling meals.'
         ],
-        foods: ['watercelery', 'cabbage', 'pear', 'tangerine', 'kiwi'],
+        foods: ['watercelery', 'cabbage', 'pear', 'kiwi', 'greentea'],
         caution: ['Spicy food and piping-hot soups', 'Greasy meats and heavy seasoning', 'Caffeine late in the day']
       }
     },
@@ -770,7 +910,7 @@ const SASANG = {
           '섬세하고 배려심이 깊으며, 맡은 일을 꼼꼼하게 해내요.',
           '소화력이 약하고 몸이 찬 편이라, 따뜻하고 부드러운 음식으로 위를 편안하게 해 주는 것이 좋아요.'
         ],
-        foods: ['ginger', 'chive', 'garlic', 'shiitake', 'egg'],
+        foods: ['ginger', 'garlic', 'chickenbreast', 'chive', 'shiitake'],
         caution: ['찬 음식·생채소·아이스 음료', '소화가 어려운 기름진 음식', '공복의 커피·녹차']
       },
       en: {
@@ -779,7 +919,7 @@ const SASANG = {
           'Sensitive and considerate, careful and thorough in what you take on.',
           'Digestion tends to be delicate and the body cool — warm, soft foods that settle the stomach suit you best.'
         ],
-        foods: ['ginger', 'chive', 'garlic', 'shiitake', 'egg'],
+        foods: ['ginger', 'garlic', 'chickenbreast', 'chive', 'shiitake'],
         caution: ['Cold food, raw salads and iced drinks', 'Heavy, greasy food that is hard to digest', 'Coffee or green tea on an empty stomach']
       }
     }
@@ -864,6 +1004,900 @@ const SASANG = {
         { type: 'soyang', ko: '잠은 얕고 꿈이 많으며, 생각이 많아 늦게 잡니다.', en: 'My sleep is light and full of dreams; a busy mind keeps me up late.' },
         { type: 'soeum', ko: '잠이 얕고 자주 깨며, 조금만 무리해도 회복이 더딥니다.', en: 'Sleep is light and broken, and recovery is slow after any strain.' }
       ]
+    }
+  ]
+};
+
+/* ---------- v1.2: 사상체질과 생활 (별도 탭) ---------- */
+const SASANG_LIFE = {
+  ko: {
+    title: '사상체질과 생활',
+    sub: '이제마의 사상의학이 나눈 네 체질을 살펴보고, 체질별 음식·운동·생활 참고를 한눈에 정리했어요.',
+    heroKicker: '동의수세보원 · 1894',
+    heroTitle: '사람을 네 체질로 나눈 이제마의 사상의학',
+    heroBody: '사상의학은 1894년 이제마가 펴낸 『동의수세보원』에서 출발했습니다. 사람마다 타고난 장부(臟腑)의 기능이 강한 곳과 약한 곳이 다르다는 전제로, 폐·비장·간·신장의 크고 작음에 따라 태양인·소양인·태음인·소음인 네 체질로 나눕니다. 같은 병이라도 체질에 따라 잘 맞는 음식과 생활 방식이 다르다고 보는 전통 의학의 한 갈래예요.',
+    disclaimer: '정식 한의학적 진단이 아닌 전통 의학·문화적 참고 자료입니다.',
+    testKicker: '간편 참고 테스트 · 8문항',
+    testTitle: '나의 사상체질 알아보기',
+    testSummary: '8가지 간단한 질문으로 태양·소양·태음·소음 중 나와 가까운 경향을 살펴봐요.',
+    testCta: '테스트 시작',
+    resultKicker: '나의 사상체질 결과',
+    scoresAria: '체질별 점수',
+    retry: '다시 하기',
+    pickerTitle: '네 가지 체질',
+    pickerAria: '체질 선택',
+    fieldBody: '체형·생김새',
+    fieldChar: '성격·성향',
+    fieldHealth: '건강 특징',
+    fieldGood: '잘 맞는 음식',
+    fieldAvoid: '피할 음식',
+    fieldExercise: '운동',
+    foodsTitle: '건강365 추천 식재료',
+    foodsNote: '건강365에 실린 식재료 가운데 전통적으로 이 체질에 잘 맞는다고 전해지는 것을 골랐어요. 하나를 누르면 상세 설명이 열립니다.',
+    foodsAria: '상세 보기',
+    usesTitle: '사상체질은 이렇게 쓰여요',
+    usesLead: '전통적으로 사상체질은 아래 다섯 분야에서 참고로 활용되어 왔습니다.',
+    uses: [
+      { num: '01', title: '한의학 진료', body: '같은 병이라도 체질에 따라 처방하는 약재를 달리하는 원리로 쓰입니다.' },
+      { num: '02', title: '식이·건강관리', body: '체질별로 권하는 음식과 주의할 음식을 참고해 식단을 짜는 데 활용합니다.' },
+      { num: '03', title: '운동·생활습관', body: '태양인은 하체 강화, 태음인은 유산소와 땀 내기, 소음인은 가벼운 운동처럼 체질에 맞게 생활습관을 조정합니다.' },
+      { num: '04', title: '성격·직업 적성', body: '성정의 차이를 이해해 대인관계와 직업 적성을 살펴보는 참고로 씁니다.' },
+      { num: '05', title: '미용·다이어트', body: '체질마다 비만의 원인과 감량 방식이 다르다고 보는 관점을 참고합니다.' }
+    ],
+    balKicker: '조헌영 저 · 윤구병 주해 · 초판 1934 · 학원사',
+    balTitle: '전통 의학으로 읽는 균형',
+    balLead: '1934년 초판이 나온 《통속 한의학 원론》은 한의학의 기본 이치를 일반인의 눈높이로 풀어 쓴 책이에요. 이 책이 강조하는 네 가지 시선을 사상체질과 함께 참고로 정리했어요.',
+    bal: [
+      { num: '01', title: '소화·동화가 먼저', body: '아무리 좋은 영양분도 내 몸이 소화하고 흡수하지 못하면 도리어 부담이 돼요. 영양 과다나 건강기능식품을 지나치게 믿는 태도를 경계하고, 잘 먹고 잘 소화하는 몸을 먼저 챙기는 것이 기본이라는 관점이에요.' },
+      { num: '02', title: '만병의 뿌리는 과로', body: '일 → 피로 → 휴식 → 회복의 리듬을 지키라는 것이에요. 과욕과 과식을 절제하고, 쉬어서 회복하는 시간을 일만큼 중요하게 여겨요.' },
+      { num: '03', title: '감정(칠정)과 장부의 연결', body: '전통 시선에서는 지나친 감정 기복이 장부의 균형을 흔든다고 보았어요. 지나친 화(간), 지나친 생각(비), 근심(폐), 두려움(신), 놀람(담), 지나친 기쁨(심) 같은 과한 감정을 경계하라는 것이에요.' },
+      { num: '04', title: '계절의 음양과 몸', body: '봄에는 피로·신경, 여름에는 열·기분, 가을에는 소화기, 겨울에는 감기·신진대사를 살펴요. 계절의 음양 변화에 맞춰 몸을 살피는 관점으로, 절대적인 고정값이 아니라 상대적 균형으로 보는 것이에요.' }
+    ],
+    balNote: '전통 한의학·문화적 참고 자료이며, 의학적 진단이나 치료를 대신하지 않습니다.',
+    footNote: '체질별 내용은 전통 기록을 정리한 참고 자료이며, 질병의 진단·치료를 대신하지 않습니다. 몸에 불편이 있으면 진료를 받으세요.'
+  },
+  en: {
+    title: 'Sasang Constitution & Living',
+    sub: 'Look over the four constitutions of Lee Je-ma’s Sasang medicine, with food, exercise and lifestyle notes for each.',
+    heroKicker: 'Donguisusebowon · 1894',
+    heroTitle: 'Lee Je-ma’s Sasang medicine — people in four constitutions',
+    heroBody: 'Sasang medicine begins with the Donguisusebowon, published by Lee Je-ma in 1894. It holds that each person is born with organs (臟腑) that are stronger or weaker in different places, and divides people into four constitutions — Taeyang, Soyang, Taeeum and Soeum — by the relative size of the lungs, spleen, liver and kidneys. It is a branch of traditional medicine that reads even the same illness as suiting different foods and habits by constitution.',
+    disclaimer: 'This is traditional medical and cultural reference material, not a formal Korean medicine diagnosis.',
+    testKicker: 'Quick reference check · 8 questions',
+    testTitle: 'Find your sasang tendency',
+    testSummary: 'Eight quick questions point to the tendency closest to you among Taeyang, Soyang, Taeeum and Soeum.',
+    testCta: 'Start the check',
+    resultKicker: 'Your sasang result',
+    scoresAria: 'Scores by type',
+    retry: 'Retake',
+    pickerTitle: 'The four constitutions',
+    pickerAria: 'Choose a constitution',
+    fieldBody: 'Build',
+    fieldChar: 'Temperament',
+    fieldHealth: 'Health traits',
+    fieldGood: 'Foods that suit',
+    fieldAvoid: 'Foods to avoid',
+    fieldExercise: 'Exercise',
+    foodsTitle: 'Wellness365 foods for this type',
+    foodsNote: 'From the foods in Wellness365, these are the ones traditionally paired with this type. Tap one for details.',
+    foodsAria: 'view details',
+    usesTitle: 'How sasang types are used',
+    usesLead: 'Traditionally, sasang types have been used as a reference in these five areas.',
+    uses: [
+      { num: '01', title: 'Korean medicine consultations', body: 'Even for the same illness, the medicinal herbs prescribed can differ with the constitution.' },
+      { num: '02', title: 'Diet & health care', body: 'Recommended and cautioned foods for each type serve as a reference when planning meals.' },
+      { num: '03', title: 'Exercise & daily habits', body: 'Habits are tuned to the type — lower-body work for Taeyang, aerobic sweat for Taeeum, light exercise for Soeum.' },
+      { num: '04', title: 'Temperament & career fit', body: 'Understanding differences in temperament helps in reading relationships and vocational aptitudes.' },
+      { num: '05', title: 'Beauty & weight management', body: 'A reference for the view that the causes of weight gain and the way to lose it differ by constitution.' }
+    ],
+    balKicker: 'Cho Heon-yeong, annotated by Yun Gu-byeong · first published 1934',
+    balTitle: 'Balance Through Traditional Medicine',
+    balLead: 'First published in 1934, Tongsok Hanuihak Wonron sets out the basics of Korean medicine in plain language. Here are four views the book stresses, gathered as reference beside the sasang constitutions.',
+    bal: [
+      { num: '01', title: 'Digestion and assimilation come first', body: 'Even the best nutrients become a burden if the body cannot digest and absorb them. The book cautions against excess nutrition and blind faith in supplements, and puts a body that eats and digests well first.' },
+      { num: '02', title: 'Overwork is the root of illness', body: 'Keep the rhythm of work → fatigue → rest → recovery. Hold back excessive desire and overeating, and value the time to rest and recover as much as work.' },
+      { num: '03', title: 'Emotions (the seven affects) and the organs', body: 'In the traditional view, excessive emotional swings unsettle the balance of the organs. It cautions against excess anger (liver), too much thinking (spleen), worry (lungs), fear (kidneys), shock (gallbladder) and excessive joy (heart).' },
+      { num: '04', title: 'The yin-yang of the seasons and the body', body: 'Spring brings fatigue and nerves, Summer heat and mood, Autumn the digestion, Winter colds and metabolism. The body is read as moving with the seasonal changes of yin and yang — a relative balance, not a fixed figure.' }
+    ],
+    balNote: 'This is traditional Korean medicine and cultural reference material, and does not replace medical diagnosis or treatment.',
+    footNote: 'The notes for each type are compiled from traditional records for reference and do not replace diagnosis or treatment. If you feel unwell, please see a doctor.'
+  },
+  types: {
+    taeyang: {
+      ko: {
+        name: '태양인', alt: 'Taeyang', short: '폐대간소', mark: '태양',
+        key: '폐대간소 · 폐가 크고 간이 작음',
+        body: '머리가 크고 목덜미가 굵으며 허리는 가는 편이에요.',
+        character: '진취적이고 창의적이며 밀고 나가는 힘이 있어요. 독선으로 흐르지 않게 살펴보세요.',
+        health: '하체가 약한 편이에요.',
+        good: '담백한 음식, 해산물, 메밀, 포도',
+        avoid: '맵고 뜨거운 음식',
+        ratio: '한국인 중 인구 비율이 가장 적음',
+        exercise: '하체를 강화하는 운동 중심으로 실천해 보세요.',
+        foods: ['oyster', 'seaweed', 'tofu', 'chickenbreast']
+      },
+      en: {
+        name: 'Taeyang', alt: '태양인', short: 'Lungs', mark: '태양',
+        key: 'Larger lungs, smaller liver',
+        body: 'A larger head and a thick neck, with a slender waist.',
+        character: 'Enterprising and creative, with the drive to push ahead — take care not to become self-righteous.',
+        health: 'The lower body tends to be weaker.',
+        good: 'Plain foods, seafood, buckwheat, grapes',
+        avoid: 'Spicy and hot foods',
+        ratio: 'Least common constitution among Koreans',
+        exercise: 'Focus on exercises that strengthen the lower body.',
+        foods: ['oyster', 'seaweed', 'tofu', 'chickenbreast']
+      }
+    },
+    soyang: {
+      ko: {
+        name: '소양인', alt: 'Soyang', short: '비대신소', mark: '소양',
+        key: '비대신소 · 비장이 크고 신장이 작음',
+        body: '상체가 발달하고 엉덩이가 작은 편이에요.',
+        character: '급하고 외향적이며 행동이 빠른 편이에요.',
+        health: '열이 많고 소화는 좋은 편이지만, 신장·생식기가 약한 편이에요.',
+        good: '서늘한 음식, 돼지고기, 오이, 참외, 보리',
+        avoid: '맵고 뜨거운 음식',
+        ratio: '',
+        exercise: '상·하체 균형을 고르게 하고 열을 식히는 유산소 운동이 잘 맞아요.',
+        foods: ['watercelery', 'cabbage', 'pear', 'kiwi', 'greentea']
+      },
+      en: {
+        name: 'Soyang', alt: '소양인', short: 'Spleen', mark: '소양',
+        key: 'Larger spleen, smaller kidneys',
+        body: 'A well-developed upper body with narrower hips.',
+        character: 'Quick and outgoing, moving fast.',
+        health: 'Plenty of heat and good digestion, while the kidneys and reproductive organs tend to be weaker.',
+        good: 'Cooling foods, pork, cucumber, oriental melon, barley',
+        avoid: 'Spicy and hot foods',
+        ratio: '',
+        exercise: 'Aerobic exercise that balances the upper and lower body and cools the heat.',
+        foods: ['watercelery', 'cabbage', 'pear', 'kiwi', 'greentea']
+      }
+    },
+    taeeum: {
+      ko: {
+        name: '태음인', alt: 'Taeeum', short: '간대폐소', mark: '태음',
+        key: '간대폐소 · 간이 크고 폐가 작음',
+        body: '체격이 크고 살이 찌기 쉬운 편이에요.',
+        character: '느긋하고 끈기가 있는 편이에요.',
+        health: '소화·흡수가 좋아 과식을 주의하고, 호흡기·순환기가 약한 편이에요.',
+        good: '소고기, 콩, 율무, 도라지, 무',
+        avoid: '기름진 음식, 과식',
+        ratio: '한국인 중 인구 비율이 가장 높음',
+        exercise: '꾸준한 유산소 운동으로 땀을 내는 것이 좋아요.',
+        foods: ['blackbean', 'tofu', 'doenjang', 'brownrice', 'lotus']
+      },
+      en: {
+        name: 'Taeeum', alt: '태음인', short: 'Liver', mark: '태음',
+        key: 'Larger liver, smaller lungs',
+        body: 'A large frame that gains weight easily.',
+        character: 'Easygoing and persistent.',
+        health: 'Good digestion and absorption — watch overeating; the respiratory and circulatory systems tend to be weaker.',
+        good: 'Beef, beans, job’s tears, bellflower root, radish',
+        avoid: 'Greasy food and overeating',
+        ratio: 'Most common constitution among Koreans',
+        exercise: 'Steady aerobic exercise that works up a sweat.',
+        foods: ['blackbean', 'tofu', 'doenjang', 'brownrice', 'lotus']
+      }
+    },
+    soeum: {
+      ko: {
+        name: '소음인', alt: 'Soeum', short: '신대비소', mark: '소음',
+        key: '신대비소 · 신장이 크고 비장이 작음',
+        body: '체구가 작고 마른 편이에요.',
+        character: '차분하고 꼼꼼하지만, 소심해지지 않게 마음을 살펴보세요.',
+        health: '몸이 차고 소화 기능이 약한 편이라 위장 관리가 중요해요.',
+        good: '따뜻한 음식, 닭고기, 생강, 마늘, 찹쌀',
+        avoid: '찬 음식, 날음식',
+        ratio: '',
+        exercise: '무리하지 않는 가벼운 운동이 잘 맞아요.',
+        foods: ['ginger', 'garlic', 'chickenbreast', 'chive', 'shiitake']
+      },
+      en: {
+        name: 'Soeum', alt: '소음인', short: 'Kidneys', mark: '소음',
+        key: 'Larger kidneys, smaller spleen',
+        body: 'A small, slim frame.',
+        character: 'Calm and meticulous — take care not to become timid.',
+        health: 'The body runs cool and digestion tends to be weak, so the stomach needs care.',
+        good: 'Warm foods, chicken, ginger, garlic, glutinous rice',
+        avoid: 'Cold and raw foods',
+        ratio: '',
+        exercise: 'Light exercise that does not overdo it.',
+        foods: ['ginger', 'garlic', 'chickenbreast', 'chive', 'shiitake']
+      }
+    }
+  }
+};
+
+/* ---------- v1.3: 건강법 (요즘 뜨는 건강 관리법) 탭 ---------- */
+const TRENDS = {
+  ko: {
+    title: '요즘 뜨는 건강 관리법',
+    intro: '비싼 건강식품 없이 일상에서 실천하는 화제의 건강 관리법을 모았습니다. 각 방법의 제안 배경·실천 팁과 함께 공식 기준·주의사항을 나란히 보여 드립니다.',
+    disclaimer: '질병 진단·치료를 대신하지 않으며 기저질환·복용 약물이 있다면 전문가와 상의하세요.',
+    chipsAria: '분야 선택',
+    count: function (n) { return n + '가지 방법'; },
+    readAria: '자세히 보기',
+    sheetKicker: '요즘 뜨는 건강 관리법',
+    secPrinciple: '핵심 원리',
+    secHow: '실천 방법',
+    secCost: '비용·접근성',
+    secEvidence: '근거와 한계',
+    secCaution: '주의사항',
+    sheetNote: '이 내용은 일반적인 생활 참고 정보이며, 질병의 예방·치료를 위한 의학적 조언이 아닙니다.'
+  },
+  en: {
+    title: 'Popular Wellness Practices',
+    intro: 'A collection of popular everyday health practices that cost little or nothing. For each one we set the idea and practical tips beside official standards and cautions.',
+    disclaimer: 'This does not replace a medical diagnosis or treatment. If you have an underlying condition or take medicine, talk with a professional.',
+    chipsAria: 'Choose a category',
+    count: function (n) { return n + (n === 1 ? ' practice' : ' practices'); },
+    readAria: 'view details',
+    sheetKicker: 'Popular wellness practices',
+    secPrinciple: 'How it works',
+    secHow: 'How to do it',
+    secCost: 'Cost & access',
+    secEvidence: 'Evidence and limits',
+    secCaution: 'Cautions',
+    sheetNote: 'This is general everyday reference information, not medical advice for preventing or treating disease.'
+  },
+  cats: [
+    { id: 'all', ko: '전체', en: 'All' },
+    { id: 'diet', ko: '식사·음료', en: 'Food & Drink' },
+    { id: 'move', ko: '움직임·호흡', en: 'Movement & Breath' },
+    { id: 'sleep', ko: '수면·생활', en: 'Sleep & Living' }
+  ],
+  items: [
+    {
+      id: 'salt', cat: 'diet',
+      ko: {
+        name: '소금물 마시기',
+        badge: '저비용',
+        tag: '수분·전해질 균형 참고',
+        short: '미지근한 물 200~300mL에 소금 한 꼬집을 옅게 풀어요.',
+        lead: '아침 기상 후 또는 땀을 많이 흘린 뒤 옅은 소금물을 마셔 수분과 전해질 균형을 챙긴다는 화제의 건강법이에요.',
+        principle: '땀으로 빠져나간 나트륨과 수분을 함께 채운다는 발상이에요. 다만 평소 식사에서 이미 나트륨을 충분히 먹고 있어 일반인에게 추가로 필요한 경우는 흔치 않아요.',
+        how: [
+          '미지근한 물 200~300mL에 소금 한 꼬집(약 0.5g 미만)을 아주 옅게 풀어요.',
+          '천일염·죽염 등 소량을 쓰고, 평상시 식사 나트륨을 고려해 하루 총량을 넘기지 않아요.',
+          '디톡스·장 청소 목적의 고농도 소금물(솔트 플러시)은 탈수·전해질 이상 위험으로 권장하지 않아요.'
+        ],
+        cost: '저비용. 한 꼬집이면 되니 소금 한 통으로 오래 써요.',
+        evidence: '땀을 많이 흘린 뒤 수분·전해질 보충은 일반적인 권고지만, 공복 소금물이 별도 효능이 있다는 근거는 제한적이에요. WHO는 성인 하루 나트륨 2,000mg(소금 약 5g) 미만 섭취를 권고해요.',
+        caution: [
+          '고혈압·신장 질환·심부전·부종이 있거나 이뇨제·혈압약을 복용 중인 분은 피하거나 반드시 의사와 상의하세요.',
+          '고농도 소금물을 한 번에 마시면 구토·탈수·전해질 이상이 생길 수 있어요.',
+          'WHO 권장 하루 나트륨 2,000mg(소금 약 5g) 미만을 넘기지 않게 국·김치·가공식품의 나트륨을 함께 살펴요.'
+        ]
+      },
+      en: {
+        name: 'Warm Salt Water',
+        badge: 'Low cost',
+        tag: 'Hydration and electrolyte balance reference',
+        short: 'A small pinch of salt in 200–300 mL of lukewarm water.',
+        lead: 'A trending habit of drinking lightly salted water after waking or after sweating a lot, to top up water and electrolytes together.',
+        principle: 'The idea is to replace the sodium and water lost in sweat together. Most people already get plenty of sodium from everyday meals, so an extra pinch is rarely needed.',
+        how: [
+          'Stir a small pinch of salt (under about 0.5 g) into 200–300 mL of lukewarm water until it is very faint.',
+          'Use a small amount of sea salt or bamboo salt, and keep your total daily sodium in mind so you do not go over.',
+          'Highly concentrated salt water for a “detox” or “gut flush” is not recommended — it risks dehydration and electrolyte imbalance.'
+        ],
+        cost: 'Low cost. One pinch is enough, so a single pack of salt lasts a long time.',
+        evidence: 'Replacing water and electrolytes after heavy sweating is ordinary advice, but there is little evidence that salt water on an empty stomach has any extra benefit. The WHO recommends less than 2,000 mg of sodium a day (about 5 g of salt) for adults.',
+        caution: [
+          'If you have high blood pressure, kidney disease, heart failure or swelling, or take diuretics or blood pressure medicine, skip it or ask your doctor first.',
+          'Drinking concentrated salt water at once can cause vomiting, dehydration and electrolyte problems.',
+          'Keep under the WHO limit of 2,000 mg sodium (about 5 g salt) a day by watching sodium in soups, kimchi and processed foods.'
+        ]
+      }
+    },
+    {
+      id: 'order', cat: 'diet',
+      ko: {
+        name: '식사 순서법 (채소 → 단백질 → 탄수화물)',
+        badge: '식비 추가 없음',
+        tag: '식후 혈당 스파이크 완화 보조',
+        short: '채소, 단백질, 밥 순서로 먹어요.',
+        lead: '같은 밥상이라도 채소, 단백질(고기·생선·달걀·콩), 탄수화물(밥) 순서로 먹으면 식후 혈당이 완만하게 오릅니다.',
+        principle: '식이섬유와 단백질이 먼저 들어가면 위에서 음식이 빠져나가는 속도가 늦어져, 탄수화물이 분해·흡수되는 속도도 완만해져요.',
+        how: [
+          '첫 젓가락은 나물·쌈 같은 채소로 시작해요.',
+          '다음으로 두부·생선·고기 같은 단백질 반찬을 먹어요.',
+          '밥·면 같은 탄수화물은 마지막에 먹고, 국은 짠 정도를 살펴요.'
+        ],
+        cost: '식비 추가 없음. 먹는 순서만 바꾸면 되고 사는 재료는 그대로예요.',
+        evidence: '식사 순서를 바꾸면 식후 혈당과 인슐린 반응이 완만해진다는 연구들이 있어요. 다만 총 섭취량이나 식사 구성이 주는 이점을 대신하지는 않아요.',
+        caution: [
+          '탄수화물을 아예 끊는 방식이 아니니 한 끼에 골고루 먹는 균형을 지켜요.',
+          '위염이나 역류성 식도염이 있으면 채소를 먼저 먹을 때 속쓰림이 날 수 있어요.',
+          '어린이·어르신처럼 체중과 근육이 중요한 경우엔 전문가 상담이 좋아요.'
+        ]
+      },
+      en: {
+        name: 'Meal order: vegetables → protein → carbs',
+        badge: 'No extra cost',
+        tag: 'May soften post-meal blood sugar spikes',
+        short: 'Start with vegetables, then protein, then rice.',
+        lead: 'Even on the same table, eating vegetables first, then protein (meat, fish, eggs, beans), then carbohydrates (rice) lets post-meal blood sugar rise more gently.',
+        principle: 'When fiber and protein go in first, food leaves the stomach more slowly, so carbohydrates are broken down and absorbed more gradually.',
+        how: [
+          'Start with vegetables such as seasoned greens or leafy wraps.',
+          'Next, eat the protein side — tofu, fish or meat.',
+          'Eat rice or noodles last, and keep an eye on how salty the soup is.'
+        ],
+        cost: 'No extra cost. Only the order changes; the groceries stay the same.',
+        evidence: 'Studies suggest that changing the order of a meal smooths the post-meal blood sugar and insulin response. It does not replace the benefits of total portion and overall meal quality.',
+        caution: [
+          'This is not a no-carb diet — keep a balanced meal on the plate.',
+          'With gastritis or reflux, eating vegetables first can feel uncomfortable; adjust the order.',
+          'For children and older adults, where weight and muscle matter, check with a professional.'
+        ]
+      }
+    },
+    {
+      id: 'fast', cat: 'diet',
+      ko: {
+        name: '간헐적 단식 (16:8)',
+        badge: '무료',
+        tag: '공복 시간 확보',
+        short: '16시간 공복, 8시간 식사로 나누어 먹어요.',
+        lead: '하루 24시간을 16시간 공복과 8시간 식사로 나누어 먹는 방식이에요. 먹는 시간을 정해 두고 그 안에 식사를 마치는 것이 핵심이에요.',
+        principle: '공복이 길어지면 인슐린이 쉬는 시간이 생기고, 저녁 늦은 야식이 줄면서 자연스럽게 섭취 시간이 정리돼요.',
+        how: [
+          '예: 오전 11시~오후 7시 사이에 식사하고, 나머지 16시간은 물·무가당 차만 마셔요.',
+          '먹는 8시간 안에도 과식하지 않도록 평소 식사량을 지켜요.',
+          '처음에는 12:12처럼 짧게 시작해 몸의 반응을 보며 늘려요.'
+        ],
+        cost: '무료. 거창한 재료나 기구 없이 생활 시간표만 바꾸면 돼요.',
+        evidence: '체중·혈당·혈압 지표에 도움이 될 수 있다는 연구가 있지만, 장기간 대규모 연구는 아직 제한적이고 사람마다 체감 차이가 커요.',
+        caution: [
+          '당뇨약·인슐린을 복용하는 분, 임산부·수유부, 저체중이거나 섭식장애 경험이 있는 분은 피하고 꼭 전문가와 상의하세요.',
+          '어지럼·식은땀 같은 저혈당 증상이 오면 바로 중단하고 드세요.',
+          '공복 시간에 커피·술·음료수로 열량을 섭취하지 않아야 해요.'
+        ]
+      },
+      en: {
+        name: 'Intermittent fasting (16:8)',
+        badge: 'Free',
+        tag: 'A longer overnight fast window',
+        short: '16 hours of fasting, meals inside an 8-hour window.',
+        lead: 'Split the 24-hour day into 16 fasting hours and an 8-hour eating window. The point is to set the hours and finish eating inside them.',
+        principle: 'A longer fast gives insulin a rest and tends to trim late-night snacking, so the time you spend eating naturally settles into a routine.',
+        how: [
+          'Example: eat between 11 a.m. and 7 p.m., and take only water or unsweetened tea for the other 16 hours.',
+          'Do not overeat inside the 8 hours — keep to your usual portions.',
+          'Start shorter, such as 12:12, and build up as your body responds.'
+        ],
+        cost: 'Free. No special ingredients or equipment — you only change your daily timetable.',
+        evidence: 'Some studies suggest benefits for weight, blood sugar and blood pressure markers, but long-term, large studies are still limited and experiences vary a lot.',
+        caution: [
+          'Skip it and talk with a professional first if you take diabetes medicine or insulin, are pregnant or breastfeeding, are underweight or have had an eating disorder.',
+          'Stop and eat at once if you feel dizzy or clammy (signs of low blood sugar).',
+          'Do not take calories during the fasting hours from coffee, alcohol or soft drinks.'
+        ]
+      }
+    },
+    {
+      id: 'olive', cat: 'diet',
+      ko: {
+        name: '아침 미온수 · 엑스트라버진 올리브유 1스푼',
+        badge: '저비용',
+        tag: '수분 보충 및 지중해식 지방 참고',
+        short: '미지근한 물 한 잔과 올리브유 1스푼(10mL).',
+        lead: '잠에서 깬 뒤 미지근한 물 한 잔으로 수분을 보충하고, 아침 식사에 엑스트라버진 올리브유 한 스푼을 곁들이는 습관이에요.',
+        principle: '지중해식 식단에서 올리브유의 단일불포화지방과 폴리페놀이 주목받아요. 아침 물은 밤사이 부족해진 수분을 채우는 의미예요.',
+        how: [
+          '기상 후 미지근한 물 200mL 정도를 천천히 마셔요.',
+          '엑스트라버진 올리브유 1스푼(약 10mL)을 샐러드·빵·요거트에 곁들여요.',
+          '한 번에 많이 마시기보다 평소 식사의 일부로 꾸준히 챙겨요.'
+        ],
+        cost: '저비용. 좋은 올리브유는 한 병에 몇 천 원에서 1~2만 원대이고, 한 번에 1스푼씩 천천히 써요.',
+        evidence: '올리브유 섭취와 심혈관 지표의 관계를 본 연구는 많은 편이지만, 올리브유 하나로 특정 질병을 막는다는 근거는 아니에요. 아침 물의 별도 효능은 일반적인 수분 보충 이상으로 확정되지 않았어요.',
+        caution: [
+          '올리브유는 열량이 높아(1스푼 약 90kcal) 여러 스푼씩 마시면 열량 과잉이 될 수 있어요.',
+          '담석이나 위장이 민감하면 빈속의 기름 섭취로 속이 불편할 수 있어요.',
+          '병에 적힌 엑스트라버진(extra virgin) 표시를 확인하고, 품질 좋은 오일은 서늘한 곳에 보관해요.'
+        ]
+      },
+      en: {
+        name: 'Morning warm water & a spoon of extra-virgin olive oil',
+        badge: 'Low cost',
+        tag: 'Hydration and a Mediterranean-style fat reference',
+        short: 'A glass of warm water and one spoon (10 mL) of olive oil.',
+        lead: 'On waking, drink a glass of warm water to rehydrate, and add a spoonful of extra-virgin olive oil to breakfast.',
+        principle: 'In the Mediterranean diet, the monounsaturated fat and polyphenols of olive oil get attention. The morning water is simply to replace what you lose overnight.',
+        how: [
+          'On waking, slowly drink about 200 mL of warm water.',
+          'Drizzle one spoon (about 10 mL) of extra-virgin olive oil on salad, bread or yogurt.',
+          'Rather than drinking a lot at once, make it part of an ordinary meal.',
+          'Check the label says “extra virgin” and keep good oil in a cool, dark place.'
+        ],
+        cost: 'Low cost. A good bottle runs from a few thousand won to around 10,000–20,000 won and lasts a while at a spoon a day.',
+        evidence: 'Many studies link olive oil intake with cardiovascular markers, but olive oil alone does not prevent any specific disease. A special benefit of morning water beyond ordinary hydration is not established.',
+        caution: [
+          'Olive oil is calorie-dense (about 90 kcal a spoon); several spoonfuls a day can tip you into excess calories.',
+          'With gallstones or a sensitive stomach, fat on an empty stomach can feel uncomfortable.',
+          'Check the bottle says extra virgin, and store good oil in a cool, dark place.'
+        ]
+      }
+    },
+    {
+      id: 'acv', cat: 'diet',
+      ko: {
+        name: '희석 애사비(사과발효초) 마시기',
+        badge: '저비용',
+        tag: '식후 혈당 반응 참고',
+        short: '물 200mL에 애사비 1큰술 이하로 희석해요.',
+        lead: '사과를 발효시켜 만든 애사비(사과발효초)를 물에 희석해 마시는 방법이에요. 식후 혈당 반응을 완만하게 돕는다는 소규모 연구가 있어요.',
+        principle: '식초의 아세트산이 위에서 음식이 빠져나가는 속도를 늦춰, 식후 혈당 상승 폭을 조금 낮춘다는 연구가 있어요.',
+        how: [
+          '물 200mL에 애사비 1큰술 이하로 희석해요. 원액을 그대로 마시지 않아요.',
+          '빨대로 마시거나 마신 뒤 물로 입을 헹궈요.',
+          '양치는 마신 뒤 30분쯤 지나서 해야 치아를 보호할 수 있어요.',
+          '하루 1~2잔 이내로, 식사와 함께 먹어요.'
+        ],
+        cost: '저비용. 한 병이면 오래 써서 하루 몇 백 원 수준이에요.',
+        evidence: '식후 혈당을 낮춘다는 소규모 연구가 있지만 결과가 일관되지 않고, 큰 임상 근거는 아직 부족해요. 체중 감량이나 특정 질병 치료 효과로 단정할 수 없어요.',
+        caution: [
+          '역류성 식도염·위염·위궤양이 있으면 산성이 위를 자극할 수 있어요.',
+          '산성 음료는 치아를 상하게 할 수 있으니 꼭 희석하고 빨대를 쓰며, 양치는 30분 후에 해요.',
+          '원액을 그대로 마시거나 많이 마시지 마세요.',
+          '약을 복용 중이라면 복약 시간과 겹치지 않게 전문가와 상의하세요.'
+        ]
+      },
+      en: {
+        name: 'Diluted apple cider vinegar',
+        badge: 'Low cost',
+        tag: 'Post-meal blood sugar response reference',
+        short: 'Up to a tablespoon of ACV diluted in 200 mL of water.',
+        lead: 'A practice of diluting apple cider vinegar (ACV) in water and drinking it. Small studies suggest it may help the blood sugar response after a meal.',
+        principle: 'Acetic acid in vinegar slows how fast food leaves the stomach, which small studies link to a slightly smaller post-meal blood sugar rise.',
+        how: [
+          'Dilute up to 1 tablespoon of ACV in 200 mL of water. Never drink it neat.',
+          'Use a straw, or rinse your mouth with water after drinking.',
+          'Wait about 30 minutes after drinking before brushing your teeth to protect the enamel.',
+          'Keep to 1–2 glasses a day, with a meal.'
+        ],
+        cost: 'Low cost. One bottle lasts a long time — a few hundred won a day.',
+        evidence: 'Small studies report lower post-meal blood sugar, but results are inconsistent and larger clinical evidence is still thin. It cannot be claimed as a weight-loss or disease treatment.',
+        caution: [
+          'With reflux, gastritis or a stomach ulcer, the acidity can irritate the stomach.',
+          'Acidic drinks can damage tooth enamel — always dilute, use a straw, and brush 30 minutes later.',
+          'Never drink it undiluted or in large amounts.',
+          'If you take medicine, ask a professional so it does not clash with your dosing times.'
+        ]
+      }
+    },
+    {
+      id: 'chew', cat: 'diet',
+      ko: {
+        name: '천천히 30번 씹어 먹기',
+        badge: '무료',
+        tag: '포만감·소화 도움',
+        short: '한 입을 30번쯤 천천히 씹어 먹어요.',
+        lead: '같은 식사도 한 입에 30번쯤 씹어 천천히 먹으면 포만감이 빨리 오고 소화가 편해질 수 있어요.',
+        principle: '씹는 시간이 길어지면 식사 속도가 느려지고, 포만감을 알리는 신호가 뇌에 닿을 시간이 생겨요. 침이 음식과 잘 섞여 소화도 수월해져요.',
+        how: [
+          '한 입 크기를 작게 떠서 30번을 세며 천천히 씹어요.',
+          '젓가락을 내려놓고 씹는 데 집중해요.',
+          '한 끼에 20분 이상 걸리는 속도를 목표로 해요.'
+        ],
+        cost: '무료. 먹는 방식만 바꾸면 되어 추가 비용이 없어요.',
+        evidence: '천천히 먹는 사람이 포만감이 크고 섭취량이 적은 경향이 있다는 연구가 있어요. 다만 개인차가 있고 30번이라는 횟수 자체가 기준은 아니에요.',
+        caution: [
+          '턱관절이나 치아가 아프면 억지로 30번을 채우지 말고 부드러운 음식부터 천천히 드세요.',
+          '씹기만으로 식사량이 줄어드는 것은 아니니 평소 식사량을 지켜요.',
+          '어르신·어린이는 삼키기 편한 크기와 속도로 조절해요.'
+        ]
+      },
+      en: {
+        name: 'Chew each bite 30 times',
+        badge: 'Free',
+        tag: 'Fullness and easier digestion',
+        short: 'Slow down and chew each bite about 30 times.',
+        lead: 'Chewing each bite around 30 times slows the meal, and can bring fullness sooner and make digestion easier.',
+        principle: 'Longer chewing slows the pace of eating, giving fullness signals time to reach the brain. Saliva mixes with food better, which also helps digestion.',
+        how: [
+          'Take small bites and count to 30 while chewing slowly.',
+          'Put your chopsticks down and focus on chewing.',
+          'Aim for a pace that takes at least 20 minutes per meal.'
+        ],
+        cost: 'Free. Only the way you eat changes, with no extra cost.',
+        evidence: 'Studies suggest slower eaters tend to feel fuller and eat less. Individual differences are large, and the number 30 is not itself a rule.',
+        caution: [
+          'If your jaw or teeth hurt, do not force 30 chews — start with soft foods and go slowly.',
+          'Chewing alone does not cut how much you eat; keep to your usual portions.',
+          'For older adults and children, adjust the bite size and pace to what is safe to swallow.'
+        ]
+      }
+    },
+    {
+      id: 'walk', cat: 'move',
+      ko: {
+        name: '식후 10~15분 가벼운 걷기',
+        badge: '무료',
+        tag: '식후 혈당 상승 완화 보조',
+        short: '밥을 먹고 10~15분 천천히 걸어요.',
+        lead: '밥을 먹고 나면 10~15분만 천천히 걸어 보세요. 식후 혈당이 급격히 오르는 폭을 낮추는 데 도움이 된다는 연구가 있어요.',
+        principle: '식사 뒤 근육이 포도당을 쓰면 혈당이 완만하게 오릅니다. 격한 운동이 아니라 대화가 가능한 속도의 산책이면 충분하다고 알려져 있어요.',
+        how: [
+          '식사가 끝나고 10분 안팎 쉰 뒤 시작해요.',
+          '10~15분, 숨이 차지 않는 속도로 팔을 가볍게 흔들며 걸어요.',
+          '하루 한 끼 뒤부터 시작해 보고, 편하면 식사 때마다 늘려요.'
+        ],
+        cost: '무료. 신발만 있으면 집 안이나 동네 어디서든 할 수 있고 별도 도구가 필요 없어요.',
+        evidence: '식후 걷기가 식후 혈당 상승 폭을 줄인다는 소규모 연구들이 있어요. 다만 개인·식사 내용에 따라 차이가 크고 약물 치료를 대신하지는 못해요.',
+        caution: [
+          '무릎·관절이 아프면 시간을 줄이고 평평한 길로 다녀요.',
+          '당뇨약이나 인슐린을 쓰는 분은 저혈당에 주의하고 식전 공복 운동은 피하세요.',
+          '식사 직후 바로 속보로 걸으면 속이 불편할 수 있어요.'
+        ]
+      },
+      en: {
+        name: 'A light 10–15 minute walk after meals',
+        badge: 'Free',
+        tag: 'May soften the post-meal blood sugar rise',
+        short: 'Take a slow 10–15 minute walk after eating.',
+        lead: 'After a meal, walk slowly for just 10–15 minutes. Small studies suggest this may help flatten the sharp post-meal rise in blood sugar.',
+        principle: 'When muscles use glucose after a meal, blood sugar rises more gently. It need not be a hard workout — a chat-paced stroll is said to be enough.',
+        how: [
+          'Start about 10 minutes after the meal.',
+          'Walk 10–15 minutes at a chat pace, swinging your arms lightly.',
+          'Begin with one meal a day and add more if it feels comfortable.'
+        ],
+        cost: 'Free. You only need shoes — indoors or around the neighborhood, no equipment.',
+        evidence: 'Small studies suggest walking after meals reduces the post-meal blood sugar peak. Effects vary by person and meal, and it does not replace medicine.',
+        caution: [
+          'If your knees or joints hurt, shorten the walk and stick to flat ground.',
+          'On diabetes medicine or insulin, watch for low blood sugar and avoid exercising before eating.',
+          'Walking fast right after a meal can feel uncomfortable.'
+        ]
+      }
+    },
+    {
+      id: 'barefoot', cat: 'move',
+      ko: {
+        name: '맨발 걷기 (어싱)',
+        badge: '무료',
+        tag: '발바닥 자극·힐링 체감',
+        short: '흙·잔디·모래 위를 천천히 3~5분부터.',
+        lead: '신발을 벗고 흙·잔디·모래 위를 천천히 걷는 접지(어싱)가 화제예요. 발바닥 감각을 깨우고 기분 전환에 좋다는 체감이 크지만, 의학적 근거는 아직 제한적이에요.',
+        principle: '맨발로 걸으면 발바닥의 작은 감각 신경이 더 많이 자극되고 발목·종아리 근육을 고르게 쓰게 돼요. 지구와 접지하면 몸의 전하가 균형을 이룬다는 주장은 검증되지 않았어요.',
+        how: [
+          '처음에는 집 안이나 마당의 안전한 평지에서 3~5분부터 시작해요.',
+          '잔디·모래·흙·맨발길을 골라 유리·돌멩이가 없는지 미리 확인해요.',
+          '발바닥이 뜨겁거나 아프면 즉시 멈추고 신어요.'
+        ],
+        cost: '무료. 공원이나 집 마당이면 비용이 들지 않아요.',
+        evidence: '어싱의 건강 효과(염증·수면 등)를 주장하는 연구는 규모가 작고 방법에 한계가 있어, 의학계는 근거가 제한적이라고 봐요. 발바닥 자극과 기분 전환의 체감은 개인차가 커요.',
+        caution: [
+          '상처가 났거나 피부가 무른 발, 당뇨로 발 감각이 둔한 분(당뇨발)은 하지 마세요.',
+          '파상풍 예방접종력이 오래됐다면 상처에 주의하고, 공원·해변의 유리·가시를 살펴요.',
+          '가시·유리·배설물 위험과 한랭·고온 노면을 피하고 짧게 나눠 걸어요.'
+        ]
+      },
+      en: {
+        name: 'Barefoot walking (earthing)',
+        badge: 'Free',
+        tag: 'Sole stimulation and a calming reset',
+        short: 'Start with 3–5 minutes on soil, grass or sand.',
+        lead: 'Walking barefoot slowly on soil, grass or sand — “earthing” — is a trend. Many feel it wakes up the soles and lifts the mood, though the medical evidence is still limited.',
+        principle: 'Barefoot walking stimulates the small nerves in the soles and uses the ankles and calves more evenly. The claim that grounding balances the body’s electric charge has not been verified.',
+        how: [
+          'Begin with 3–5 minutes on safe, flat ground indoors or in a yard.',
+          'Choose grass, sand, soil or a barefoot path, and check first for glass or stones.',
+          'Stop at once and put shoes on if the soles feel hot or sore.'
+        ],
+        cost: 'Free. A park or a yard costs nothing.',
+        evidence: 'Studies claiming health effects of earthing (inflammation, sleep and so on) are small and methodologically limited; the medical view is that the evidence is limited. How much sole stimulation helps varies by person.',
+        caution: [
+          'Do not do this with an injured or fragile foot, or with numb feet from diabetes (diabetic foot).',
+          'If your tetanus vaccination is long overdue, take care with wounds, and watch for glass and thorns in parks and on beaches.',
+          'Avoid thorns, glass, animal waste and very cold or hot ground, and keep sessions short.'
+        ]
+      }
+    },
+    {
+      id: 'breath', cat: 'move',
+      ko: {
+        name: '코호흡 · 복식호흡 (4-4-6)',
+        badge: '무료',
+        tag: '부교감신경 안정·수면 준비',
+        short: '4초 들이마시고 4초 참고 6초 내쉬어요.',
+        lead: '4초 들이마시고, 4초 참고, 6초 내쉬는 4-4-6 호흡을 몇 번 반복해요. 길게 내쉬는 호흡이 몸을 이완 쪽으로 이끌어요.',
+        principle: '천천히 길게 내쉬는 호흡은 부교감신경을 자극해 심박과 긴장을 낮추는 쪽으로 작용해요. 배가 오르내리는 복식호흡은 횡격막을 함께 써요.',
+        how: [
+          '코로 4초 들이마시며 배가 부풀게 해요.',
+          '4초 멈춘 뒤, 입으로 6초 천천히 내며 배를 들어가게 해요.',
+          '잠자기 전이나 집중이 필요할 때 3~5분, 하루 몇 번 반복해요.'
+        ],
+        cost: '무료. 조용한 곳 어디서나 도구 없이 할 수 있어요.',
+        evidence: '느린 호흡과 복식호흡이 자율신경·스트레스 지표를 안정시키는 데 도움이 될 수 있다는 연구가 있지만, 질병 치료 근거는 아니에요.',
+        caution: [
+          '어지럽거나 손발이 저리면 즉시 멈추고 평소 호흡으로 돌아와요.',
+          '호흡을 억지로 참지 말고, 참기 힘들면 4초를 짧게 줄여요.',
+          '폐 질환·심장 질환·임신 중이라면 호흡법을 시작하기 전에 의사와 상의하세요.'
+        ]
+      },
+      en: {
+        name: 'Nose & belly breathing (4-4-6)',
+        badge: 'Free',
+        tag: 'Calms the parasympathetic side · bedtime prep',
+        short: 'Inhale 4, hold 4, exhale 6 — a few rounds.',
+        lead: 'Breathe in for 4 seconds, hold for 4, and out for 6, a few rounds at a time. A long exhale steers the body toward relaxation.',
+        principle: 'Slow, long exhales nudge the parasympathetic nervous system, lowering heart rate and tension. Belly breathing brings the diaphragm into it.',
+        how: [
+          'Inhale through the nose for 4 seconds, letting the belly swell.',
+          'Hold for 4 seconds, then exhale slowly through the mouth for 6 as the belly sinks.',
+          'Do 3–5 minutes before sleep or when you need focus, several times a day.'
+        ],
+        cost: 'Free. Anywhere quiet, with no equipment.',
+        evidence: 'Studies suggest slow and belly breathing may help settle autonomic and stress markers, but this is not evidence of treating disease.',
+        caution: [
+          'Stop at once and return to normal breathing if you feel dizzy or your hands or feet tingle.',
+          'Do not force the hold — shorten the 4 seconds if it is hard.',
+          'With lung disease, heart disease or pregnancy, ask your doctor before starting a breathing practice.'
+        ]
+      }
+    },
+    {
+      id: 'calf', cat: 'move',
+      ko: {
+        name: '종아리 까치발 들기 (제2의 심장 운동)',
+        badge: '무료',
+        tag: '하체 순환·부종 완화 보조',
+        short: '벽을 잡고 발뒤꿈치를 들었다 내려요.',
+        lead: '종아리 근육은 제2의 심장이라 불려요. 서서 발뒤꿈치를 들었다 내리며 종아리를 써 주면 하체 순환과 부종 관리에 도움이 된다고 알려져 있어요.',
+        principle: '종아리 근육이 수축·이완할 때 정맥이 눌리며 아래쪽 피가 심장으로 올라가는 것을 거들어요.',
+        how: [
+          '벽이나 의자를 잡고 서서 발뒤꿈치를 천천히 들어올려요.',
+          '1~2초 멈춘 뒤 천천히 내려요.',
+          '10~15회를 한 세트로 하루 2~3세트부터 해요.'
+        ],
+        cost: '무료. 서 있을 공간과 벽만 있으면 돼요.',
+        evidence: '종아리 근육 운동이 하체 정맥 순환과 부종 지표를 도울 수 있다는 연구가 있어요. 다만 정맥류 같은 질환의 치료를 대신하지는 않아요.',
+        caution: [
+          '종아리에 쥐가 나거나 통증이 있으면 바로 멈춰요.',
+          '균형이 어려운 분은 반드시 벽·의자를 잡고, 어지럽거나 낙상 위험이 있으면 앉아서 해요.',
+          '하지정맥류나 혈전 병력이 있으면 의사와 상의해요.'
+        ]
+      },
+      en: {
+        name: 'Calf raises — the “second heart” exercise',
+        badge: 'Free',
+        tag: 'Leg circulation and swelling comfort',
+        short: 'Hold a wall and rise onto your toes, then lower.',
+        lead: 'The calf muscle is called the second heart. Rising onto your toes and lowering again is said to help circulation in the legs and comfort from swelling.',
+        principle: 'As the calf contracts and relaxes, it squeezes the veins and helps blood below rise back toward the heart.',
+        how: [
+          'Stand holding a wall or a chair and slowly rise onto your toes.',
+          'Hold for 1–2 seconds, then lower slowly.',
+          'Start with 2–3 sets of 10–15 raises a day.'
+        ],
+        cost: 'Free. You need only a wall and a little standing room.',
+        evidence: 'Studies suggest calf muscle exercise may help leg vein circulation and swelling measures. It does not replace treatment for conditions such as varicose veins.',
+        caution: [
+          'Stop at once if the calf cramps or hurts.',
+          'If balance is a concern, always hold a wall or chair; sit down instead if you feel dizzy or could fall.',
+          'With varicose veins or a history of thrombosis, ask your doctor first.'
+        ]
+      }
+    },
+    {
+      id: 'squat', cat: 'move',
+      ko: {
+        name: '스쿼트 · 벽 기대기 (하체 근력 저축)',
+        badge: '무료',
+        tag: '하체 근력·낙상 예방 보조',
+        short: '의자에 앉았다 일어나기, 벽 기대기부터.',
+        lead: '나이가 들수록 줄어드는 하체 근육을 저축하는 운동이에요. 처음에는 벽이나 의자를 이용해 부담을 낮춰요.',
+        principle: '허벅지·엉덩이 근육을 쓰면 기초대사와 균형 감각을 함께 챙길 수 있고, 낙상 예방에 도움이 돼요.',
+        how: [
+          '벽에 등을 대고 기대어 무릎을 45도쯤 굽혔다 펴요.',
+          '익숙해지면 의자에 앉았다 일어나기를 10회씩 해요.',
+          '무릎이 발끝 방향을 향하게 하고, 내려갈 때 숨을 내쉬어요.'
+        ],
+        cost: '무료. 벽과 의자만 있으면 집 안에서 할 수 있어요.',
+        evidence: '하체 근력 운동이 노인의 낙상과 근력 개선에 도움이 된다는 연구는 비교적 많아요. 다만 관절 질환이 있으면 동작을 조절해야 해요.',
+        caution: [
+          '무릎·허리에 통증이 있으면 깊이 앉지 말고 벽 기대기처럼 쉬운 동작부터 해요.',
+          '운동 중 숨을 참지 말고 내려갈 때 숨을 내쉬세요. 혈압이 높다면 숨 참기(발살바)는 피해요.',
+          '어지럽거나 가슴이 답답하면 바로 멈추고, 심혈관 질환이 있으면 의사와 상의해요.'
+        ]
+      },
+      en: {
+        name: 'Squats & wall sits — saving leg strength',
+        badge: 'Free',
+        tag: 'Leg strength and fall prevention',
+        short: 'Start with chair stands or a gentle wall sit.',
+        lead: 'An exercise that banks the leg muscle you lose with age. Start with a wall or a chair to keep the load light.',
+        principle: 'Using the thighs and hips looks after both resting metabolism and balance, which helps prevent falls.',
+        how: [
+          'Lean your back on a wall and bend the knees to about 45 degrees, then straighten.',
+          'Once that feels easy, stand up from a chair 10 times a set.',
+          'Keep knees pointing over the toes and breathe out as you lower.'
+        ],
+        cost: 'Free. A wall and a chair are all you need indoors.',
+        evidence: 'Many studies show leg strength training helps strength and prevents falls in older adults. With joint disease, adjust the movement.',
+        caution: [
+          'If knees or back hurt, do not go deep — start with an easier wall lean.',
+          'Do not hold your breath while exercising; breathe out as you lower. With high blood pressure, avoid breath-holding (Valsalva).',
+          'Stop if dizzy or chest feels tight, and ask your doctor first with heart disease.'
+        ]
+      }
+    },
+    {
+      id: 'finger', cat: 'move',
+      ko: {
+        name: '1분 손가락 요가·지압',
+        badge: '무료',
+        tag: '손끝 이완·순환 체감 참고',
+        short: '합곡 부위를 누르고 마디를 문지르고 당겨요.',
+        lead: '도구 없이 앉아서 1분이면 끝나는 손끝 지압과 스트레칭이에요. 한의학에서 12경락 중 6개가 손을 지난다는 전통 관점에서 출발한 1분 습관이에요.',
+        principle: '한의학에서는 12경락 가운데 6개가 손을 지난다고 보아, 손끝을 자극하면 기혈의 흐름을 돕는다는 전통 관점이 있어요(참고: 한명화 한의사 《면역력이 높아지는 1분 손가락 요가》, 2016). 현대적으로는 손가락을 가볍게 눌러 주고 늘여 주면 손의 긴장이 풀리고 이완·순환의 체감이 드는 참고법으로 볼 수 있어요.',
+        how: [
+          '엄지와 검지 사이(합곡 부위)를 반대쪽 엄지·검지로 가볍게 10초 눌러요.',
+          '손가락 마디마디를 문지르고 하나씩 부드럽게 당겨요.',
+          '힘을 빼고 숨을 들이마셨다 내쉬며 주먹을 쥐었다 펴기를 10회 반복해요.'
+        ],
+        cost: '무료. 도구 없이 언제 어디서나 1분이면 돼서 스마트폰·PC 작업 중 휴식에 좋아요.',
+        evidence: '전통 경락 관점과 손끝 스트레칭에 따른 이완·순환 체감을 참고하는 방법이에요. 면역력 증강·치매 예방·자가진단 같은 효과는 임상 근거가 제한적이어서 단정할 수 없어요.',
+        caution: [
+          '손가락 관절염·방아쇠수지·손목터널증후군이 있거나 붓기·통증이 있으면 세게 누르거나 무리하지 말고 중단하세요.',
+          '통증이 생기면 힘을 줄이고, 저리거나 감각이 둔해지면 즉시 멈춰요.',
+          '상처·염증이 있는 손은 자극하지 마세요.'
+        ]
+      },
+      en: {
+        name: '1-Minute Finger Yoga',
+        badge: 'Free',
+        tag: 'Finger-tip release and circulation comfort',
+        short: 'Press the Hapgok area, rub each joint and stretch.',
+        lead: 'A one-minute finger acupressure and stretch you can do sitting down with no tools. It starts from the traditional view that six of the twelve meridians pass through the hands.',
+        principle: 'In Korean medicine, six of the twelve meridians are said to pass through the hands, so stimulating the fingertips is thought to help the flow of qi and blood (reference: Han Myeong-hwa, a Korean medicine doctor, 1-Minute Finger Yoga That Raises Immunity, 2016). In everyday terms, gently pressing and stretching the fingers can release tension in the hands — a reference practice for a feeling of ease and circulation.',
+        how: [
+          'Press lightly between the thumb and index finger (the Hapgok area) with the opposite thumb and finger for 10 seconds.',
+          'Rub each finger joint and stretch each finger gently.',
+          'Relax, breathe in and out, and open and close your fist 10 times.'
+        ],
+        cost: 'Free. No tools, one minute anywhere — handy as a break while working at a phone or PC.',
+        evidence: 'This is a reference method drawing on the traditional meridian view and the sense of ease and circulation that comes from stretching the fingertips. Claims such as boosting immunity, preventing dementia or self-diagnosis have limited clinical evidence and cannot be made.',
+        caution: [
+          'With arthritis in the fingers, trigger finger, carpal tunnel syndrome, swelling or pain, do not press hard or push on — stop.',
+          'If pain appears, ease the pressure; if a finger tingles or goes numb, stop at once.',
+          'Do not stimulate a hand with a wound or inflammation.'
+        ]
+      }
+    },
+    {
+      id: 'sun', cat: 'sleep',
+      ko: {
+        name: '아침 햇볕 10~15분 쬐기',
+        badge: '무료',
+        tag: '생체리듬·수면 준비 보조',
+        short: '오전에 팔·얼굴에 햇볕을 10~15분.',
+        lead: '아침에 자연 햇볕을 10~15분 받으면 몸의 시계가 깨어나고, 밤 수면도 자리 잡는 데 도움이 돼요. 피부는 비타민 D를 만들기 시작해요.',
+        principle: '아침 빛은 뇌의 생체시계를 맞춰 밤에 졸음을 오게 하는 멜라토닌 리듬을 돕고, 자외선은 피부에서 비타민 D 합성을 시작해요.',
+        how: [
+          '오전중에 창문을 열고 밖에 나가 팔·얼굴에 햇볕을 받아요.',
+          '10~15분이면 충분하고, 강한 한낮 햇볕은 피해요.',
+          '피부가 약하면 자외선 차단제를 바르고 시간을 줄여요.'
+        ],
+        cost: '무료. 오전에 잠깐 밖에 나가거나 창가에 앉기만 해도 돼요.',
+        evidence: '아침 빛 노출이 수면 질과 생체리듬을 개선한다는 연구가 있고, 비타민 D는 햇볕으로 피부에서 합성돼요. 다만 햇볕만으로 비타민 D 결핍을 다 해결하기는 어려워요.',
+        caution: [
+          '자외선은 피부 노화·기미·피부암 위험을 높이니 15분을 넘기지 말고 한낮은 피해요.',
+          '망막·눈 질환이 있거나 광과민성 약물(일부 항생제·이뇨제 등)을 복용 중이면 직접 쬐지 말고 전문가와 상의하세요.',
+          '창문 너머 햇볕은 자외선이 막혀 비타민 D 합성이 거의 어려워요.'
+        ]
+      },
+      en: {
+        name: '10–15 minutes of morning sunlight',
+        badge: 'Free',
+        tag: 'Body clock and sleep prep',
+        short: '10–15 minutes of sun on arms and face in the morning.',
+        lead: 'Ten to fifteen minutes of natural morning light wakes your body clock and helps sleep settle at night. The skin also starts making vitamin D.',
+        principle: 'Morning light sets the brain’s clock and supports the melatonin rhythm that brings sleepiness at night, while UV rays start vitamin D production in the skin.',
+        how: [
+          'Open the window or step outside in the morning and let sun reach your arms and face.',
+          '10–15 minutes is enough; avoid strong midday sun.',
+          'If your skin is sensitive, use sunscreen and shorten the time.'
+        ],
+        cost: 'Free. A short step outside or sitting by a window in the morning is enough.',
+        evidence: 'Morning light exposure has been linked with better sleep quality and body rhythm, and the skin makes vitamin D from sunlight. Sunlight alone rarely fixes a vitamin D deficiency.',
+        caution: [
+          'UV ages skin and raises the risk of melasma and skin cancer — stay under 15 minutes and avoid midday.',
+          'With retinal or eye disease, or on photosensitizing medicine (some antibiotics and diuretics), do not expose directly — ask a professional.',
+          'Sun through window glass has most UV blocked, so vitamin D production is minimal.'
+        ]
+      }
+    },
+    {
+      id: 'cold', cat: 'sleep',
+      ko: {
+        name: '냉온 샤워 (마무리 30초 찬물)',
+        badge: '무료',
+        tag: '활력·순환 체감',
+        short: '따뜻한 샤워 끝에 30초만 찬물로.',
+        lead: '따뜻한 샤워 끝에 찬물로 30초쯤 마무리하는 냉온 샤워가 화제예요. 개운함과 활력의 체감이 큰 사람들이 있어요.',
+        principle: '찬물이 닿으면 몸이 순간적으로 각성하며 혈관이 수축했다 이완돼요. 이 때문에 개운한 느낌이 드는 사람이 있어요.',
+        how: [
+          '미지근한 물로 먼저 충분히 샤워해요.',
+          '마지막 30초만 팔·다리부터 천천히 찬물에 적응해요.',
+          '숨이 불편하거나 얼굴이 화끈거리면 즉시 멈추고 따뜻한 물로 돌아와요.'
+        ],
+        cost: '무료. 샤워할 때 물 온도만 바꾸면 돼요.',
+        evidence: '냉온 샤워가 활력과 기분을 돕는다는 보고는 있지만 연구 규모가 작고 체감 차이가 커요. 운동 회복이나 면역에 대한 이점은 아직 확정되지 않았어요.',
+        caution: [
+          '고혈압·심혈관 질환·부정맥이 있거나 어지럼이 잦은 분은 급격한 체온 변화를 피하고 의사와 상의하세요.',
+          '미지근한 물부터 시작해 절대 한 번에 찬물로 뛰어들지 마세요.',
+          '가슴이 조이거나 어지러우면 바로 따뜻하게 하고, 특히 혼자 있는 욕실에서는 조심해요.'
+        ]
+      },
+      en: {
+        name: 'Contrast shower (30 seconds cool at the end)',
+        badge: 'Free',
+        tag: 'A boost of alertness and circulation feel',
+        short: 'Finish a warm shower with 30 seconds of cool water.',
+        lead: 'A contrast shower — ending a warm shower with about 30 seconds of cool water — is a trend. Many feel refreshed and energized by it.',
+        principle: 'Cool water briefly wakes the body and makes blood vessels narrow then widen, which is why some people feel a lift.',
+        how: [
+          'Shower with lukewarm water first, thoroughly.',
+          'Only for the last 30 seconds, ease into cool water starting with arms and legs.',
+          'If breathing feels hard or your face burns, stop at once and go back to warm water.'
+        ],
+        cost: 'Free. Only the water temperature changes.',
+        evidence: 'Reports that contrast showers lift energy and mood exist, but studies are small and experiences differ. Benefits for recovery or immunity are not yet established.',
+        caution: [
+          'With high blood pressure, heart disease, arrhythmia or frequent dizziness, avoid sudden temperature change and ask your doctor.',
+          'Start with lukewarm water — never jump straight into cold.',
+          'If your chest tightens or you feel faint, warm up at once — be especially careful alone in the bathroom.'
+        ]
+      }
+    },
+    {
+      id: 'foot', cat: 'sleep',
+      ko: {
+        name: '취침 전 따뜻한 족욕 · 디지털 끄기',
+        badge: '저비용',
+        tag: '체온 하강 유도·수면 준비',
+        short: '잠들기 1~2시간 전 38~40℃ 물에 15분 이내 발을 담가요.',
+        lead: '잠들기 전 38~40℃의 따뜻한 물에 15분 이내로 발을 담그고, 휴대폰·화면을 잠시 끄는 습관이에요.',
+        principle: '발을 따뜻하게 하면 발의 혈관이 확장돼 몸을 식히는 데 도움이 되고, 잠들 때 필요한 체온 하강 흐름을 만들어요. 화면을 끄면 빛과 자극이 줄어 잠이 오기 쉬워요.',
+        how: [
+          '잠들기 1~2시간 전에 38~40℃ 물에 발목 아래를 15분 넘기지 말고 담가요.',
+          '물은 체온보다 약간 따뜻한 정도로 유지해요.',
+          '족욕 뒤에는 휴대폰·TV를 잠시 끄고 불을 낮춰요.'
+        ],
+        cost: '저비용. 물만 데우면 되고 족욕기가 없어도 돼요.',
+        evidence: '취침 전 족욕이 수면 질과 체온 흐름에 도움이 된다는 소규모 연구가 있어요. 화면 노출이 수면을 방해할 수 있다는 연구도 꾸준히 보고돼요.',
+        caution: [
+          '당뇨로 발 감각이 둔해진 분(당뇨발)이나 말초신경병증이 있으면 화상 위험이 커요. 물 온도를 꼭 손으로 확인하고 40℃를 넘기지 마세요.',
+          '피부 질환이나 상처가 있으면 피하고, 욕조에서 오래 담그지 않아요.',
+          '심혈관 질환·저혈압이 있으면 어지럼이 날 수 있어 시간을 짧게 해요.'
+        ]
+      },
+      en: {
+        name: 'Warm foot soak & screens off before bed',
+        badge: 'Low cost',
+        tag: 'Helps the body cool down for sleep',
+        short: '1–2 hours before bed, 38–40 °C water for up to 15 minutes.',
+        lead: 'A habit of soaking your feet in 38–40 °C water for up to 15 minutes before bed, and switching off phone and screens for a while.',
+        principle: 'Warming the feet widens the blood vessels there and helps the body shed heat, setting up the drop in body temperature that sleep needs. Turning screens off cuts light and stimulation.',
+        how: [
+          '1–2 hours before bed, soak below the ankles in 38–40 °C water for no more than 15 minutes.',
+          'Keep the water a little warmer than body temperature.',
+          'Afterwards, switch off the phone and TV and dim the lights.'
+        ],
+        cost: 'Low cost. You only heat water; a foot bath machine is not needed.',
+        evidence: 'Small studies suggest a bedtime foot soak may help sleep quality and the body’s temperature rhythm. Research also consistently reports that screen exposure can disturb sleep.',
+        caution: [
+          'With diabetic foot (numb feet from diabetes) or peripheral neuropathy the burn risk is high — check the water with your hand and never go above 40 °C.',
+          'Skip it with skin disease or open wounds, and do not soak for long in a bathtub.',
+          'With heart disease or low blood pressure, dizziness is possible — keep it short.'
+        ]
+      }
     }
   ]
 };
@@ -1020,7 +2054,7 @@ const I18N = {
     brandSub: '오늘의 식탁을 위한 식재료 안내',
     skip: '본문으로 건너뛰기',
     tabsAria: '건강365 메뉴',
-    tabs: { today: '오늘', foods: '식재료', body: '부위별', symptoms: '증상별', shop: '장보기' },
+    tabs: { today: '오늘', foods: '식재료', body: '부위별', symptoms: '증상별', sasang: '사상체질', trends: '건강법', shop: '장보기' },
     themeToDark: '다크 모드로 전환',
     themeToLight: '라이트 모드로 전환',
     disclaimer: '질병의 진단·치료를 대신하지 않으며 일반 식생활 참고용입니다.',
@@ -1111,7 +2145,7 @@ const I18N = {
     brandSub: 'A calm guide to everyday ingredients',
     skip: 'Skip to content',
     tabsAria: 'Wellness365 menu',
-    tabs: { today: 'Today', foods: 'Foods', body: 'Body', symptoms: 'Symptoms', shop: 'Shop' },
+    tabs: { today: 'Today', foods: 'Foods', body: 'Body', symptoms: 'Symptoms', sasang: 'Sasang', trends: 'Trends', shop: 'Shop' },
     themeToDark: 'Switch to dark mode',
     themeToLight: 'Switch to light mode',
     disclaimer: 'This does not replace medical diagnosis or treatment; it is general everyday food guidance.',
@@ -1219,6 +2253,8 @@ const state = {
   sasangPhase: 'quiz',
   sasangResult: null,
   sasangSaved: null,
+  sasangFocus: 'taeeum',
+  trendCat: 'all',
   backToSasang: false
 };
 
@@ -1300,6 +2336,7 @@ const HERO_ART = '<svg class="hero-art" viewBox="0 0 240 240" aria-hidden="true"
         });
       }
       state.sasangSaved = { type: savedSasang.type, scores: sc };
+      state.sasangFocus = savedSasang.type;
     }
   } catch (err) {}
 })();
@@ -1376,6 +2413,7 @@ function setTab(tab, opts) {
   state.tab = tab;
   syncTabs();
   renderCurrent();
+  centerTab(tab);
   if (opts.scrollTop !== false) scrollToTop();
   if (opts.focusMain && main) main.focus({ preventScroll: true });
 }
@@ -1472,7 +2510,7 @@ function linkCard(item) {
   '</button>';
 }
 function featCard(opts) {
-  return '<button type="button" class="feat-card ' + opts.cls + '" data-action="' + opts.action + '">' +
+  return '<button type="button" class="feat-card ' + opts.cls + '"' + (opts.id ? ' id="' + opts.id + '"' : '') + ' data-action="' + opts.action + '">' +
     '<span class="feat-inner">' +
       '<span class="feat-kicker">' + esc(opts.kicker) + '</span>' +
       '<span class="feat-title">' + esc(opts.title) + '</span>' +
@@ -1482,17 +2520,17 @@ function featCard(opts) {
     '<span class="feat-art" aria-hidden="true">' + opts.art + '</span>' +
   '</button>';
 }
-function vitcCard() {
+function vitcCard(opts) {
   const lv = L(VITC), cm = cautionMatch(VITC).length > 0;
-  return featCard({ cls: 'feat-vitc', action: 'open-vitc', kicker: lv.cardKicker, title: lv.cardTitle, sum: lv.cardSummary, cta: lv.cardCta, art: 'C', caution: cm });
+  return featCard({ cls: 'feat-vitc', action: (opts && opts.action) || 'go-trends-vitc', id: 'trend-vitc', kicker: lv.cardKicker, title: lv.cardTitle, sum: lv.cardSummary, cta: lv.cardCta, art: 'C', caution: cm });
 }
 function sasangCard() {
   const ls = L(SASANG), again = !!(state.sasangSaved && SASANG.types[state.sasangSaved.type]);
-  return featCard({ cls: 'feat-sasang', action: 'open-sasang', kicker: ls.cardKicker, title: ls.cardTitle, sum: ls.cardSummary, cta: again ? ls.cardCtaAgain : ls.cardCta, art: '체', caution: false });
+  return featCard({ cls: 'feat-sasang', action: 'go-sasang-test', kicker: ls.cardKicker, title: ls.cardTitle, sum: ls.cardSummary, cta: again ? ls.cardCtaAgain : ls.cardCta, art: '체', caution: false });
 }
-function sungCard() {
+function sungCard(opts) {
   const ls = L(SUNG);
-  return featCard({ cls: 'feat-sung', action: 'open-sung', kicker: ls.cardKicker, title: ls.cardTitle, sum: ls.cardSummary, cta: ls.cardCta, art: '숭', caution: false });
+  return featCard({ cls: 'feat-sung', action: (opts && opts.action) || 'go-trends-sung', id: 'trend-sung', kicker: ls.cardKicker, title: ls.cardTitle, sum: ls.cardSummary, cta: ls.cardCta, art: '숭', caution: false });
 }
 function promiseCard() {
   const lp = L(PROMISE);
@@ -1504,7 +2542,7 @@ function promiseCard() {
 }
 function featureLinkHtml() {
   const t = T(), lv = L(VITC), cm = cautionMatch(VITC).length > 0;
-  return '<button type="button" class="feature-link" data-action="open-vitc">' +
+  return '<button type="button" class="feature-link" data-action="go-trends-vitc">' +
     '<span class="fl-text"><span class="fl-kicker">' + esc(t.vitcLinkKicker) + '</span><span class="fl-title">' + esc(lv.cardTitle) + '</span>' + (cm ? cautionBadge() : '') + '</span>' +
     '<span class="fl-arrow" aria-hidden="true">→</span>' +
   '</button>';
@@ -1576,6 +2614,236 @@ function renderToday() {
   '<section class="feature-grid" aria-label="' + esc(t.featureZoneAria) + '">' + vitcCard() + sasangCard() + sungCard() + '</section>' +
   '<div id="searchResults" class="search-results" aria-live="polite">' + resultsHtml + '</div>';
 }
+/* ---------- v1.2: 사상체질과 생활 tab ---------- */
+const SL_ORDER = ['taeyang', 'soyang', 'taeeum', 'soeum'];
+function slScoresHtml(scores, topType) {
+  const ls = L(SASANG_LIFE);
+  const sc = scores || {};
+  const order = ['taeeum', 'soeum', 'soyang', 'taeyang'];
+  return '<div class="sasang-scores" role="img" aria-label="' + esc(ls.scoresAria + ': ' + order.map(function (k) { return L(SASANG.types[k]).name + ' ' + (sc[k] || 0); }).join(', ')) + '">' +
+    order.map(function (k) {
+      const n = sc[k] || 0;
+      const pct = Math.round(n / SASANG.questions.length * 100);
+      return '<div class="sasang-score' + (k === topType ? ' is-top' : '') + '"><span>' + esc(L(SASANG.types[k]).name) + '</span><span class="sasang-score-bar"><span style="width:' + pct + '%"></span></span><span class="sasang-score-num">' + n + '</span></div>';
+    }).join('') +
+  '</div>';
+}
+function slTestHtml() {
+  const ls = L(SASANG_LIFE);
+  const saved = state.sasangSaved;
+  if (saved && SASANG.types[saved.type]) {
+    const st = L(SASANG.types[saved.type]);
+    return '<section class="sl-test is-result" id="sasangTestArea" tabindex="-1" aria-labelledby="slResultName">' +
+      '<p class="sl-kicker">' + esc(ls.resultKicker) + '</p>' +
+      '<h2 class="sl-res-name" id="slResultName">' + esc(st.name) + '<span class="sl-alt">' + esc(st.alt) + '</span></h2>' +
+      '<ul class="sasang-traits">' + st.traits.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      slScoresHtml(saved.scores, saved.type) +
+      '<div class="sl-test-actions"><button type="button" class="btn btn-quiet btn-small" data-action="sasang-restart">' + esc(ls.retry) + '</button></div>' +
+    '</section>';
+  }
+  return '<section class="sl-test" id="sasangTestArea" tabindex="-1" aria-labelledby="slTestTitle">' +
+    '<p class="sl-kicker">' + esc(ls.testKicker) + '</p>' +
+    '<h2 class="sl-test-title" id="slTestTitle">' + esc(ls.testTitle) + '</h2>' +
+    '<p class="sl-test-sum">' + esc(ls.testSummary) + '</p>' +
+    '<div class="sl-test-actions"><button type="button" class="btn btn-sage" data-action="open-sasang">' + esc(ls.testCta) + '</button></div>' +
+  '</section>';
+}
+function slDetailHtml(key) {
+  const ls = L(SASANG_LIFE);
+  const lt = L(SASANG_LIFE.types[key]);
+  const facts = [
+    { cls: '', label: ls.fieldBody, v: lt.body },
+    { cls: '', label: ls.fieldChar, v: lt.character },
+    { cls: '', label: ls.fieldHealth, v: lt.health },
+    { cls: ' is-good', label: ls.fieldGood, v: lt.good },
+    { cls: ' is-avoid', label: ls.fieldAvoid, v: lt.avoid },
+    { cls: '', label: ls.fieldExercise, v: lt.exercise }
+  ];
+  const chips = (lt.foods || []).map(function (id) {
+    const item = ING_BY_ID[id];
+    if (!item) return '';
+    return '<button type="button" class="sl-chip" data-action="open-ing" data-id="' + id + '" aria-label="' + esc(L(item).name + ' ' + ls.foodsAria) + '">' + esc(L(item).name) + '</button>';
+  }).join('');
+  return '<article class="sl-detail" aria-labelledby="slDetailName">' +
+    '<span class="sl-watermark" aria-hidden="true">' + esc(lt.mark || '') + '</span>' +
+    '<header class="sl-detail-head">' +
+      '<p class="sl-key">' + esc(lt.key) + '</p>' +
+      '<h3 class="sl-detail-name" id="slDetailName">' + esc(lt.name) + '<span class="sl-alt">' + esc(lt.alt) + '</span></h3>' +
+      (lt.ratio ? '<p class="sl-ratio">' + esc(lt.ratio) + '</p>' : '') +
+    '</header>' +
+    '<dl class="sl-facts">' + facts.map(function (f) {
+      return '<div class="sl-fact' + f.cls + '"><dt>' + esc(f.label) + '</dt><dd>' + esc(f.v) + '</dd></div>';
+    }).join('') + '</dl>' +
+    '<section class="sl-picks" aria-labelledby="slPicksTitle">' +
+      '<h4 class="sl-picks-title" id="slPicksTitle">' + esc(ls.foodsTitle) + '</h4>' +
+      '<div class="sl-chips">' + chips + '</div>' +
+      '<p class="sl-picks-note">' + esc(ls.foodsNote) + '</p>' +
+    '</section>' +
+  '</article>';
+}
+function slBalanceHtml() {
+  const ls = L(SASANG_LIFE);
+  const items = (ls.bal || []).map(function (b) {
+    return '<div class="sl-bal-item"><span class="sl-bal-num" aria-hidden="true">' + esc(b.num) + '</span><div><h3 class="sl-bal-item-title">' + esc(b.title) + '</h3><p class="sl-bal-body">' + esc(b.body) + '</p></div></div>';
+  }).join('');
+  return '<section class="sl-balance" aria-labelledby="slBalTitle">' +
+    '<p class="sl-bal-kicker">' + esc(ls.balKicker) + '</p>' +
+    '<h2 class="sl-bal-title" id="slBalTitle">' + esc(ls.balTitle) + '</h2>' +
+    '<p class="sl-bal-lead">' + esc(ls.balLead) + '</p>' +
+    '<div class="sl-bal-grid">' + items + '</div>' +
+    '<p class="sl-bal-note" role="note">' + esc(ls.balNote) + '</p>' +
+  '</section>';
+}
+function renderSasang() {
+  const ls = L(SASANG_LIFE);
+  const focus = SASANG_LIFE.types[state.sasangFocus] ? state.sasangFocus : 'taeeum';
+  const picker = SL_ORDER.map(function (k) {
+    const lt = L(SASANG_LIFE.types[k]);
+    return '<button type="button" class="sl-type" data-action="set-sasang-type" data-type="' + k + '" aria-pressed="' + (k === focus ? 'true' : 'false') + '">' +
+      '<span class="sl-type-name">' + esc(lt.name) + '</span><span class="sl-type-key">' + esc(lt.short) + '</span></button>';
+  }).join('');
+  const uses = ls.uses.map(function (u) {
+    return '<div class="dr-point"><span class="dr-num" aria-hidden="true">' + esc(u.num) + '</span><div><h3 class="dr-point-title">' + esc(u.title) + '</h3><p class="dr-point-body">' + esc(u.body) + '</p></div></div>';
+  }).join('');
+  return '<div class="sl-wrap">' +
+    '<header class="view-head"><h1>' + esc(ls.title) + '</h1><p>' + esc(ls.sub) + '</p></header>' +
+    '<div class="sl-top">' +
+      '<section class="sl-hero" aria-labelledby="slHeroTitle">' +
+        '<span class="sl-hero-art" aria-hidden="true">四</span>' +
+        '<p class="sl-hero-kicker">' + esc(ls.heroKicker) + '</p>' +
+        '<h2 class="sl-hero-title" id="slHeroTitle">' + esc(ls.heroTitle) + '</h2>' +
+        '<p class="sl-hero-body">' + esc(ls.heroBody) + '</p>' +
+      '</section>' +
+      '<p class="sl-disclaimer" role="note">' + esc(ls.disclaimer) + '</p>' +
+      slTestHtml() +
+    '</div>' +
+    '<section class="sl-pick" aria-labelledby="slPickTitle">' +
+      '<h2 class="sl-sec-title" id="slPickTitle">' + esc(ls.pickerTitle) + '</h2>' +
+      '<div class="sl-picker" role="group" aria-label="' + esc(ls.pickerAria) + '">' + picker + '</div>' +
+      slDetailHtml(focus) +
+    '</section>' +
+    '<section class="sl-uses" aria-labelledby="slUsesTitle">' +
+      '<h2 class="sl-sec-title" id="slUsesTitle">' + esc(ls.usesTitle) + '</h2>' +
+      '<p class="sl-uses-lead">' + esc(ls.usesLead) + '</p>' +
+      '<div class="dr-points">' + uses + '</div>' +
+    '</section>' +
+    slBalanceHtml() +
+    '<p class="sl-foot">' + esc(ls.footNote) + '</p>' +
+  '</div>';
+}
+function goSasangTest() {
+  state.tab = 'sasang';
+  syncTabs();
+  renderCurrent();
+  centerTab('sasang');
+  scrollToTop();
+  if (!state.sasangSaved) { openSasang(); return; }
+  window.requestAnimationFrame(function () {
+    const el = document.getElementById('sasangTestArea');
+    if (el) {
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ block: 'start' });
+    }
+  });
+}
+
+/* ---------- v1.3: 건강법 (요즘 뜨는 건강 관리법) tab ---------- */
+function trendCardHtml(it) {
+  const ltr = L(TRENDS);
+  const li = L(it);
+  return '<button type="button" class="tr-card" data-action="open-trend" data-id="' + it.id + '" aria-label="' + esc(li.name + ' ' + ltr.readAria) + '">' +
+    '<span class="tr-cost">' + esc(li.badge) + '</span>' +
+    '<span class="tr-card-name">' + esc(li.name) + '</span>' +
+    '<span class="tr-card-tag">' + esc(li.tag) + '</span>' +
+    '<span class="tr-card-short">' + esc(li.short) + '</span>' +
+    '<span class="tr-card-foot" aria-hidden="true">' + ICON.arrow + '</span>' +
+  '</button>';
+}
+function renderTrends() {
+  const ltr = L(TRENDS);
+  const cat = state.trendCat || 'all';
+  const chips = TRENDS.cats.map(function (c) {
+    return '<button type="button" class="chip" data-action="set-trend-cat" data-cat="' + c.id + '" aria-pressed="' + (c.id === cat ? 'true' : 'false') + '">' + esc(c[state.lang] || c.ko) + '</button>';
+  }).join('');
+  let count = 0;
+  let cards = '';
+  if (cat === 'all' || cat === 'diet') {
+    cards += vitcCard({ action: 'open-vitc' }) + sungCard({ action: 'open-sung' });
+    count += 2;
+  }
+  TRENDS.items.forEach(function (it) {
+    if (cat !== 'all' && it.cat !== cat) return;
+    cards += trendCardHtml(it);
+    count += 1;
+  });
+  return '<div class="tr-wrap">' +
+    '<header class="view-head"><h1>' + esc(ltr.title) + '</h1><p>' + esc(ltr.intro) + '</p></header>' +
+    '<p class="tr-disclaimer" role="note">' + esc(ltr.disclaimer) + '</p>' +
+    '<div class="chip-row tr-chips" role="group" aria-label="' + esc(ltr.chipsAria) + '">' + chips + '</div>' +
+    '<p class="tr-count">' + esc(ltr.count(count)) + '</p>' +
+    '<div class="tr-grid">' + cards + '</div>' +
+  '</div>';
+}
+function modalTrendHtml(id) {
+  const t = T(), ltr = L(TRENDS);
+  const it = TRENDS.items.filter(function (x) { return x.id === id; })[0];
+  if (!it) return '';
+  const li = L(it);
+  return '<section class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">' +
+    '<div class="sheet-head">' +
+      '<div class="sheet-head-text"><p class="sheet-cat">' + esc(ltr.sheetKicker) + '</p><h2 class="sheet-title" id="modalTitle">' + esc(li.name) + '</h2></div>' +
+      '<button type="button" class="modal-close" id="modalClose" data-action="close-modal" aria-label="' + esc(t.close) + '">' + ICON.x + '</button>' +
+    '</div>' +
+    '<div class="sheet-scroll" id="sheetScroll">' +
+      '<p class="tr-sheet-lead">' + esc(li.lead) + '</p>' +
+      '<div class="tr-meta"><span class="tr-cost">' + esc(li.badge) + '</span><span class="tr-tag">' + esc(li.tag) + '</span></div>' +
+      '<div class="detail-sections">' +
+        '<section class="detail-sec"><h3>' + esc(ltr.secPrinciple) + '</h3><p>' + esc(li.principle) + '</p></section>' +
+        '<section class="detail-sec"><h3>' + esc(ltr.secHow) + '</h3><ol class="tip-list">' + li.how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></section>' +
+        '<section class="detail-sec amount-box"><h3>' + esc(ltr.secCost) + '</h3><p>' + esc(li.cost) + '</p></section>' +
+        '<section class="detail-sec"><h3>' + esc(ltr.secEvidence) + '</h3><p>' + esc(li.evidence) + '</p></section>' +
+      '</div>' +
+      '<div class="note-box caution-tone"><h3>' + esc(ltr.secCaution) + '</h3><ul class="clean-list">' + li.caution.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+      '<p class="vitc-disclaimer">' + esc(ltr.sheetNote) + '</p>' +
+    '</div>' +
+    '<div class="sheet-actions"><button type="button" class="btn btn-sage btn-wide" data-action="close-modal">' + esc(t.close) + '</button></div>' +
+  '</section>';
+}
+function openTrend(id) {
+  const it = TRENDS.items.filter(function (x) { return x.id === id; })[0];
+  if (!it) return;
+  state.lastFocus = document.activeElement;
+  state.modalKind = 'trend';
+  state.modalId = id;
+  state.backToSasang = false;
+  renderModal();
+  showModal();
+  resetSheetScroll();
+}
+function centerTab(tab) {
+  if (!tabsEl) return;
+  const btn = tabsEl.querySelector('.tab[data-tab="' + tab + '"]');
+  if (!btn) return;
+  const max = tabsEl.scrollWidth - tabsEl.clientWidth;
+  if (max <= 1) { tabsEl.scrollLeft = 0; return; }
+  const b = btn.getBoundingClientRect(), c = tabsEl.getBoundingClientRect();
+  const target = tabsEl.scrollLeft + (b.left - c.left) - (c.width - b.width) / 2;
+  tabsEl.scrollLeft = Math.max(0, Math.min(max, target));
+}
+function goTrendsFeature(kind) {
+  state.tab = 'trends';
+  syncTabs();
+  renderCurrent();
+  centerTab('trends');
+  scrollToTop();
+  window.requestAnimationFrame(function () {
+    const card = document.getElementById('trend-' + kind);
+    if (card && card.scrollIntoView) card.scrollIntoView({ block: 'center' });
+  });
+  if (kind === 'vitc') openVitc();
+  else if (kind === 'sung') openModal('sung');
+}
+
 function renderFoods() {
   const t = T();
   const list = INGREDIENTS.filter(function (it) {
@@ -1682,6 +2950,8 @@ function renderCurrent(opts) {
   if (state.tab === 'foods') html = renderFoods();
   else if (state.tab === 'body') html = renderBody();
   else if (state.tab === 'symptoms') html = renderSymptoms();
+  else if (state.tab === 'sasang') html = renderSasang();
+  else if (state.tab === 'trends') html = renderTrends();
   else if (state.tab === 'shop') html = renderShop();
   else html = renderToday();
   main.innerHTML = html + footerHtml();
@@ -1783,6 +3053,7 @@ function modalPromiseHtml() {
         }).join('') + '</div>' +
       '</section>' +
       '<p class="vitc-disclaimer">' + esc(lp.note) + '</p>' +
+      (lp.ref ? '<p class="promise-ref">' + esc(lp.ref) + '</p>' : '') +
     '</div>' +
     '<div class="sheet-actions"><button type="button" class="btn btn-sage btn-wide" data-action="close-modal">' + esc(t.close) + '</button></div>' +
   '</section>';
@@ -1929,6 +3200,7 @@ function renderModal() {
   else if (state.modalKind === 'promise') html = modalPromiseHtml();
   else if (state.modalKind === 'sasang') html = modalSasangHtml();
   else if (state.modalKind === 'sung') html = modalSungHtml();
+  else if (state.modalKind === 'trend') html = modalTrendHtml(state.modalId);
   else html = modalIngHtml(ING_BY_ID[state.modalId]);
   modalRoot.innerHTML = '<div class="modal-backdrop" data-action="close-modal"></div>' + html;
 }
@@ -1977,10 +3249,11 @@ function sasangAnswer(choice) {
   state.sasangResult = { type: type, scores: scores };
   state.sasangPhase = 'result';
   state.sasangSaved = state.sasangResult;
+  state.sasangFocus = type;
   writeJSON(KEYS.sasang, { type: type, scores: scores });
   renderModal();
   resetSheetScroll();
-  if (state.tab === 'today') renderCurrent();
+  if (state.tab === 'today' || state.tab === 'sasang') renderCurrent();
   window.requestAnimationFrame(function () {
     const sh = modalRoot.querySelector('.sheet');
     if (sh) sh.focus({ preventScroll: true });
@@ -2007,7 +3280,7 @@ function resetSasang() {
     resetSheetScroll();
     focusFirstOption();
   }
-  if (state.tab === 'today') renderCurrent();
+  if (state.tab === 'today' || state.tab === 'sasang') renderCurrent();
 }
 function showModal() {
   modalRoot.classList.remove('hidden');
@@ -2161,6 +3434,27 @@ document.addEventListener('click', function (e) {
     if (action === 'open-vitc') { openVitc(); return; }
     if (action === 'open-promise') { openModal('promise'); return; }
     if (action === 'open-sasang') { openSasang(); return; }
+    if (action === 'go-sasang-test') { goSasangTest(); return; }
+    if (action === 'set-sasang-type') {
+      const k = el.dataset.type;
+      if (SASANG_LIFE.types[k]) {
+        state.sasangFocus = k;
+        renderCurrent({ focusSelector: '[data-action="set-sasang-type"][data-type="' + k + '"]' });
+      }
+      return;
+    }
+    if (action === 'sasang-restart') { resetSasang(); openSasang(); return; }
+    if (action === 'open-trend') { openTrend(el.dataset.id); return; }
+    if (action === 'go-trends-vitc') { goTrendsFeature('vitc'); return; }
+    if (action === 'go-trends-sung') { goTrendsFeature('sung'); return; }
+    if (action === 'set-trend-cat') {
+      const tc = el.dataset.cat;
+      if (tc === 'all' || tc === 'diet' || tc === 'move' || tc === 'sleep') {
+        state.trendCat = tc;
+        renderCurrent({ focusSelector: '[data-action="set-trend-cat"][data-cat="' + tc + '"]' });
+      }
+      return;
+    }
     if (action === 'open-sung') { openModal('sung'); return; }
     if (action === 'sasang-answer') { sasangAnswer(parseInt(el.dataset.choice, 10)); return; }
     if (action === 'sasang-prev') { sasangPrev(); return; }
