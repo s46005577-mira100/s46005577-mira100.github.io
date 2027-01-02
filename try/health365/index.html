@@ -519,11 +519,17 @@ body.modal-open{overflow:hidden;}
 @media (max-width:600px){
   .topbar-inner{padding:8px 12px 2px;}
   .tabs{padding:2px 8px 0;}
-  .brand-sub{display:none;}
+  .brand-sub{display:block;font-size:11.5px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;}
   .brand-name{font-size:22px;}
   .brand-mark{width:28px;height:28px;}
   main{padding:16px 14px 0;}
   .tab{flex:1 0 auto;min-height:46px;padding:0 12px;font-size:14px;}
+}
+@media (max-width:380px){
+  .brand{gap:8px;}
+  .brand-mark{width:26px;height:26px;}
+  .brand-name{font-size:19px;}
+  .brand-sub{font-size:11px;line-height:1.3;}
 }
 @media (max-width:480px){
   .tabs{padding:2px 4px 0;}
@@ -1202,6 +1208,20 @@ table.m7-table tbody td.m7-today{background:var(--wash-1);}
   .bchip{padding:0 13px;font-size:13.5px;}
   .body-groups{gap:12px;}
 }
+/* ---------- v1.12: 증상별 상세 — '함께 해 볼 건강법' 칩 (.chip[data-cat] 분야별 5색 팔레트 재사용, 피할 것 = 버건디·로즈) ---------- */
+.habit-chips{display:flex;flex-wrap:wrap;gap:8px;min-width:0;}
+.hchip{min-height:44px;max-width:100%;padding:0 14px;border-radius:999px;border:1px solid var(--cat-soft-line);background:var(--cat-soft);color:var(--cat-ink);font-size:13.5px;font-weight:700;line-height:1.3;white-space:normal;text-align:left;}
+.hchip .hchip-label{min-width:0;}
+.hchip .hchip-tag{flex:none;display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:var(--cat-chip-bg);color:var(--cat-chip-ink);font-size:11px;font-weight:800;line-height:1.4;letter-spacing:.01em;white-space:nowrap;}
+.hchip[data-cat="avoid"]{border-color:var(--cat-accent);background:var(--cat-bg);}
+@media (hover:hover){
+  .hchip:hover{border-color:var(--cat-accent);}
+  .hchip[data-cat="avoid"]:hover{background:var(--cat-soft);}
+}
+.hchip:active{transform:scale(.98);}
+@media (max-width:640px){
+  .hchip{padding:0 12px;font-size:13px;}
+}
 </style>
 <script data-goatcounter="https://mira365.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -1217,7 +1237,7 @@ table.m7-table tbody td.m7-today{background:var(--wash-1);}
       </svg>
       <div class="brand-text">
         <span class="brand-name" id="brandName">건강365</span>
-        <span class="brand-sub" id="brandSub">오늘의 건강을 위한 식재료 안내</span>
+        <span class="brand-sub" id="brandSub">먹고·움직이고·마음까지 챙기는 일상 건강 안내</span>
       </div>
     </div>
     <div class="top-actions">
@@ -1238,12 +1258,12 @@ table.m7-table tbody td.m7-today{background:var(--wash-1);}
   </div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="건강365 메뉴">
     <button type="button" class="tab" role="tab" id="tab-today" data-tab="today" aria-selected="true" aria-controls="main">오늘</button>
-    <button type="button" class="tab" role="tab" id="tab-foods" data-tab="foods" aria-selected="false" aria-controls="main">식재료</button>
-    <button type="button" class="tab" role="tab" id="tab-body" data-tab="body" aria-selected="false" aria-controls="main">부위별</button>
-    <button type="button" class="tab" role="tab" id="tab-symptoms" data-tab="symptoms" aria-selected="false" aria-controls="main">증상별</button>
-    <button type="button" class="tab" role="tab" id="tab-sasang" data-tab="sasang" aria-selected="false" aria-controls="main">사상체질</button>
-    <button type="button" class="tab" role="tab" id="tab-trends" data-tab="trends" aria-selected="false" aria-controls="main">건강법</button>
     <button type="button" class="tab" role="tab" id="tab-routine" data-tab="routine" aria-selected="false" aria-controls="main">실천</button>
+    <button type="button" class="tab" role="tab" id="tab-trends" data-tab="trends" aria-selected="false" aria-controls="main">건강법</button>
+    <button type="button" class="tab" role="tab" id="tab-symptoms" data-tab="symptoms" aria-selected="false" aria-controls="main">증상별</button>
+    <button type="button" class="tab" role="tab" id="tab-body" data-tab="body" aria-selected="false" aria-controls="main">부위별</button>
+    <button type="button" class="tab" role="tab" id="tab-sasang" data-tab="sasang" aria-selected="false" aria-controls="main">사상체질</button>
+    <button type="button" class="tab" role="tab" id="tab-foods" data-tab="foods" aria-selected="false" aria-controls="main">식재료</button>
     <button type="button" class="tab" role="tab" id="tab-shop" data-tab="shop" aria-selected="false" aria-controls="main">장보기</button>
   </nav>
 </header>
@@ -3738,6 +3758,47 @@ Object.keys(BODY_ALIAS).forEach(function (k) {
 });
 const SYM_BY_ID = {};
 SYMPTOMS.forEach(function (s) { SYM_BY_ID[s.id] = s; });
+/* v1.12: 증상별 → '함께 해 볼 건강법' 연결 (TRENDS.items ID 전수 확인) · 칩 라벨 약칭 */
+const SYM_HABITS = {
+  bloodsugar: ['order', 'walk', 'acv', 'no_sugar'],
+  bloodpressure: ['no_sodium', 'calf', 'breath', 'stairs'],
+  cholesterol: ['no_upf', 'walk', 'olive', 'no_alcohol'],
+  gastritis: ['chew', 'no_latenight', 'no_alcohol', 'breath'],
+  constipation: ['walk', 'olive', 'no_sitting'],
+  joint: ['squat', 'backwalk', 'hang', 'no_sitting'],
+  sleep: ['foot', 'sun', 'no_sleeploss', 'mind_meditation'],
+  fatigue: ['sun', 'no_sleeploss', 'stairs', 'mind_gratitude'],
+  rhinitis: ['breath', 'ombreath', 'no_smoke'],
+  eyestrain: ['face', 'no_sleeploss', 'mind_wood']
+};
+const SYM_HABIT_SHORT = {
+  order: { ko: '식사 순서법', en: 'Meal order' },
+  walk: { ko: '식후 걷기', en: 'After-meal walk' },
+  acv: { ko: '희석 애사비', en: 'Apple cider vinegar' },
+  no_sugar: { ko: '액상과당·첨가당', en: 'Added sugar' },
+  no_sodium: { ko: '과도한 나트륨', en: 'Excess sodium' },
+  calf: { ko: '종아리 까치발 들기', en: 'Calf raises' },
+  breath: { ko: '코호흡·복식호흡', en: 'Nose & belly breathing' },
+  stairs: { ko: '계단 오르기', en: 'Stair climbing' },
+  no_upf: { ko: '초가공식품·가공육', en: 'Ultra-processed foods' },
+  olive: { ko: '아침 올리브유', en: 'Morning olive oil' },
+  no_alcohol: { ko: '음주', en: 'Alcohol' },
+  chew: { ko: '천천히 30번 씹기', en: 'Chew 30 times' },
+  no_latenight: { ko: '야식·늦은 과식', en: 'Late-night eating' },
+  no_sitting: { ko: '장시간 앉기', en: 'Prolonged sitting' },
+  squat: { ko: '스쿼트·벽 기대기', en: 'Squats & wall sits' },
+  backwalk: { ko: '뒤로 걷기', en: 'Backward walking' },
+  hang: { ko: '철봉 매달리기', en: 'Dead hang' },
+  foot: { ko: '취침 전 족욕', en: 'Bedtime foot soak' },
+  sun: { ko: '아침 햇볕', en: 'Morning sunlight' },
+  no_sleeploss: { ko: '수면 부족', en: 'Short sleep' },
+  mind_meditation: { ko: '자애·호흡 명상', en: 'Meditation' },
+  mind_gratitude: { ko: '감사하기', en: 'Gratitude' },
+  ombreath: { ko: '옴호흡', en: 'Om breathing' },
+  no_smoke: { ko: '흡연', en: 'Smoking' },
+  mind_wood: { ko: '나무 만지기', en: 'Touching wood' },
+  face: { ko: '얼굴 이완·신경 청소', en: 'Facial relaxation' }
+};
 const CAUTION_BY_ID = {};
 CAUTIONS.forEach(function (c) { CAUTION_BY_ID[c.id] = c; });
 const CAT_BY_ID = {};
@@ -3763,7 +3824,7 @@ const I18N = {
   ko: {
     pageTitle: '건강365',
     brandName: '건강365',
-    brandSub: '오늘의 건강을 위한 식재료 안내',
+    brandSub: '먹고·움직이고·마음까지 챙기는 일상 건강 안내',
     skip: '본문으로 건너뛰기',
     tabsAria: '건강365 메뉴',
     tabs: { today: '오늘', foods: '식재료', body: '부위별', symptoms: '증상별', sasang: '사상체질', trends: '건강법', routine: '실천', shop: '장보기' },
@@ -3825,6 +3886,8 @@ const I18N = {
     symGroupLifestyle: '생활습관병 · 대사·혈관',
     symGroupDaily: '일상 증상 · 컨디션',
     symHelpTitle: '도움 될 수 있는 음식',
+    symHabitsTitle: '함께 해 볼 건강법',
+    symHabitAvoid: '피할 것',
     symLimitTitle: '주의·줄이면 좋은 음식',
     symTipsTitle: '생활 팁',
     symptomDisclaimer: '증상이 지속되면 전문의 진료가 우선입니다.',
@@ -3924,7 +3987,7 @@ const I18N = {
   en: {
     pageTitle: 'Wellness365',
     brandName: 'Wellness365',
-    brandSub: 'A calm guide to everyday ingredients',
+    brandSub: 'Everyday habits for food, movement & mind',
     skip: 'Skip to content',
     tabsAria: 'Wellness365 menu',
     tabs: { today: 'Today', foods: 'Foods', body: 'Body', symptoms: 'Symptoms', sasang: 'Sasang', trends: 'Trends', routine: 'Routine', shop: 'Shop' },
@@ -3986,6 +4049,8 @@ const I18N = {
     symGroupLifestyle: 'Lifestyle & metabolic',
     symGroupDaily: 'Everyday symptoms',
     symHelpTitle: 'Foods that may help',
+    symHabitsTitle: 'Helpful habits & practices',
+    symHabitAvoid: 'Avoid',
     symLimitTitle: 'Foods to limit or watch',
     symTipsTitle: 'Daily tips',
     symptomDisclaimer: 'If symptoms persist, seeing a doctor comes first.',
@@ -5338,6 +5403,18 @@ function renderBody() {
       '<p class="sym-disclaimer">' + esc(t.bodyDisclaimer) + '</p>' +
     '</section>';
 }
+function trendHabitChip(id) {
+  const it = TREND_BY_ID[id];
+  if (!it) return '';
+  const t = T(), ltr = L(TRENDS);
+  const sh = SYM_HABIT_SHORT[id];
+  const label = (sh && sh[state.lang]) || L(it).name.replace(/\s*\([^)]*\)\s*$/, '');
+  const avoid = it.cat === 'avoid';
+  return '<button type="button" class="chip hchip" data-action="open-trend" data-id="' + it.id + '" data-cat="' + it.cat + '" aria-label="' + esc((avoid ? t.symHabitAvoid + ' ' : '') + label + ' ' + ltr.readAria) + '">' +
+    (avoid ? '<span class="hchip-tag">' + esc(t.symHabitAvoid) + '</span>' : '') +
+    '<span class="hchip-label">' + esc(label) + '</span>' +
+  '</button>';
+}
 function renderSymptoms() {
   const t = T();
   const s = SYM_BY_ID[state.symId] || SYMPTOMS[0];
@@ -5357,6 +5434,7 @@ function renderSymptoms() {
     '<section class="focus-panel" data-group="' + s.group + '" aria-label="' + esc(ls.name) + '">' +
       '<h2>' + esc(ls.name) + '</h2>' +
       '<div class="panel-section"><h3>' + esc(t.symHelpTitle) + '</h3><div class="link-grid">' + ls.help.map(function (id) { return linkCard(ING_BY_ID[id]); }).join('') + '</div></div>' +
+      '<div class="panel-section sym-habits"><h3>' + esc(t.symHabitsTitle) + '</h3><div class="habit-chips">' + (SYM_HABITS[s.id] || []).map(trendHabitChip).join('') + '</div></div>' +
       '<div class="note-box caution-tone"><h3>' + esc(t.symLimitTitle) + '</h3><p>' + esc(ls.limit) + '</p></div>' +
       '<div class="note-box"><h3>' + esc(t.symTipsTitle) + '</h3><ol class="tip-list">' + ls.tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' +
       (s.id === 'fatigue' ? featureLinkHtml() : '') +
