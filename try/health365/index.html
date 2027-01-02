@@ -1208,8 +1208,9 @@ table.m7-table tbody td.m7-today{background:var(--wash-1);}
   .bchip{padding:0 13px;font-size:13.5px;}
   .body-groups{gap:12px;}
 }
-/* ---------- v1.12: 증상별 상세 — '함께 해 볼 건강법' 칩 (.chip[data-cat] 분야별 5색 팔레트 재사용, 피할 것 = 버건디·로즈) ---------- */
+/* ---------- v1.12: 증상별 상세 — '실천해 볼 건강법' 칩 (.chip[data-cat] 분야별 5색 팔레트 재사용, 피할 것 = 버건디·로즈) ---------- */
 .habit-chips{display:flex;flex-wrap:wrap;gap:8px;min-width:0;}
+.sym-habits{margin-top:18px;}
 .hchip{min-height:44px;max-width:100%;padding:0 14px;border-radius:999px;border:1px solid var(--cat-soft-line);background:var(--cat-soft);color:var(--cat-ink);font-size:13.5px;font-weight:700;line-height:1.3;white-space:normal;text-align:left;}
 .hchip .hchip-label{min-width:0;}
 .hchip .hchip-tag{flex:none;display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:var(--cat-chip-bg);color:var(--cat-chip-ink);font-size:11px;font-weight:800;line-height:1.4;letter-spacing:.01em;white-space:nowrap;}
@@ -1221,6 +1222,7 @@ table.m7-table tbody td.m7-today{background:var(--wash-1);}
 .hchip:active{transform:scale(.98);}
 @media (max-width:640px){
   .hchip{padding:0 12px;font-size:13px;}
+  .sym-habits{margin-top:14px;}
 }
 </style>
 <script data-goatcounter="https://mira365.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -2667,6 +2669,53 @@ const TRENDS = {
       }
     },
     {
+      id: 'cardio30', cat: 'move',
+      ko: {
+        name: '중강도 유산소 30분 (빠르게 걷기·자전거)',
+        badge: '무료',
+        tag: '뇌·심혈관 건강 · 숙면 보조',
+        short: '숨이 살짝 차는 속도로 30분, 스마트폰 내려놓고 호흡·리듬에 몰입해요.',
+        lead: '숨이 살짝 차는 속도로 걷거나 자전거를 타는 중강도 유산소 운동이에요. 스마트폰을 내려놓고 호흡과 움직임의 리듬에 몰입하면 몸과 머리가 함께 깨어나요.',
+        principle: '중강도 유산소 운동은 심장이 조금 빨리 뛰고 뇌로 가는 혈류가 늘어나는 정도의 강도예요. 규칙적으로 이어 가면 뇌 혈류와 신경 성장 인자(BDNF) 활성, 인지 건강 유지와 관련이 있고, 낮에 적당히 몸을 쓰면 밤에 수면 압력이 쌓여 깊은 수면에 보탬이 된다고 알려져 있어요.',
+        how: [
+          '빠르게 걷기·실내자전거·수영 등 대화는 가능하지만 노래하긴 힘든 강도로 하루 20~30분 해요.',
+          '처음에는 10분씩 두 번으로 나누어도 괜찮아요. 이틀에 한 번에서 매일로 천천히 늘려요.',
+          '스마트폰은 주머니에 넣고 알림을 잠시 멈춰요. 발이 닿는 리듬과 들숨·날숨의 박자에 몰입해요.',
+          '운동 전후로 5분씩 가볍게 몸을 풀고 마무리하고, 더운 날은 시원한 시간대를 골라요.'
+        ],
+        cost: '무료. 신발 한 켤레면 동네 길과 아파트 단지가 운동장이 되고, 실내자전거나 수영도 추가 비용 없이 시작할 수 있어요.',
+        evidence: '규칙적인 중강도 유산소 운동은 뇌 혈류와 신경 성장 인자(BDNF) 활성, 인지 건강 유지와 관련이 있어요. 낮의 적당한 활동은 밤에 수면 압력을 쌓아 깊은 수면(글림프계의 뇌 노폐물 청소)을 보조한다고 알려져 있어요(하버드 헬스 Harvard Health, WHO 신체활동 가이드라인, UK Biobank 24시간 활동 연구 등). WHO는 성인에게 일주일 150~300분의 중강도 유산소 활동을 권고해요.',
+        caution: [
+          '"치매를 완전히 예방하는 유일한 방법"이라는 표현은 과장이에요. 운동은 여러 관리법 중 하나이고, 충분한 수면(7~8시간)을 대신하지 못해요.',
+          '어지럽거나 가슴이 아프거나, 심혈관 질환·무릎·관절 통증이 있으면 강도를 낮추고 진료 상담을 먼저 받으세요.',
+          '취침 직전의 격한 운동은 오히려 잠을 방해할 수 있어 마지막 운동은 잠들기 2~3시간 전에 마무리하세요.',
+          '처음부터 무리하지 말고, 하루 30분이 부담되면 10분부터 시작해 몸의 반응을 살펴요.'
+        ]
+      },
+      en: {
+        name: '30-min Moderate Cardio (Brisk Walk · Cycling)',
+        badge: 'Free',
+        tag: 'Brain & heart health · Sleep support',
+        short: '30 minutes at a brisk pace — put the phone away and focus on breath and rhythm.',
+        lead: 'Moderate-intensity cardio: walking or cycling at a slightly breathless pace for 30 minutes. Put your phone away and sink into the rhythm of your breath and movement, and body and mind wake up together.',
+        principle: 'Moderate aerobic exercise is a pace where the heart beats a little faster and more blood reaches the brain. Done regularly, it is linked with cerebral blood flow, activity of nerve growth factors (BDNF) and maintaining cognitive health. Daytime activity also builds sleep pressure, which supports deeper sleep at night.',
+        how: [
+          'Go at a pace where you can talk but cannot sing — brisk walking, indoor cycling or swimming — for 20–30 minutes a day.',
+          'As a beginner, two 10-minute sessions are fine. Build up slowly from every other day to daily.',
+          'Put the phone in your pocket and pause notifications. Focus on the rhythm of your steps and the beat of your breath in and out.',
+          'Warm up and cool down with 5 gentle minutes at each end, and pick a cooler hour on hot days.'
+        ],
+        cost: 'Free. One pair of shoes turns your neighbourhood and apartment paths into a gym, and an indoor bike or swimming costs nothing extra to start.',
+        evidence: 'Regular moderate aerobic exercise is linked with cerebral blood flow, nerve growth factor (BDNF) activity and maintaining cognitive health. Daytime activity also builds sleep pressure that supports deep sleep (the glymphatic system clearing waste from the brain). Often cited sources include Harvard Health, the WHO physical activity guidelines and the UK Biobank 24-hour activity study. The WHO advises adults to get 150–300 minutes of moderate aerobic activity a week.',
+        caution: [
+          'Calling it “the only way to completely prevent dementia” is an overstatement. Exercise is one habit among many, and it does not replace enough sleep (7–8 hours).',
+          'If you feel dizzy or have chest pain, or have heart or circulation disease or knee or joint pain, lower the intensity and see a doctor first.',
+          'Vigorous exercise right before bed can disturb sleep, so finish your last session 2–3 hours before bedtime.',
+          'Do not push too hard at first; if 30 minutes is too much, begin with 10 and watch how your body responds.'
+        ]
+      }
+    },
+    {
       id: 'sun', cat: 'sleep',
       ko: {
         name: '아침 햇볕 10~15분 쬐기',
@@ -3729,7 +3778,7 @@ const SUNG = {
   }
 };
 
-/* ---------- v1.5: 건강 실천 체크리스트 항목 (특집 2종 + 건강법 41종 = 43종) ---------- */
+/* ---------- v1.5: 건강 실천 체크리스트 항목 (특집 2종 + 건강법 42종 = 44종) ---------- */
 const CK_ITEMS = {};
 CK_ITEMS['vitc'] = { id: 'vitc', kind: 'vitc', ko: '비타민 C 메가도스', en: 'Vitamin C megadose' };
 CK_ITEMS['sung'] = { id: 'sung', kind: 'sung', ko: '화타식 숭늉', en: 'Hwata-style sungnyung' };
@@ -3758,11 +3807,11 @@ Object.keys(BODY_ALIAS).forEach(function (k) {
 });
 const SYM_BY_ID = {};
 SYMPTOMS.forEach(function (s) { SYM_BY_ID[s.id] = s; });
-/* v1.12: 증상별 → '함께 해 볼 건강법' 연결 (TRENDS.items ID 전수 확인) · 칩 라벨 약칭 */
+/* v1.12: 증상별 → '실천해 볼 건강법' 연결 (TRENDS.items ID 전수 확인) · 칩 라벨 약칭 */
 const SYM_HABITS = {
   bloodsugar: ['order', 'walk', 'acv', 'no_sugar'],
   bloodpressure: ['no_sodium', 'calf', 'breath', 'stairs'],
-  cholesterol: ['no_upf', 'walk', 'olive', 'no_alcohol'],
+  cholesterol: ['no_upf', 'walk', 'cardio30', 'no_alcohol'],
   gastritis: ['chew', 'no_latenight', 'no_alcohol', 'breath'],
   constipation: ['walk', 'olive', 'no_sitting'],
   joint: ['squat', 'backwalk', 'hang', 'no_sitting'],
@@ -3797,7 +3846,8 @@ const SYM_HABIT_SHORT = {
   ombreath: { ko: '옴호흡', en: 'Om breathing' },
   no_smoke: { ko: '흡연', en: 'Smoking' },
   mind_wood: { ko: '나무 만지기', en: 'Touching wood' },
-  face: { ko: '얼굴 이완·신경 청소', en: 'Facial relaxation' }
+  face: { ko: '얼굴 이완·신경 청소', en: 'Facial relaxation' },
+  cardio30: { ko: '중강도 유산소 30분', en: '30-min cardio' }
 };
 const CAUTION_BY_ID = {};
 CAUTIONS.forEach(function (c) { CAUTION_BY_ID[c.id] = c; });
@@ -3886,7 +3936,7 @@ const I18N = {
     symGroupLifestyle: '생활습관병 · 대사·혈관',
     symGroupDaily: '일상 증상 · 컨디션',
     symHelpTitle: '도움 될 수 있는 음식',
-    symHabitsTitle: '함께 해 볼 건강법',
+    symHabitsTitle: '실천해 볼 건강법',
     symHabitAvoid: '피할 것',
     symLimitTitle: '주의·줄이면 좋은 음식',
     symTipsTitle: '생활 팁',
@@ -4049,7 +4099,7 @@ const I18N = {
     symGroupLifestyle: 'Lifestyle & metabolic',
     symGroupDaily: 'Everyday symptoms',
     symHelpTitle: 'Foods that may help',
-    symHabitsTitle: 'Helpful habits & practices',
+    symHabitsTitle: 'Habits to practice',
     symHabitAvoid: 'Avoid',
     symLimitTitle: 'Foods to limit or watch',
     symTipsTitle: 'Daily tips',
@@ -5433,8 +5483,8 @@ function renderSymptoms() {
     '<div class="body-groups" role="group" aria-label="' + esc(t.symAria) + '">' + groups + '</div>' +
     '<section class="focus-panel" data-group="' + s.group + '" aria-label="' + esc(ls.name) + '">' +
       '<h2>' + esc(ls.name) + '</h2>' +
-      '<div class="panel-section"><h3>' + esc(t.symHelpTitle) + '</h3><div class="link-grid">' + ls.help.map(function (id) { return linkCard(ING_BY_ID[id]); }).join('') + '</div></div>' +
       '<div class="panel-section sym-habits"><h3>' + esc(t.symHabitsTitle) + '</h3><div class="habit-chips">' + (SYM_HABITS[s.id] || []).map(trendHabitChip).join('') + '</div></div>' +
+      '<div class="panel-section"><h3>' + esc(t.symHelpTitle) + '</h3><div class="link-grid">' + ls.help.map(function (id) { return linkCard(ING_BY_ID[id]); }).join('') + '</div></div>' +
       '<div class="note-box caution-tone"><h3>' + esc(t.symLimitTitle) + '</h3><p>' + esc(ls.limit) + '</p></div>' +
       '<div class="note-box"><h3>' + esc(t.symTipsTitle) + '</h3><ol class="tip-list">' + ls.tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' +
       (s.id === 'fatigue' ? featureLinkHtml() : '') +
