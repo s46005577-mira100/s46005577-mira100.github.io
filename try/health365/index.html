@@ -3808,17 +3808,18 @@ Object.keys(BODY_ALIAS).forEach(function (k) {
 const SYM_BY_ID = {};
 SYMPTOMS.forEach(function (s) { SYM_BY_ID[s.id] = s; });
 /* v1.12: 증상별 → '실천해 볼 건강법' 연결 (TRENDS.items ID 전수 확인) · 칩 라벨 약칭 */
+/* v1.13: 칩 정렬 A안 — 식사(diet) → 움직임(move) → 수면(sleep) → 마음(mind) → 피할 것(avoid) (CK_CAT_ORDER, 같은 카테고리 안은 기존 순서 유지) */
 const SYM_HABITS = {
-  bloodsugar: ['order', 'walk', 'acv', 'no_sugar'],
-  bloodpressure: ['no_sodium', 'calf', 'breath', 'stairs'],
-  cholesterol: ['no_upf', 'walk', 'cardio30', 'no_alcohol'],
-  gastritis: ['chew', 'no_latenight', 'no_alcohol', 'breath'],
-  constipation: ['walk', 'olive', 'no_sitting'],
+  bloodsugar: ['order', 'acv', 'walk', 'no_sugar'],
+  bloodpressure: ['calf', 'breath', 'stairs', 'no_sodium'],
+  cholesterol: ['walk', 'cardio30', 'no_upf', 'no_alcohol'],
+  gastritis: ['chew', 'breath', 'no_latenight', 'no_alcohol'],
+  constipation: ['olive', 'walk', 'no_sitting'],
   joint: ['squat', 'backwalk', 'hang', 'no_sitting'],
-  sleep: ['foot', 'sun', 'no_sleeploss', 'mind_meditation'],
-  fatigue: ['sun', 'no_sleeploss', 'stairs', 'mind_gratitude'],
+  sleep: ['foot', 'sun', 'mind_meditation', 'no_sleeploss'],
+  fatigue: ['stairs', 'sun', 'mind_gratitude', 'no_sleeploss'],
   rhinitis: ['breath', 'ombreath', 'no_smoke'],
-  eyestrain: ['face', 'no_sleeploss', 'mind_wood']
+  eyestrain: ['face', 'mind_wood', 'no_sleeploss']
 };
 const SYM_HABIT_SHORT = {
   order: { ko: '식사 순서법', en: 'Meal order' },
@@ -5465,6 +5466,15 @@ function trendHabitChip(id) {
     '<span class="hchip-label">' + esc(label) + '</span>' +
   '</button>';
 }
+/* A안: 증상별 건강법 칩을 CK_CAT_ORDER(식사 → 움직임 → 수면 → 마음 → 피할 것) 순으로 안정 정렬 — 같은 카테고리 안에서는 원래 순서 유지 */
+function symHabitIds(symId) {
+  const ids = SYM_HABITS[symId] || [];
+  return ids.map(function (id, i) { return { id: id, i: i }; }).sort(function (a, b) {
+    const ca = CK_CAT_ORDER.indexOf(ckCatOf(a.id)), cb = CK_CAT_ORDER.indexOf(ckCatOf(b.id));
+    if (ca !== cb) return ca - cb;
+    return a.i - b.i;
+  }).map(function (x) { return x.id; });
+}
 function renderSymptoms() {
   const t = T();
   const s = SYM_BY_ID[state.symId] || SYMPTOMS[0];
@@ -5483,7 +5493,7 @@ function renderSymptoms() {
     '<div class="body-groups" role="group" aria-label="' + esc(t.symAria) + '">' + groups + '</div>' +
     '<section class="focus-panel" data-group="' + s.group + '" aria-label="' + esc(ls.name) + '">' +
       '<h2>' + esc(ls.name) + '</h2>' +
-      '<div class="panel-section sym-habits"><h3>' + esc(t.symHabitsTitle) + '</h3><div class="habit-chips">' + (SYM_HABITS[s.id] || []).map(trendHabitChip).join('') + '</div></div>' +
+      '<div class="panel-section sym-habits"><h3>' + esc(t.symHabitsTitle) + '</h3><div class="habit-chips">' + symHabitIds(s.id).map(trendHabitChip).join('') + '</div></div>' +
       '<div class="panel-section"><h3>' + esc(t.symHelpTitle) + '</h3><div class="link-grid">' + ls.help.map(function (id) { return linkCard(ING_BY_ID[id]); }).join('') + '</div></div>' +
       '<div class="note-box caution-tone"><h3>' + esc(t.symLimitTitle) + '</h3><p>' + esc(ls.limit) + '</p></div>' +
       '<div class="note-box"><h3>' + esc(t.symTipsTitle) + '</h3><ol class="tip-list">' + ls.tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' +
