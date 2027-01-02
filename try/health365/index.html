@@ -736,8 +736,9 @@ body.modal-open{overflow:hidden;}
 .tr-card-name{font-family:'Hahmlet','Pretendard',serif;font-size:20px;font-weight:700;line-height:1.34;letter-spacing:-.01em;color:var(--ink);overflow-wrap:anywhere;}
 .tr-card-tag{font-size:13.5px;font-weight:700;line-height:1.5;color:var(--sage-strong);}
 .tr-card-short{font-size:14px;line-height:1.62;color:var(--muted);}
-.tr-card-foot{margin-top:auto;padding-top:8px;color:var(--sage-strong);}
-.tr-card-foot svg{width:19px;height:19px;}
+.tr-card-top-right{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;flex:none;margin-left:auto;}
+.tr-card-go{display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--sage-strong);}
+.tr-card-go svg{display:block;width:19px;height:19px;}
 .tr-sheet-lead{margin:2px 0 12px;font-size:16px;font-weight:600;line-height:1.7;color:var(--ink);}
 .tr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 4px;}
 .tr-tag{font-size:14.5px;font-weight:700;line-height:1.5;color:var(--sage-strong);}
@@ -760,7 +761,7 @@ body.modal-open{overflow:hidden;}
   .tr-card-edit:hover{border-color:var(--line);transform:none;}
 }
 .tr-card-edit:active{transform:none;}
-.tr-card-edit .tr-card-foot{display:none;}
+.tr-card-edit .tr-card-go{display:none;}
 .tr-card-edit.is-dragging{z-index:60;box-shadow:0 18px 40px rgba(31,58,49,.22);border-color:var(--sage);transform:scale(1.02);}
 .tr-drop-placeholder{border-radius:20px;border:2px dashed var(--sage);background:var(--sage-soft);min-height:96px;}
 body.tr-dragging{user-select:none;-webkit-user-select:none;}
@@ -832,7 +833,8 @@ body.tr-dragging{user-select:none;-webkit-user-select:none;}
 .ck-detail svg{width:22px;height:22px;}
 .ck-note{margin-top:10px;font-size:13px;line-height:1.55;color:var(--muted);}
 .ck-mark{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--sage-soft);border:1px solid var(--sage-soft-2);color:var(--sage-strong);font-family:'Pretendard',sans-serif;font-size:12px;font-weight:800;line-height:1;}
-.tr-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;}
+.tr-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;}
+.tr-card-top>.tr-cost{flex:none;}
 .feat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;}
 .sheet-actions.has-ck{flex-direction:column;gap:8px;}
 .ck-add{background:var(--sage-soft);border:1.5px solid var(--sage);color:var(--sage-strong);}
@@ -1025,7 +1027,7 @@ table.m7-table tbody td.m7-today{background:var(--wash-1);}
 }
 .tr-card[data-cat] .tr-card-tag{display:inline-flex;align-items:flex-start;gap:7px;color:var(--cat-ink);}
 .tr-card[data-cat] .tr-card-tag::before{content:"";flex:none;width:7px;height:7px;margin-top:7px;border-radius:50%;background:var(--cat-accent);}
-.tr-card[data-cat] .tr-card-foot{color:var(--cat-accent);}
+.tr-card[data-cat] .tr-card-go{color:var(--cat-accent);}
 .tr-card[data-cat] .tr-cost,.tr-card[data-cat] .ck-mark{background:var(--cat-soft);border-color:var(--cat-soft-line);color:var(--cat-ink);}
 @media (hover:hover){
   .tr-card-edit[data-cat]:hover{border-color:var(--cat-line);}
@@ -5018,7 +5020,7 @@ function trendCardHtml(it, opts) {
   const li = L(it);
   if (opts.editing) {
     return '<div class="tr-card tr-card-edit" data-id="' + it.id + '" data-cat="' + it.cat + '">' +
-      '<span class="tr-card-top"><span class="tr-cost">' + esc(li.badge) + '</span>' + ckMarkHtml(it.id) + '</span>' +
+      '<span class="tr-card-top"><span class="tr-cost">' + esc(li.badge) + '</span><span class="tr-card-top-right">' + ckMarkHtml(it.id) + '</span></span>' +
       '<span class="tr-card-name">' + esc(li.name) + '</span>' +
       '<span class="tr-card-tag">' + esc(li.tag) + '</span>' +
       '<span class="tr-card-short">' + esc(li.short) + '</span>' +
@@ -5032,11 +5034,10 @@ function trendCardHtml(it, opts) {
     '</div>';
   }
   return '<button type="button" class="tr-card" data-action="open-trend" data-id="' + it.id + '" data-cat="' + it.cat + '" aria-label="' + esc(li.name + ' ' + ltr.readAria) + '">' +
-    '<span class="tr-card-top"><span class="tr-cost">' + esc(li.badge) + '</span>' + ckMarkHtml(it.id) + '</span>' +
+    '<span class="tr-card-top"><span class="tr-cost">' + esc(li.badge) + '</span><span class="tr-card-top-right">' + ckMarkHtml(it.id) + '<span class="tr-card-go" aria-hidden="true">' + ICON.arrow + '</span></span></span>' +
     '<span class="tr-card-name">' + esc(li.name) + '</span>' +
     '<span class="tr-card-tag">' + esc(li.tag) + '</span>' +
     '<span class="tr-card-short">' + esc(li.short) + '</span>' +
-    '<span class="tr-card-foot" aria-hidden="true">' + ICON.arrow + '</span>' +
   '</button>';
 }
 function renderTrends() {
